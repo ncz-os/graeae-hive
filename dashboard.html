@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GRAEAE Hive Mind</title>
+<link rel="stylesheet" href="/static/dashboard.css">
+</head>
+<body>
+<h1>🐝 GRAEAE Hive Mind</h1>
+<div class="meta">
+  <span id="meta-time">connecting…</span>
+  <span class="pill" id="meta-reg">agent: registering…</span>
+  <span id="meta-queue"></span>
+  <button id="theme-toggle" class="btn btn-ghost btn-sm" type="button" onclick="toggleTheme()" aria-label="Toggle light / dark theme">◐ theme</button>
+</div>
+
+<div id="weekly-budget-banner" role="status" aria-live="polite" hidden></div>
+
+<!-- Status strip: the five-second answer — is work flowing, what is stuck,
+     which hosts are unhealthy. Every tile is computed from the ONE shared
+     snapshot (loadSnapshot) the panels below also render from. -->
+<div id="status-strip" role="region" aria-label="Hive status summary">
+  <div class="st-tile" id="st-flow"><span class="st-label">flow</span><span class="st-value">…</span><span class="st-sub"></span></div>
+  <div class="st-tile" id="st-queue"><span class="st-label">queue</span><span class="st-value">…</span><span class="st-sub"></span></div>
+  <div class="st-tile" id="st-workers"><span class="st-label">workers</span><span class="st-value">…</span><span class="st-sub"></span></div>
+  <div class="st-tile" id="st-stuck"><a href="#failed-panel"><span class="st-label">stuck</span><span class="st-value">…</span><span class="st-sub"></span></a></div>
+  <div class="st-tile" id="st-hosts"><a href="#fleet-panel"><span class="st-label">hosts</span><span class="st-value">…</span><span class="st-sub"></span></a></div>
+</div>
+
+<!-- Submit / Edit Panel -->
+<div id="submit-wrap">
+  <div id="submit-header" onclick="toggleSubmit()">
+    <h2>📝 <span id="submit-title">New Job</span></h2>
+    <button id="submit-toggle">▼ expand</button>
+  </div>
+  <div id="submit-body">
+    <div id="edit-banner">
+      <span>✏️ Editing job — submitting will cancel the original and create a replacement</span>
+      <button id="edit-cancel" title="Discard edit" onclick="cancelEdit()">✕</button>
+    </div>
+    <div class="form-row">
+      <label>Description / Prompt</label>
+      <textarea id="f-desc" placeholder="Describe the task for the agent in plain language…" rows="4"></textarea>
+    </div>
+    <div class="form-row-3">
+      <div class="form-row" style="margin:0">
+        <label>Job kind</label>
+        <select id="f-kind">
+          <option value="investigation">investigation</option>
+          <option value="code-edit">code-edit</option>
+          <option value="review">review</option>
+          <option value="riskyeats:rdar-fix">riskyeats:rdar-fix</option>
+          <option value="riskyeats:pipeline">riskyeats:pipeline</option>
+          <option value="ncz-os:fix">ncz-os:fix</option>
+          <option value="mnemos:search">mnemos:search</option>
+          <option value="benchmark">benchmark</option>
+          <option value="orchestration">orchestration</option>
+          <option value="migration">migration</option>
+          <option value="general">general</option>
+        </select>
+      </div>
+      <div class="form-row" style="margin:0">
+        <label>Priority (0–100)</label>
+        <input type="number" id="f-priority" value="50" min="0" max="100">
+      </div>
+      <div class="form-row" style="margin:0">
+        <label>Max cost tier</label>
+        <select id="f-tier">
+          <option value="A">A (free)</option>
+          <option value="B" selected>B (cheap)</option>
+          <option value="C">C (reserve)</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row-3">
+      <div class="form-row" style="margin:0">
+        <label>Repo (optional)</label>
+        <input type="text" id="f-repo" placeholder="owner/name, e.g. graeae/hive">
+      </div>
+      <div class="form-row" style="margin:0">
+        <label>Head branch (optional)</label>
+        <input type="text" id="f-head-branch" placeholder="branch / PR head to check out">
+      </div>
+      <div class="form-row" style="margin:0">
+        <label>Eligible kinds (comma-separated, blank = any)</label>
+        <input type="text" id="f-eligible" placeholder="opencode, codex, zeroclaw">
+      </div>
+    </div>
+    <div class="form-row">
+      <label>Project tag (optional)</label>
+      <input type="text" id="f-project" placeholder="e.g. riskyeats, mnemos-v6, ncz-os">
+    </div>
+    <div class="form-actions">
+      <button class="btn btn-primary" id="submit-btn" onclick="submitJob()" disabled>Submit Job</button>
+      <button class="btn btn-ghost" onclick="clearForm()">Clear</button>
+      <span id="submit-status"></span>
+    </div>
+  </div>
+</div>
+
+<!-- Tabs (operator 2026-11-12: "the control plane view and the lifecycle view on the dashboard probably
+     should be consolidated"). The strip and the form above stay on every tab; each panel below lives in
+     exactly one tab. The address is #tab=<name> (also #tab=<name>&job=<id>, #job=<id> or a panel id such
+     as #failed-panel), the last tab is remembered per browser, and only the visible tab's feeds are polled
+     (the strip's feeds are polled always). -->
+<nav id="tab-bar" class="tab-bar" role="tablist" aria-label="Dashboard sections">
+  <button type="button" role="tab" class="tab-btn" id="tab-btn-attention" data-tab="attention" aria-controls="tab-attention" aria-selected="true" tabindex="0">🚨 Attention <span class="tab-cnt" id="tab-cnt-attention"></span></button>
+  <button type="button" role="tab" class="tab-btn" id="tab-btn-control" data-tab="control" aria-controls="tab-control" aria-selected="false" tabindex="-1">🧭 Control plane <span class="tab-cnt" id="tab-cnt-control"></span></button>
+  <button type="button" role="tab" class="tab-btn" id="tab-btn-delivery" data-tab="delivery" aria-controls="tab-delivery" aria-selected="false" tabindex="-1">🔀 Delivery <span class="tab-cnt" id="tab-cnt-delivery"></span></button>
+  <button type="button" role="tab" class="tab-btn" id="tab-btn-fleet" data-tab="fleet" aria-controls="tab-fleet" aria-selected="false" tabindex="-1">🖥️ Fleet &amp; spend <span class="tab-cnt" id="tab-cnt-fleet"></span></button>
+  <button type="button" role="tab" class="tab-btn" id="tab-btn-jobs" data-tab="jobs" aria-controls="tab-jobs" aria-selected="false" tabindex="-1">📒 Jobs <span class="tab-cnt" id="tab-cnt-jobs"></span></button>
+</nav>
+
+<!-- ═══ Attention: everything that needs someone ═══ -->
+<section class="tab-panel" id="tab-attention" role="tabpanel" aria-labelledby="tab-btn-attention" data-tab="attention">
+<!-- Triage: what is stuck, with the aborted work items in the same list. The state chips (failed /
+     aborted / dead-letter / stuck / question) filter both; the class board and the category chips below
+     them filter the triage rows. Rows are listed ONCE, as cards. -->
+<div class="panel full-width" id="failed-panel" data-att="all">
+  <h2>🔧 Triage Queue <span class="cnt" id="failed-cnt"></span></h2>
+  <div id="att-states" class="att-states" role="group" aria-label="Filter by state"></div>
+  <!-- Stuck by class: how many rows, in which classes, who owns each class,
+       the next automatic action and when, how many wait for a person. Each
+       line filters the queue below; rows are listed ONCE, as cards. -->
+  <div id="tq-classes" class="tq-classes" role="group" aria-label="Stuck rows by class"></div>
+  <div class="tq-toolbar">
+    <div id="tq-filters" class="tq-filters" role="group" aria-label="filter triage rows by category"></div>
+    <div id="tq-legend"></div>
+  </div>
+  <div id="failed-list"></div>
+  <!-- Aborted work items (cancelled / failed / dead-letter without merge evidence), kept out of Completions. -->
+  <div id="aborted-wrap" class="att-aborted">
+    <h3 class="sub-h">⛔ Aborted <span class="cnt" id="aborted-cnt"></span></h3>
+    <div id="aborted-list" class="att-aborted-list"></div>
+  </div>
+</div>
+</section>
+
+<!-- ═══ Control plane: loops, decisions and lifecycle in ONE panel ═══ -->
+<section class="tab-panel" id="tab-control" role="tabpanel" aria-labelledby="tab-btn-control" data-tab="control" hidden>
+<!-- One panel for the runner's bookkeeping (it merges the former Control plane panel, the Control loops
+     drill-down and the Lifecycle panel). One header: the loop-mode summary, the store-health notes and a
+     filter shared by the three views. Loops: every loop's mode, heartbeat, current step, budget and the
+     mode control (GET /v1/cp/loops, else derived from /v1/hive/status; PUT /v1/cp/loops/{loop}).
+     Decisions & alerts: the newest decisions from the store (GET /v1/cp/decisions; hidden on a bus
+     without the store). Lifecycle: every lifecycle phase with its count, the oldest row's age and its
+     newest jobs (GET /v1/cp/lifecycle); a job opens in the job modal. -->
+<div class="panel full-width" id="cp-panel">
+  <h2>🧭 Control plane <span class="cnt" id="cp-summary"></span></h2>
+  <div class="cp-head">
+    <div id="cp-panel-notes" class="cp-head-notes" aria-live="polite"></div>
+    <label class="view-filter"><span class="dim">filter</span> <input type="search" id="cp-filter" placeholder="loop, rule, job, repo, branch" aria-label="Filter loops, decisions and lifecycle jobs" autocomplete="off"></label>
+  </div>
+  <div class="subtabs" role="tablist" aria-label="Control plane views" id="cp-views">
+    <button type="button" role="tab" class="subtab" id="cp-view-btn-loops" data-view="loops" aria-controls="cp-view-loops" aria-selected="true" tabindex="0">Loops <span class="cnt" id="cp-cnt"></span></button>
+    <button type="button" role="tab" class="subtab" id="cp-view-btn-decisions" data-view="decisions" aria-controls="cp-view-decisions" aria-selected="false" tabindex="-1">Decisions &amp; alerts <span class="cnt" id="cpd-cnt"></span></button>
+    <button type="button" role="tab" class="subtab" id="cp-view-btn-lifecycle" data-view="lifecycle" aria-controls="cp-view-lifecycle" aria-selected="false" tabindex="-1">Lifecycle <span class="cnt" id="lc-cnt"></span></button>
+  </div>
+  <div class="subview" id="cp-view-loops" role="tabpanel" aria-labelledby="cp-view-btn-loops" data-view="loops">
+    <div id="cp-loops" class="cp-loops" aria-live="polite" aria-label="Control loop modes and heartbeats"></div>
+    <details class="drill" id="cp-store-drill">
+      <summary>store bookkeeping: budget window and heartbeat as the store records them (stale after three ticks)</summary>
+      <div id="cp-loop-tbl"></div>
+    </details>
+  </div>
+  <div class="subview" id="cp-view-decisions" role="tabpanel" aria-labelledby="cp-view-btn-decisions" data-view="decisions" hidden>
+    <!-- Alerts (stale loops, unknown modes, loop errors in the last hour) are listed under the decisions.
+         The store section: hidden by refreshCpPanel when the bus serves no control-plane store. -->
+    <div id="cpd-panel" style="display:none">
+      <div id="cp-none"></div>
+      <div id="cp-dec-tbl"></div>
+    </div>
+    <div id="cpd-absent" class="dim cpd-none">decisions unavailable: this bus serves no control-plane store (GET /v1/cp/decisions)</div>
+    <div id="cp-alerts" class="cp-alerts" aria-live="polite" aria-label="Control loop alerts"></div>
+  </div>
+  <div class="subview" id="cp-view-lifecycle" role="tabpanel" aria-labelledby="cp-view-btn-lifecycle" data-view="lifecycle" hidden>
+    <div id="lc-panel">
+      <div id="lc-groups" class="lc-groups" aria-live="polite" aria-label="Jobs by lifecycle phase"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══ Delivery: review, merge and upstream ═══ -->
+<section class="tab-panel" id="tab-delivery" role="tabpanel" aria-labelledby="tab-btn-delivery" data-tab="delivery" hidden>
+<!-- Review and merge: the whole path in one line, then one lane per repo — target branch, apply or dry-run,
+     candidates by state, throughput, the blocking reason with its owner. Each lane's details stay open or
+     closed as you left them. Reads /v1/cp/lanes from the shared snapshot, else derives the lanes from
+     the triage rows and the merge-pass decisions in /v1/hive/status. -->
+<div class="panel full-width" id="merge-panel">
+  <h2>🔀 Review and merge <span class="cnt" id="merge-cnt"></span></h2>
+  <!-- One path for a delivery: waiting for review, fix, checking, ready to merge. -->
+  <div id="merge-flow" class="rm-flow" aria-live="polite"></div>
+  <div id="merge-lanes" class="lane-grid" aria-live="polite" aria-label="Merge pass lanes"></div>
+</div>
+
+<!-- Upstream PRs (INBOX 26 part 1): every PR filed upstream with its URL,
+     repo, opened-at, last-checked, upstream state, rework count and days
+     open, grouped by project. Reads GET /v1/cp/upstream from the shared snapshot; hidden while
+     the bus does not serve the feed or nothing is filed upstream. -->
+<div class="panel full-width" id="upstream-panel" style="display:none">
+  <h2>⬆️ Upstream PRs <span class="cnt" id="up-cnt"></span></h2>
+  <div id="up-rows" class="up-rows-wrap" aria-live="polite" aria-label="Pull requests filed upstream"></div>
+</div>
+</section>
+
+<!-- ═══ Fleet & spend: hosts, accelerators, mnemos, API usage, costs ═══ -->
+<section class="tab-panel" id="tab-fleet" role="tabpanel" aria-labelledby="tab-btn-fleet" data-tab="fleet" hidden>
+<div id="fleet-summary" class="fleet-summary" role="group" aria-label="Fleet and spend summary" aria-live="polite"></div>
+<section class="panel weekly-budget" id="weekly-budget-panel" aria-labelledby="weekly-budget-heading">
+  <h2 id="weekly-budget-heading">Weekly paid budget</h2>
+  <p id="weekly-budget-totals">Waiting for budget data…</p>
+  <div id="weekly-budget-providers"></div>
+</section>
+<!-- Provider cards (operator 2026-11-21): four DISTINCT cards, kept separate —
+     Codex (tool), GPT (OpenAI API spend), Claude (tool), Anthropic (API spend).
+     Each shows an explicit "no data" state with the reason when a source is
+     missing. The virtual tool host boxes live in the Fleet grid below. -->
+<div class="provider-cards" id="provider-cards" role="group" aria-label="Provider cards: Codex tool, GPT API, Claude tool, Anthropic API" aria-live="polite"></div>
+<div class="grid">
+<div class="panel full-width" id="provider-slots-panel">
+  <h2>Provider slots</h2>
+  <table>
+    <thead><tr><th>Provider</th><th>Held / cap</th><th>Holders</th></tr></thead>
+    <tbody id="provider-slots"><tr><td colspan="3">Loading…</td></tr></tbody>
+  </table>
+</div>
+
+<!-- Fleet: ONE card per host. Merges the former Worker Pool, Online agents,
+     GPU Status and Fleet Hosts panels (operator 2026-11-03). The two tables
+     survive as drill-downs below the cards. -->
+<div class="panel full-width" id="fleet-panel">
+  <label><input type="checkbox" id="show-offline-hosts" onchange="scheduleRefresh(0)"> show offline</label>
+  <h2>🖥️ Fleet <span class="cnt" id="workers-cnt"></span><span class="cnt" id="hosts-cnt"></span></h2>
+  <div id="kind-legend" aria-label="kind colours legend"></div>
+  <div id="workers-grid" class="worker-grid"></div>
+  <div id="workers-empty" style="display:none">No online zeroclaw workers</div>
+  <div id="agents-other" class="dim fleet-other"></div>
+  <details class="drill" id="gpu-pool-details" open>
+    <summary>GPU pool <span class="cnt" id="gpu-pool-state"></span></summary>
+    <table id="gpu-pool-tbl">
+      <thead><tr><th>engine</th><th>slots</th><th>review reserve</th><th>held authors</th><th>held reviews</th><th>queued</th><th>over</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </details>
+  <details class="drill" id="gpu-details">
+    <summary>🎮 Accelerators <span class="cnt" id="gpu-cnt"></span></summary>
+    <table id="gpu-tbl">
+      <thead><tr><th>host</th><th>GPU / NPU</th><th>util%</th><th>VRAM</th><th>temp</th><th>power</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </details>
+  <details class="drill" id="hosts-details">
+    <summary>📋 Host inventory <span class="cnt" id="agent-count"></span></summary>
+    <table id="hosts-tbl">
+      <thead><tr><th>host</th><th>cpu</th><th>RAM</th><th>distro</th><th>kernel</th><th>gpu</th><th>load avg</th><th>CPU%</th><th>RAM%</th><th>volumes</th><th>caps</th><th>age</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </details>
+</div>
+
+<!-- MNEMOS servers: one card per mnemos server in the fleet — its own mnemos
+     status (version, memory totals, worker/database state) and its federation
+     status (peers, last sync age, pulled counts, errors), plus replica lag
+     against the primary. Read-only, from GET /v1/mnemos/servers in the shared
+     snapshot; hidden only when that feed is absent (an older bus). -->
+<div class="panel full-width" id="mns-panel" style="display:none">
+  <h2>🧠 MNEMOS servers <span class="cnt" id="mns-cnt"></span></h2>
+  <div id="mns-head" class="mns-head" aria-live="polite"></div>
+  <details id="mns-details"><summary>servers</summary><div id="mns-cards" class="mns-cards"></div></details>
+</div>
+
+<div class="panel full-width" id="apiu-panel">
+  <!-- Live API usage (operator 2026-11-09): sessions, tokens and spend per provider from the host ledger shippers,
+       plus local engine activity. GET /v1/stats/api-usage, polled every 30 s while this tab is open. -->
+  <h2>📡 API usage <span class="cnt" id="apiu-meta"></span></h2>
+  <div id="apiu-local" style="font-size:.85em;margin:.2em 0 .5em"></div>
+  <div id="apiu-list"></div>
+</div>
+
+<div class="panel" id="cost-panel">
+  <h2>💲 Cost stats (24h)</h2>
+  <div id="cost-totals" style="margin-bottom:.5em;font-size:.82em"></div>
+  <table id="cost-tbl">
+    <thead><tr><th>provider</th><th>jobs</th><th>tok in/out</th><th>$</th></tr></thead>
+    <tbody></tbody>
+  </table>
+</div>
+
+<div class="panel" id="wstats-panel">
+  <h2>🏅 Worker scores</h2>
+  <table id="wstats-tbl">
+    <thead><tr><th>worker</th><th>kind</th><th>✓</th><th>✗</th><th>%</th><th>avg s</th></tr></thead>
+    <tbody></tbody>
+  </table>
+</div>
+</div>
+</section>
+
+<!-- ═══ Jobs: one ledger (queued / running / done), then schedules and live events ═══ -->
+<section class="tab-panel" id="tab-jobs" role="tabpanel" aria-labelledby="tab-btn-jobs" data-tab="jobs" hidden>
+<!-- The ledger: work items (GET /v1/work-items) in flight and completed, one entry per full cycle with its
+     timeline; the state tabs show the queued, the running and the completed ones, the search box filters
+     all three, and the raw-jobs toggle shows the job lists instead. -->
+<div class="panel full-width" id="ledger-panel" data-state="queued">
+  <h2>📒 Jobs ledger
+    <label class="view-filter"><span class="dim">search</span> <input type="search" id="jobs-filter" placeholder="kind, repo, branch, model, id" aria-label="Search the jobs ledger" autocomplete="off"></label>
+  </h2>
+  <div class="subtabs" role="group" aria-label="Ledger state" id="ledger-states">
+    <button type="button" class="subtab" id="ledger-btn-queued" data-view="queued" aria-pressed="true">queued <span class="cnt" id="ledger-cnt-queued"></span></button>
+    <button type="button" class="subtab" id="ledger-btn-running" data-view="running" aria-pressed="false">running <span class="cnt" id="ledger-cnt-running"></span></button>
+    <button type="button" class="subtab" id="ledger-btn-done" data-view="done" aria-pressed="false">done <span class="cnt" id="ledger-cnt-done"></span></button>
+  </div>
+  <!-- Queue: work items in flight (GET /v1/work-items?completed=false), stages enumerated; queued and
+       running items are told apart by their in-flight stage. The toggle shows the raw job tables. -->
+  <div id="ledger-inflight" class="ledger-view" role="region" aria-label="Work in flight">
+    <h3 class="sub-h">In flight <span class="cnt" id="queue-cnt"></span> <span id="queue-toggle" class="ledger-toggle"></span></h3>
+    <div class="ledger-scroll">
+    <div id="queue-items"></div>
+    <div id="ledger-empty" class="dim ledger-empty" hidden></div>
+    <table id="jobs-tbl">
+      <thead><tr><th>P</th><th>kind</th><th>description</th><th>cost</th><th>actions</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <table id="running-tbl">
+      <thead><tr><th>kind</th><th>host · model</th><th>description</th><th>lease</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    </div>
+  </div>
+  <!-- Recent Completions: completed work items (GET /v1/work-items?completed=true); the toggle shows the raw jobs. -->
+  <div id="ledger-done" class="ledger-view" role="region" aria-label="Recent completions">
+    <h3 class="sub-h">✅ Recent Completions <span class="cnt" id="results-cnt"></span> <span id="ledger-toggle" class="ledger-toggle"></span></h3>
+    <div id="wi-totals" class="dim wi-totals"></div>
+    <div id="results-list" class="ledger-scroll"></div>
+  </div>
+</div>
+
+<!-- Secondary sections: useful, but never part of the five-second answer. -->
+<details class="drill panel full-width" id="sched-details">
+  <summary>🗓 Schedules</summary>
+  <table id="sched-tbl">
+    <thead><tr><th>name</th><th>interval</th><th>on</th><th>fires</th><th>next</th></tr></thead>
+    <tbody></tbody>
+  </table>
+</details>
+<details class="drill panel full-width" id="events-details">
+  <summary>📣 Live event stream</summary>
+  <div id="events" aria-live="polite" aria-label="Live hive events"></div>
+</details>
+</section>
+
+<!-- Job Detail Modal -->
+<div id="modal-backdrop" onclick="closeModal(event)">
+  <div id="modal" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModalBtn()">✕</button>
+    <h3 id="modal-title"></h3>
+    <div class="modal-meta" id="modal-meta"></div>
+    <div class="modal-section">
+      <h4>Description / Prompt</h4>
+      <pre id="modal-desc"></pre>
+    </div>
+    <div class="modal-section" id="modal-result-sec" style="display:none">
+      <h4>Result</h4>
+      <div id="modal-result" class="result-text"></div>
+    </div>
+    <div class="modal-section" id="modal-raw-sec">
+      <h4>Raw result JSON</h4>
+      <pre id="modal-raw"></pre>
+    </div>
+    <div class="modal-actions" id="modal-actions"></div>
+  </div>
+</div>
+
+<script src="/static/dashboard.js"></script>
+</body>
+</html>

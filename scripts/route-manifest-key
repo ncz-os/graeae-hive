@@ -1,0 +1,28 @@
+#!/usr/bin/env python3
+"""Print the hex-encoded manifest verification key for a bus host."""
+
+import argparse
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from hive.core import route_manifest
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("host")
+    args = parser.parse_args()
+    try:
+        master = route_manifest.master_key()
+        if not master:
+            parser.error("Manifest signing master is unavailable")
+        host = route_manifest.normalize_host(args.host)
+        print(route_manifest.derive_key(master, host).hex())
+    except ValueError:
+        parser.error("Invalid manifest host")
+
+
+if __name__ == "__main__":
+    main()

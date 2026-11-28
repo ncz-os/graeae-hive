@@ -1,0 +1,395 @@
+{
+  "schema_version": 1,
+  "_comment": [
+    "THE provider role table (operator rule 2026-10-31 / task 2026-11-01): one",
+    "row per [[providers]] entry in config.fleet.toml, so the workers, the",
+    "doctor and graeae-hive read ONE source of truth for what a route may do.",
+    "tests/test_provider_role_map.py proves the two files list exactly the same",
+    "provider ids (a provider without a row, or a row naming no provider, fails).",
+    "",
+    "roles:        code | review | both -- which side of a zoder loop the route",
+    "              may serve. It says the route is PART of the fleet config, not",
+    "              that it is a default: opt-in routes still need to be named.",
+    "family:       the cross-family pairing family. Names follow config.fleet.toml",
+    "              [model_families] (openai, qwen, gemma, nemotron, minimax,",
+    "              deepseek, glm, mimo, muse), which is kept consistent with",
+    "              graeae-hive hive/core/model-families.json (qwen -> alibaba,",
+    "              gemma -> google, nemotron -> nvidia, muse -> meta) by",
+    "              tests/test_graeae_family_consistency.py.",
+    "cost_class:   local | free | paid -- the LADDER ORDER, read as local <",
+    "              free < paid. 'local' is a LAN llama-server/vLLM (no spend,",
+    "              no quota). 'free' is a route with NO per-token charge: the",
+    "              zero-cost hosted tiers (NVIDIA EIH, OpenRouter :free) AND a",
+    "              flat-fee subscription whose marginal cost is $0 inside its",
+    "              paid window -- MiniMax is a Token Plan subscription with a",
+    "              5-hour and a weekly window and a cap of 5 slots, NOT",
+    "              unlimited and NOT metered per token, so a call inside the",
+    "              window costs nothing extra and the minimax quota_guard",
+    "              (not a spend cap) is what holds it back. 'paid' is any",
+    "              METERED or prepaid API path billed per token -- DeepSeek,",
+    "              xAI, Arcee, MiMo, Muse and the Codex plan -- so a paid row",
+    "              spends real money every time it is reached.",
+    "quota_guard:  minimax | deepseek_peak | none -- the guard the caller must",
+    "              consult before it spends the slot. minimax: the 5-hour token",
+    "              plan window (gitops/fleet/minimax-quota); deepseek_peak: the",
+    "              DeepSeek off-peak rule (01:00-04:00 and 06:00-10:00 UTC,",
+    "              Mon-Fri, 2x price -- see .windows); none: no window.",
+    "data_policy:  standard | contributor. 'contributor' means the vendor may",
+    "              TRAIN on submitted code, so the route is EXPLICIT OPT-IN per",
+    "              repository on operator-approved repos only (approved_repos)",
+    "              and is never in a default, pool or reviewer_model surface.",
+    "tier:         standard (default) | contributor | worker (a route reached",
+    "              through a hive worker unit, not the zoder engine).",
+    "workspace:    job (a worker route may write only inside the job workspace).",
+    "engine_profile: false for a route the zoder engine never selects -- the",
+    "              Codex worker, which config.fleet.toml must still declare (its",
+    "              entry points engine_provider_ref at an existing profile only",
+    "              to satisfy the overlay schema) so deploy.py's route gate",
+    "              keeps it modelled. Every value present in config.toml wins.",
+    "ladder_rung:  true for a route the default reviewer ladder may use; false",
+    "              for an explicit-only route (or a coding-only one).",
+    "reachable_via_eih: false for closed frontier models (the EIH rule) and for",
+    "              routes that are not EIH at all.",
+    "review_eligible: whether the failover ladder may review with it. MiMo and",
+    "              the free OpenRouter tier are code-or-opt-in only.",
+    "extra_flags:  route-specific switches (codex gate and OAuth holder for the",
+    "              Codex worker; prepaid credit notes; windowed pricing).",
+    "",
+    "LOCAL + PAID + DEFAULT LADDER ORDER (operator rule 2026-10-31, see",
+    "~/.claude/rules/coding-slot-routing-20261031.md): local slots first, then",
+    "the FREE EIH tier, then the paid routes (MiniMax M3 quota-guarded, DeepSeek",
+    "only inside the off-peak windows, Muse standard tier). The contributor tier",
+    "and the MiMo/openrouter-free opt-ins never enter a default chain.",
+    "Coding lane: MiniMax M3, then Muse. Hard lane: DeepSeek off-peak, then Muse."
+  ],
+  "providers": [
+    {
+      "provider_id": "tydeus-coder",
+      "model_id": "qwen38",
+      "roles": [
+        "both"
+      ],
+      "family": "qwen",
+      "cost_class": "local",
+      "quota_guard": "none",
+      "data_policy": "standard",
+      "review_eligible": true,
+      "reachable_via_eih": false,
+      "note": "TYDEUS :8006 vLLM, the fleet's single default coder. Also the qwen cross-family reviewer in hive-worker-reviewer-routes (operator rule 2026-10-31: the failover ladder is local first). It can never review qwen-authored work -- zoder drops the author's own model and the [model_families] pairing check drops its family -- so it is only ever a reviewer for a non-qwen author.",
+      "engine_profile": true,
+      "ladder_rung": false
+    },
+    {
+      "provider_id": "minimax-m3",
+      "model_id": "MiniMax-M3",
+      "roles": [
+        "both"
+      ],
+      "family": "minimax",
+      "cost_class": "free",
+      "quota_guard": "minimax",
+      "data_policy": "standard",
+      "review_eligible": true,
+      "reachable_via_eih": false,
+      "note": "Plan-billed MiniMax M3: the coding-lane slot after local. Reviewer floor 32768 tokens (review.toml).",
+      "engine_profile": true,
+      "ladder_rung": true
+    },
+    {
+      "provider_id": "minimax-flash",
+      "model_id": "MiniMax-M3.1-Flash",
+      "roles": [
+        "code"
+      ],
+      "family": "minimax",
+      "cost_class": "free",
+      "quota_guard": "minimax",
+      "data_policy": "standard",
+      "review_eligible": false,
+      "reachable_via_eih": false,
+      "note": "Same 5-hour window as MiniMax M3. Branch review failed closed on 2026-10-26, so it authors only.",
+      "engine_profile": true,
+      "ladder_rung": false
+    },
+    {
+      "provider_id": "cerberus-reviewer",
+      "model_id": "cerberus-reviewer",
+      "roles": [
+        "both"
+      ],
+      "family": "openai",
+      "cost_class": "local",
+      "quota_guard": "none",
+      "data_policy": "standard",
+      "review_eligible": true,
+      "reachable_via_eih": false,
+      "note": "CERBERUS :8080 llama-server, gpt-oss-20b under a role id. Primary reviewer; openai family, so it never reviews openai-authored (Codex) work.",
+      "engine_profile": true,
+      "ladder_rung": true
+    },
+    {
+      "provider_id": "tydeus-reviewer",
+      "model_id": "tydeus-reviewer",
+      "roles": [
+        "both"
+      ],
+      "family": "gemma",
+      "cost_class": "local",
+      "quota_guard": "none",
+      "data_policy": "standard",
+      "review_eligible": true,
+      "reachable_via_eih": false,
+      "note": "TYDEUS GPU0 :8005, gemma-4-26B-A4B under a role id. Second local reviewer and the non-OpenAI reviewer for Codex-authored work (HIVE_CODEX_REVIEWER).",
+      "engine_profile": true,
+      "ladder_rung": true
+    },
+    {
+      "provider_id": "deepseek-direct",
+      "model_id": "deepseek-flash",
+      "roles": [
+        "both"
+      ],
+      "family": "deepseek",
+      "cost_class": "paid",
+      "quota_guard": "deepseek_peak",
+      "windows": [
+        "01:00-04:00 UTC",
+        "06:00-10:00 UTC"
+      ],
+      "days": "mon-fri",
+      "data_policy": "standard",
+      "review_eligible": true,
+      "reachable_via_eih": false,
+      "note": "DeepSeek direct only (never SiliconFlow, never EIH). Hard lane off-peak: 2x price and 2x latency inside the peak windows.",
+      "engine_profile": true,
+      "ladder_rung": true
+    },
+    {
+      "provider_id": "nvidia-eih",
+      "model_id": "nvidia/nemotron-3-ultra-550b-a55b",
+      "roles": [
+        "review"
+      ],
+      "family": "nemotron",
+      "cost_class": "free",
+      "quota_guard": "none",
+      "data_policy": "standard",
+      "review_eligible": true,
+      "reachable_via_eih": true,
+      "extra_flags": {
+        "slow": {
+          "measured_latency_s": 39
+        }
+      },
+      "note": "Enterprise LLM Gateway Nemotron Ultra: the free first fallback after the locals. Slow (39 s one-word reply), so it sorts after them.",
+      "engine_profile": true,
+      "ladder_rung": true
+    },
+    {
+      "provider_id": "nvidia-eih-glm",
+      "model_id": "z-ai/glm-5.3",
+      "roles": [
+        "review"
+      ],
+      "family": "glm",
+      "cost_class": "free",
+      "quota_guard": "none",
+      "data_policy": "standard",
+      "review_eligible": true,
+      "reachable_via_eih": true,
+      "note": "Free GLM on the same EIH gateway. Open-weight, so the EIH rule allows it; optional in deploy.py.",
+      "engine_profile": true,
+      "ladder_rung": true
+    },
+    {
+      "provider_id": "meta-muse",
+      "model_id": "muse-spark-1.3",
+      "roles": [
+        "both"
+      ],
+      "family": "muse",
+      "cost_class": "paid",
+      "quota_guard": "none",
+      "data_policy": "standard",
+      "tier": "standard",
+      "review_eligible": true,
+      "reachable_via_eih": false,
+      "note": "Muse Spark STANDARD tier: the Muse route for private repos, and metered opt-in only ($1.25/$4.25 per MTok). Never a default, pool, failover or reviewer_model member (README 'Meta Muse Spark'); reached only when named. Optional in deploy.py: never rolls the fleet back.",
+      "engine_profile": true,
+      "ladder_rung": false
+    },
+    {
+      "provider_id": "meta-muse-contrib",
+      "model_id": "muse-spark-1.3-contributor",
+      "roles": [
+        "both"
+      ],
+      "family": "muse",
+      "cost_class": "paid",
+      "quota_guard": "none",
+      "data_policy": "contributor",
+      "tier": "contributor",
+      "approved_repos": [
+        "graeae-hive",
+        "fleet-ops",
+        "tokenomics",
+        "ncz-screensavers",
+        "zoder"
+      ],
+      "review_eligible": true,
+      "explicit_only": true,
+      "reachable_via_eih": false,
+      "note": "Meta may TRAIN on submitted prompts. Explicit opt-in per repository on approved repos only; never a default, pool, failover or reviewer_model member.",
+      "engine_profile": true,
+      "ladder_rung": false
+    },
+    {
+      "provider_id": "openrouter-free",
+      "model_id": "nvidia/nemotron-3-super-120b-a12b:free",
+      "roles": [
+        "both"
+      ],
+      "family": "nemotron",
+      "cost_class": "free",
+      "quota_guard": "none",
+      "data_policy": "standard",
+      "review_eligible": true,
+      "explicit_only": true,
+      "reachable_via_eih": false,
+      "extra_flags": {
+        "daily_cap": 50
+      },
+      "note": "Free OpenRouter tier: PUBLIC repos only (~50 requests/day). Named explicitly; never a default or pool member.",
+      "engine_profile": true,
+      "ladder_rung": false
+    },
+    {
+      "provider_id": "xai-direct",
+      "model_id": "grok-4.7",
+      "roles": [
+        "both"
+      ],
+      "family": "xai",
+      "cost_class": "paid",
+      "quota_guard": "none",
+      "data_policy": "standard",
+      "review_eligible": true,
+      "explicit_only": true,
+      "reachable_via_eih": false,
+      "note": "Metered prepaid xAI ($2/$6 per MTok). Closed frontier model: never EIH. Opt-in middleware route (--agent xai).",
+      "engine_profile": true,
+      "ladder_rung": false
+    },
+    {
+      "provider_id": "xai-build",
+      "model_id": "grok-build-0.1",
+      "roles": [
+        "code"
+      ],
+      "family": "xai",
+      "cost_class": "paid",
+      "quota_guard": "none",
+      "data_policy": "standard",
+      "review_eligible": false,
+      "explicit_only": true,
+      "reachable_via_eih": false,
+      "note": "xAI build variant ($1/$2 per MTok): authors only; opt-in with --agent xai_build.",
+      "engine_profile": true,
+      "ladder_rung": false
+    },
+    {
+      "provider_id": "arcee-direct",
+      "model_id": "zai-org/glm-5.3",
+      "roles": [
+        "both"
+      ],
+      "family": "glm",
+      "cost_class": "paid",
+      "quota_guard": "none",
+      "data_policy": "standard",
+      "review_eligible": true,
+      "explicit_only": true,
+      "reachable_via_eih": false,
+      "note": "Arcee-direct GLM ($1.40/$4.40 per MTok). Opt-in reviewer family named in a panel; optional in deploy.py.",
+      "engine_profile": true,
+      "ladder_rung": false
+    },
+    {
+      "provider_id": "xiaomi-mimo",
+      "model_id": "mimo-v2.6-flash",
+      "roles": [
+        "code"
+      ],
+      "family": "mimo",
+      "cost_class": "paid",
+      "quota_guard": "none",
+      "data_policy": "standard",
+      "review_eligible": false,
+      "explicit_only": true,
+      "reachable_via_eih": false,
+      "extra_flags": {
+        "prepaid_cap_usd": 40.0
+      },
+      "note": "Xiaomi MiMo flash, metered against a $50 prepaid credit (spend backstop $40). Explicit opt-in; never a reviewer.",
+      "engine_profile": true,
+      "ladder_rung": false
+    },
+    {
+      "provider_id": "xiaomi-mimo-pro",
+      "model_id": "mimo-v2.6-pro",
+      "roles": [
+        "code"
+      ],
+      "family": "mimo",
+      "cost_class": "paid",
+      "quota_guard": "none",
+      "data_policy": "standard",
+      "review_eligible": false,
+      "explicit_only": true,
+      "reachable_via_eih": false,
+      "extra_flags": {
+        "prepaid_cap_usd": 40.0
+      },
+      "note": "Xiaomi MiMo pro, same prepaid credit. Explicit opt-in; never a reviewer.",
+      "engine_profile": true,
+      "ladder_rung": false
+    },
+    {
+      "provider_id": "codex-worker",
+      "model_id": "gpt-6-luna",
+      "roles": [
+        "review"
+      ],
+      "kind": "worker",
+      "family": "openai",
+      "cost_class": "paid",
+      "quota_guard": "none",
+      "data_policy": "standard",
+      "tier": "worker",
+      "review_eligible": true,
+      "explicit_only": true,
+      "reachable_via_eih": false,
+      "workspace": "job",
+      "extra_flags": {
+        "codex": {
+          "worker_kind": "codex",
+          "service": "hive-worker-codex.service",
+          "host": "cerberus",
+          "sandbox": "workspace-write",
+          "gate": "review_queue.codex_gate",
+          "auth_token_holder": "pythia",
+          "ladder": [
+            "gpt-6-luna",
+            "gpt-6.1-terra",
+            "gpt-6-sol"
+          ],
+          "authorization_model": "gpt-6-astra",
+          "authorization": "explicit operator approval per use"
+        }
+      },
+      "note": "Codex IS a reviewer (operator 2026-11-01): a REVIEW route of kind worker on CERBERUS, family openai like gpt-oss, so it can never review an openai-authored change and its own work always needs a non-OpenAI structured review. Reached only through the hive-worker-codex worker route behind review_queue.codex_gate -- never by a model id in a pool or default. Never EIH. PYTHIA holds the master OAuth token; no other host logs in or refreshes it. gpt-6-astra runs only on explicit operator authorisation each time.",
+      "engine_profile": false,
+      "ladder_rung": false
+    }
+  ]
+}

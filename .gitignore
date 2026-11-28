@@ -1,0 +1,104 @@
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.db
+*.pyc
+*.pyo
+mnemos/
+*.bak-*
+*.bak
+*.bak[0-9]*
+workspace_remotes.json
+
+# local rebase scratch (job workspace only, never source): a pristine checkout
+# of the base used to diff/prove regressions must not enter history
+.baseline/
+.baseline.log
+.src_worker.py
+.probe/
+*.pre-*
+*.RETIRED-*
+# the suite runner's scratch pid file: it records a PID for a background test
+# run and is read by nothing in the tree. It was tracked by accident (the
+# "preserve uncommitted work" commit) and only says "relaunched pid=<n>".
+.suite_after.pid
+agents.db*
+*.sqlite*
+*.log
+*.wal
+
+*.egg-info/
+
+# runtime artifacts (capacity shadow ledger) - not source
+admission_shadow.jsonl
+*.jsonl
+
+# local zoder review dumps (scratch output; never source, and a stale dump
+# must never be mistaken for the tree under review)
+.review*.json
+.review*.err
+
+# interrupted-run scratch (test-shard logs, baselines, raw model output):
+# job-workspace only, never source
+.baseline*
+.zoder-out/
+.collect.*
+.count_tests.sh
+.review*.out
+.shard*
+# Review-verdict artifacts published by review jobs. Per the review delivery
+# policy these live on the review ref (review/<branch>-<job>), never in the
+# source tree: a tracked artifact here asserts a verdict that no review gate
+# can tie to the head actually being merged, and it republishes on every merge.
+# The dot-prefixed zoder dumps (.review*.json) are local scratch; these
+# uppercase / kebab spellings are the in-tree artifacts.
+/REVIEW_VERDICT_*.json
+/review-verdict-*.json
+
+# The address-hygiene work (freebuff/g3-20261029) was cut from a pre-rebase
+# tree whose scratch layout differed: `.pt/` held its pytest-tmp shards and
+# `.before_failures.txt` the pre-fix failure list. They do not exist in the
+# rebase-continuation tree (base 00f8271), but the worker's finalizer treats
+# an UNTRACKED changed file as the job's work -- so the branch that re-lands
+# that work declares both as scratch explicitly, keeping the rule the tip
+# (c2da167) already carried in spirit.
+.pt/
+.before_failures.txt
+
+# local per-module test-run scratch (data/base*.summary, data/after*.log, ...):
+# written by the job's own test runner, never part of the change
+data/base.summary
+data/after.summary
+data/base_run.out
+data/after_run.out
+data/base.log
+data/after.log
+data/baseline_full.txt
+data/run_tests.sh
+data/cp_panel_prog.js
+
+# coverage traces are scratch, not source: a coverage database that drifts on
+# every suite run is exactly the file whose add/add merge conflicts break the
+# merge train (2026-11-05, hv/ty-hive-persistence-base)
+.coverage
+.coverage.*
+*.cover
+
+# worker-generated filter-branch strip script (written next to hive_worker.py; tests create it in the checkout)
+/deploy/hive_strip_msg.py
+/hive_strip_msg.py
+
+# job scratch that must never land: suite/review logs captured while proving a
+# change, and one-off DOM-stub scripts written to poke the dashboard by hand
+.suite_logs/
+
+# review/fix-loop scratch staging (job workspace or TMPDIR only, never source):
+# a review stage writing .work/review/* inside a clone swept 22 files onto the
+# deploy line (a28c9a59); never track it
+.work/
+
+# ephemeral pytest JUnit XML reports the suite runner writes next to the tree
+# (job workspace / run scratch only). Tracking one republishes host-specific
+# test execution state on every merge; it was tracked by accident (the
+# "preserve uncommitted work" commit, hv/lb-protection-scope-fix2-20261123).
+.after-worker.xml

@@ -1,0 +1,2098 @@
+# Generated offline from zoder corpus + fleet equivalence inventory.
+version = 1
+
+[provider."agy"]
+endpoint = ""
+billing = "free"
+concurrency_cap = 6
+plan = false
+plan_lane = false
+quota_guard = "none"
+data_policy = "unspecified"
+selector_provider = "agy"
+family = "google"
+key_ref = "agy"
+
+[provider."alibaba-plan"]
+endpoint = "https://token-plan.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1"
+billing = "subscription"
+concurrency_cap = 3
+plan = true
+plan_lane = true
+quota_guard = "alibaba"
+data_policy = "standard"
+selector_provider = "alibaba-plan"
+family = "mixed"
+key_ref = "alibaba_plan"
+
+[provider."alibaba-plan-glm-5-3"]
+endpoint = "https://token-plan.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1"
+billing = "subscription"
+concurrency_cap = 3
+plan = true
+plan_lane = true
+quota_guard = "alibaba"
+data_policy = "standard"
+selector_provider = "alibaba-plan"
+family = "mixed"
+key_ref = "alibaba_plan"
+
+[provider."alibaba-plan-qwen3-8-flash"]
+endpoint = "https://token-plan.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1"
+billing = "subscription"
+concurrency_cap = 0  # operator 2026-11-25: qwen3.8 is left out of every ladder; Alibaba plan rungs are qwen4-max and glm-5.3 only
+plan = true
+plan_lane = true
+quota_guard = "alibaba"
+data_policy = "standard"
+selector_provider = "alibaba-plan"
+family = "mixed"
+key_ref = "alibaba_plan"
+
+[provider."alibaba-plan-qwen3-8-max"]
+endpoint = "https://token-plan.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1"
+billing = "subscription"
+concurrency_cap = 0  # operator 2026-11-25: qwen3.8 is left out of every ladder; Alibaba plan rungs are qwen4-max and glm-5.3 only
+plan = true
+plan_lane = true
+quota_guard = "alibaba"
+data_policy = "standard"
+selector_provider = "alibaba-plan"
+family = "mixed"
+key_ref = "alibaba_plan"
+
+[provider."alibaba-plan-qwen4-max"]
+endpoint = "https://token-plan.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1"
+billing = "subscription"
+concurrency_cap = 3
+plan = true
+plan_lane = true
+quota_guard = "alibaba"
+data_policy = "standard"
+selector_provider = "alibaba-plan"
+family = "mixed"
+key_ref = "alibaba_plan"
+
+[provider."amd-tokenlab"]
+endpoint = "https://api.tokenlab.amd.com/v1"
+billing = "metered"
+concurrency_cap = 2
+plan = false
+plan_lane = false
+quota_guard = "none"
+data_policy = "standard"
+selector_provider = "amd-tokenlab"
+family = "mixed"
+key_ref = "amd_tokenlab"
+
+[provider."amd-tokenlab-deepseek-v4-1-flash"]
+endpoint = "https://api.tokenlab.amd.com/v1"
+billing = "metered"
+concurrency_cap = 2
+plan = false
+plan_lane = false
+quota_guard = "none"
+data_policy = "standard"
+selector_provider = "amd-tokenlab"
+family = "mixed"
+key_ref = "amd_tokenlab"
+
+[provider."amd-tokenlab-deepseek-v4-flash"]
+endpoint = "https://api.tokenlab.amd.com/v1"
+billing = "metered"
+concurrency_cap = 2
+plan = false
+plan_lane = false
+quota_guard = "none"
+data_policy = "standard"
+selector_provider = "amd-tokenlab"
+family = "mixed"
+key_ref = "amd_tokenlab"
+
+[provider."amd-tokenlab-gemma-4-31b"]
+endpoint = "https://api.tokenlab.amd.com/v1"
+billing = "metered"
+concurrency_cap = 2
+plan = false
+plan_lane = false
+quota_guard = "none"
+data_policy = "standard"
+selector_provider = "amd-tokenlab"
+family = "mixed"
+key_ref = "amd_tokenlab"
+
+[provider."amd-tokenlab-qwen3-8-27b"]
+endpoint = "https://api.tokenlab.amd.com/v1"
+billing = "metered"
+concurrency_cap = 2
+plan = false
+plan_lane = false
+quota_guard = "none"
+data_policy = "standard"
+selector_provider = "amd-tokenlab"
+family = "mixed"
+key_ref = "amd_tokenlab"
+
+[provider."anthropic"]
+endpoint = ""
+billing = "metered"
+concurrency_cap = 0
+plan = false
+plan_lane = false
+quota_guard = "none"
+data_policy = "unspecified"
+selector_provider = "anthropic"
+family = "anthropic"
+key_ref = "anthropic"
+
+[provider."anthropic-credit"]
+endpoint = "https://api.anthropic.com/v1"
+billing = "metered"
+concurrency_cap = 1
+plan = false
+plan_lane = false
+quota_guard = "none"
+data_policy = "unspecified"
+selector_provider = "anthropic-credit"
+family = "anthropic"
+key_ref = "anthropic"
+
+[provider."arcee"]
+endpoint = "https://api.arcee.ai/v1"
+billing = "metered"
+concurrency_cap = 4
+plan = false
+plan_lane = false
+quota_guard = "none"
+data_policy = "standard"
+selector_provider = "arcee"
+family = "zhipu"
+key_ref = "arcee"
+
+[provider."arcee-direct"]
+endpoint = "https://api.arcee.ai/v1"
+billing = "metered"
+concurrency_cap = 4
+plan = false
+plan_lane = false
+quota_guard = "none"
+data_policy = "standard"
+selector_provider = "arcee"
+family = "zhipu"
+key_ref = "arcee"
+
+[provider."bedrock"]
+endpoint = ""
+billing = "metered"
+concurrency_cap = 0
+plan = false
+plan_lane = false
+quota_guard = "none"
+data_policy = "unspecified"
+selector_provider = "bedrock"
+family = "amazon"
+key_ref = "bedrock"
+
+[provider."cerberus-reviewer"]
+endpoint = "http://192.168.207.96:8080/v1"
+billing = "local"
+concurrency_cap = 8
+plan = false
+plan_lane = false
+quota_guard = "none"
+data_policy = "standard"
+selector_provider = "cerberus-reviewer"
+family = "meta"
+key_ref = "cerberus_reviewer"
+
+[provider."claude"]
+endpoint = ""
+billing = "subscription"
+concurrency_cap = 4
+plan = false
+plan_lane = false
+quota_guard = "none"
+data_policy = "unspecified"
+selector_provider = "claude"
+family = "anthropic"
+key_ref = "claude"
+
+[provider."codex"]
+endpoint = ""
+billing = "subscription"
+concurrency_cap = 2
+plan = false
+plan_lane = false
+quota_guard = "none"
+data_policy = "standard"
+selector_provider = "codex"
+family = "openai"
+key_ref = "codex"
+
+[provider."codex-worker"]
+endpoint = ""
+billing = "subscription"
+concurrency_cap = 2
+plan = false
+plan_lane = false
+quota_guard = "none"
+data_policy = "standard"
+selector_provider = "codex"
+family = "openai"
+key_ref = "codex"
+
+[provider."deepseek"]
+endpoint = "https://api.deepseek.com/v1"
+billing = "metered"
+concurrency_cap = 24
+plan = false
+plan_lane = false
+quota_guard = "deepseek_peak"
+data_policy = "standard"
+selector_provider = "deepseek-direct"
+family = "deepseek"
+key_ref = "deepseek_direct"
+
+[provider."deepseek-direct"]
+endpoint = "https://api.deepseek.com/v1"
+billing = "metered"
+concurrency_cap = 24
+plan = false
+plan_lane = false
+quota_guard = "deepseek_peak"
+data_policy = "standard"
+selector_provider = "deepseek-direct"
+family = "deepseek"
+key_ref = "deepseek_direct"
+
+[provider."eih"]
+endpoint = "https://integrate.api.nvidia.com/v1"
+billing = "free"
+concurrency_cap = 2
+plan = false
+plan_lane = false
+quota_guard = "none"
+data_policy = "standard"
+selector_provider = "nvidia-eih"
+family = "nvidia"
+key_ref = "nvidia_eih"
+
+[provider."freebuff"]
+endpoint = ""
+billing = "free"
+concurrency_cap = 1
+plan = false
+plan_lane = false
+quota_guard = "none"
+data_policy = "unspecified"
+selector_provider = "freebuff"
+family = "deepseek"
+key_ref = "freebuff"
+
+[provider."gemini"]
+endpoint = "https://generativelanguage.googleapis.com/v1beta/openai"
+billing = "metered"
+concurrency_cap = 2
+plan = false
+plan_lane = false
+quota_guard = "none"
+data_policy = "standard"
+selector_provider = "gemini"
+family = "google"
+key_ref = "gemini"
+
+[provider."gemini-flash"]
+endpoint = "https://generativelanguage.googleapis.com/v1beta/openai"
+billing = "metered"
+concurrency_cap = 2
+plan = false
+plan_lane = false
+quota_guard = "none"
+data_policy = "standard"
+selector_provider = "gemini"
+family = "google"
+key_ref = "gemini"
+
+[provider."gemini-pro"]
+endpoint = "https://generativelanguage.googleapis.com/v1beta/openai"
+billing = "metered"
+concurrency_cap = 2
+plan = false
+plan_lane = false
+quota_guard = "none"
+data_policy = "standard"
+selector_provider = "gemini"
+family = "google"
+key_ref = "gemini"
+
+[provider."google-gemini-argon"]
+endpoint = "https://generativelanguage.googleapis.com/v1beta/openai"
+billing = "metered"
+concurrency_cap = 2
+plan = false
+plan_lane = false
+quota_guard = "none"
+data_policy = "standard"
+selector_provider = "gemini"
+family = "google"
+key_ref = "gemini"
+
+[provider."google-gemini-flash"]
+endpoint = "https://generativelanguage.googleapis.com/v1beta/openai"
+billing = "metered"
+concurrency_cap = 2
+plan = false
+plan_lane = false
+quota_guard = "none"
+data_policy = "standard"
+selector_provider = "gemini"
+family = "google"
+key_ref = "gemini"
+
+[provider."groq"]
+endpoint = "https://api.groq.com/openai/v1"
+billing = "metered"
+concurrency_cap = 0
+plan = false
+plan_lane = false
+quota_guard = "none"
+data_policy = "standard"
+selector_provider = "groq"
+family = "mixed"
+key_ref = "groq"
+
+[provider."groq-gpt-oss-120b"]
+endpoint = "https://api.groq.com/openai/v1"
+billing = "metered"
+concurrency_cap = 0
+plan = false
+plan_lane = false
+quota_guard = "none"
+data_policy = "standard"
+selector_provider = "groq"
+family = "mixed"
+key_ref = "groq"
+
+[provider."local"]
+endpoint = "http://tydeus:8006/v1"
+billing = "local"
+concurrency_cap = 0
+plan = false
+plan_lane = false
+quota_guard = "none"
+data_policy = "unspecified"
+selector_provider = "local"
+family = "mixed"
+key_ref = "local"
+
+[provider."local-llamacpp"]
+endpoint = ""
+billing = "local"
+concurrency_cap = 0
+plan = false
+plan_lane = false
+quota_guard = "none"
+data_policy = "unspecified"
+selector_provider = "local-llamacpp"
+family = "unspecified"
+key_ref = "local_llamacpp"
+
+[provider."local-vllm"]
+endpoint = ""
+billing = "local"
+concurrency_cap = 0
+plan = false
+plan_lane = false
+quota_guard = "none"
+data_policy = "unspecified"
+selector_provider = "local-vllm"
+family = "unspecified"
+key_ref = "local_vllm"
+
+[provider."meta"]
+endpoint = "https://api.meta.ai/v1"
+billing = "metered"
+concurrency_cap = 0
+plan = false
+plan_lane = false
+quota_guard = "none"
+data_policy = "standard"
+selector_provider = "meta"
+family = "meta"
+key_ref = "meta"
+
+[provider."meta-muse-contrib"]
+endpoint = "https://api.meta.ai/v1"
+billing = "metered"
+concurrency_cap = 0  # Meta API spend stop until 2026-12-01 (operator 2026-11-25): disabled in the selector; restore after that date
+plan = false
+plan_lane = false
+quota_guard = "none"
+data_policy = "contributor"
+selector_provider = "meta-muse-contrib"
+family = "meta"
+key_ref = "meta_muse_contrib"
+
+[provider."meta-muse-ember"]
+endpoint = "https://api.meta.ai/v1"
+billing = "metered"
+concurrency_cap = 0
+plan = false
+plan_lane = false
+quota_guard = "none"
+data_policy = "standard"
+selector_provider = "meta"
+family = "meta"
+key_ref = "meta"
+
+[provider."meta-muse-wonder"]
+endpoint = "https://api.meta.ai/v1"
+billing = "metered"
+concurrency_cap = 0  # Meta API spend stop until 2026-12-01 (operator 2026-11-25): disabled in the selector; restore after that date
+plan = false
+plan_lane = false
+quota_guard = "none"
+data_policy = "standard"
+selector_provider = "meta-muse-wonder"
+family = "meta"
+key_ref = "meta_muse_wonder"
+
+[provider."mimo"]
+endpoint = "https://token-plan-sgp.xiaomimimo.com/v1"
+billing = "subscription"
+concurrency_cap = 1
+plan = true
+plan_lane = true
+quota_guard = "mimo_budget"
+data_policy = "standard"
+selector_provider = "mimo-plan"
+family = "xiaomi"
+key_ref = "mimo"
+
+[provider."minimax"]
+endpoint = "https://api.minimax.io/v1"
+billing = "subscription"
+concurrency_cap = 1
+plan = false
+plan_lane = false
+quota_guard = "minimax"
+data_policy = "standard"
+selector_provider = "minimax"
+family = "minimax"
+key_ref = "minimax"
+
+[provider."minimax-flash"]
+endpoint = "https://api.minimax.io/v1"
+billing = "subscription"
+concurrency_cap = 1
+plan = false
+plan_lane = false
+quota_guard = "minimax"
+data_policy = "standard"
+selector_provider = "minimax"
+family = "minimax"
+key_ref = "minimax"
+
+[provider."minimax-m3"]
+endpoint = "https://api.minimax.io/v1"
+billing = "subscription"
+concurrency_cap = 1
+plan = false
+plan_lane = false
+quota_guard = "minimax"
+data_policy = "standard"
+selector_provider = "minimax"
+family = "minimax"
+key_ref = "minimax"
+
+[provider."muse-contributor"]
+endpoint = ""
+billing = "metered"
+concurrency_cap = 0  # Meta API spend stop until 2026-12-01 (operator 2026-11-25): disabled in the selector; restore after that date
+plan = false
+plan_lane = false
+quota_guard = "none"
+data_policy = "unspecified"
+selector_provider = "muse-contributor"
+family = "meta"
+key_ref = "muse_contributor"
+
+[provider."ngc"]
+endpoint = "https://integrate.api.nvidia.com/v1"
+billing = "free"
+concurrency_cap = 2
+plan = false
+plan_lane = false
+quota_guard = "none"
+data_policy = "standard"
+selector_provider = "nvidia-eih"
+family = "nvidia"
+key_ref = "nvidia_eih"
+
+[provider."nvidia"]
+endpoint = "https://integrate.api.nvidia.com/v1"
+billing = "free"
+concurrency_cap = 2
+plan = false
+plan_lane = false
+quota_guard = "none"
+data_policy = "standard"
+selector_provider = "nvidia-eih"
+family = "nvidia"
+key_ref = "nvidia_eih"
+
+[provider."nvidia-eih"]
+endpoint = "https://integrate.api.nvidia.com/v1"
+billing = "free"
+concurrency_cap = 2
+plan = false
+plan_lane = false
+quota_guard = "none"
+data_policy = "standard"
+selector_provider = "nvidia-eih"
+family = "nvidia"
+key_ref = "nvidia_eih"
+
+[provider."nvidia-ngc"]
+endpoint = "https://integrate.api.nvidia.com/v1"
+billing = "free"
+concurrency_cap = 2
+plan = false
+plan_lane = false
+quota_guard = "none"
+data_policy = "standard"
+selector_provider = "nvidia-eih"
+family = "nvidia"
+key_ref = "nvidia_eih"
+
+[provider."ollama"]
+endpoint = ""
+billing = "local"
+concurrency_cap = 0
+plan = false
+plan_lane = false
+quota_guard = "none"
+data_policy = "unspecified"
+selector_provider = "ollama"
+family = "unspecified"
+key_ref = "ollama"
+
+[provider."ollama-cerberus"]
+endpoint = ""
+billing = "local"
+concurrency_cap = 0
+plan = false
+plan_lane = false
+quota_guard = "none"
+data_policy = "unspecified"
+selector_provider = "ollama-cerberus"
+family = "unspecified"
+key_ref = "ollama_cerberus"
+
+[provider."openai"]
+endpoint = ""
+billing = "metered"
+concurrency_cap = 0
+plan = false
+plan_lane = false
+quota_guard = "none"
+data_policy = "unspecified"
+selector_provider = "openai"
+family = "openai"
+key_ref = "openai"
+
+[provider."openai-api-credit"]
+endpoint = "https://api.openai.com/v1"
+billing = "metered"
+concurrency_cap = 1
+plan = false
+plan_lane = false
+quota_guard = "none"
+data_policy = "unspecified"
+selector_provider = "openai-api-credit"
+family = "openai"
+key_ref = "openai"
+
+[provider."openai-gpt55"]
+endpoint = ""
+billing = "metered"
+concurrency_cap = 0
+plan = false
+plan_lane = false
+quota_guard = "none"
+data_policy = "unspecified"
+selector_provider = "openai-gpt55"
+family = "unspecified"
+key_ref = "openai_gpt55"
+
+[provider."openai-mini"]
+endpoint = ""
+billing = "metered"
+concurrency_cap = 0
+plan = false
+plan_lane = false
+quota_guard = "none"
+data_policy = "unspecified"
+selector_provider = "openai-mini"
+family = "unspecified"
+key_ref = "openai_mini"
+
+[provider."openai-pro"]
+endpoint = ""
+billing = "metered"
+concurrency_cap = 0
+plan = false
+plan_lane = false
+quota_guard = "none"
+data_policy = "unspecified"
+selector_provider = "openai-pro"
+family = "unspecified"
+key_ref = "openai_pro"
+
+[provider."openrouter"]
+endpoint = ""
+billing = "metered"
+concurrency_cap = 0
+plan = false
+plan_lane = false
+quota_guard = "none"
+data_policy = "unspecified"
+selector_provider = "openrouter"
+family = "unspecified"
+key_ref = "openrouter"
+
+[provider."pantheon"]
+endpoint = ""
+billing = "local"
+concurrency_cap = 0
+plan = false
+plan_lane = false
+quota_guard = "none"
+data_policy = "unspecified"
+selector_provider = "pantheon"
+family = "unspecified"
+key_ref = "pantheon"
+
+[provider."perplexity"]
+endpoint = ""
+billing = "metered"
+concurrency_cap = 0
+plan = false
+plan_lane = false
+quota_guard = "none"
+data_policy = "unspecified"
+selector_provider = "perplexity"
+family = "perplexity"
+key_ref = "perplexity"
+
+[provider."radium"]
+endpoint = ""
+billing = "metered"
+concurrency_cap = 0
+plan = false
+plan_lane = false
+quota_guard = "none"
+data_policy = "unspecified"
+selector_provider = "radium"
+family = "radium"
+key_ref = "radium"
+
+[provider."stepfun"]
+endpoint = ""
+billing = "metered"
+concurrency_cap = 0
+plan = false
+plan_lane = false
+quota_guard = "none"
+data_policy = "unspecified"
+selector_provider = "stepfun"
+family = "stepfun"
+key_ref = "stepfun"
+
+[provider."together"]
+endpoint = ""
+billing = "metered"
+concurrency_cap = 0
+plan = false
+plan_lane = false
+quota_guard = "none"
+data_policy = "unspecified"
+selector_provider = "together"
+family = "mixed"
+key_ref = "together"
+
+[provider."together-pro"]
+endpoint = ""
+billing = "metered"
+concurrency_cap = 0
+plan = false
+plan_lane = false
+quota_guard = "none"
+data_policy = "unspecified"
+selector_provider = "together-pro"
+family = "unspecified"
+key_ref = "together_pro"
+
+[provider."tydeus-coder"]
+endpoint = "http://192.168.207.73:8006/v1"
+billing = "local"
+concurrency_cap = 24
+plan = false
+plan_lane = false
+quota_guard = "none"
+data_policy = "standard"
+selector_provider = "tydeus-coder"
+family = "alibaba"
+key_ref = "tydeus_coder"
+
+[provider."tydeus-reviewer"]
+endpoint = "http://192.168.207.73:8005/v1"
+billing = "local"
+concurrency_cap = 4
+plan = false
+plan_lane = false
+quota_guard = "none"
+data_policy = "standard"
+selector_provider = "tydeus-reviewer"
+family = "google"
+key_ref = "tydeus_reviewer"
+
+[provider."unknown"]
+endpoint = ""
+billing = "metered"
+concurrency_cap = 0
+plan = false
+plan_lane = false
+quota_guard = "none"
+data_policy = "unspecified"
+selector_provider = "unknown"
+family = "unspecified"
+key_ref = "unknown"
+
+[provider."xai"]
+endpoint = ""
+billing = "metered"
+concurrency_cap = 0
+plan = false
+plan_lane = false
+quota_guard = "none"
+data_policy = "unspecified"
+selector_provider = "xai"
+family = "xai"
+key_ref = "xai"
+
+[provider."xiaomi"]
+endpoint = "https://token-plan-sgp.xiaomimimo.com/v1"
+billing = "subscription"
+concurrency_cap = 1
+plan = true
+plan_lane = true
+quota_guard = "mimo_budget"
+data_policy = "standard"
+selector_provider = "mimo-plan"
+family = "xiaomi"
+key_ref = "mimo"
+
+[provider."mimo-plan"]
+endpoint = "https://token-plan-sgp.xiaomimimo.com/v1"
+billing = "subscription"
+concurrency_cap = 1
+plan = true
+plan_lane = true
+quota_guard = "mimo_budget"
+data_policy = "standard"
+selector_provider = "mimo-plan"
+family = "xiaomi"
+key_ref = "mimo"
+
+[provider."xiaomi-mimo"]
+endpoint = "https://token-plan-sgp.xiaomimimo.com/v1"
+billing = "subscription"
+concurrency_cap = 1
+plan = true
+plan_lane = true
+quota_guard = "mimo_budget"
+data_policy = "standard"
+selector_provider = "mimo-plan"
+family = "xiaomi"
+key_ref = "mimo"
+
+[provider."xiaomi-mimo-pro"]
+endpoint = "https://token-plan-sgp.xiaomimimo.com/v1"
+billing = "subscription"
+concurrency_cap = 1
+plan = true
+plan_lane = true
+quota_guard = "mimo_budget"
+data_policy = "standard"
+selector_provider = "mimo-plan"
+family = "xiaomi"
+key_ref = "mimo"
+
+[model."DeepSeek-V4-Flash"]
+family = "deepseek"
+band = "S1"
+lanes = ["code", "bulk", "hard", "review"]
+review_eligible = true
+launch = "tokenlab_deepseek_v4"
+serves = ["DeepSeek-V4-Flash", "amd-tokenlab/DeepSeek-V4-Flash", "amd-tokenlab-deepseek-v4-flash", "tokenlab_deepseek_v4"]
+corpus_leaf = ["deepinfra/deepseek-ai/DeepSeek-V4-Flash", "gmi/deepseek-ai/DeepSeek-V4-Flash", "inferenceapis/deepseek-ai/DeepSeek-V4-Flash", "nebius/deepseek-ai/DeepSeek-V4-Flash", "tensormesh/deepseek-ai/DeepSeek-V4-Flash", "wandb/deepseek-ai/DeepSeek-V4-Flash"]
+source = "zoder/corpus/model_corpus.json + pricing/catalog.json + bench/overlay.json"
+source_generated_at = "2026-11-17"
+score = 0.864
+price_in = 0.14
+price_out = 0.28
+provider = "amd-tokenlab"
+
+[model."DeepSeek-V4.1-Flash"]
+family = "deepseek"
+band = "S4"
+lanes = ["review"]
+review_eligible = true
+launch = "tokenlab_deepseek"
+serves = ["DeepSeek-V4.1-Flash", "amd-tokenlab/DeepSeek-V4.1-Flash", "tokenlab-deepseek-v41", "amd-tokenlab-deepseek-v4-1-flash", "tokenlab_deepseek"]
+corpus_leaf = ["baseten/deepseek-ai/DeepSeek-V4.1-Flash", "deepinfra/deepseek-ai/DeepSeek-V4.1-Flash", "gmi/deepseek-ai/DeepSeek-V4.1-Flash", "inferenceapis/deepseek-ai/DeepSeek-V4.1-Flash", "nebius/deepseek-ai/DeepSeek-V4.1-Flash", "sail/deepseek-ai/DeepSeek-V4.1-Flash", "together_ai/deepseek-ai/DeepSeek-V4.1-Flash", "wandb/deepseek-ai/DeepSeek-V4.1-Flash"]
+source = "zoder/corpus/model_corpus.json + pricing/catalog.json + bench/overlay.json"
+source_generated_at = "2026-11-17"
+score = 0.49
+price_in = 0.28
+price_out = 0.56
+provider = "amd-tokenlab"
+
+[model."Gemma-4-31B-IT"]
+family = "google"
+band = "S4"
+lanes = ["review"]
+review_eligible = true
+launch = "tokenlab_gemma"
+serves = ["Gemma-4-31B-IT", "amd-tokenlab/Gemma-4-31B-IT", "tokenlab-gemma-4-31b", "amd-tokenlab-gemma-4-31b", "tokenlab_gemma"]
+corpus_leaf = []
+source = "no_corpus_row"
+source_generated_at = "2026-11-17"
+provider = "amd-tokenlab"
+price_in = 0.035
+price_out = 0.07
+
+[model."MiniMax-M3"]
+family = "minimax"
+band = "S4"
+lanes = ["code", "bulk", "hard", "review"]
+review_eligible = true
+launch = "minimax"
+serves = ["MiniMax-M3", "hive_minimax_1", "minimax", "minimax-m3", "minimax/minimax-m3"]
+corpus_leaf = ["aihubmix/minimax-m3", "deepinfra/MiniMaxAI/MiniMax-M3", "empiriolabs/minimax-m3", "fireworks_ai/accounts/fireworks/models/minimax-m3", "fireworks_ai/minimax-m3", "gmi/MiniMaxAI/MiniMax-M3", "inferenceapis/MiniMaxAI/MiniMax-M3", "inferenceapis/minimax-m3", "kyma/minimax-m3", "minimax/MiniMax-M3", "minimax/minimax-m3", "nebius/MiniMaxAI/MiniMax-M3", "novita/minimax/minimax-m3", "opencode_go/minimax-m3", "streamlake/minimax-m3", "tencent/minimax-m3", "together_ai/MiniMaxAI/MiniMax-M3", "wally/minimax-m3", "wandb/MiniMaxAI/MiniMax-M3"]
+source = "zoder/corpus/model_corpus.json + pricing/catalog.json + bench/overlay.json"
+source_generated_at = "2026-11-17"
+score = 0.428
+price_in = 0.4
+price_out = 1.2
+provider = "minimax"
+
+[model."MiniMax-M3.1-Flash"]
+family = "minimax"
+band = "S4"
+lanes = ["code", "bulk", "hard", "review"]
+review_eligible = true
+launch = "minimax_flash"
+serves = ["MiniMax-M3.1-Flash", "MiniMax-M3.1-Flash-Preview", "minimax-m3-1-flash", "minimax-m3.1-flash", "minimax-m3.1-flash-preview", "minimax/minimax-m3.1-flash", "minimax_flash", "minimax-flash"]
+corpus_leaf = ["empiriolabs/minimax-m3-1-flash", "gmi/MiniMaxAI/MiniMax-M3.1-Flash", "kyma/minimax-m3.1-flash", "minimax/MiniMax-M3.1-Flash", "minimax/minimax-m3.1-flash", "nebius/MiniMaxAI/MiniMax-M3.1-Flash", "opencode_go/minimax-m3.1-flash", "refuseless/minimax-m3.1-flash", "together_ai/MiniMaxAI/MiniMax-M3.1-Flash"]
+source = "zoder/corpus/model_corpus.json + pricing/catalog.json + bench/overlay.json"
+source_generated_at = "2026-11-17"
+score = 0.574
+price_in = 0.4
+price_out = 1.2
+provider = "minimax"
+
+[model."Qwen3.8-27B"]
+family = "alibaba"
+band = "S2"
+lanes = ["review"]
+review_eligible = true
+launch = "tokenlab_qwen"
+serves = ["Qwen3.8-27B", "amd-tokenlab/Qwen3.8-27B", "tokenlab-qwen3.8-27b", "amd-tokenlab-qwen3-8-27b", "tokenlab_qwen"]
+corpus_leaf = ["deepinfra/Qwen/Qwen3.8-27B", "gmi/Qwen/Qwen3.8-27B", "nebius/Qwen/Qwen3.8-27B", "wandb/Qwen/Qwen3.8-27B"]
+source = "zoder/corpus/model_corpus.json + pricing/catalog.json + bench/overlay.json"
+source_generated_at = "2026-11-17"
+score = 0.763
+price_in = 0.035
+price_out = 0.07
+provider = "amd-tokenlab"
+
+[model."amazon.nova-lite-v1:0"]
+family = "amazon"
+band = "S4"
+lanes = ["code", "bulk", "hard", "review"]
+review_eligible = true
+launch = "amazon.nova-lite-v1:0"
+serves = ["amazon.nova-lite-v1:0", "bedrock/amazon.nova-lite-v1:0", "hive_nova_1"]
+corpus_leaf = ["amazon.nova-lite-v1:0", "bedrock/us-gov-west-1/amazon.nova-lite-v1:0"]
+source = "zoder/corpus/model_corpus.json + pricing/catalog.json + bench/overlay.json"
+source_generated_at = "2026-11-17"
+price_in = 0.06
+price_out = 0.24
+provider = "bedrock"
+
+[model."amazon.nova-micro-v1:0"]
+family = "amazon"
+band = "S4"
+lanes = ["code", "bulk", "hard", "review"]
+review_eligible = true
+launch = "amazon.nova-micro-v1:0"
+serves = ["amazon.nova-micro-v1:0", "bedrock/amazon.nova-micro-v1:0", "hive_nova_2"]
+corpus_leaf = ["amazon.nova-micro-v1:0", "bedrock/us-gov-west-1/amazon.nova-micro-v1:0"]
+source = "zoder/corpus/model_corpus.json + pricing/catalog.json + bench/overlay.json"
+source_generated_at = "2026-11-17"
+price_in = 0.035
+price_out = 0.14
+provider = "bedrock"
+
+[model."amazon.nova-pro-v1:0"]
+family = "amazon"
+band = "S4"
+lanes = ["code", "bulk", "hard", "review"]
+review_eligible = true
+launch = "amazon.nova-pro-v1:0"
+serves = ["amazon.nova-pro-v1:0", "bedrock/amazon.nova-pro-v1:0"]
+corpus_leaf = ["amazon.nova-pro-v1:0", "bedrock/us-gov-east-1/amazon.nova-pro-v1:0", "bedrock/us-gov-west-1/amazon.nova-pro-v1:0"]
+source = "zoder/corpus/model_corpus.json + pricing/catalog.json + bench/overlay.json"
+source_generated_at = "2026-11-17"
+price_in = 0.8
+price_out = 3.2
+provider = "bedrock"
+
+[model."clarke-1.0"]
+family = "radium"
+band = "S4"
+lanes = ["code", "bulk", "hard", "review"]
+review_eligible = true
+launch = "clarke-1.0"
+serves = ["clarke-1.0", "radium/clarke-1.0"]
+corpus_leaf = []
+source = "no_corpus_row"
+source_generated_at = "2026-11-17"
+provider = "radium"
+price_in = 1.5
+price_out = 7.0
+
+[model."claude-haiku-4-5"]
+family = "anthropic"
+band = "S4"
+lanes = ["code", "bulk", "hard", "review"]
+review_eligible = true
+launch = "claude-haiku-4-5"
+serves = ["claude-haiku-4-5", "anthropic/claude-haiku-4-5"]
+corpus_leaf = ["aihubmix/claude-haiku-4-5", "azure_ai/claude-haiku-4-5", "bedrock/claude_platform/claude-haiku-4-5", "claude-haiku-4-5", "deepinfra/anthropic/claude-haiku-4-5", "kyma/claude-haiku-4-5", "snowflake/claude-haiku-4-5", "vertex_ai/claude-haiku-4-5"]
+source = "zoder/corpus/model_corpus.json + pricing/catalog.json + bench/overlay.json"
+source_generated_at = "2026-11-17"
+score = 0.588
+price_in = 1.0
+price_out = 5.0
+provider = "anthropic"
+
+[model."claude-haiku-5-5"]
+family = "anthropic"
+band = "S4"
+lanes = ["code", "bulk", "hard", "review"]
+review_eligible = true
+launch = "claude-haiku-5-5"
+serves = ["claude-haiku-5-5", "anthropic/claude-haiku-5-5"]
+corpus_leaf = ["azure_ai/claude-haiku-5-5", "bedrock/claude_platform/claude-haiku-5-5", "claude-haiku-5-5", "opencode_go/claude-haiku-5-5", "vertex_ai/claude-haiku-5-5"]
+source = "zoder/corpus/model_corpus.json + pricing/catalog.json + bench/overlay.json"
+source_generated_at = "2026-11-17"
+score = 0.466
+price_in = 0.1
+price_out = 0.5
+provider = "anthropic"
+
+[model."claude-opus-4-6"]
+family = "anthropic"
+band = "S2"
+lanes = ["code", "bulk", "hard", "review"]
+review_eligible = true
+launch = "claude-opus-4-6"
+serves = ["claude-opus-4-6", "anthropic/claude-opus-4-6"]
+corpus_leaf = ["azure_ai/claude-opus-4-6", "bedrock/claude_platform/claude-opus-4-6", "claude-opus-4-6", "vertex_ai/claude-opus-4-6"]
+source = "zoder/corpus/model_corpus.json + pricing/catalog.json + bench/overlay.json"
+source_generated_at = "2026-11-17"
+score = 0.772
+price_in = 5.0
+price_out = 25.0
+provider = "anthropic"
+
+[model."claude-opus-4-7"]
+family = "anthropic"
+band = "S1"
+lanes = ["code", "bulk", "hard", "review"]
+review_eligible = true
+launch = "claude-opus-4-7"
+serves = ["claude-opus-4-7", "anthropic/claude-opus-4-7"]
+corpus_leaf = ["azure_ai/claude-opus-4-7", "bedrock/claude_platform/claude-opus-4-7", "claude-opus-4-7", "deepinfra/anthropic/claude-opus-4-7", "kyma/claude-opus-4-7", "vertex_ai/claude-opus-4-7"]
+source = "zoder/corpus/model_corpus.json + pricing/catalog.json + bench/overlay.json"
+source_generated_at = "2026-11-17"
+score = 0.804
+price_in = 5.0
+price_out = 25.0
+provider = "anthropic"
+
+[model."claude-opus-5-5"]
+family = "anthropic"
+band = "S2"
+lanes = ["code", "bulk", "hard", "review"]
+review_eligible = true
+launch = "claude-opus-5-5"
+serves = ["claude-opus-5-5", "anthropic/claude-opus-5-5"]
+corpus_leaf = ["azure_ai/claude-opus-5-5", "bedrock/claude_platform/claude-opus-5-5", "claude-opus-5-5", "vertex_ai/claude-opus-5-5"]
+source = "zoder/corpus/model_corpus.json + pricing/catalog.json + bench/overlay.json"
+source_generated_at = "2026-11-17"
+score = 0.777
+price_in = 4.0
+price_out = 20.0
+provider = "anthropic"
+
+[model."claude-sonnet-4-6"]
+family = "anthropic"
+band = "S2"
+lanes = ["code", "bulk", "hard", "review"]
+review_eligible = true
+launch = "claude-sonnet-4-6"
+serves = ["claude-sonnet-4-6", "anthropic/claude-sonnet-4-6"]
+corpus_leaf = ["azure_ai/claude-sonnet-4-6", "bedrock/claude_platform/claude-sonnet-4-6", "claude-sonnet-4-6", "deepinfra/anthropic/claude-sonnet-4-6", "kyma/claude-sonnet-4-6", "snowflake/claude-sonnet-4-6", "vertex_ai/claude-sonnet-4-6"]
+source = "zoder/corpus/model_corpus.json + pricing/catalog.json + bench/overlay.json"
+source_generated_at = "2026-11-17"
+score = 0.755
+price_in = 3.0
+price_out = 15.0
+provider = "anthropic"
+
+[model."claude-sonnet-4-7"]
+family = "anthropic"
+band = "S4"
+lanes = ["code", "bulk", "hard", "review"]
+review_eligible = true
+launch = "claude-sonnet-4-7"
+serves = ["claude-sonnet-4-7", "anthropic/claude-sonnet-4-7"]
+corpus_leaf = []
+source = "no_corpus_row"
+source_generated_at = "2026-11-17"
+provider = "anthropic"
+price_in = 3.0
+price_out = 15.0
+
+[model."claude-sonnet-5-5"]
+family = "anthropic"
+band = "S2"
+lanes = ["code", "bulk", "hard", "review"]
+review_eligible = true
+launch = "claude-sonnet-5-5"
+serves = ["claude-sonnet-5-5", "anthropic/claude-sonnet-5-5", "studio-claude-reviewer"]
+corpus_leaf = ["azure_ai/claude-sonnet-5-5", "bedrock/claude_platform/claude-sonnet-5-5", "claude-sonnet-5-5", "vertex_ai/claude-sonnet-5-5"]
+source = "zoder/corpus/model_corpus.json + pricing/catalog.json + bench/overlay.json"
+source_generated_at = "2026-11-17"
+score = 0.751
+price_in = 2.0
+price_out = 10.0
+provider = "anthropic"
+
+[model."anthropic-credit-sonnet"]
+family = "anthropic"
+band = "S2"
+lanes = ["review"]
+review_eligible = true
+launch = "claude-sonnet-5-5"
+serves = ["claude-sonnet-5-5"]
+corpus_leaf = ["claude-sonnet-5-5"]
+source = "zoder/corpus/model_corpus.json + pricing/catalog.json + bench/overlay.json"
+source_generated_at = "2026-11-17"
+score = 0.751
+price_in = 2.0
+price_out = 10.0
+provider = "anthropic-credit"
+
+[model."claude/claude-sonnet-5-5"]
+family = "anthropic"
+band = "S2"
+lanes = ["review"]
+review_eligible = true
+launch = "studio-claude-reviewer"
+serves = ["claude-sonnet-5-5", "studio-claude-reviewer", "studio-claude-reviewer", "studio-claude-reviewer"]
+corpus_leaf = ["azure_ai/claude-sonnet-5-5", "bedrock/claude_platform/claude-sonnet-5-5", "claude-sonnet-5-5", "vertex_ai/claude-sonnet-5-5"]
+source = "zoder/corpus/model_corpus.json + pricing/catalog.json + bench/overlay.json"
+source_generated_at = "2026-11-17"
+score = 0.751
+price_in = 2.0
+price_out = 10.0
+provider = "claude"
+
+[model."deepseek-flash"]
+family = "deepseek"
+band = "S1"
+lanes = ["code", "bulk", "hard", "review"]
+review_eligible = true
+launch = "deepseek"
+serves = ["deepseek-flash", "deepseek", "deepseek-direct", "deepseek-direct/deepseek-flash"]
+corpus_leaf = ["aiand/deepseek-ai/deepseek-v4-flash", "aihubmix/deepseek-v4-flash", "azure_ai/deepseek-v4-flash", "clf_ai_gateway/deepseek-v4-flash", "dashscope/deepseek-v4-flash", "deepseek-flash", "deepseek-v4-flash", "deepseek/deepseek-flash", "deepseek/deepseek-v4-flash", "fireworks_ai/accounts/fireworks/models/deepseek-v4-flash", "fireworks_ai/deepseek-v4-flash", "inferenceapis/deepseek-flash", "inferenceapis/deepseek-v4-flash", "kyma/deepseek-v4-flash", "libertai/deepseek-v4-flash", "novita/deepseek/deepseek-v4-flash", "pinstripes/ps/deepseek-v4-flash", "prism/deepseek-v4-flash", "qwen_ai_platform/deepseek-v4-flash", "qwencloud/deepseek-v4-flash", "streamlake/deepseek-v4-flash", "tencent/deepseek-v4-flash"]
+source = "zoder/corpus/model_corpus.json + pricing/catalog.json + bench/overlay.json"
+source_generated_at = "2026-11-17"
+score = 0.864
+price_in = 0.14
+price_out = 0.28
+provider = "deepseek-direct"
+
+[model."deepseek-v4-flash"]
+family = "deepseek"
+band = "S1"
+lanes = ["code", "bulk", "hard", "review"]
+review_eligible = true
+launch = "deepseek-v4-flash"
+serves = ["deepseek-v4-flash", "deepseek-direct/deepseek-v4-flash"]
+corpus_leaf = ["aiand/deepseek-ai/deepseek-v4-flash", "aihubmix/deepseek-v4-flash", "azure_ai/deepseek-v4-flash", "clf_ai_gateway/deepseek-v4-flash", "dashscope/deepseek-v4-flash", "deepseek-v4-flash", "deepseek/deepseek-v4-flash", "fireworks_ai/accounts/fireworks/models/deepseek-v4-flash", "fireworks_ai/deepseek-v4-flash", "inferenceapis/deepseek-v4-flash", "kyma/deepseek-v4-flash", "libertai/deepseek-v4-flash", "novita/deepseek/deepseek-v4-flash", "pinstripes/ps/deepseek-v4-flash", "prism/deepseek-v4-flash", "qwen_ai_platform/deepseek-v4-flash", "qwencloud/deepseek-v4-flash", "streamlake/deepseek-v4-flash", "tencent/deepseek-v4-flash"]
+source = "zoder/corpus/model_corpus.json + pricing/catalog.json + bench/overlay.json"
+source_generated_at = "2026-11-17"
+score = 0.864
+price_in = 0.14
+price_out = 0.28
+provider = "deepseek-direct"
+
+[model."deepseek-v4-pro"]
+family = "deepseek"
+band = "S4"
+lanes = ["code", "bulk", "hard", "review"]
+review_eligible = true
+launch = "deepseek-v4-pro"
+serves = ["deepseek-v4-pro", "deepseek-direct/deepseek-v4-pro"]
+corpus_leaf = ["aiand/deepseek-ai/deepseek-v4-pro", "aihubmix/deepseek-v4-pro", "azure_ai/deepseek-v4-pro", "clf_ai_gateway/deepseek-v4-pro", "dashscope/deepseek-v4-pro", "deepseek-v4-pro", "deepseek/deepseek-v4-pro", "empiriolabs/deepseek-v4-pro", "fireworks_ai/accounts/fireworks/models/deepseek-v4-pro", "inferenceapis/deepseek-v4-pro", "novita/deepseek/deepseek-v4-pro", "opencode_go/deepseek-v4-pro", "qwen_ai_platform/deepseek-v4-pro", "qwencloud/deepseek-v4-pro", "streamlake/deepseek-v4-pro", "tencent/deepseek-v4-pro"]
+source = "zoder/corpus/model_corpus.json + pricing/catalog.json + bench/overlay.json"
+source_generated_at = "2026-11-17"
+score = 0.536
+price_in = 0.66
+price_out = 1.98
+provider = "deepseek-direct"
+
+[model."together/deepseek-v4-pro"]
+family = "deepseek"
+band = "S4"
+lanes = ["code", "bulk", "hard", "review"]
+review_eligible = true
+launch = "deepseek-v4-pro"
+serves = ["deepseek-v4-pro", "together/deepseek-v4-pro"]
+corpus_leaf = ["aiand/deepseek-ai/deepseek-v4-pro", "aihubmix/deepseek-v4-pro", "azure_ai/deepseek-v4-pro", "clf_ai_gateway/deepseek-v4-pro", "dashscope/deepseek-v4-pro", "deepseek-v4-pro", "deepseek/deepseek-v4-pro", "empiriolabs/deepseek-v4-pro", "fireworks_ai/accounts/fireworks/models/deepseek-v4-pro", "inferenceapis/deepseek-v4-pro", "novita/deepseek/deepseek-v4-pro", "opencode_go/deepseek-v4-pro", "qwen_ai_platform/deepseek-v4-pro", "qwencloud/deepseek-v4-pro", "streamlake/deepseek-v4-pro", "tencent/deepseek-v4-pro"]
+source = "zoder/corpus/model_corpus.json + pricing/catalog.json + bench/overlay.json"
+source_generated_at = "2026-11-17"
+score = 0.536
+price_in = 2.1
+price_out = 4.4
+provider = "together"
+
+[model."deepseek-v4.1-flash"]
+family = "deepseek"
+band = "S4"
+lanes = ["review"]
+review_eligible = true
+launch = "studio-freebuff-reviewer"
+serves = ["deepseek-v4.1-flash", "studio-freebuff-reviewer", "studio-freebuff-reviewer", "studio-freebuff-reviewer"]
+corpus_leaf = ["aiand/deepseek-ai/deepseek-v4.1-flash", "azure_ai/deepseek-v4.1-flash", "clf_ai_gateway/deepseek-v4.1-flash", "coralbricks/deepseek-v4.1-flash", "deepseek/deepseek-v4.1-flash", "inferenceapis/deepseek-v4.1-flash", "kyma/deepseek-v4.1-flash", "opencode_go/deepseek-v4.1-flash", "prism/deepseek-v4.1-flash", "tencent/deepseek-v4.1-flash", "wally/deepseek-v4.1-flash", "zerogpu/deepseek-v4.1-flash"]
+source = "zoder/corpus/model_corpus.json + pricing/catalog.json + bench/overlay.json"
+source_generated_at = "2026-11-17"
+score = 0.49
+price_in = 0.28
+price_out = 0.56
+provider = "freebuff"
+
+[model."devstral-small-2"]
+family = "mistral"
+band = "S4"
+lanes = ["code", "bulk", "hard", "review"]
+review_eligible = true
+launch = "devstral-small-2"
+serves = ["devstral-small-2"]
+corpus_leaf = []
+source = "no_corpus_row"
+source_generated_at = "2026-11-17"
+provider = "unknown"
+
+[model."gemini-2.5-flash"]
+family = "google"
+band = "S4"
+lanes = ["code", "bulk", "hard", "review"]
+review_eligible = true
+launch = "gemini-2.5-flash"
+serves = ["gemini-2.5-flash", "gemini/gemini-2.5-flash"]
+corpus_leaf = ["deepinfra/google/gemini-2.5-flash", "gemini-2.5-flash", "gemini/gemini-2.5-flash", "google/gemini-2.5-flash", "replicate/google/gemini-2.5-flash", "vercel_ai_gateway/google/gemini-2.5-flash"]
+source = "zoder/corpus/model_corpus.json + pricing/catalog.json + bench/overlay.json"
+source_generated_at = "2026-11-17"
+price_in = 0.3
+price_out = 2.5
+provider = "gemini"
+
+[model."gemini-2.5-flash-lite"]
+family = "google"
+band = "S4"
+lanes = ["code", "bulk", "hard", "review"]
+review_eligible = true
+launch = "gemini-2.5-flash-lite"
+serves = ["gemini-2.5-flash-lite", "gemini/gemini-2.5-flash-lite", "hive_gemini_1"]
+corpus_leaf = ["gemini-2.5-flash-lite", "gemini/gemini-2.5-flash-lite", "google/gemini-2.5-flash-lite"]
+source = "zoder/corpus/model_corpus.json + pricing/catalog.json + bench/overlay.json"
+source_generated_at = "2026-11-17"
+price_in = 0.1
+price_out = 0.4
+provider = "gemini"
+
+[model."gemini-3.1-pro"]
+family = "google"
+band = "S4"
+lanes = ["code", "bulk", "hard", "review"]
+review_eligible = true
+launch = "gemini-3.1-pro"
+serves = ["gemini-3.1-pro", "gemini/gemini-3.1-pro"]
+corpus_leaf = ["deepinfra/google/gemini-3.1-pro", "kyma/gemini-3.1-pro", "replicate/google/gemini-3.1-pro"]
+source = "zoder/corpus/model_corpus.json + pricing/catalog.json + bench/overlay.json"
+source_generated_at = "2026-11-17"
+score = 0.394
+price_in = 2.0
+price_out = 12.0
+provider = "gemini"
+
+[model."gemini-3.6-flash"]
+family = "google"
+band = "S2"
+lanes = ["code", "bulk", "hard", "review"]
+review_eligible = true
+launch = "gemini_flash"
+serves = ["gemini-3.6-flash", "google-gemini-flash", "gemini_flash"]
+corpus_leaf = ["gemini-3.6-flash", "gemini/gemini-3.6-flash", "gmi/google/gemini-3.6-flash", "google/gemini-3.6-flash", "kyma/gemini-3.6-flash", "vertex_ai/gemini-3.6-flash"]
+source = "zoder/corpus/model_corpus.json + pricing/catalog.json + bench/overlay.json"
+source_generated_at = "2026-11-17"
+score = 0.777
+price_in = 0.75
+price_out = 3.75
+provider = "gemini"
+
+[model."gemini-3.8-flash"]
+family = "google"
+band = "S4"
+lanes = ["review"]
+review_eligible = true
+launch = "studio-agy-reviewer"
+serves = ["gemini-3.8-flash", "studio-agy-reviewer", "studio-agy-reviewer", "studio-agy-reviewer"]
+corpus_leaf = ["gemini-3.8-flash", "gemini/gemini-3.8-flash", "github_copilot/gemini-3.8-flash", "gmi/google/gemini-3.8-flash", "google/gemini-3.8-flash", "kyma/gemini-3.8-flash", "vertex_ai/gemini-3.8-flash"]
+source = "zoder/corpus/model_corpus.json + pricing/catalog.json + bench/overlay.json"
+source_generated_at = "2026-11-17"
+score = 0.527
+price_in = 0.75
+price_out = 3.75
+provider = "agy"
+
+[model."gemini-3.8-flash-high"]
+family = "google"
+band = "S4"
+lanes = ["code", "bulk", "hard", "review"]
+review_eligible = true
+launch = "gemini-3.8-flash-high"
+serves = ["gemini-3.8-flash-high"]
+corpus_leaf = []
+source = "no_corpus_row"
+source_generated_at = "2026-11-17"
+provider = "agy"
+
+[model."gemini-3.8-flash-low"]
+family = "google"
+band = "S4"
+lanes = ["code", "bulk", "hard", "review"]
+review_eligible = true
+launch = "gemini-3.8-flash-low"
+serves = ["gemini-3.8-flash-low"]
+corpus_leaf = []
+source = "no_corpus_row"
+source_generated_at = "2026-11-17"
+provider = "agy"
+
+[model."gemini-3.8-flash-medium"]
+family = "google"
+band = "S4"
+lanes = ["code", "bulk", "hard", "review"]
+review_eligible = true
+launch = "gemini-3.8-flash-medium"
+serves = ["gemini-3.8-flash-medium"]
+corpus_leaf = []
+source = "no_corpus_row"
+source_generated_at = "2026-11-17"
+provider = "agy"
+
+[model."gemini-4-argon"]
+family = "google"
+band = "S3"
+lanes = ["code", "bulk", "hard", "review"]
+review_eligible = true
+launch = "gemini_argon"
+serves = ["gemini-4-argon", "gemini/gemini-4-argon", "google-gemini-argon", "gemini_argon"]
+corpus_leaf = ["gemini/gemini-4-argon", "github_copilot/gemini-4-argon", "gmi/google/gemini-4-argon", "google/gemini-4-argon", "kyma/gemini-4-argon", "opencode_go/gemini-4-argon", "vertex_ai/gemini-4-argon"]
+source = "zoder/corpus/model_corpus.json + pricing/catalog.json + bench/overlay.json"
+source_generated_at = "2026-11-17"
+score = 0.657
+price_in = 2.0
+price_out = 10.0
+provider = "gemini"
+
+[model."gemini-4-neon"]
+family = "google"
+band = "S4"
+lanes = ["review"]
+review_eligible = true
+launch = "gemini_neon"
+serves = ["gemini-4-neon", "gemini_neon"]
+corpus_leaf = []
+source = "no_corpus_row"
+source_generated_at = "2026-11-22"
+provider = "gemini"
+
+[model."gemma4-31b"]
+family = "google"
+band = "S4"
+lanes = ["code", "bulk", "hard", "review"]
+review_eligible = true
+launch = "gemma4-31b"
+serves = ["gemma4-31b", "cerberus-gemma", "local/gemma4-31b"]
+corpus_leaf = []
+source = "no_corpus_row"
+source_generated_at = "2026-11-17"
+provider = "local"
+price_in = 0.0
+price_out = 0.0
+
+[model."glm-3.5-90"]
+family = "zhipu"
+band = "S4"
+lanes = ["code", "bulk", "hard", "review"]
+review_eligible = true
+launch = "glm-3.5-90"
+serves = ["glm-3.5-90", "together/glm-3.5-90"]
+corpus_leaf = []
+source = "no_corpus_row"
+source_generated_at = "2026-11-17"
+provider = "together"
+price_in = 0.1
+price_out = 0.15
+
+[model."gpt-5.4-nano"]
+family = "openai"
+band = "S2"
+lanes = ["code", "bulk", "hard", "review"]
+review_eligible = true
+launch = "gpt-5.4-nano"
+serves = ["gpt-5.4-nano", "openai/gpt-5.4-nano"]
+corpus_leaf = ["aihubmix/gpt-5.4-nano", "azure/eu/gpt-5.4-nano", "azure/gpt-5.4-nano", "azure/us/gpt-5.4-nano", "azure_ai/gpt-5.4-nano", "gmi/openai/gpt-5.4-nano", "gpt-5.4-nano", "openai/gpt-5.4-nano", "zerogpu/gpt-5.4-nano"]
+source = "zoder/corpus/model_corpus.json + pricing/catalog.json + bench/overlay.json"
+source_generated_at = "2026-11-17"
+score = 0.74
+price_in = 0.2
+price_out = 1.25
+provider = "openai"
+
+[model."gpt-5.5"]
+family = "openai"
+band = "S3"
+lanes = ["code", "bulk", "hard", "review"]
+review_eligible = true
+launch = "gpt-5.5"
+serves = ["gpt-5.5", "openai/gpt-5.5"]
+corpus_leaf = ["aihubmix/gpt-5.5", "azure/eu/gpt-5.5", "azure/gpt-5.5", "azure/us/gpt-5.5", "azure_ai/gpt-5.5", "gmi/openai/gpt-5.5", "gpt-5.5", "openai/gpt-5.5"]
+source = "zoder/corpus/model_corpus.json + pricing/catalog.json + bench/overlay.json"
+source_generated_at = "2026-11-17"
+score = 0.653
+price_in = 5.0
+price_out = 30.0
+provider = "openai"
+
+[model."gpt-5.5-pro"]
+family = "openai"
+band = "S3"
+lanes = ["code", "bulk", "hard", "review"]
+review_eligible = true
+launch = "gpt-5.5-pro"
+serves = ["gpt-5.5-pro", "openai/gpt-5.5-pro"]
+corpus_leaf = ["aihubmix/gpt-5.5-pro", "openai/gpt-5.5-pro"]
+source = "zoder/corpus/model_corpus.json + pricing/catalog.json + bench/overlay.json"
+source_generated_at = "2026-11-17"
+score = 0.653
+price_in = 30.0
+price_out = 180.0
+provider = "openai"
+
+[model."gpt-6-astra"]
+family = "openai"
+band = "S2"
+lanes = []
+review_eligible = false
+launch = "gpt-6-astra"
+serves = ["gpt-6-astra"]
+corpus_leaf = ["azure/eu/gpt-6-astra", "azure/gpt-6-astra", "azure/us/gpt-6-astra", "azure_ai/gpt-6-astra", "gmi/openai/gpt-6-astra", "gpt-6-astra", "kyma/gpt-6-astra", "openai/gpt-6-astra"]
+source = "zoder/corpus/model_corpus.json + pricing/catalog.json + bench/overlay.json"
+source_generated_at = "2026-11-17"
+score = 0.715
+price_in = 12.0
+price_out = 60.0
+provider = "codex"
+
+[model."gpt-6-luna"]
+family = "openai"
+band = "S4"
+lanes = []
+review_eligible = true
+launch = "codex_worker"
+serves = ["gpt-6-luna", "codex-worker", "codex_worker"]
+corpus_leaf = ["azure/eu/gpt-6-luna", "azure/gpt-6-luna", "azure/us/gpt-6-luna", "azure_ai/gpt-6-luna", "gmi/openai/gpt-6-luna", "gpt-6-luna", "kyma/gpt-6-luna", "openai/gpt-6-luna", "zerogpu/gpt-6-luna"]
+source = "zoder/corpus/model_corpus.json + pricing/catalog.json + bench/overlay.json"
+source_generated_at = "2026-11-17"
+score = 0.301
+price_in = 0.12
+price_out = 0.6
+provider = "codex"
+
+[model."gpt-6-sol"]
+family = "openai"
+band = "S3"
+lanes = ["code", "bulk", "hard", "review"]
+review_eligible = true
+launch = "gpt-6-sol"
+serves = ["gpt-6-sol"]
+corpus_leaf = ["azure/eu/gpt-6-sol", "azure/gpt-6-sol", "azure/us/gpt-6-sol", "azure_ai/gpt-6-sol", "gmi/openai/gpt-6-sol", "gpt-6-sol", "openai/gpt-6-sol"]
+source = "zoder/corpus/model_corpus.json + pricing/catalog.json + bench/overlay.json"
+source_generated_at = "2026-11-17"
+score = 0.6
+price_in = 2.4
+price_out = 12.0
+provider = "codex"
+
+[model."gpt-6.1-terra"]
+family = "openai"
+band = "S3"
+lanes = ["code", "bulk", "hard", "review"]
+review_eligible = true
+launch = "gpt-6.1-terra"
+serves = ["gpt-6.1-terra"]
+corpus_leaf = ["azure/apac/gpt-6.1-terra", "azure/eu/gpt-6.1-terra", "azure/gpt-6.1-terra", "azure/us/gpt-6.1-terra", "azure_ai/gpt-6.1-terra", "gpt-6.1-terra", "openai/gpt-6.1-terra"]
+source = "zoder/corpus/model_corpus.json + pricing/catalog.json + bench/overlay.json"
+source_generated_at = "2026-11-17"
+score = 0.652
+price_in = 1.2
+price_out = 6.0
+provider = "codex"
+
+[model."gpt-oss-120b"]
+family = "openai"
+band = "S4"
+lanes = ["code", "bulk", "hard", "review"]
+review_eligible = true
+launch = "groq_gpt_oss_120b"
+serves = ["gpt-oss-120b", "groq/gpt-oss-120b", "groq-gpt-oss-120b", "groq_gpt_oss_120b"]
+corpus_leaf = ["aiand/openai/gpt-oss-120b", "azure_ai/gpt-oss-120b", "baseten/openai/gpt-oss-120b", "cerebras/gpt-oss-120b", "cloudflare/@cf/openai/gpt-oss-120b", "crusoe/openai/gpt-oss-120b", "deepinfra/openai/gpt-oss-120b", "fireworks_ai/accounts/fireworks/models/gpt-oss-120b", "fireworks_ai/gpt-oss-120b", "gmi/openai/gpt-oss-120b", "groq/openai/gpt-oss-120b", "inferenceapis/gpt-oss-120b", "inferenceapis/openai/gpt-oss-120b", "kyma/gpt-oss-120b", "nebius/openai/gpt-oss-120b", "novita/openai/gpt-oss-120b", "openai/gpt-oss-120b", "ovhcloud/gpt-oss-120b", "replicate/openai/gpt-oss-120b", "sail/openai/gpt-oss-120b", "sambanova/gpt-oss-120b", "scaleway/openai/gpt-oss-120b", "tensormesh/openai/gpt-oss-120b", "together_ai/openai/gpt-oss-120b", "wandb/openai/gpt-oss-120b", "watsonx/openai/gpt-oss-120b", "zerogpu/gpt-oss-120b"]
+source = "zoder/corpus/model_corpus.json + pricing/catalog.json + bench/overlay.json"
+source_generated_at = "2026-11-17"
+score = 0.377
+price_in = 0.15
+price_out = 0.6
+provider = "groq"
+
+[model."gpt-oss-20b"]
+family = "openai"
+band = "S4"
+lanes = ["code", "bulk", "hard", "review"]
+review_eligible = true
+launch = "gpt-oss-20b"
+serves = ["gpt-oss-20b", "groq/gpt-oss-20b", "hive_groq_1"]
+corpus_leaf = ["cloudflare/@cf/openai/gpt-oss-20b", "darkbloom/gpt-oss-20b", "deepinfra/openai/gpt-oss-20b", "fireworks_ai/accounts/fireworks/models/gpt-oss-20b", "fireworks_ai/gpt-oss-20b", "gmi/openai/gpt-oss-20b", "groq/openai/gpt-oss-20b", "inferenceapis/gpt-oss-20b", "inferenceapis/openai/gpt-oss-20b", "novita/openai/gpt-oss-20b", "openai/gpt-oss-20b", "ovhcloud/gpt-oss-20b", "replicate/openai/gpt-oss-20b", "tensormesh/openai/gpt-oss-20b", "together_ai/openai/gpt-oss-20b", "wandb/openai/gpt-oss-20b"]
+source = "zoder/corpus/model_corpus.json + pricing/catalog.json + bench/overlay.json"
+source_generated_at = "2026-11-17"
+score = 0.5
+price_in = 0.075
+price_out = 0.3
+provider = "groq"
+
+[model."grok-4.1-fast"]
+family = "xai"
+band = "S4"
+lanes = ["code", "bulk", "hard", "review"]
+review_eligible = true
+launch = "grok-4.1-fast"
+serves = ["grok-4.1-fast", "hive_xai_1", "xai/grok-4.1-fast"]
+corpus_leaf = []
+source = "no_corpus_row"
+source_generated_at = "2026-11-17"
+provider = "xai"
+price_in = 0.2
+price_out = 0.5
+
+[model."grok-4.20"]
+family = "xai"
+band = "S4"
+lanes = ["code", "bulk", "hard", "review"]
+review_eligible = true
+launch = "grok-4.20"
+serves = ["grok-4.20", "xai/grok-4.20"]
+corpus_leaf = ["kyma/grok-4.20", "x-ai/grok-4.20", "xai/grok-4.20"]
+source = "zoder/corpus/model_corpus.json + pricing/catalog.json + bench/overlay.json"
+source_generated_at = "2026-11-17"
+score = 0.46
+price_in = 2.0
+price_out = 6.0
+provider = "xai"
+
+[model."grok-4.3"]
+family = "xai"
+band = "S3"
+lanes = ["code", "bulk", "hard", "review"]
+review_eligible = true
+launch = "grok-4.3"
+serves = ["grok-4.3", "xai/grok-4.3"]
+corpus_leaf = ["azure_ai/grok-4.3", "kyma/grok-4.3", "vertex_ai/xai/grok-4.3", "x-ai/grok-4.3", "xai/grok-4.3"]
+source = "zoder/corpus/model_corpus.json + pricing/catalog.json + bench/overlay.json"
+source_generated_at = "2026-11-17"
+score = 0.635
+price_in = 1.25
+price_out = 2.5
+provider = "xai"
+
+[model."grok-4.7"]
+family = "xai"
+band = "S4"
+lanes = ["code", "bulk", "hard", "review"]
+review_eligible = true
+launch = "grok-4.7"
+serves = ["grok-4.7"]
+corpus_leaf = ["azure_ai/grok-4.7", "github_copilot/grok-4.7", "kyma/grok-4.7", "vertex_ai/xai/grok-4.7", "x-ai/grok-4.7", "xai/grok-4.7"]
+source = "zoder/corpus/model_corpus.json + pricing/catalog.json + bench/overlay.json"
+source_generated_at = "2026-11-17"
+score = 0.487
+price_in = 2.0
+price_out = 6.0
+provider = "unknown"
+
+[model."hal-1.0"]
+family = "radium"
+band = "S4"
+lanes = ["code", "bulk", "hard", "review"]
+review_eligible = true
+launch = "hal-1.0"
+serves = ["hal-1.0", "radium/hal-1.0"]
+corpus_leaf = []
+source = "no_corpus_row"
+source_generated_at = "2026-11-17"
+provider = "radium"
+price_in = 2.75
+price_out = 13.75
+
+[model."kimi-k2.6"]
+family = "moonshot"
+band = "S2"
+lanes = ["code", "bulk", "hard", "review"]
+review_eligible = true
+launch = "kimi-k2.6"
+serves = ["kimi-k2.6", "together/kimi-k2.6"]
+corpus_leaf = ["aihubmix/kimi-k2.6", "azure_ai/kimi-k2.6", "clf_ai_gateway/kimi-k2.6", "cloudflare/@cf/moonshotai/kimi-k2.6", "kyma/kimi-k2.6", "moonshot/kimi-k2.6", "moonshotai/kimi-k2.6", "novita/moonshotai/kimi-k2.6", "replicate/moonshotai/kimi-k2.6", "streamlake/kimi-k2.6"]
+source = "zoder/corpus/model_corpus.json + pricing/catalog.json + bench/overlay.json"
+source_generated_at = "2026-11-17"
+score = 0.74
+price_in = 1.2
+price_out = 4.4
+provider = "together"
+
+[model."llama-3.1-8b-instant"]
+family = "meta"
+band = "S4"
+lanes = ["code", "bulk", "hard", "review"]
+review_eligible = true
+launch = "llama-3.1-8b-instant"
+serves = ["llama-3.1-8b-instant", "groq/llama-3.1-8b-instant"]
+corpus_leaf = ["inferenceapis/llama-3.1-8b-instant"]
+source = "zoder/corpus/model_corpus.json + pricing/catalog.json + bench/overlay.json"
+source_generated_at = "2026-11-17"
+price_in = 0.05
+price_out = 0.08
+provider = "groq"
+
+[model."llama-3.3-70b-versatile"]
+family = "meta"
+band = "S4"
+lanes = ["code", "bulk", "hard", "review"]
+review_eligible = true
+launch = "llama-3.3-70b-versatile"
+serves = ["llama-3.3-70b-versatile", "groq/llama-3.3-70b-versatile"]
+corpus_leaf = ["inferenceapis/llama-3.3-70b-versatile"]
+source = "zoder/corpus/model_corpus.json + pricing/catalog.json + bench/overlay.json"
+source_generated_at = "2026-11-17"
+price_in = 0.59
+price_out = 0.79
+provider = "groq"
+
+[model."llama-4-scout-17b"]
+family = "meta"
+band = "S4"
+lanes = ["code", "bulk", "hard", "review"]
+review_eligible = true
+launch = "llama-4-scout-17b"
+serves = ["llama-4-scout-17b", "groq/llama-4-scout-17b"]
+corpus_leaf = []
+source = "no_corpus_row"
+source_generated_at = "2026-11-17"
+provider = "groq"
+price_in = 0.11
+price_out = 0.34
+
+[model."mimo-v2.6-flash"]
+family = "xiaomi"
+band = "S4"
+lanes = ["code", "bulk"]
+review_eligible = false
+launch = "mimo_flash"
+serves = ["mimo-v2.6-flash", "mimo_flash", "xiaomi/mimo-v2.6-flash", "xiaomi-mimo"]
+corpus_leaf = ["kyma/mimo-v2.6-flash", "opencode_go/mimo-v2.6-flash", "streamlake/mimo-v2.6-flash", "xiaomi/mimo-v2.6-flash", "xiaomi_mimo/mimo-v2.6-flash"]
+source = "zoder/corpus/model_corpus.json + pricing/catalog.json + bench/overlay.json"
+source_generated_at = "2026-11-17"
+score = 0.329
+price_in = 0.14
+price_out = 0.28
+provider = "mimo-plan"
+
+[model."mimo-v2.6-pro"]
+family = "xiaomi"
+band = "S4"
+lanes = []
+review_eligible = false
+launch = "mimo_pro"
+serves = ["mimo-v2.6-pro", "mimo_pro", "xiaomi-mimo-pro"]
+corpus_leaf = ["kyma/mimo-v2.6-pro", "opencode_go/mimo-v2.6-pro", "streamlake/mimo-v2.6-pro", "xiaomi/mimo-v2.6-pro", "xiaomi_mimo/mimo-v2.6-pro"]
+source = "zoder/corpus/model_corpus.json + pricing/catalog.json + bench/overlay.json"
+source_generated_at = "2026-11-17"
+score = 0.402
+price_in = 0.5805
+price_out = 1.1744999999999999
+provider = "mimo-plan"
+
+[model."muse-ember-1.0"]
+family = "meta"
+band = "S4"
+lanes = ["code", "bulk", "hard", "review"]
+review_eligible = true
+launch = "muse_ember"
+serves = ["muse-ember-1.0", "meta-muse-ember", "muse_ember"]
+corpus_leaf = ["meta/muse-ember-1.0"]
+source = "zoder/corpus/model_corpus.json + pricing/catalog.json + bench/overlay.json"
+source_generated_at = "2026-11-17"
+provider = "meta"
+price_in = 0.10
+price_out = 0.50
+
+[model."muse-glimmer-30b"]
+family = "meta"
+band = "S4"
+lanes = ["code", "bulk", "hard", "review"]
+review_eligible = true
+launch = "reviewer"
+serves = ["muse-glimmer-30b", "cerberus-narrator", "cerberus-reviewer", "reviewer"]
+corpus_leaf = ["empiriolabs/muse-glimmer-30b", "fireworks_ai/accounts/fireworks/models/muse-glimmer-30b", "fireworks_ai/muse-glimmer-30b", "kyma/muse-glimmer-30b", "meta/muse-glimmer-30b"]
+source = "zoder/corpus/model_corpus.json + pricing/catalog.json + bench/overlay.json"
+source_generated_at = "2026-11-17"
+provider = "cerberus-reviewer"
+price_in = 0.0
+price_out = 0.0
+
+[model."muse-spark-1.3-contributor"]
+family = "meta"
+band = "S4"
+lanes = ["code", "bulk", "hard", "review"]
+review_eligible = true
+launch = "muse-spark-1.3-contributor"
+serves = ["muse-spark-1.3-contributor", "meta/muse-spark-1.3-contributor", "muse", "muse_contrib", "muse-spark-1.3-contributor"]
+corpus_leaf = ["meta/muse-spark-1.3-contributor"]
+source = "zoder/corpus/model_corpus.json + pricing/catalog.json + bench/overlay.json"
+source_generated_at = "2026-11-17"
+score = 0.334
+price_in = 0.1
+price_out = 0.2
+provider = "meta"
+
+[model."meta-muse-contrib/muse-spark-1.3-contributor"]
+family = "meta"
+band = "S4"
+lanes = ["code", "bulk", "hard", "review"]
+review_eligible = true
+launch = "muse_contrib"
+serves = ["muse-spark-1.3-contributor", "muse", "muse_contrib", "meta-muse-contrib"]
+corpus_leaf = ["meta/muse-spark-1.3-contributor"]
+source = "zoder/corpus/model_corpus.json + pricing/catalog.json + bench/overlay.json"
+source_generated_at = "2026-11-17"
+score = 0.334
+price_in = 0.1
+price_out = 0.2
+provider = "meta-muse-contrib"
+
+[model."muse-contributor/muse-spark-1.3-contributor"]
+family = "meta"
+band = "S4"
+lanes = ["code", "bulk", "hard", "review"]
+review_eligible = true
+launch = "muse-spark-1.3-contributor"
+serves = ["muse-spark-1.3-contributor", "muse", "muse_contrib"]
+corpus_leaf = ["meta/muse-spark-1.3-contributor"]
+source = "zoder/corpus/model_corpus.json + pricing/catalog.json + bench/overlay.json"
+source_generated_at = "2026-11-17"
+score = 0.334
+price_in = 0.1
+price_out = 0.2
+provider = "muse-contributor"
+
+[model."muse-wonder-1.0"]
+family = "meta"
+band = "S4"
+lanes = ["code", "bulk", "hard", "review"]
+review_eligible = true
+launch = "muse-wonder-1.0"
+serves = ["muse-wonder-1.0", "meta/muse-wonder-1.0", "muse-wonder-1.0"]
+corpus_leaf = ["meta/muse-wonder-1.0"]
+source = "zoder/corpus/model_corpus.json + pricing/catalog.json + bench/overlay.json"
+source_generated_at = "2026-11-17"
+price_in = 4.0
+price_out = 20.0
+provider = "meta"
+
+[model."meta-muse-wonder/muse-wonder-1.0"]
+family = "meta"
+band = "S4"
+lanes = ["code", "bulk", "hard", "review"]
+review_eligible = true
+launch = "muse_wonder"
+serves = ["muse-wonder-1.0", "meta-muse-wonder", "muse_wonder"]
+corpus_leaf = ["meta/muse-wonder-1.0"]
+source = "zoder/corpus/model_corpus.json + pricing/catalog.json + bench/overlay.json"
+source_generated_at = "2026-11-17"
+price_in = 4.0
+price_out = 20.0
+provider = "meta-muse-wonder"
+
+[model."nvidia/nemotron-3-ultra-550b-a55b"]
+family = "nvidia"
+band = "S3"
+lanes = ["review"]
+review_eligible = true
+launch = "eih_reviewer"
+serves = ["nvidia/nemotron-3-ultra-550b-a55b", "eih-nemotron", "nemotron-3-ultra", "nemotron-3-ultra-550b-a55b", "nvidia-eih", "eih_reviewer"]
+corpus_leaf = ["gmi/nvidia/nemotron-3-ultra-550b-a55b", "nvidia/nemotron-3-ultra-550b-a55b", "together_ai/nvidia/nemotron-3-ultra-550b-a55b"]
+source = "zoder/corpus/model_corpus.json + pricing/catalog.json + bench/overlay.json"
+source_generated_at = "2026-11-17"
+score = 0.69
+price_in = 0.0
+price_out = 0.0
+provider = "nvidia-eih"
+
+[model."nvidia/nemotron-35"]
+family = "nvidia"
+band = "S4"
+lanes = ["review"]
+review_eligible = true
+launch = "nvidia/nemotron-35"
+serves = ["nvidia/nemotron-35", "nemotron-35"]
+corpus_leaf = []
+source = "no_corpus_row"
+source_generated_at = "2026-11-17"
+provider = "nvidia-eih"
+price_in = 0.0
+price_out = 0.0
+
+[model."o3"]
+family = "openai"
+band = "S1"
+lanes = ["code", "bulk", "hard", "review"]
+review_eligible = true
+launch = "o3"
+serves = ["o3", "openai/o3"]
+corpus_leaf = ["azure/eu/o3", "azure/o3", "azure/us/o3", "o3", "openai/o3", "vercel_ai_gateway/openai/o3"]
+source = "zoder/corpus/model_corpus.json + pricing/catalog.json + bench/overlay.json"
+source_generated_at = "2026-11-17"
+score = 0.849
+price_in = 2.0
+price_out = 8.0
+provider = "openai"
+
+[model."openai-credit-o3"]
+family = "openai"
+band = "S1"
+lanes = ["review"]
+review_eligible = true
+launch = "o3"
+serves = ["o3"]
+corpus_leaf = ["openai/o3"]
+source = "zoder/corpus/model_corpus.json + pricing/catalog.json + bench/overlay.json"
+source_generated_at = "2026-11-17"
+score = 0.849
+price_in = 2.0
+price_out = 8.0
+provider = "openai-api-credit"
+
+[model."o4-mini"]
+family = "openai"
+band = "S2"
+lanes = ["code", "bulk", "hard", "review"]
+review_eligible = true
+launch = "o4-mini"
+serves = ["o4-mini", "openai/o4-mini"]
+corpus_leaf = ["azure/eu/o4-mini", "azure/o4-mini", "azure/us/o4-mini", "o4-mini", "replicate/openai/o4-mini", "vercel_ai_gateway/openai/o4-mini"]
+source = "zoder/corpus/model_corpus.json + pricing/catalog.json + bench/overlay.json"
+source_generated_at = "2026-11-17"
+score = 0.72
+price_in = 0.55
+price_out = 2.2
+provider = "openai"
+
+[model."qwen2.5-coder-32b"]
+family = "alibaba"
+band = "S4"
+lanes = ["code", "bulk", "hard", "review"]
+review_eligible = true
+launch = "qwen2.5-coder-32b"
+serves = ["qwen2.5-coder-32b", "together/qwen2.5-coder-32b"]
+corpus_leaf = []
+source = "no_corpus_row"
+source_generated_at = "2026-11-17"
+provider = "together"
+price_in = 0.05
+price_out = 0.12
+
+[model."qwen3-32b"]
+family = "alibaba"
+band = "S4"
+lanes = ["code", "bulk", "hard", "review"]
+review_eligible = true
+launch = "qwen3-32b"
+serves = ["qwen3-32b", "groq/qwen3-32b"]
+corpus_leaf = ["fireworks_ai/accounts/fireworks/models/qwen3-32b", "qwen/qwen3-32b"]
+source = "zoder/corpus/model_corpus.json + pricing/catalog.json + bench/overlay.json"
+source_generated_at = "2026-11-17"
+score = 0.4
+price_in = 0.29
+price_out = 0.59
+provider = "groq"
+
+[model."qwen3.8-flash"]
+family = "alibaba"
+band = "S3"
+lanes = ["code", "bulk", "hard", "review"]
+review_eligible = true
+launch = "alibaba_plan_qwen3_8_flash"
+serves = ["qwen3.8-flash", "alibaba-plan-qwen3-8-flash", "alibaba_plan_qwen3_8_flash"]
+corpus_leaf = ["aihubmix/qwen3.8-flash", "dashscope/qwen3.8-flash", "inferenceapis/qwen3.8-flash", "kyma/qwen3.8-flash", "opencode_go/qwen3.8-flash", "qwen/qwen3.8-flash", "qwen_ai_platform/qwen3.8-flash"]
+source = "zoder/corpus/model_corpus.json + pricing/catalog.json + bench/overlay.json"
+source_generated_at = "2026-11-17"
+score = 0.6
+price_in = 0.1126
+price_out = 0.380025
+provider = "alibaba-plan-qwen3-8-flash"
+
+[model."qwen3.8-max"]
+family = "alibaba"
+band = "S3"
+lanes = ["code", "bulk", "hard", "review"]
+review_eligible = true
+launch = "alibaba_plan_qwen3_8_max"
+serves = ["qwen3.8-max", "alibaba-plan-qwen3.8-max", "alibaba-plan/qwen3.8-max", "alibaba-plan-qwen3-8-max", "alibaba_plan_qwen3_8_max"]
+corpus_leaf = ["aihubmix/qwen3.8-max", "dashscope/qwen3.8-max", "novita/qwen/qwen3.8-max", "opencode_go/qwen3.8-max", "qwen_ai_platform/qwen3.8-max", "qwencloud/qwen3.8-max"]
+source = "zoder/corpus/model_corpus.json + pricing/catalog.json + bench/overlay.json"
+source_generated_at = "2026-11-17"
+score = 0.606
+price_in = 1.65
+price_out = 4.951
+provider = "alibaba-plan-qwen3-8-max"
+
+[model."qwen38"]
+family = "alibaba"
+band = "S2"
+lanes = ["code", "bulk", "hard", "review"]
+review_eligible = true
+launch = "coder"
+serves = ["qwen38", "arete-27b", "coder", "local/qwen38", "qwen3.8-27b", "tydeus-coder", "tydeus-qwen38"]
+corpus_leaf = ["aiand/qwen/qwen3.8-27b", "clf_ai_gateway/qwen3.8-27b", "groq/qwen/qwen3.8-27b", "kyma/qwen3.8-27b", "qwen/qwen3.8-27b", "streamlake/qwen3.8-27b"]
+source = "zoder/corpus/model_corpus.json + pricing/catalog.json + bench/overlay.json"
+source_generated_at = "2026-11-17"
+score = 0.763
+price_in = 0.0
+price_out = 0.0
+provider = "tydeus-coder"
+
+[model."qwen4-max"]
+family = "alibaba"
+band = "S1"
+lanes = ["code", "bulk", "hard", "review"]
+review_eligible = true
+launch = "alibaba_plan_qwen4_max"
+serves = ["qwen4-max", "alibaba-plan-qwen4-max", "alibaba-plan/qwen4-max", "alibaba_plan_qwen4_max"]
+corpus_leaf = ["dashscope/qwen4-max", "qwen/qwen4-max"]
+source = "zoder/corpus/model_corpus.json + pricing/catalog.json + bench/overlay.json"
+source_generated_at = "2026-11-17"
+score = 0.833
+price_in = 1.413
+price_out = 4.24
+provider = "alibaba-plan"
+
+[model."sonar"]
+family = "perplexity"
+band = "S4"
+lanes = ["code", "bulk", "hard", "review"]
+review_eligible = true
+launch = "sonar"
+serves = ["sonar", "perplexity/sonar"]
+corpus_leaf = ["kyma/sonar", "perplexity/sonar", "vercel_ai_gateway/perplexity/sonar"]
+source = "zoder/corpus/model_corpus.json + pricing/catalog.json + bench/overlay.json"
+source_generated_at = "2026-11-17"
+price_in = 1.0
+price_out = 1.0
+provider = "perplexity"
+
+[model."sonar-pro"]
+family = "perplexity"
+band = "S4"
+lanes = ["code", "bulk", "hard", "review"]
+review_eligible = true
+launch = "sonar-pro"
+serves = ["sonar-pro", "perplexity/sonar-pro"]
+corpus_leaf = ["kyma/sonar-pro", "perplexity/sonar-pro", "vercel_ai_gateway/perplexity/sonar-pro"]
+source = "zoder/corpus/model_corpus.json + pricing/catalog.json + bench/overlay.json"
+source_generated_at = "2026-11-17"
+price_in = 3.0
+price_out = 15.0
+provider = "perplexity"
+
+[model."stepfun-3.5"]
+family = "stepfun"
+band = "S4"
+lanes = ["code", "bulk", "hard", "review"]
+review_eligible = true
+launch = "stepfun-3.5"
+serves = ["stepfun-3.5", "stepfun-3.5"]
+corpus_leaf = []
+source = "no_corpus_row"
+source_generated_at = "2026-11-17"
+provider = "stepfun"
+
+[model."tycho-1.0"]
+family = "radium"
+band = "S4"
+lanes = ["code", "bulk", "hard", "review"]
+review_eligible = true
+launch = "tycho-1.0"
+serves = ["tycho-1.0", "radium/tycho-1.0"]
+corpus_leaf = []
+source = "no_corpus_row"
+source_generated_at = "2026-11-17"
+provider = "radium"
+price_in = 0.5
+price_out = 2.25
+
+[model."tydeus-reviewer"]
+family = "google"
+band = "S4"
+lanes = ["code", "bulk", "hard", "review"]
+review_eligible = true
+launch = "tydeus_reviewer"
+serves = ["tydeus-reviewer", "tydeus-gemma26", "tydeus_reviewer"]
+corpus_leaf = []
+source = "no_corpus_row"
+source_generated_at = "2026-11-17"
+score = 0.431
+override = { value = 0.431, reason = "Operator-declared strength, 2026-11-17; no public corpus row" }
+provider = "tydeus-reviewer"
+price_in = 0.0
+price_out = 0.0
+
+[model."zai-org/glm-5.3"]
+family = "zhipu"
+band = "S3"
+lanes = ["code", "bulk", "hard", "review"]
+review_eligible = true
+launch = "alibaba_plan_glm_5_3"
+serves = ["zai-org/glm-5.3", "alibaba-plan-glm-5.3", "alibaba-plan/glm-5.3", "arcee-glm-5.3", "glm-5.3", "z-ai/glm-5.3", "alibaba-plan-glm-5-3", "alibaba_plan_glm_5_3"]
+corpus_leaf = ["aiand/zai-org/glm-5.3", "aihubmix/glm-5.3", "bigmodel/glm-5.3", "clf_ai_gateway/glm-5.3", "coralbricks/glm-5.3", "inferenceapis/glm-5.3", "kyma/glm-5.3", "novita/zai-org/glm-5.3", "opencode_go/glm-5.3", "tencent/glm-5.3", "z-ai/glm-5.3", "zai/glm-5.3"]
+source = "zoder/corpus/model_corpus.json + pricing/catalog.json + bench/overlay.json"
+source_generated_at = "2026-11-17"
+score = 0.662
+price_in = 1.4
+price_out = 4.4
+provider = "alibaba-plan"
+
+[model."arcee/zai-org/glm-5.3"]
+family = "zhipu"
+band = "S3"
+lanes = ["code", "bulk", "hard", "review"]
+review_eligible = true
+launch = "arcee"
+serves = ["zai-org/glm-5.3", "alibaba-plan-glm-5.3", "arcee", "arcee-direct", "arcee-glm-5.3", "arcee/zai-org/glm-5.3", "glm-5.3", "z-ai/glm-5.3"]
+corpus_leaf = ["aiand/zai-org/glm-5.3", "aihubmix/glm-5.3", "bigmodel/glm-5.3", "clf_ai_gateway/glm-5.3", "coralbricks/glm-5.3", "inferenceapis/glm-5.3", "kyma/glm-5.3", "novita/zai-org/glm-5.3", "opencode_go/glm-5.3", "tencent/glm-5.3", "z-ai/glm-5.3", "zai/glm-5.3"]
+source = "zoder/corpus/model_corpus.json + pricing/catalog.json + bench/overlay.json"
+source_generated_at = "2026-11-17"
+score = 0.662
+price_in = 1.4
+price_out = 4.4
+provider = "arcee"
+
+[grant."cerberus"]
+providers = ["agy", "alibaba-plan", "alibaba-plan-glm-5-3", "alibaba-plan-qwen3-8-flash", "alibaba-plan-qwen3-8-max", "alibaba-plan-qwen4-max", "amd-tokenlab", "amd-tokenlab-deepseek-v4-1-flash", "amd-tokenlab-deepseek-v4-flash", "amd-tokenlab-gemma-4-31b", "amd-tokenlab-qwen3-8-27b", "anthropic", "arcee", "arcee-direct", "bedrock", "cerberus-reviewer", "claude", "codex", "codex-worker", "deepseek", "deepseek-direct", "eih", "freebuff", "gemini", "gemini-flash", "gemini-pro", "google-gemini-argon", "google-gemini-flash", "groq", "groq-gpt-oss-120b", "local", "meta", "meta-muse-contrib", "meta-muse-ember", "meta-muse-wonder", "mimo", "minimax", "minimax-flash", "minimax-m3", "muse-contributor", "ngc", "nvidia", "nvidia-eih", "nvidia-ngc", "openai", "openai-gpt55", "openai-mini", "openai-pro", "openrouter", "perplexity", "radium", "stepfun", "together", "together-pro", "unknown", "xai", "xiaomi", "mimo-plan", "xiaomi-mimo", "xiaomi-mimo-pro", "anthropic-credit", "openai-api-credit"]
+models = ["DeepSeek-V4-Flash", "DeepSeek-V4.1-Flash", "Gemma-4-31B-IT", "MiniMax-M3", "MiniMax-M3.1-Flash", "Qwen3.8-27B", "amazon.nova-lite-v1:0", "amazon.nova-micro-v1:0", "amazon.nova-pro-v1:0", "clarke-1.0", "claude-haiku-4-5", "claude-haiku-5-5", "claude-opus-4-6", "claude-opus-4-7", "claude-opus-5-5", "claude-sonnet-4-6", "claude-sonnet-4-7", "claude-sonnet-5-5", "claude/claude-sonnet-5-5", "deepseek-flash", "deepseek-v4-flash", "deepseek-v4-pro", "together/deepseek-v4-pro", "deepseek-v4.1-flash", "devstral-small-2", "gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-3.1-pro", "gemini-3.6-flash", "gemini-3.8-flash", "gemini-3.8-flash-high", "gemini-3.8-flash-low", "gemini-3.8-flash-medium", "gemini-4-argon", "gemma4-31b", "glm-3.5-90", "gpt-5.4-nano", "gpt-5.5", "gpt-5.5-pro", "gpt-6-luna", "gpt-6-sol", "gpt-6.1-terra", "gpt-oss-120b", "gpt-oss-20b", "grok-4.1-fast", "grok-4.20", "grok-4.3", "grok-4.7", "hal-1.0", "kimi-k2.6", "llama-3.1-8b-instant", "llama-3.3-70b-versatile", "llama-4-scout-17b", "mimo-v2.6-flash", "mimo-v2.6-pro", "muse-ember-1.0", "muse-glimmer-30b", "muse-spark-1.3-contributor", "meta-muse-contrib/muse-spark-1.3-contributor", "muse-contributor/muse-spark-1.3-contributor", "muse-wonder-1.0", "meta-muse-wonder/muse-wonder-1.0", "nvidia/nemotron-3-ultra-550b-a55b", "nvidia/nemotron-35", "o3", "o4-mini", "qwen2.5-coder-32b", "qwen3-32b", "qwen3.8-flash", "qwen3.8-max", "qwen4-max", "sonar", "sonar-pro", "stepfun-3.5", "tycho-1.0", "zai-org/glm-5.3", "arcee/zai-org/glm-5.3", "anthropic-credit-sonnet", "openai-credit-o3"]
+
+[grant."tydeus"]
+providers = ["agy", "amd-tokenlab", "amd-tokenlab-deepseek-v4-1-flash", "amd-tokenlab-deepseek-v4-flash", "amd-tokenlab-gemma-4-31b", "amd-tokenlab-qwen3-8-27b", "anthropic", "arcee", "arcee-direct", "bedrock", "claude", "codex", "codex-worker", "deepseek", "deepseek-direct", "eih", "freebuff", "gemini", "gemini-flash", "gemini-pro", "google-gemini-argon", "google-gemini-flash", "groq", "groq-gpt-oss-120b", "meta", "meta-muse-contrib", "meta-muse-ember", "meta-muse-wonder", "minimax", "minimax-flash", "minimax-m3", "muse-contributor", "ngc", "nvidia", "nvidia-eih", "nvidia-ngc", "openai", "openai-gpt55", "openai-mini", "openai-pro", "openrouter", "perplexity", "radium", "stepfun", "together", "together-pro", "tydeus-coder", "tydeus-reviewer", "unknown", "xai", "anthropic-credit", "openai-api-credit"]
+models = ["DeepSeek-V4-Flash", "DeepSeek-V4.1-Flash", "Gemma-4-31B-IT", "MiniMax-M3", "MiniMax-M3.1-Flash", "Qwen3.8-27B", "amazon.nova-lite-v1:0", "amazon.nova-micro-v1:0", "amazon.nova-pro-v1:0", "clarke-1.0", "claude-haiku-4-5", "claude-haiku-5-5", "claude-opus-4-6", "claude-opus-4-7", "claude-opus-5-5", "claude-sonnet-4-6", "claude-sonnet-4-7", "claude-sonnet-5-5", "claude/claude-sonnet-5-5", "deepseek-flash", "deepseek-v4-flash", "deepseek-v4-pro", "together/deepseek-v4-pro", "deepseek-v4.1-flash", "devstral-small-2", "gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-3.1-pro", "gemini-3.6-flash", "gemini-3.8-flash", "gemini-3.8-flash-high", "gemini-3.8-flash-low", "gemini-3.8-flash-medium", "gemini-4-argon", "glm-3.5-90", "gpt-5.4-nano", "gpt-5.5", "gpt-5.5-pro", "gpt-6-luna", "gpt-6-sol", "gpt-6.1-terra", "gpt-oss-120b", "gpt-oss-20b", "grok-4.1-fast", "grok-4.20", "grok-4.3", "grok-4.7", "hal-1.0", "kimi-k2.6", "llama-3.1-8b-instant", "llama-3.3-70b-versatile", "llama-4-scout-17b", "muse-ember-1.0", "muse-spark-1.3-contributor", "meta-muse-contrib/muse-spark-1.3-contributor", "muse-contributor/muse-spark-1.3-contributor", "muse-wonder-1.0", "meta-muse-wonder/muse-wonder-1.0", "nvidia/nemotron-3-ultra-550b-a55b", "nvidia/nemotron-35", "o3", "o4-mini", "qwen2.5-coder-32b", "qwen3-32b", "qwen38", "sonar", "sonar-pro", "stepfun-3.5", "tycho-1.0", "tydeus-reviewer", "arcee/zai-org/glm-5.3", "anthropic-credit-sonnet", "openai-credit-o3"]
+
+[grant."hydra"]
+providers = ["agy", "amd-tokenlab", "amd-tokenlab-deepseek-v4-1-flash", "amd-tokenlab-deepseek-v4-flash", "amd-tokenlab-gemma-4-31b", "amd-tokenlab-qwen3-8-27b", "anthropic", "arcee", "arcee-direct", "bedrock", "claude", "codex", "codex-worker", "deepseek", "deepseek-direct", "eih", "freebuff", "gemini", "gemini-flash", "gemini-pro", "google-gemini-argon", "google-gemini-flash", "groq", "groq-gpt-oss-120b", "meta", "meta-muse-contrib", "meta-muse-ember", "meta-muse-wonder", "minimax", "minimax-flash", "minimax-m3", "muse-contributor", "ngc", "nvidia", "nvidia-eih", "nvidia-ngc", "openai", "openai-gpt55", "openai-mini", "openai-pro", "openrouter", "perplexity", "radium", "stepfun", "together", "together-pro", "unknown", "xai", "anthropic-credit", "openai-api-credit"]
+models = ["DeepSeek-V4-Flash", "DeepSeek-V4.1-Flash", "Gemma-4-31B-IT", "MiniMax-M3", "MiniMax-M3.1-Flash", "Qwen3.8-27B", "amazon.nova-lite-v1:0", "amazon.nova-micro-v1:0", "amazon.nova-pro-v1:0", "clarke-1.0", "claude-haiku-4-5", "claude-haiku-5-5", "claude-opus-4-6", "claude-opus-4-7", "claude-opus-5-5", "claude-sonnet-4-6", "claude-sonnet-4-7", "claude-sonnet-5-5", "claude/claude-sonnet-5-5", "deepseek-flash", "deepseek-v4-flash", "deepseek-v4-pro", "together/deepseek-v4-pro", "deepseek-v4.1-flash", "devstral-small-2", "gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-3.1-pro", "gemini-3.6-flash", "gemini-3.8-flash", "gemini-3.8-flash-high", "gemini-3.8-flash-low", "gemini-3.8-flash-medium", "gemini-4-argon", "glm-3.5-90", "gpt-5.4-nano", "gpt-5.5", "gpt-5.5-pro", "gpt-6-luna", "gpt-6-sol", "gpt-6.1-terra", "gpt-oss-120b", "gpt-oss-20b", "grok-4.1-fast", "grok-4.20", "grok-4.3", "grok-4.7", "hal-1.0", "kimi-k2.6", "llama-3.1-8b-instant", "llama-3.3-70b-versatile", "llama-4-scout-17b", "muse-ember-1.0", "muse-spark-1.3-contributor", "meta-muse-contrib/muse-spark-1.3-contributor", "muse-contributor/muse-spark-1.3-contributor", "muse-wonder-1.0", "meta-muse-wonder/muse-wonder-1.0", "nvidia/nemotron-3-ultra-550b-a55b", "nvidia/nemotron-35", "o3", "o4-mini", "qwen2.5-coder-32b", "qwen3-32b", "sonar", "sonar-pro", "stepfun-3.5", "tycho-1.0", "arcee/zai-org/glm-5.3", "anthropic-credit-sonnet", "openai-credit-o3"]
+
+[grant."proteus"]
+providers = ["agy", "amd-tokenlab", "amd-tokenlab-deepseek-v4-1-flash", "amd-tokenlab-deepseek-v4-flash", "amd-tokenlab-gemma-4-31b", "amd-tokenlab-qwen3-8-27b", "anthropic", "arcee", "arcee-direct", "bedrock", "claude", "codex", "codex-worker", "deepseek", "deepseek-direct", "eih", "freebuff", "gemini", "gemini-flash", "gemini-pro", "google-gemini-argon", "google-gemini-flash", "groq", "groq-gpt-oss-120b", "meta", "meta-muse-contrib", "meta-muse-ember", "meta-muse-wonder", "minimax", "minimax-flash", "minimax-m3", "muse-contributor", "ngc", "nvidia", "nvidia-eih", "nvidia-ngc", "openai", "openai-gpt55", "openai-mini", "openai-pro", "openrouter", "perplexity", "radium", "stepfun", "together", "together-pro", "unknown", "xai", "anthropic-credit", "openai-api-credit"]
+models = ["DeepSeek-V4-Flash", "DeepSeek-V4.1-Flash", "Gemma-4-31B-IT", "MiniMax-M3", "MiniMax-M3.1-Flash", "Qwen3.8-27B", "amazon.nova-lite-v1:0", "amazon.nova-micro-v1:0", "amazon.nova-pro-v1:0", "clarke-1.0", "claude-haiku-4-5", "claude-haiku-5-5", "claude-opus-4-6", "claude-opus-4-7", "claude-opus-5-5", "claude-sonnet-4-6", "claude-sonnet-4-7", "claude-sonnet-5-5", "claude/claude-sonnet-5-5", "deepseek-flash", "deepseek-v4-flash", "deepseek-v4-pro", "together/deepseek-v4-pro", "deepseek-v4.1-flash", "devstral-small-2", "gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-3.1-pro", "gemini-3.6-flash", "gemini-3.8-flash", "gemini-3.8-flash-high", "gemini-3.8-flash-low", "gemini-3.8-flash-medium", "gemini-4-argon", "glm-3.5-90", "gpt-5.4-nano", "gpt-5.5", "gpt-5.5-pro", "gpt-6-luna", "gpt-6-sol", "gpt-6.1-terra", "gpt-oss-120b", "gpt-oss-20b", "grok-4.1-fast", "grok-4.20", "grok-4.3", "grok-4.7", "hal-1.0", "kimi-k2.6", "llama-3.1-8b-instant", "llama-3.3-70b-versatile", "llama-4-scout-17b", "muse-ember-1.0", "muse-spark-1.3-contributor", "meta-muse-contrib/muse-spark-1.3-contributor", "muse-contributor/muse-spark-1.3-contributor", "muse-wonder-1.0", "meta-muse-wonder/muse-wonder-1.0", "nvidia/nemotron-3-ultra-550b-a55b", "nvidia/nemotron-35", "o3", "o4-mini", "qwen2.5-coder-32b", "qwen3-32b", "sonar", "sonar-pro", "stepfun-3.5", "tycho-1.0", "arcee/zai-org/glm-5.3", "anthropic-credit-sonnet", "openai-credit-o3"]
+
+[grant."ultra"]
+providers = ["agy", "amd-tokenlab", "amd-tokenlab-deepseek-v4-1-flash", "amd-tokenlab-deepseek-v4-flash", "amd-tokenlab-gemma-4-31b", "amd-tokenlab-qwen3-8-27b", "anthropic", "arcee", "arcee-direct", "bedrock", "claude", "codex", "codex-worker", "deepseek", "deepseek-direct", "eih", "freebuff", "gemini", "gemini-flash", "gemini-pro", "google-gemini-argon", "google-gemini-flash", "groq", "groq-gpt-oss-120b", "meta", "meta-muse-contrib", "meta-muse-ember", "meta-muse-wonder", "minimax", "minimax-flash", "minimax-m3", "muse-contributor", "ngc", "nvidia", "nvidia-eih", "nvidia-ngc", "openai", "openai-gpt55", "openai-mini", "openai-pro", "openrouter", "perplexity", "radium", "stepfun", "together", "together-pro", "unknown", "xai", "anthropic-credit", "openai-api-credit"]
+models = ["DeepSeek-V4-Flash", "DeepSeek-V4.1-Flash", "Gemma-4-31B-IT", "MiniMax-M3", "MiniMax-M3.1-Flash", "Qwen3.8-27B", "amazon.nova-lite-v1:0", "amazon.nova-micro-v1:0", "amazon.nova-pro-v1:0", "clarke-1.0", "claude-haiku-4-5", "claude-haiku-5-5", "claude-opus-4-6", "claude-opus-4-7", "claude-opus-5-5", "claude-sonnet-4-6", "claude-sonnet-4-7", "claude-sonnet-5-5", "claude/claude-sonnet-5-5", "deepseek-flash", "deepseek-v4-flash", "deepseek-v4-pro", "together/deepseek-v4-pro", "deepseek-v4.1-flash", "devstral-small-2", "gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-3.1-pro", "gemini-3.6-flash", "gemini-3.8-flash", "gemini-3.8-flash-high", "gemini-3.8-flash-low", "gemini-3.8-flash-medium", "gemini-4-argon", "glm-3.5-90", "gpt-5.4-nano", "gpt-5.5", "gpt-5.5-pro", "gpt-6-luna", "gpt-6-sol", "gpt-6.1-terra", "gpt-oss-120b", "gpt-oss-20b", "grok-4.1-fast", "grok-4.20", "grok-4.3", "grok-4.7", "hal-1.0", "kimi-k2.6", "llama-3.1-8b-instant", "llama-3.3-70b-versatile", "llama-4-scout-17b", "muse-ember-1.0", "muse-spark-1.3-contributor", "meta-muse-contrib/muse-spark-1.3-contributor", "muse-contributor/muse-spark-1.3-contributor", "muse-wonder-1.0", "meta-muse-wonder/muse-wonder-1.0", "nvidia/nemotron-3-ultra-550b-a55b", "nvidia/nemotron-35", "o3", "o4-mini", "qwen2.5-coder-32b", "qwen3-32b", "sonar", "sonar-pro", "stepfun-3.5", "tycho-1.0", "arcee/zai-org/glm-5.3", "anthropic-credit-sonnet", "openai-credit-o3"]
+
+[grant."minos"]
+providers = ["agy", "amd-tokenlab", "amd-tokenlab-deepseek-v4-1-flash", "amd-tokenlab-deepseek-v4-flash", "amd-tokenlab-gemma-4-31b", "amd-tokenlab-qwen3-8-27b", "anthropic", "arcee", "arcee-direct", "bedrock", "claude", "codex", "codex-worker", "deepseek", "deepseek-direct", "eih", "freebuff", "gemini", "gemini-flash", "gemini-pro", "google-gemini-argon", "google-gemini-flash", "groq", "groq-gpt-oss-120b", "meta", "meta-muse-contrib", "meta-muse-ember", "meta-muse-wonder", "minimax", "minimax-flash", "minimax-m3", "muse-contributor", "ngc", "nvidia", "nvidia-eih", "nvidia-ngc", "openai", "openai-gpt55", "openai-mini", "openai-pro", "openrouter", "perplexity", "radium", "stepfun", "together", "together-pro", "unknown", "xai", "anthropic-credit", "openai-api-credit"]
+models = ["DeepSeek-V4-Flash", "DeepSeek-V4.1-Flash", "Gemma-4-31B-IT", "MiniMax-M3", "MiniMax-M3.1-Flash", "Qwen3.8-27B", "amazon.nova-lite-v1:0", "amazon.nova-micro-v1:0", "amazon.nova-pro-v1:0", "clarke-1.0", "claude-haiku-4-5", "claude-haiku-5-5", "claude-opus-4-6", "claude-opus-4-7", "claude-opus-5-5", "claude-sonnet-4-6", "claude-sonnet-4-7", "claude-sonnet-5-5", "claude/claude-sonnet-5-5", "deepseek-flash", "deepseek-v4-flash", "deepseek-v4-pro", "together/deepseek-v4-pro", "deepseek-v4.1-flash", "devstral-small-2", "gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-3.1-pro", "gemini-3.6-flash", "gemini-3.8-flash", "gemini-3.8-flash-high", "gemini-3.8-flash-low", "gemini-3.8-flash-medium", "gemini-4-argon", "glm-3.5-90", "gpt-5.4-nano", "gpt-5.5", "gpt-5.5-pro", "gpt-6-luna", "gpt-6-sol", "gpt-6.1-terra", "gpt-oss-120b", "gpt-oss-20b", "grok-4.1-fast", "grok-4.20", "grok-4.3", "grok-4.7", "hal-1.0", "kimi-k2.6", "llama-3.1-8b-instant", "llama-3.3-70b-versatile", "llama-4-scout-17b", "muse-ember-1.0", "muse-spark-1.3-contributor", "meta-muse-contrib/muse-spark-1.3-contributor", "muse-contributor/muse-spark-1.3-contributor", "muse-wonder-1.0", "meta-muse-wonder/muse-wonder-1.0", "nvidia/nemotron-3-ultra-550b-a55b", "nvidia/nemotron-35", "o3", "o4-mini", "qwen2.5-coder-32b", "qwen3-32b", "sonar", "sonar-pro", "stepfun-3.5", "tycho-1.0", "arcee/zai-org/glm-5.3", "anthropic-credit-sonnet", "openai-credit-o3"]
+
+[grant."eih"]
+providers = ["agy", "amd-tokenlab", "amd-tokenlab-deepseek-v4-1-flash", "amd-tokenlab-deepseek-v4-flash", "amd-tokenlab-gemma-4-31b", "amd-tokenlab-qwen3-8-27b", "anthropic", "arcee", "arcee-direct", "bedrock", "claude", "codex", "codex-worker", "deepseek", "deepseek-direct", "eih", "freebuff", "gemini", "gemini-flash", "gemini-pro", "google-gemini-argon", "google-gemini-flash", "groq", "groq-gpt-oss-120b", "meta", "meta-muse-contrib", "meta-muse-ember", "meta-muse-wonder", "minimax", "minimax-flash", "minimax-m3", "muse-contributor", "ngc", "nvidia", "nvidia-eih", "nvidia-ngc", "openai", "openai-gpt55", "openai-mini", "openai-pro", "openrouter", "perplexity", "radium", "stepfun", "together", "together-pro", "unknown", "xai", "anthropic-credit", "openai-api-credit"]
+models = ["DeepSeek-V4-Flash", "DeepSeek-V4.1-Flash", "Gemma-4-31B-IT", "MiniMax-M3", "MiniMax-M3.1-Flash", "Qwen3.8-27B", "amazon.nova-lite-v1:0", "amazon.nova-micro-v1:0", "amazon.nova-pro-v1:0", "clarke-1.0", "claude-haiku-4-5", "claude-haiku-5-5", "claude-opus-4-6", "claude-opus-4-7", "claude-opus-5-5", "claude-sonnet-4-6", "claude-sonnet-4-7", "claude-sonnet-5-5", "claude/claude-sonnet-5-5", "deepseek-flash", "deepseek-v4-flash", "deepseek-v4-pro", "together/deepseek-v4-pro", "deepseek-v4.1-flash", "devstral-small-2", "gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-3.1-pro", "gemini-3.6-flash", "gemini-3.8-flash", "gemini-3.8-flash-high", "gemini-3.8-flash-low", "gemini-3.8-flash-medium", "gemini-4-argon", "glm-3.5-90", "gpt-5.4-nano", "gpt-5.5", "gpt-5.5-pro", "gpt-6-luna", "gpt-6-sol", "gpt-6.1-terra", "gpt-oss-120b", "gpt-oss-20b", "grok-4.1-fast", "grok-4.20", "grok-4.3", "grok-4.7", "hal-1.0", "kimi-k2.6", "llama-3.1-8b-instant", "llama-3.3-70b-versatile", "llama-4-scout-17b", "muse-ember-1.0", "muse-spark-1.3-contributor", "meta-muse-contrib/muse-spark-1.3-contributor", "muse-contributor/muse-spark-1.3-contributor", "muse-wonder-1.0", "meta-muse-wonder/muse-wonder-1.0", "nvidia/nemotron-3-ultra-550b-a55b", "nvidia/nemotron-35", "o3", "o4-mini", "qwen2.5-coder-32b", "qwen3-32b", "sonar", "sonar-pro", "stepfun-3.5", "tycho-1.0", "arcee/zai-org/glm-5.3", "anthropic-credit-sonnet", "openai-credit-o3"]
+
+[grant."pythia"]
+providers = ["agy", "amd-tokenlab", "amd-tokenlab-deepseek-v4-1-flash", "amd-tokenlab-deepseek-v4-flash", "amd-tokenlab-gemma-4-31b", "amd-tokenlab-qwen3-8-27b", "anthropic", "arcee", "arcee-direct", "bedrock", "claude", "codex", "codex-worker", "deepseek", "deepseek-direct", "eih", "freebuff", "gemini", "gemini-flash", "gemini-pro", "google-gemini-argon", "google-gemini-flash", "groq", "groq-gpt-oss-120b", "meta", "meta-muse-contrib", "meta-muse-ember", "meta-muse-wonder", "minimax", "minimax-flash", "minimax-m3", "muse-contributor", "ngc", "nvidia", "nvidia-eih", "nvidia-ngc", "openai", "openai-gpt55", "openai-mini", "openai-pro", "openrouter", "perplexity", "radium", "stepfun", "together", "together-pro", "unknown", "xai", "anthropic-credit", "openai-api-credit"]
+models = ["DeepSeek-V4-Flash", "DeepSeek-V4.1-Flash", "Gemma-4-31B-IT", "MiniMax-M3", "MiniMax-M3.1-Flash", "Qwen3.8-27B", "amazon.nova-lite-v1:0", "amazon.nova-micro-v1:0", "amazon.nova-pro-v1:0", "clarke-1.0", "claude-haiku-4-5", "claude-haiku-5-5", "claude-opus-4-6", "claude-opus-4-7", "claude-opus-5-5", "claude-sonnet-4-6", "claude-sonnet-4-7", "claude-sonnet-5-5", "claude/claude-sonnet-5-5", "deepseek-flash", "deepseek-v4-flash", "deepseek-v4-pro", "together/deepseek-v4-pro", "deepseek-v4.1-flash", "devstral-small-2", "gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-3.1-pro", "gemini-3.6-flash", "gemini-3.8-flash", "gemini-3.8-flash-high", "gemini-3.8-flash-low", "gemini-3.8-flash-medium", "gemini-4-argon", "glm-3.5-90", "gpt-5.4-nano", "gpt-5.5", "gpt-5.5-pro", "gpt-6-luna", "gpt-6-sol", "gpt-6.1-terra", "gpt-oss-120b", "gpt-oss-20b", "grok-4.1-fast", "grok-4.20", "grok-4.3", "grok-4.7", "hal-1.0", "kimi-k2.6", "llama-3.1-8b-instant", "llama-3.3-70b-versatile", "llama-4-scout-17b", "muse-ember-1.0", "muse-spark-1.3-contributor", "meta-muse-contrib/muse-spark-1.3-contributor", "muse-contributor/muse-spark-1.3-contributor", "muse-wonder-1.0", "meta-muse-wonder/muse-wonder-1.0", "nvidia/nemotron-3-ultra-550b-a55b", "nvidia/nemotron-35", "o3", "o4-mini", "qwen2.5-coder-32b", "qwen3-32b", "sonar", "sonar-pro", "stepfun-3.5", "tycho-1.0", "arcee/zai-org/glm-5.3", "anthropic-credit-sonnet", "openai-credit-o3"]
+
+[grant."studio"]
+providers = ["agy", "amd-tokenlab", "amd-tokenlab-deepseek-v4-1-flash", "amd-tokenlab-deepseek-v4-flash", "amd-tokenlab-gemma-4-31b", "amd-tokenlab-qwen3-8-27b", "anthropic", "arcee", "arcee-direct", "bedrock", "claude", "codex", "codex-worker", "deepseek", "deepseek-direct", "eih", "freebuff", "gemini", "gemini-flash", "gemini-pro", "google-gemini-argon", "google-gemini-flash", "groq", "groq-gpt-oss-120b", "meta", "meta-muse-contrib", "meta-muse-ember", "meta-muse-wonder", "minimax", "minimax-flash", "minimax-m3", "muse-contributor", "ngc", "nvidia", "nvidia-eih", "nvidia-ngc", "openai", "openai-gpt55", "openai-mini", "openai-pro", "openrouter", "perplexity", "radium", "stepfun", "together", "together-pro", "unknown", "xai", "anthropic-credit", "openai-api-credit"]
+models = ["DeepSeek-V4-Flash", "DeepSeek-V4.1-Flash", "Gemma-4-31B-IT", "MiniMax-M3", "MiniMax-M3.1-Flash", "Qwen3.8-27B", "amazon.nova-lite-v1:0", "amazon.nova-micro-v1:0", "amazon.nova-pro-v1:0", "clarke-1.0", "claude-haiku-4-5", "claude-haiku-5-5", "claude-opus-4-6", "claude-opus-4-7", "claude-opus-5-5", "claude-sonnet-4-6", "claude-sonnet-4-7", "claude-sonnet-5-5", "claude/claude-sonnet-5-5", "deepseek-flash", "deepseek-v4-flash", "deepseek-v4-pro", "together/deepseek-v4-pro", "deepseek-v4.1-flash", "devstral-small-2", "gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-3.1-pro", "gemini-3.6-flash", "gemini-3.8-flash", "gemini-3.8-flash-high", "gemini-3.8-flash-low", "gemini-3.8-flash-medium", "gemini-4-argon", "glm-3.5-90", "gpt-5.4-nano", "gpt-5.5", "gpt-5.5-pro", "gpt-6-luna", "gpt-6-sol", "gpt-6.1-terra", "gpt-oss-120b", "gpt-oss-20b", "grok-4.1-fast", "grok-4.20", "grok-4.3", "grok-4.7", "hal-1.0", "kimi-k2.6", "llama-3.1-8b-instant", "llama-3.3-70b-versatile", "llama-4-scout-17b", "muse-ember-1.0", "muse-spark-1.3-contributor", "meta-muse-contrib/muse-spark-1.3-contributor", "muse-contributor/muse-spark-1.3-contributor", "muse-wonder-1.0", "meta-muse-wonder/muse-wonder-1.0", "nvidia/nemotron-3-ultra-550b-a55b", "nvidia/nemotron-35", "o3", "o4-mini", "qwen2.5-coder-32b", "qwen3-32b", "sonar", "sonar-pro", "stepfun-3.5", "tycho-1.0", "arcee/zai-org/glm-5.3", "anthropic-credit-sonnet", "openai-credit-o3"]
+
+[grant."argonas"]
+providers = ["agy", "amd-tokenlab", "amd-tokenlab-deepseek-v4-1-flash", "amd-tokenlab-deepseek-v4-flash", "amd-tokenlab-gemma-4-31b", "amd-tokenlab-qwen3-8-27b", "anthropic", "arcee", "arcee-direct", "bedrock", "claude", "codex", "codex-worker", "deepseek", "deepseek-direct", "eih", "freebuff", "gemini", "gemini-flash", "gemini-pro", "google-gemini-argon", "google-gemini-flash", "groq", "groq-gpt-oss-120b", "meta", "meta-muse-contrib", "meta-muse-ember", "meta-muse-wonder", "minimax", "minimax-flash", "minimax-m3", "muse-contributor", "ngc", "nvidia", "nvidia-eih", "nvidia-ngc", "openai", "openai-gpt55", "openai-mini", "openai-pro", "openrouter", "perplexity", "radium", "stepfun", "together", "together-pro", "unknown", "xai", "anthropic-credit", "openai-api-credit"]
+models = ["DeepSeek-V4-Flash", "DeepSeek-V4.1-Flash", "Gemma-4-31B-IT", "MiniMax-M3", "MiniMax-M3.1-Flash", "Qwen3.8-27B", "amazon.nova-lite-v1:0", "amazon.nova-micro-v1:0", "amazon.nova-pro-v1:0", "clarke-1.0", "claude-haiku-4-5", "claude-haiku-5-5", "claude-opus-4-6", "claude-opus-4-7", "claude-opus-5-5", "claude-sonnet-4-6", "claude-sonnet-4-7", "claude-sonnet-5-5", "claude/claude-sonnet-5-5", "deepseek-flash", "deepseek-v4-flash", "deepseek-v4-pro", "together/deepseek-v4-pro", "deepseek-v4.1-flash", "devstral-small-2", "gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-3.1-pro", "gemini-3.6-flash", "gemini-3.8-flash", "gemini-3.8-flash-high", "gemini-3.8-flash-low", "gemini-3.8-flash-medium", "gemini-4-argon", "glm-3.5-90", "gpt-5.4-nano", "gpt-5.5", "gpt-5.5-pro", "gpt-6-luna", "gpt-6-sol", "gpt-6.1-terra", "gpt-oss-120b", "gpt-oss-20b", "grok-4.1-fast", "grok-4.20", "grok-4.3", "grok-4.7", "hal-1.0", "kimi-k2.6", "llama-3.1-8b-instant", "llama-3.3-70b-versatile", "llama-4-scout-17b", "muse-ember-1.0", "muse-spark-1.3-contributor", "meta-muse-contrib/muse-spark-1.3-contributor", "muse-contributor/muse-spark-1.3-contributor", "muse-wonder-1.0", "meta-muse-wonder/muse-wonder-1.0", "nvidia/nemotron-3-ultra-550b-a55b", "nvidia/nemotron-35", "o3", "o4-mini", "qwen2.5-coder-32b", "qwen3-32b", "sonar", "sonar-pro", "stepfun-3.5", "tycho-1.0", "arcee/zai-org/glm-5.3", "anthropic-credit-sonnet", "openai-credit-o3"]
+
+[complexity."light"]
+author_band = "S3"
+reviewer_band = "S3"
+min_reviewers = 1
+distinct_reviewer_family = true
+
+[complexity."standard"]
+author_band = "S2"
+reviewer_band = "S2"
+min_reviewers = 1
+distinct_reviewer_family = true
+
+[complexity."heavy"]
+author_band = "S2"
+reviewer_band = "S2"
+min_reviewers = 1
+distinct_reviewer_family = true
+
+[complexity."critical"]
+author_band = "S1"
+reviewer_band = "S1"
+min_reviewers = 2
+distinct_reviewer_family = true

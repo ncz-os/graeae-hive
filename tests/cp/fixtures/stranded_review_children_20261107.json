@@ -1,0 +1,971 @@
+{
+ "_comment": "Live bus rows 2026-11-07 (GET /v1/jobs?status=needs-review): seven review children stranded at triage S1 requeue attempt 3 and one at S17 defer attempt 1. Trimmed to the fields the rules read.",
+ "captured_at": 1794071247.0,
+ "rows": [
+  {
+   "base_branch": "deploy/integrate-20261017",
+   "claimed_at": 1794058217.0963988,
+   "claimed_by": "urn:agent:zeroclaw:proteus:675adb6b-4c07-49a0-a3ed-edc54016f150",
+   "claimed_model": "qwen38",
+   "description": "READ-ONLY review. Do not modify any file, branch, or commit. Review branch hv/ty-events-20261102 at HEAD e44644972e49d1dbaa6ebad4427460effa2f0b71 against base deploy/integrate-20261017. Return structured verdict JSON with verdict (approve | request-changes | blocked), reason and head_sha (the exact commit reviewed). Reviewed job id: 01a1a66c-78c4-7d17-80ef-c7fce4bfcd5b. No commits expected. This is a re-review: review evidence does not name the delivered head.",
+   "head_branch": "hv/ty-events-20261102",
+   "id": "01a1b627-8d47-7af1-bb8f-23dc2487d1f9",
+   "kind": "review:build:zeroclaw",
+   "last_update_at": 1794061725.7630324,
+   "max_retries": 2,
+   "parent_job_id": "01a1a66c-78c4-7d17-80ef-c7fce4bfcd5b",
+   "preferred_models": null,
+   "project": "graeae-hive",
+   "repo": "graeae-hive",
+   "result": {
+    "branch": "review/hv/ty-events-20261102-01a1b627-8d47-7af1-bb8f-23dc2487d1f9",
+    "failure_reason": "reviewer_unavailable",
+    "head_sha": "07113a4922b85883b400e6ccc381997b181574be",
+    "hive_reviews": [
+     {
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "source": "launched_route",
+      "stage": "delivery",
+      "verdict": null
+     }
+    ],
+    "loop_result": {
+     "teardown": {
+      "cost_usd": 0,
+      "deadline_reached": true,
+      "deadline_secs": 1500,
+      "duration_s": 1500,
+      "final_verdict": "reviewer_unavailable",
+      "iterations": 1,
+      "last_good_head_sha": "07113a4922b85883b400e6ccc381997b181574be",
+      "max_iters": 6,
+      "reason": "deadline",
+      "resolved": false,
+      "reviewer_model": null
+     },
+     "verdicts": [
+      "reviewer_unavailable"
+     ]
+    },
+    "remote_sha": "07113a4922b85883b400e6ccc381997b181574be",
+    "remote_verified": true,
+    "review_state": {
+     "attempt": 0,
+     "author": "qwen38",
+     "author_family": "alibaba",
+     "last_failure": "review_busy",
+     "max_attempts": 3,
+     "next_attempt_at": null,
+     "state": "awaiting_review",
+     "tried": [
+      {
+       "at": 1794059761.214617,
+       "failure": "review_busy",
+       "family": "nvidia",
+       "model_id": "nvidia/nemotron-3-ultra-550b-a55b"
+      }
+     ],
+     "updated_at": 1794059761.214617
+    },
+    "reviewer": {
+     "model": "nvidia/nemotron-3-ultra-550b-a55b",
+     "models": [
+      "nvidia/nemotron-3-ultra-550b-a55b"
+     ],
+     "source": "launched_route",
+     "verdict": null
+    },
+    "triage": {
+     "acted_at": 1794061725.727615,
+     "action": "requeue",
+     "attempt": 3,
+     "evidence": {
+      "kind": "reviewer_unavailable",
+      "last_failure": "review_busy",
+      "review_state": "awaiting_review"
+     },
+     "first_seen_at": 1794059809.023856,
+     "next_action": "S1 requeue: reviewer could not answer (reviewer_unavailable); the delivered work is untouched",
+     "reason": "reviewer could not answer (reviewer_unavailable); the delivered work is untouched",
+     "scenario": "S1",
+     "updated_at": 1794061725.727615
+    }
+   },
+   "retry_count": 0,
+   "started_at": 1794057407.8151152,
+   "status": "needs-review"
+  },
+  {
+   "base_branch": "deploy/integrate-20261017",
+   "claimed_at": 1794056960.5208998,
+   "claimed_by": "urn:agent:zeroclaw:cerberus:8279c20b-d23e-4edb-ab05-a2aa43f4347f",
+   "claimed_model": "deepseek-flash",
+   "description": "READ-ONLY review. Do not modify any file, branch, or commit. Review branch hv/ty-events-20261102 at HEAD e44644972e49d1dbaa6ebad4427460effa2f0b71 against base deploy/integrate-20261017. Return structured verdict JSON with verdict (approve | request-changes | blocked), reason and head_sha (the exact commit reviewed). Reviewed job id: 01a1a66c-78c4-7d17-80ef-c7fce4bfcd5b. No commits expected. This is a re-review: review evidence does not name the delivered head.",
+   "head_branch": "hv/ty-events-20261102",
+   "id": "01a1b620-3863-7f92-8d0e-ab655f482671",
+   "kind": "review:build:zeroclaw",
+   "last_update_at": 1794059326.9290974,
+   "max_retries": 2,
+   "parent_job_id": "01a1a66c-78c4-7d17-80ef-c7fce4bfcd5b",
+   "preferred_models": [
+    "deepseek-flash"
+   ],
+   "project": "graeae-hive",
+   "repo": "graeae-hive",
+   "result": {
+    "branch": "review/hv/ty-events-20261102-01a1b620-3863-7f92-8d0e-ab655f482671",
+    "failure_reason": "reviewer_unavailable",
+    "head_sha": "a36bdbdd7b1a24e4aabc96290b8f3643c0de2a90",
+    "hive_reviews": [
+     {
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "source": "zoder_verdict",
+      "stage": "delivery",
+      "verdict": "request_changes"
+     }
+    ],
+    "loop_result": {
+     "teardown": {
+      "cost_usd": 0,
+      "deadline_reached": false,
+      "deadline_secs": 1500,
+      "duration_s": 358,
+      "final_verdict": "reviewer_unavailable",
+      "iterations": 3,
+      "last_good_head_sha": "a36bdbdd7b1a24e4aabc96290b8f3643c0de2a90",
+      "max_iters": 6,
+      "reason": "reviewer_unavailable",
+      "resolved": false,
+      "reviewer_model": null
+     },
+     "verdicts": [
+      "request_changes",
+      "request_changes",
+      "reviewer_unavailable"
+     ]
+    },
+    "remote_sha": "a36bdbdd7b1a24e4aabc96290b8f3643c0de2a90",
+    "remote_verified": true,
+    "review_evidence": {
+     "chunking": {
+      "diff_bytes": null,
+      "mode": null
+     },
+     "cost_usd": null,
+     "first": {
+      "display": "Nemotron 3 Ultra",
+      "escalation_reason": null,
+      "family": "nvidia",
+      "findings": {
+       "total": 0
+      },
+      "forced_family_conflict": false,
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "ok": true,
+      "role": "",
+      "verdict": "request_changes"
+     },
+     "provenance": [],
+     "requested": "",
+     "reviewer_model": "nvidia/nemotron-3-ultra-550b-a55b",
+     "reviewer_source": "zoder_verdict",
+     "reviewers": [
+      {
+       "display": "Nemotron 3 Ultra",
+       "escalation_reason": null,
+       "family": "nvidia",
+       "findings": {
+        "total": 0
+       },
+       "forced_family_conflict": false,
+       "model": "nvidia/nemotron-3-ultra-550b-a55b",
+       "ok": true,
+       "role": "",
+       "verdict": "request_changes"
+      }
+     ],
+     "secondaries": [],
+     "skipped": [],
+     "substituted": false,
+     "tokens": {
+      "completion": null,
+      "prompt": null
+     },
+     "warnings": [
+      "no_named_reviewer: the review payload names no approving reviewer model"
+     ]
+    },
+    "review_retry": 1,
+    "review_retry_reason": "empty_diff",
+    "review_state": {
+     "attempt": 0,
+     "author": "deepseek-flash",
+     "author_family": "deepseek",
+     "last_failure": "review_busy",
+     "max_attempts": 3,
+     "next_attempt_at": null,
+     "state": "awaiting_review",
+     "tried": [
+      {
+       "at": 1794057400.4030569,
+       "failure": "review_busy",
+       "family": "nvidia",
+       "model_id": "nvidia/nemotron-3-ultra-550b-a55b"
+      }
+     ],
+     "updated_at": 1794057400.4030569
+    },
+    "reviewer": {
+     "model": "nvidia/nemotron-3-ultra-550b-a55b",
+     "models": [
+      "nvidia/nemotron-3-ultra-550b-a55b"
+     ],
+     "source": "zoder_verdict",
+     "verdict": "request_changes"
+    },
+    "triage": {
+     "acted_at": 1794059326.6405907,
+     "action": "requeue",
+     "attempt": 3,
+     "evidence": {
+      "kind": "reviewer_unavailable",
+      "last_failure": "review_busy",
+      "review_state": "awaiting_review"
+     },
+     "first_seen_at": 1794057407.0999634,
+     "next_action": "S1 requeue: reviewer could not answer (reviewer_unavailable); the delivered work is untouched",
+     "reason": "reviewer could not answer (reviewer_unavailable); the delivered work is untouched",
+     "scenario": "S1",
+     "updated_at": 1794059326.6405907
+    }
+   },
+   "retry_count": 0,
+   "started_at": 1794056927.229942,
+   "status": "needs-review"
+  },
+  {
+   "base_branch": "master",
+   "claimed_at": 1794056559.058222,
+   "claimed_by": "urn:agent:zeroclaw:typhon:70594c53-e24b-4337-b4c6-90b44c4f3dd7",
+   "claimed_model": "qwen38",
+   "description": "READ-ONLY review. Do not modify any file, branch, or commit. Review branch hv/ty-mn-mnemos-api-routes-tunnels-20261105 at HEAD 4706c6e5d70b32281856fc801f3a9f88f83e8180 against base master. Return structured verdict JSON with verdict (approve | request-changes | blocked), reason and head_sha (the exact commit reviewed). Reviewed job id: 01a1b549-c73b-70ad-b991-bbafc4d30151. No commits expected.",
+   "head_branch": "hv/ty-mn-mnemos-api-routes-tunnels-20261105",
+   "id": "01a1b61a-3963-76f3-b71f-c16dffdb25de",
+   "kind": "review:build:zeroclaw",
+   "last_update_at": 1794060051.0961025,
+   "max_retries": 2,
+   "parent_job_id": "01a1b549-c73b-70ad-b991-bbafc4d30151",
+   "preferred_models": null,
+   "project": null,
+   "repo": "mnemos",
+   "result": {
+    "branch": "review/hv/ty-mn-mnemos-api-routes-tunnels-20261105-01a1b61a-3963-76f3-b71f-c16dffdb25de",
+    "failure_reason": "reviewer_unavailable",
+    "head_sha": "1602f7a9c952c6be000a40ddb90d3edc6720662c",
+    "hive_reviews": [
+     {
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "source": "launched_route",
+      "stage": "delivery",
+      "verdict": null
+     }
+    ],
+    "loop_result": {
+     "teardown": {
+      "cost_usd": 0,
+      "deadline_reached": true,
+      "deadline_secs": 1500,
+      "duration_s": 1500,
+      "final_verdict": "reviewer_unavailable",
+      "iterations": 1,
+      "last_good_head_sha": "1602f7a9c952c6be000a40ddb90d3edc6720662c",
+      "max_iters": 6,
+      "reason": "deadline",
+      "resolved": false,
+      "reviewer_model": null
+     },
+     "verdicts": [
+      "reviewer_unavailable"
+     ]
+    },
+    "remote_sha": "1602f7a9c952c6be000a40ddb90d3edc6720662c",
+    "remote_verified": true,
+    "review_state": {
+     "attempt": 0,
+     "author": "qwen38",
+     "author_family": "alibaba",
+     "last_failure": "review_busy",
+     "max_attempts": 3,
+     "next_attempt_at": null,
+     "state": "awaiting_review",
+     "tried": [
+      {
+       "at": 1794058051.5224862,
+       "failure": "review_busy",
+       "family": "nvidia",
+       "model_id": "nvidia/nemotron-3-ultra-550b-a55b"
+      }
+     ],
+     "updated_at": 1794058051.5224862
+    },
+    "reviewer": {
+     "model": "nvidia/nemotron-3-ultra-550b-a55b",
+     "models": [
+      "nvidia/nemotron-3-ultra-550b-a55b"
+     ],
+     "source": "launched_route",
+     "verdict": null
+    },
+    "triage": {
+     "acted_at": 1794060051.035365,
+     "action": "requeue",
+     "attempt": 3,
+     "evidence": {
+      "kind": "reviewer_unavailable",
+      "last_failure": "review_busy",
+      "review_state": "awaiting_review"
+     },
+     "first_seen_at": 1794058126.1976178,
+     "next_action": "S1 requeue: reviewer could not answer (reviewer_unavailable); the delivered work is untouched",
+     "reason": "reviewer could not answer (reviewer_unavailable); the delivered work is untouched",
+     "scenario": "S1",
+     "updated_at": 1794060051.035365
+    }
+   },
+   "retry_count": 0,
+   "started_at": 1794056534.3306715,
+   "status": "needs-review"
+  },
+  {
+   "base_branch": "hv/k74b-port-4xxx-20261031",
+   "claimed_at": 1794059637.988481,
+   "claimed_by": "urn:agent:zeroclaw:cerberus:8163a12c-3c0a-41d0-8126-7564e650fb54",
+   "claimed_model": "deepseek-flash",
+   "description": "READ-ONLY review. Do not modify any file, branch, or commit. Review branch hv/k74b-port-4xxx-20261031 at HEAD c9a30a10592ec9d2526b302b9e787a5280709a38 against base hv/k74b-port-4xxx-20261031. Return structured verdict JSON with verdict (approve | request-changes | blocked), reason and head_sha (the exact commit reviewed). Reviewed job id: 01a1a5e6-738f-7a68-8e78-627ae4710a83. No commits expected. This is a re-review: review evidence does not name the delivered head.",
+   "head_branch": "hv/k74b-port-4xxx-20261031",
+   "id": "01a1b648-c2f2-76ef-84f2-291427b5cae8",
+   "kind": "review:build:zeroclaw",
+   "last_update_at": 1794061877.106422,
+   "max_retries": 2,
+   "parent_job_id": "01a1a5e6-738f-7a68-8e78-627ae4710a83",
+   "preferred_models": [
+    "deepseek-flash"
+   ],
+   "project": "amd64-kernel-t2",
+   "repo": "amd64-kernel-t2",
+   "result": {
+    "branch": "review/hv/k74b-port-4xxx-20261031-01a1b648-c2f2-76ef-84f2-291427b5cae8",
+    "failure_reason": "reviewer_unavailable",
+    "head_sha": "463fb04a1c9edb81acecb2f4b7254a5210027902",
+    "hive_reviews": [
+     {
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "source": "launched_route",
+      "stage": "delivery",
+      "verdict": null
+     }
+    ],
+    "loop_result": {
+     "teardown": {
+      "cost_usd": 0,
+      "deadline_reached": false,
+      "deadline_secs": 1500,
+      "duration_s": 111,
+      "final_verdict": "reviewer_unavailable",
+      "iterations": 1,
+      "last_good_head_sha": "463fb04a1c9edb81acecb2f4b7254a5210027902",
+      "max_iters": 6,
+      "reason": "reviewer_unavailable",
+      "resolved": false,
+      "reviewer_model": null
+     },
+     "verdicts": [
+      "reviewer_unavailable"
+     ]
+    },
+    "remote_sha": "463fb04a1c9edb81acecb2f4b7254a5210027902",
+    "remote_verified": true,
+    "review_retry": 1,
+    "review_retry_reason": "empty_diff",
+    "review_state": {
+     "attempt": 0,
+     "author": "deepseek-flash",
+     "author_family": "deepseek",
+     "last_failure": "review_busy",
+     "max_attempts": 3,
+     "next_attempt_at": null,
+     "state": "awaiting_review",
+     "tried": [
+      {
+       "at": 1794059946.8724706,
+       "failure": "review_busy",
+       "family": "nvidia",
+       "model_id": "nvidia/nemotron-3-ultra-550b-a55b"
+      }
+     ],
+     "updated_at": 1794059946.8724706
+    },
+    "reviewer": {
+     "model": "nvidia/nemotron-3-ultra-550b-a55b",
+     "models": [
+      "nvidia/nemotron-3-ultra-550b-a55b"
+     ],
+     "source": "launched_route",
+     "verdict": null
+    },
+    "triage": {
+     "acted_at": 1794061876.9078062,
+     "action": "requeue",
+     "attempt": 3,
+     "evidence": {
+      "kind": "reviewer_unavailable",
+      "last_failure": "review_busy",
+      "review_state": "awaiting_review"
+     },
+     "first_seen_at": 1794059958.4558558,
+     "next_action": "S1 requeue: reviewer could not answer (reviewer_unavailable); the delivered work is untouched",
+     "reason": "reviewer could not answer (reviewer_unavailable); the delivered work is untouched",
+     "scenario": "S1",
+     "updated_at": 1794061876.9078062
+    }
+   },
+   "retry_count": 0,
+   "started_at": 1794059584.2023652,
+   "status": "needs-review"
+  },
+  {
+   "base_branch": "deploy/integrate-20261017",
+   "claimed_at": 1794062288.676307,
+   "claimed_by": "urn:agent:zeroclaw:tydeus:475419a8-c595-4e27-af03-f91f44cd5d48",
+   "claimed_model": "deepseek-flash",
+   "description": "READ-ONLY review. Do not modify any file, branch, or commit. Review branch hv/fix-session-limit-requeue-once-20261106 at HEAD 2c0b4d03fd775eebf5788cb0dea155a514da2fc3 against base deploy/integrate-20261017. Return structured verdict JSON with verdict (approve | request-changes | blocked), reason and head_sha (the exact commit reviewed). Reviewed job id: 01a1b55e-546c-7050-8960-c9d07c226f9f. No commits expected.",
+   "head_branch": "hv/fix-session-limit-requeue-once-20261106",
+   "id": "01a1b658-3770-7998-8242-6d6f2f3960b4",
+   "kind": "review:build:zeroclaw",
+   "last_update_at": 1794064919.6444962,
+   "max_retries": 2,
+   "parent_job_id": "01a1b55e-546c-7050-8960-c9d07c226f9f",
+   "preferred_models": null,
+   "project": null,
+   "repo": "graeae-hive",
+   "result": {
+    "branch": "review/hv/fix-session-limit-requeue-once-20261106-01a1b658-3770-7998-8242-6d6f2f3960b4",
+    "failure_reason": "reviewer_unavailable",
+    "head_sha": "f6187c32190c3bfffabd2402c12fda045daececf",
+    "hive_reviews": [
+     {
+      "model": "cerberus-reviewer",
+      "source": "zoder_verdict",
+      "stage": "delivery",
+      "verdict": "approve"
+     }
+    ],
+    "loop_result": {
+     "teardown": {
+      "cost_usd": 0.37083410999999983,
+      "deadline_reached": false,
+      "deadline_secs": 1500,
+      "duration_s": 199,
+      "final_verdict": "reviewer_unavailable",
+      "iterations": 2,
+      "last_good_head_sha": "f6187c32190c3bfffabd2402c12fda045daececf",
+      "max_iters": 6,
+      "reason": "reviewer_unavailable",
+      "resolved": false,
+      "reviewer_model": null
+     },
+     "verdicts": [
+      "approve",
+      "reviewer_unavailable"
+     ]
+    },
+    "remote_sha": "f6187c32190c3bfffabd2402c12fda045daececf",
+    "remote_verified": true,
+    "review_evidence": {
+     "chunking": {
+      "diff_bytes": null,
+      "mode": null
+     },
+     "cost_usd": null,
+     "first": {
+      "display": "GPT-OSS-20B (cerberus-reviewer)",
+      "escalation_reason": null,
+      "family": "openai",
+      "findings": {
+       "total": 0
+      },
+      "forced_family_conflict": false,
+      "model": "cerberus-reviewer",
+      "ok": false,
+      "role": "",
+      "verdict": "approve"
+     },
+     "provenance": [],
+     "requested": "",
+     "reviewer_model": "cerberus-reviewer",
+     "reviewer_source": "zoder_verdict",
+     "reviewers": [
+      {
+       "display": "GPT-OSS-20B (cerberus-reviewer)",
+       "escalation_reason": null,
+       "family": "openai",
+       "findings": {
+        "total": 0
+       },
+       "forced_family_conflict": false,
+       "model": "cerberus-reviewer",
+       "ok": false,
+       "role": "",
+       "verdict": "approve"
+      }
+     ],
+     "secondaries": [],
+     "skipped": [],
+     "substituted": false,
+     "tokens": {
+      "completion": null,
+      "prompt": null
+     },
+     "warnings": []
+    },
+    "review_retry": 1,
+    "review_retry_reason": "empty_diff",
+    "review_state": {
+     "attempt": 0,
+     "author": "deepseek-flash",
+     "author_family": "deepseek",
+     "last_failure": "review_busy",
+     "max_attempts": 3,
+     "next_attempt_at": null,
+     "state": "awaiting_review",
+     "tried": [
+      {
+       "at": 1794062978.9501843,
+       "failure": "review_busy",
+       "family": "openai",
+       "model_id": "cerberus-reviewer"
+      }
+     ],
+     "updated_at": 1794062978.9501843
+    },
+    "reviewer": {
+     "model": "cerberus-reviewer",
+     "models": [
+      "cerberus-reviewer"
+     ],
+     "source": "zoder_verdict",
+     "verdict": "approve"
+    },
+    "triage": {
+     "acted_at": 1794064919.6039305,
+     "action": "requeue",
+     "attempt": 3,
+     "evidence": {
+      "kind": "reviewer_unavailable",
+      "last_failure": "review_busy",
+      "review_state": "awaiting_review"
+     },
+     "first_seen_at": 1794062995.1890535,
+     "next_action": "S1 requeue: reviewer could not answer (reviewer_unavailable); the delivered work is untouched",
+     "reason": "reviewer could not answer (reviewer_unavailable); the delivered work is untouched",
+     "scenario": "S1",
+     "updated_at": 1794064919.6039305
+    }
+   },
+   "retry_count": 1,
+   "started_at": 1794060597.068669,
+   "status": "needs-review"
+  },
+  {
+   "base_branch": "master",
+   "claimed_at": 1794043622.6224377,
+   "claimed_by": "urn:agent:zeroclaw:cerberus:0425e72b-f5b9-46ba-a704-a70b54e438dd",
+   "claimed_model": "qwen38",
+   "description": "READ-ONLY review. Do not modify any file, branch, or commit. Review branch hv/ty-mnemos-db-oracle-20261105 at HEAD 5c47cdd208f62fe21fbe13dcc907d6486ef65984 against base master. Return structured verdict JSON with verdict (approve | request-changes | blocked), reason and head_sha (the exact commit reviewed). Reviewed job id: 01a1b47e-2428-7e60-8a4b-eef1b37ab995. No commits expected. This is a re-review: review evidence does not name the delivered head.",
+   "head_branch": "hv/ty-mnemos-db-oracle-20261105",
+   "id": "01a1b554-10e5-72d4-ab22-4bc60596a9ff",
+   "kind": "review:build:zeroclaw",
+   "last_update_at": 1794047119.1627216,
+   "max_retries": 2,
+   "parent_job_id": "01a1b47e-2428-7e60-8a4b-eef1b37ab995",
+   "preferred_models": [
+    "tydeus-reviewer"
+   ],
+   "project": null,
+   "repo": "mnemos",
+   "result": {
+    "branch": "review/hv/ty-mnemos-db-oracle-20261105-01a1b554-10e5-72d4-ab22-4bc60596a9ff",
+    "failure_reason": "reviewer_unavailable",
+    "head_sha": "35ca55fbfb7f61b0e8241be221573bd98d3e0ce6",
+    "hive_reviews": [
+     {
+      "model": "cerberus-reviewer",
+      "source": "zoder_verdict",
+      "stage": "delivery",
+      "verdict": "approve"
+     }
+    ],
+    "loop_result": {
+     "teardown": {
+      "cost_usd": 0,
+      "deadline_reached": true,
+      "deadline_secs": 1500,
+      "duration_s": 1501,
+      "final_verdict": "reviewer_unavailable",
+      "iterations": 2,
+      "last_good_head_sha": "35ca55fbfb7f61b0e8241be221573bd98d3e0ce6",
+      "max_iters": 6,
+      "reason": "deadline",
+      "resolved": false,
+      "reviewer_model": null
+     },
+     "verdicts": [
+      "approve",
+      "reviewer_unavailable"
+     ]
+    },
+    "remote_sha": "35ca55fbfb7f61b0e8241be221573bd98d3e0ce6",
+    "remote_verified": true,
+    "review_evidence": {
+     "chunking": {
+      "diff_bytes": null,
+      "mode": null
+     },
+     "cost_usd": null,
+     "first": {
+      "display": "GPT-OSS-20B (cerberus-reviewer)",
+      "escalation_reason": null,
+      "family": "openai",
+      "findings": {
+       "total": 0
+      },
+      "forced_family_conflict": false,
+      "model": "cerberus-reviewer",
+      "ok": true,
+      "role": "",
+      "verdict": "approve"
+     },
+     "provenance": [],
+     "requested": "",
+     "reviewer_model": "cerberus-reviewer",
+     "reviewer_source": "zoder_verdict",
+     "reviewers": [
+      {
+       "display": "GPT-OSS-20B (cerberus-reviewer)",
+       "escalation_reason": null,
+       "family": "openai",
+       "findings": {
+        "total": 0
+       },
+       "forced_family_conflict": false,
+       "model": "cerberus-reviewer",
+       "ok": true,
+       "role": "",
+       "verdict": "approve"
+      }
+     ],
+     "secondaries": [],
+     "skipped": [],
+     "substituted": false,
+     "tokens": {
+      "completion": null,
+      "prompt": null
+     },
+     "warnings": []
+    },
+    "review_state": {
+     "attempt": 0,
+     "author": "qwen38",
+     "author_family": "alibaba",
+     "last_failure": "review_busy",
+     "max_attempts": 3,
+     "next_attempt_at": null,
+     "state": "awaiting_review",
+     "tried": [
+      {
+       "at": 1794045127.5913374,
+       "failure": "review_busy",
+       "family": "openai",
+       "model_id": "cerberus-reviewer"
+      }
+     ],
+     "updated_at": 1794045127.5913374
+    },
+    "reviewer": {
+     "model": "cerberus-reviewer",
+     "models": [
+      "cerberus-reviewer"
+     ],
+     "source": "zoder_verdict",
+     "verdict": "approve"
+    },
+    "triage": {
+     "acted_at": 1794047118.9526756,
+     "action": "requeue",
+     "attempt": 3,
+     "evidence": {
+      "kind": "reviewer_unavailable",
+      "last_failure": "review_busy",
+      "review_state": "awaiting_review"
+     },
+     "first_seen_at": 1794045195.7720475,
+     "next_action": "S1 requeue: reviewer could not answer (reviewer_unavailable); the delivered work is untouched",
+     "reason": "reviewer could not answer (reviewer_unavailable); the delivered work is untouched",
+     "scenario": "S1",
+     "updated_at": 1794047118.9526756
+    }
+   },
+   "retry_count": 0,
+   "started_at": 1794043547.840177,
+   "status": "needs-review"
+  },
+  {
+   "base_branch": "master",
+   "claimed_at": 1794047541.1026275,
+   "claimed_by": "urn:agent:zeroclaw:cerberus:96602eda-33ec-4a63-9704-f7251f893832",
+   "claimed_model": "deepseek-flash",
+   "description": "READ-ONLY review. Do not modify any file, branch, or commit. Review branch hv/ty-mn-mnemos-persistence-mcp-oauth-20261105 at HEAD c8bc899d887cd28ae4882f438113229816b91546 against base master. Return structured verdict JSON with verdict (approve | request-changes | blocked), reason and head_sha (the exact commit reviewed). Reviewed job id: 01a1ad84-9f9a-7ced-9005-0d6a5f7942e7. No commits expected. This is a re-review: review evidence does not name the delivered head.",
+   "head_branch": "hv/ty-mn-mnemos-persistence-mcp-oauth-20261105",
+   "id": "01a1b584-9658-7950-913a-e196b4424555",
+   "kind": "review:build:zeroclaw",
+   "last_update_at": 1794049584.7353127,
+   "max_retries": 2,
+   "parent_job_id": "01a1ad84-9f9a-7ced-9005-0d6a5f7942e7",
+   "preferred_models": [
+    "gpt-oss-20b"
+   ],
+   "project": "mnemos",
+   "repo": "mnemos",
+   "result": {
+    "branch": "review/hv/ty-mn-mnemos-persistence-mcp-oauth-20261105-01a1b584-9658-7950-913a-e196b4424555",
+    "failure_reason": "reviewer_unavailable",
+    "head_sha": "7717b971237a48afee4d227a45fbce4349bc544f",
+    "hive_reviews": [
+     {
+      "model": "cerberus-reviewer",
+      "source": "launched_route",
+      "stage": "delivery",
+      "verdict": null
+     }
+    ],
+    "loop_result": {
+     "teardown": {
+      "cost_usd": 0,
+      "deadline_reached": false,
+      "deadline_secs": 1500,
+      "duration_s": 73,
+      "final_verdict": "reviewer_unavailable",
+      "iterations": 1,
+      "last_good_head_sha": "7717b971237a48afee4d227a45fbce4349bc544f",
+      "max_iters": 6,
+      "reason": "reviewer_unavailable",
+      "resolved": false,
+      "reviewer_model": null
+     },
+     "verdicts": [
+      "reviewer_unavailable"
+     ]
+    },
+    "remote_sha": "7717b971237a48afee4d227a45fbce4349bc544f",
+    "remote_verified": true,
+    "review_state": {
+     "attempt": 0,
+     "author": "deepseek-flash",
+     "author_family": "deepseek",
+     "last_failure": "review_busy",
+     "max_attempts": 3,
+     "next_attempt_at": null,
+     "state": "awaiting_review",
+     "tried": [
+      {
+       "at": 1794047618.2132273,
+       "failure": "review_busy",
+       "family": "openai",
+       "model_id": "cerberus-reviewer"
+      }
+     ],
+     "updated_at": 1794047618.2132273
+    },
+    "reviewer": {
+     "model": "cerberus-reviewer",
+     "models": [
+      "cerberus-reviewer"
+     ],
+     "source": "launched_route",
+     "verdict": null
+    },
+    "triage": {
+     "acted_at": 1794049584.692631,
+     "action": "requeue",
+     "attempt": 3,
+     "evidence": {
+      "kind": "reviewer_unavailable",
+      "last_failure": "review_busy",
+      "review_state": "awaiting_review"
+     },
+     "first_seen_at": 1794047663.6271985,
+     "next_action": "S1 requeue: reviewer could not answer (reviewer_unavailable); the delivered work is untouched",
+     "reason": "reviewer could not answer (reviewer_unavailable); the delivered work is untouched",
+     "scenario": "S1",
+     "updated_at": 1794049584.692631
+    }
+   },
+   "retry_count": 1,
+   "started_at": 1794046727.7299907,
+   "status": "needs-review"
+  },
+  {
+   "base_branch": "master",
+   "claimed_at": 1794052991.6223838,
+   "claimed_by": "urn:agent:zeroclaw:argos:bfe38292-d698-4f4f-8029-7b40411fccee",
+   "claimed_model": "deepseek-flash",
+   "description": "READ-ONLY review. Do not modify any file, branch, or commit. Review branch hv/cf-mn-nats-sse-subject-collision-20261106 at HEAD 00e3cffe542af9f4be198bfda9c339f322e9aee8 against base master. Return structured verdict JSON with verdict (approve | request-changes | blocked), reason and head_sha (the exact commit reviewed). Reviewed job id: 01a1b427-6272-7abf-8c02-2b30ca4bc782. No commits expected. This is a re-review: review evidence does not name the delivered head.",
+   "head_branch": "hv/cf-mn-nats-sse-subject-collision-20261106",
+   "id": "01a1b5b3-5c8d-712a-aeba-06eba850591a",
+   "kind": "review:build:zeroclaw",
+   "last_update_at": 1794053509.6858954,
+   "max_retries": 2,
+   "parent_job_id": "01a1b427-6272-7abf-8c02-2b30ca4bc782",
+   "preferred_models": [
+    "nvidia/nemotron-3-ultra-550b-a55b"
+   ],
+   "project": "mnemos",
+   "repo": "mnemos",
+   "result": {
+    "branch": "review/hv/cf-mn-nats-sse-subject-collision-20261106-01a1b5b3-5c8d-712a-aeba-06eba850591a",
+    "failure_reason": "reviewer_unavailable",
+    "head_sha": "8413153d38fb51c42b3c8547a7eea22081975f62",
+    "hive_reviews": [
+     {
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "source": "zoder_verdict",
+      "stage": "delivery",
+      "verdict": "request_changes"
+     }
+    ],
+    "loop_result": {
+     "teardown": {
+      "cost_usd": 0,
+      "deadline_reached": false,
+      "deadline_secs": 1500,
+      "duration_s": 262,
+      "final_verdict": "reviewer_unavailable",
+      "iterations": 4,
+      "last_good_head_sha": "8413153d38fb51c42b3c8547a7eea22081975f62",
+      "max_iters": 6,
+      "reason": "reviewer_unavailable",
+      "resolved": false,
+      "reviewer_model": null
+     },
+     "verdicts": [
+      "request_changes",
+      "request_changes",
+      "request_changes",
+      "reviewer_unavailable"
+     ]
+    },
+    "remote_sha": "8413153d38fb51c42b3c8547a7eea22081975f62",
+    "remote_verified": true,
+    "review_evidence": {
+     "chunking": {
+      "diff_bytes": null,
+      "mode": null
+     },
+     "cost_usd": null,
+     "first": {
+      "display": "Nemotron 3 Ultra",
+      "escalation_reason": "family_excluded",
+      "family": "nvidia",
+      "findings": {
+       "total": 0
+      },
+      "forced_family_conflict": false,
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "ok": true,
+      "role": "",
+      "verdict": "request_changes"
+     },
+     "provenance": [],
+     "requested": "",
+     "reviewer_model": "nvidia/nemotron-3-ultra-550b-a55b",
+     "reviewer_source": "zoder_verdict",
+     "reviewers": [
+      {
+       "display": "Nemotron 3 Ultra",
+       "escalation_reason": "family_excluded",
+       "family": "nvidia",
+       "findings": {
+        "total": 0
+       },
+       "forced_family_conflict": false,
+       "model": "nvidia/nemotron-3-ultra-550b-a55b",
+       "ok": true,
+       "role": "",
+       "verdict": "request_changes"
+      }
+     ],
+     "secondaries": [],
+     "skipped": [
+      {
+       "candidate": "deepseek-flash",
+       "reason": "family_excluded"
+      }
+     ],
+     "substituted": false,
+     "tokens": {
+      "completion": null,
+      "prompt": null
+     },
+     "warnings": [
+      "no_named_reviewer: the review payload names no approving reviewer model"
+     ]
+    },
+    "review_retry": 1,
+    "review_retry_reason": "empty_diff",
+    "review_state": {
+     "attempt": 0,
+     "author": "deepseek-flash",
+     "author_family": "deepseek",
+     "last_failure": "review_busy",
+     "max_attempts": 3,
+     "next_attempt_at": null,
+     "state": "awaiting_review",
+     "tried": [
+      {
+       "at": 1794053501.0085664,
+       "failure": "review_busy",
+       "family": "nvidia",
+       "model_id": "nvidia/nemotron-3-ultra-550b-a55b"
+      }
+     ],
+     "updated_at": 1794053501.0085664
+    },
+    "reviewer": {
+     "model": "nvidia/nemotron-3-ultra-550b-a55b",
+     "models": [
+      "nvidia/nemotron-3-ultra-550b-a55b"
+     ],
+     "source": "zoder_verdict",
+     "verdict": "request_changes"
+    },
+    "triage": {
+     "acted_at": 1794053509.220724,
+     "action": "defer",
+     "attempt": 1,
+     "evidence": {
+      "not_before": 1794053509.220724,
+      "provider": "the provider"
+     },
+     "first_seen_at": 1794053509.220724,
+     "next_action": "S17 defer: the provider is inside a quota or price window; dispatch deferred (not before 2026-11-07T12:11:49Z)",
+     "reason": "the provider is inside a quota or price window; dispatch deferred",
+     "scenario": "S17",
+     "updated_at": 1794053509.220724
+    }
+   },
+   "retry_count": 2,
+   "started_at": 1794049793.1338205,
+   "status": "needs-review"
+  }
+ ]
+}

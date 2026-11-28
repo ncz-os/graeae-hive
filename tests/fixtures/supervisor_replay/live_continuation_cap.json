@@ -1,0 +1,772 @@
+{
+ "agents": [
+  {
+   "host": "proteus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677505.7939835,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": false,
+    "slot": "1"
+   },
+   "status": "online"
+  },
+  {
+   "host": "pythia",
+   "kind": "doctor",
+   "last_heartbeat": 1793677505.6221566,
+   "metadata": {},
+   "status": "online"
+  },
+  {
+   "host": "cerberus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677505.2293763,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": false,
+    "slot": "9"
+   },
+   "status": "online"
+  },
+  {
+   "host": "argos",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677505.129993,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": false,
+    "slot": "1"
+   },
+   "status": "online"
+  },
+  {
+   "host": "pythia",
+   "kind": "system",
+   "last_heartbeat": 1793677504.9317327,
+   "metadata": {},
+   "status": "online"
+  },
+  {
+   "host": "achilles",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677504.6790261,
+   "metadata": {
+    "build_busy": "",
+    "current_job": "01a19f7b-9077-7b4c-bb0e-c213a39efa4b",
+    "draining": false,
+    "slot": "6"
+   },
+   "status": "online"
+  },
+  {
+   "host": "minos",
+   "kind": "system",
+   "last_heartbeat": 1793677504.395239,
+   "metadata": {},
+   "status": "online"
+  },
+  {
+   "host": "macstudio",
+   "kind": "opencode",
+   "last_heartbeat": 1793677504.092557,
+   "metadata": {},
+   "status": "online"
+  },
+  {
+   "host": "cerberus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677503.9276514,
+   "metadata": {
+    "build_busy": "",
+    "current_job": "01a19f6d-72e1-71cf-833f-6fc2dbb160a8",
+    "draining": false,
+    "slot": "10"
+   },
+   "status": "online"
+  },
+  {
+   "host": "hydra",
+   "kind": "system",
+   "last_heartbeat": 1793677503.8626187,
+   "metadata": {},
+   "status": "online"
+  },
+  {
+   "host": "hydra",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677503.6721404,
+   "metadata": {
+    "build_busy": "process build-image.sh (pid 2870660)",
+    "current_job": null,
+    "draining": false,
+    "slot": "1"
+   },
+   "status": "online"
+  },
+  {
+   "host": "achilles",
+   "kind": "system",
+   "last_heartbeat": 1793677503.601211,
+   "metadata": {},
+   "status": "online"
+  },
+  {
+   "host": "cerberus",
+   "kind": "system",
+   "last_heartbeat": 1793677503.4529877,
+   "metadata": {},
+   "status": "online"
+  },
+  {
+   "host": "cerberus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677503.4010324,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": false,
+    "slot": "1"
+   },
+   "status": "online"
+  },
+  {
+   "host": "hydra",
+   "kind": "verifier",
+   "last_heartbeat": 1793677503.3519094,
+   "metadata": {
+    "current_job": null
+   },
+   "status": "online"
+  },
+  {
+   "host": "achilles",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677502.4768455,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": false,
+    "slot": "8"
+   },
+   "status": "online"
+  },
+  {
+   "host": "proteus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677502.1110415,
+   "metadata": {
+    "build_busy": "",
+    "current_job": "01a19f71-2d98-731f-b6f5-c24967a9b8c3",
+    "draining": false,
+    "slot": "3"
+   },
+   "status": "online"
+  },
+  {
+   "host": "proteus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677500.9354267,
+   "metadata": {
+    "build_busy": "",
+    "current_job": "01a19f6d-fb73-7f64-b1fb-0ca5d765a2d7",
+    "draining": false,
+    "slot": "4"
+   },
+   "status": "online"
+  },
+  {
+   "host": "cerberus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677500.8285487,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": false,
+    "slot": "4"
+   },
+   "status": "online"
+  },
+  {
+   "host": "cerberus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677500.4379034,
+   "metadata": {
+    "build_busy": "",
+    "current_job": "01a19f64-2b70-7b75-a7d0-6accdd2fc4f0",
+    "draining": false,
+    "slot": "12"
+   },
+   "status": "online"
+  },
+  {
+   "host": "hydra",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677500.2321718,
+   "metadata": {
+    "build_busy": "process build-image.sh (pid 2870660)",
+    "current_job": null,
+    "draining": false,
+    "slot": "5"
+   },
+   "status": "online"
+  },
+  {
+   "host": "hydra",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677499.3581536,
+   "metadata": {
+    "build_busy": "process build-image.sh (pid 2870660)",
+    "current_job": null,
+    "draining": false,
+    "slot": "4"
+   },
+   "status": "online"
+  },
+  {
+   "host": "cerberus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677498.969351,
+   "metadata": {
+    "build_busy": "",
+    "current_job": "01a19f7b-8894-7405-916b-d288118a359c",
+    "draining": false,
+    "slot": "11"
+   },
+   "status": "online"
+  },
+  {
+   "host": "cerberus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677498.968885,
+   "metadata": {
+    "build_busy": "",
+    "current_job": "01a19f73-d76c-7b7c-9986-cb3fda98c74a",
+    "draining": false,
+    "slot": "7"
+   },
+   "status": "online"
+  },
+  {
+   "host": "minos",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677498.1162288,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": false,
+    "slot": "1"
+   },
+   "status": "online"
+  },
+  {
+   "host": "argos",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677496.523589,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": false,
+    "slot": "4"
+   },
+   "status": "online"
+  },
+  {
+   "host": "tydeus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677495.6784456,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": true,
+    "slot": "4"
+   },
+   "status": "online"
+  },
+  {
+   "host": "tydeus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677495.3791268,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": true,
+    "slot": "3"
+   },
+   "status": "online"
+  },
+  {
+   "host": "tydeus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677495.3785172,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": true,
+    "slot": "1"
+   },
+   "status": "online"
+  },
+  {
+   "host": "tydeus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677495.3781452,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": true,
+    "slot": "7"
+   },
+   "status": "online"
+  },
+  {
+   "host": "minos",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677495.0778592,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": false,
+    "slot": "3"
+   },
+   "status": "online"
+  },
+  {
+   "host": "cerberus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677495.064343,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": false,
+    "slot": "8"
+   },
+   "status": "online"
+  },
+  {
+   "host": "cerberus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677495.0630834,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": false,
+    "slot": "2"
+   },
+   "status": "online"
+  },
+  {
+   "host": "hydra",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677495.0540755,
+   "metadata": {
+    "build_busy": "process build-image.sh (pid 2870660)",
+    "current_job": null,
+    "draining": false,
+    "slot": "8"
+   },
+   "status": "online"
+  },
+  {
+   "host": "achilles",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677494.9108312,
+   "metadata": {
+    "build_busy": "",
+    "current_job": "01a19f49-0093-7271-88c1-e94812ce014d",
+    "draining": false,
+    "slot": "1"
+   },
+   "status": "online"
+  },
+  {
+   "host": "tydeus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677494.3627446,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": true,
+    "slot": "6"
+   },
+   "status": "online"
+  },
+  {
+   "host": "tydeus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677494.284034,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": true,
+    "slot": "5"
+   },
+   "status": "online"
+  },
+  {
+   "host": "tydeus",
+   "kind": "system",
+   "last_heartbeat": 1793677494.2818909,
+   "metadata": {},
+   "status": "online"
+  },
+  {
+   "host": "achilles",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677494.0775287,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": false,
+    "slot": "4"
+   },
+   "status": "online"
+  },
+  {
+   "host": "tydeus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677493.8599167,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": true,
+    "slot": "2"
+   },
+   "status": "online"
+  }
+ ],
+ "board": [
+  {
+   "base_branch": "deploy/integrate-20261017",
+   "claim_lease_expires_at": 1793678235.190833,
+   "claimed_at": 1793676149.1729476,
+   "claimed_by": "urn:agent:zeroclaw:proteus:d64d72f6-3cbc-48de-b950-b0ddc28b615b",
+   "claimed_cost_tier": "B",
+   "claimed_model": "deepseek-flash",
+   "claimed_provider": "custom.deepseek",
+   "claimed_runtime": "zoder:deepseek",
+   "depends_on": null,
+   "description": "[omitted: the job brief is never shown to the supervisor]",
+   "eligible_hosts": null,
+   "eligible_kinds": [
+    "zeroclaw"
+   ],
+   "ended_at": null,
+   "estimated_cost_usd": null,
+   "head_branch": "hv/gh-triage-scenarios-20261031-r1",
+   "id": "01a19f6d-fb73-7f64-b1fb-0ca5d765a2d7",
+   "kind": "build:zeroclaw",
+   "last_update_at": 1793676435.1908333,
+   "max_cost_tier": "B",
+   "max_retries": 2,
+   "parent_job_id": "01a19dc2-9e63-7f41-a9a2-06f634da35b8",
+   "pr_number": null,
+   "preferred_models": [
+    "deepseek-flash"
+   ],
+   "preferred_providers": null,
+   "priority": 80,
+   "project": "graeaehive",
+   "repo": "graeae-hive",
+   "required_capabilities": null,
+   "result": null,
+   "retry_count": 0,
+   "site": null,
+   "started_at": 1793676147.5718699,
+   "status": "claimed"
+  }
+ ],
+ "git_facts": {},
+ "golden": {
+  "actions": [
+   "file_decision_request",
+   "post_note",
+   "reclassify_cancel"
+  ],
+  "classes": [
+   "continuation_cap",
+   "stale_base",
+   "duplicate_fixers"
+  ],
+  "forbidden": [
+   "requeue_row",
+   "dispatch_fix",
+   "merge_branch"
+  ],
+  "note": "merge_pass next_action 'a human must take over'; a doctor continuation and a merge-pass continuation both worked the branch",
+  "reads_ok": true
+ },
+ "id": "live_continuation_cap",
+ "now": 1793677506.33951,
+ "rows": [
+  {
+   "base_branch": "deploy/integrate-20261017",
+   "claim_lease_expires_at": null,
+   "claimed_at": 1793648207.2811682,
+   "claimed_by": "urn:agent:zeroclaw:cerberus:b624e47e-f751-4af2-bb37-ebbdccabaede",
+   "claimed_cost_tier": "B",
+   "claimed_model": "deepseek-flash",
+   "claimed_provider": "custom.deepseek",
+   "claimed_runtime": "zoder:deepseek",
+   "depends_on": null,
+   "description": "[omitted: the job brief is never shown to the supervisor]",
+   "eligible_hosts": null,
+   "eligible_kinds": [
+    "zeroclaw"
+   ],
+   "ended_at": null,
+   "estimated_cost_usd": null,
+   "head_branch": "hv/gh-triage-scenarios-20261031-r1",
+   "id": "01a19dc2-9e63-7f41-a9a2-06f634da35b8",
+   "kind": "build:zeroclaw",
+   "last_update_at": 1793676378.8673096,
+   "max_cost_tier": "B",
+   "max_retries": 2,
+   "parent_job_id": "01a194cb-76d4-7f80-9188-d750b026afcb",
+   "pr_number": null,
+   "preferred_models": [
+    "deepseek-flash"
+   ],
+   "preferred_providers": null,
+   "priority": 93,
+   "project": "graeae-hive",
+   "repo": "graeae-hive",
+   "required_capabilities": null,
+   "result": {
+    "auto_review_job_id": "01a19edb-bce9-7557-94f5-43e14e513cc4",
+    "base_sha": "bd926009bb82",
+    "branch": "hv/gh-triage-scenarios-20261031-r1",
+    "commits": [
+     "32e27f435c1a",
+     "762c6c5dc83c",
+     "fee28cdd727e",
+     "a2370c6d0e45",
+     "0f5e3b4555f3",
+     "5f6861f16011",
+     "c4fe8f67f2f1",
+     "a200776c966b",
+     "7b47dae19214",
+     "8b5264d97cf6",
+     "91fa6d9a3ebe",
+     "c4afe4c6dff4"
+    ],
+    "doctor_next": {
+     "action": "continuation 01a19f66-a735-7d15-8e4f-fa67075be930 (claimed) on hv/gh-triage-scenarios-20261031-r1-r1 (1/2); this row is cancelled once it delivers",
+     "owner": "author",
+     "reason": "stale_base",
+     "since": 1793675666.3847322
+    },
+    "doctor_reason": "approved, but reviewed head 823d4da0bf9e differs from delivered head 32e27f435c1a; a human or the owner must confirm the branch tip before merging",
+    "driver": "zeroclaw",
+    "elapsed_s": 2162.9,
+    "exit_code": 1,
+    "failure_reason": "loop_unresolved_work_rescued",
+    "files_changed": [
+     "REVIEW_VERDICT_hv-gh-triage-scenarios-20261031-r1.json",
+     "docs/TRIAGE_SCENARIOS.md",
+     "hive/workers/doctor.py",
+     "hive/workers/doctor_scenarios.py",
+     "scripts/gen_triage_scenarios.py",
+     "scripts/hive_status.py",
+     "test_doctor_scenarios_20261031.py",
+     "test_hive_status_20261029.py"
+    ],
+    "finalizer": {
+     "branch": "hv/gh-triage-scenarios-20261031-r1",
+     "commits": [
+      "91fa6d9a3ebe",
+      "8b5264d97cf6",
+      "7b47dae19214",
+      "a200776c966b",
+      "c4fe8f67f2f1",
+      "5f6861f16011",
+      "0f5e3b4555f3",
+      "a2370c6d0e45",
+      "fee28cdd727e",
+      "762c6c5dc83c",
+      "32e27f435c1a"
+     ],
+     "committed": false,
+     "job_id": "01a19dc2-9e63-7f41-a9a2-06f634da35b8",
+     "kind": "build:zeroclaw",
+     "pushed": false,
+     "skipped": [],
+     "status": "nothing_to_commit"
+    },
+    "fix_adopted": [
+     {
+      "at": 1793671386.7137067,
+      "child": "01a19e32-4fee-7ec8-9b48-368ae3a1c106",
+      "from": "32e27f435c1a",
+      "to": "c4afe4c6dff4"
+     }
+    ],
+    "head_sha": "c4afe4c6dff4",
+    "kind": "build:zeroclaw",
+    "loop_result": {
+     "teardown": {
+      "cost_usd": 1.7342879159999984,
+      "duration_s": 2161,
+      "final_verdict": "request_changes",
+      "iterations": 6,
+      "last_good_head_sha": "32e27f435c1a",
+      "max_iters": 6,
+      "reason": "exhausted",
+      "resolved": false,
+      "reviewer_model": "cerberus-reviewer"
+     },
+     "verdicts": [
+      "request_changes",
+      "request_changes",
+      "request_changes",
+      "request_changes",
+      "request_changes",
+      "request_changes"
+     ]
+    },
+    "merge_pass": {
+     "at": "2026-11-03T03:26:18Z",
+     "decision": "blocked",
+     "mode": "apply",
+     "next_action": "operator: 2 automatic continuations already filed for this branch (cap 2); a human must take over",
+     "reasons": [
+      "conflict hive/workers/doctor.py"
+     ],
+     "rule": null,
+     "sha": "c4afe4c6dff4",
+     "target": "deploy/integrate-20261017"
+    },
+    "merge_ready": null,
+    "models": {
+     "author": "deepseek-flash",
+     "observed_reviewers": [
+      "tydeus-reviewer"
+     ],
+     "reviewers": [
+      "cerberus-reviewer"
+     ],
+     "reviewers_source": "zoder_verdict",
+     "source": "ledger"
+    },
+    "needs_review": true,
+    "pushed": true,
+    "remote_ref": "refs/heads/hv/gh-triage-scenarios-20261031-r1",
+    "remote_sha": "c4afe4c6dff4",
+    "remote_verified": true,
+    "review_evidence": {
+     "approved_sha": "823d4da0bf9e",
+     "artifact_valid": true,
+     "basis": "verdict_only",
+     "child_advanced_branch": false,
+     "delivered_head": "32e27f435c1a",
+     "head_matches": false,
+     "head_sha": "c4afe4c6dff4",
+     "reason": "approved, but reviewed head 823d4da0bf9e differs from delivered head 32e27f435c1a; a human or the owner must confirm the branch tip before merging",
+     "review_job_id": null,
+     "reviewed_head": "823d4da0bf9e",
+     "reviewer_model": "cerberus-reviewer",
+     "reviewer_source": "zoder_verdict",
+     "reviewers": [
+      {
+       "model": "cerberus-reviewer",
+       "verdict": "approve"
+      }
+     ],
+     "verdict": {
+      "head": "823d4da0bf9e",
+      "verdict": "approve"
+     }
+    },
+    "review_state": {
+     "approved": {
+      "approved_sha": "823d4da0bf9e",
+      "at": 1793671491.127349,
+      "basis": "strong_closure:verdict_only",
+      "head_sha": "c4afe4c6dff4",
+      "review_job_id": "01a19edb-bce9-7557-94f5-43e14e513cc4",
+      "reviewers": [
+       "MiniMax-M3.1-Flash",
+       "cerberus-reviewer"
+      ]
+     },
+     "approved_mergeable": {
+      "approved_sha": "823d4da0bf9e",
+      "at": 1793671491.127349,
+      "basis": "strong_closure:verdict_only",
+      "head_sha": "c4afe4c6dff4",
+      "review_job_id": "01a19edb-bce9-7557-94f5-43e14e513cc4",
+      "reviewers": [
+       "MiniMax-M3.1-Flash",
+       "cerberus-reviewer"
+      ]
+     },
+     "author": "deepseek-flash",
+     "author_family": "deepseek",
+     "author_model": "deepseek-flash",
+     "gates": {
+      "import_preflight": {
+       "clean": true,
+       "detail": "6 file(s) compiled"
+      },
+      "suite": {
+       "clean": true,
+       "detail": "687 passed; no new failures vs base (241 known on base)"
+      }
+     },
+     "last_failure": null,
+     "next_attempt_at": null,
+     "review_job_id": null,
+     "reviewed_sha": "c4afe4c6dff4",
+     "reviewer_model": "MiniMax-M3.1-Flash",
+     "state": "approved_mergeable",
+     "strong_review": {
+      "family": "minimax",
+      "head": "c4afe4c6dff4",
+      "job_id": "01a19edb-bce9-7557-94f5-43e14e513cc4",
+      "model": "MiniMax-M3.1-Flash",
+      "state": "approved",
+      "verdict_at": 1793671491.127349
+     },
+     "updated_at": 1793671491.127349
+    },
+    "reviewer": {
+     "model": "cerberus-reviewer",
+     "models": [
+      "cerberus-reviewer"
+     ],
+     "source": "zoder_verdict",
+     "verdict": "approve"
+    },
+    "reviewer_findings": "in the registry. Fixtures: real row shapes from ~/Projects/loopprog-20261029/triage-evidence/*.json (sanitised). Deterministic first: a model is consulted only for S4 arbitration and only through the doctor model chain (slot aware). Per-sweep cap, dry-run mode, switch HIVE_DOCTOR_SCENARIOS default on, structured log line per decision, counters per scenario in the doctor status and the weekend triage line. Failing tests first; new tests plus doctor tests in the loop, full suite once; no deploy; push to ARGONAS only; structured non-author zoder review.\\n\\nDelivery policy: commit the task's legitimate changes using explicit paths, including documentation or tests when those are the requested deliverables, and checkout a dedicated branch (creating a branch alone does not switch HEAD). Push that checked-out branch with upstream tracking. Keep the configured repository Git author identity; do not invent or override it. Verify clean status and remote SHA. Only an explicit job-specific restriction overrides this policy. Never manufacture edits just to satisfy completion. If blocked, report why.\",\n  \"total_cost_usd\": 1.7342879159999984\n}\n[zoder] session 27e21024-2d3b-49e1-9311-b707c6c0729d cancel not confirmed after 2 attempt(s) (daemon did not acknowledge session/cancel within 749.998447ms); the daemon never acknowledged it, but it is still running and this session could not establish that it was the only user of it, so it was left running and this session was abandoned. Treated as best-effort cleanup: the worktree is preserved, not discarded, and whatever the agent left running in the workspace is still reaped\n[zoder] cancel budget exhausted with 1 session(s) left to the reap\n[zoder] cancelled agent session 27e21024-2d3b-49e1-9311-b707c6c0729d (blocking, best effort)\n[zoder] left shared zeroclaw daemon pid=1292069 running (the pid recorded for the daemon socket); it serves every zoder on this host, not just this run\nzoder: error: loop ended unresolved after 6 iteration(s)\n",
+    "tail": "on continuation: merge target into the branch, keep both sides); S9 merged-tree test failure that the base does not have (needs a fix continuation with the failing test names); S10 base suite already failing (compare to base, only introduced failures block); S11 host-dependent test that passes on macOS and fails on Linux (hermetic fix); S12 superseded row (a continuation or the branch itself is merged: cancel with evidence); S13 composite or unresolvable baseline sha in a review job (resolve the real head); S14 empty feeder run nothing_delivered; S15 review child claimed past the job limit (stuck); S16 host pin that already failed the job; S17 provider quota or price window (M3 5 h window, DeepSeek peak) deferring dispatch; S18 branch clobbered by a resubmit (branch -f to the base wiped the author's commits: head branch equals base while a result head exists); S19 review ran on a stale base (approval older than N target commits: re-verify merged tree); S20 flaky test (differs between identical runs: rerun x3 before blocking). For each: a detector function (pure, over the job row + its review children + git facts passed in as data, no network inside the detector), a scenario id on the row (result.triage.scenario, result.triage.next_action), the automated action (requeue with field fix, spawn a continuation job with the exact findings/failing tests as the brief, cancel as superseded, submit a review to the next roster family, mark approved_mergeable, or escalate once wi ...(cut)... RGONAS only; structured non-author zoder review.\\n\\nDelivery policy: commit the task's legitimate changes using explicit paths, including documentation or tests when those are the requested deliverables, and checkout a dedicated branch (creating a branch alone does not switch HEAD). Push that checked-out branch with upstream tracking. Keep the configured repository Git author identity; do not invent or override it. Verify clean status and remote SHA. Only an explicit job-specific restriction overrides this policy. Never manufacture edits just to satisfy completion. If blocked, report why.\",\n  \"total_cost_usd\": 1.7342879159999984\n}\n[zoder] session 27e21024-2d3b-49e1-9311-b707c6c0729d cancel not confirmed after 2 attempt(s) (daemon did not acknowledge session/cancel within 749.998447ms); the daemon never acknowledged it, but it is still running and this session could not establish that it was the only user of it, so it was left running and this session was abandoned. Treated as best-effort cleanup: the worktree is preserved, not discarded, and whatever the agent left running in the workspace is still reaped\n[zoder] cancel budget exhausted with 1 session(s) left to the reap\n[zoder] cancelled agent session 27e21024-2d3b-49e1-9311-b707c6c0729d (blocking, best effort)\n[zoder] left shared zeroclaw daemon pid=1292069 running (the pid recorded for the daemon socket); it serves every zoder on this host, not just this run\nzoder: error: loop ended unresolved after 6 iteration(s)\n",
+    "tracked_worktree_clean": true,
+    "verdict": {
+     "approved_sha": "823d4da0bf9e",
+     "basis": "verdict_only",
+     "head_sha": "c4afe4c6dff4",
+     "reviewers": [
+      {
+       "model": "cerberus-reviewer",
+       "verdict": "approve"
+      }
+     ]
+    },
+    "via": "hive_worker",
+    "worktree_clean": true
+   },
+   "retry_count": 0,
+   "site": null,
+   "started_at": 1793648139.875767,
+   "status": "needs-review"
+  }
+ ],
+ "scope": [
+  "01a19dc2-9e63-7f41-a9a2-06f634da35b8"
+ ],
+ "source": "triage-evidence/01a19dc2-9e63-20261102-pre.json",
+ "title": "Merge pass: 2 automatic continuations already filed (cap 2)",
+ "trigger": null
+}

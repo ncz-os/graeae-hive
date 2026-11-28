@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "_comment": "Stored-row shape (status, review_state, triage class, age) to expected disposition. One or more cases per measured logjam in docs/control-plane/LOGJAM-MATRIX.md. Logjams 8 and 11 are design-only there; their cases exercise the nearest disposition rule and say so in note.",
+  "cases": [
+    {
+      "id": "l1-merge-ready-target-mismatch",
+      "logjam": 1,
+      "status": "needs-review",
+      "review_state": "approved_mergeable",
+      "triage_class": "target_mismatch",
+      "age_min": 90,
+      "facts": {},
+      "expected": {"action": "retarget_to_configured_branch", "tier": "automatic", "owner": "merge_train"},
+      "note": "base branch is not the configured target: retarget, keep the verdict when the tree diff is identical"
+    },
+    {
+      "id": "l1-merge-ready-repo-not-configured",
+      "logjam": 1,
+      "status": "needs-review",
+      "review_state": "approved_mergeable",
+      "triage_class": "repo_not_configured",
+      "age_min": 90,
+      "facts": {"repo_owner": "kernel-team"},
+      "expected": {"action": "ask_human", "tier": "needs_approval", "human": "kernel-team"},
+      "note": "repo has no merge lane: one named question to the repo owner, never a silent skip"
+    },
+    {
+      "id": "l2-merge-batch-hung",
+      "logjam": 2,
+      "status": "needs-review",
+      "review_state": "approved_mergeable",
+      "state": "merging",
+      "triage_class": "actionable",
+      "age_min": 120,
+      "facts": {},
+      "expected": {"action": "ask_human", "tier": "needs_approval", "human": "operator"},
+      "note": "a verification batch past 90 min blocks the lane: kill or wait is the operator's call"
+    },
+    {
+      "id": "l3-review-cap-low-findings",
+      "logjam": 3,
+      "status": "needs-review",
+      "review_state": "changes_requested",
+      "triage_class": "actionable",
+      "age_min": 30,
+      "facts": {"review_rounds": 2, "worst_open_severity": "low"},
+      "expected": {"action": "merge_with_follow_up_issue", "tier": "automatic", "owner": "merge_train"},
+      "note": "convergence rule: two rounds on the same branch, remaining findings at most medium merge with a follow-up issue"
+    },
+    {
+      "id": "l4-empty-delivery-first-rerun",
+      "logjam": 4,
+      "status": "needs-review",
+      "review_state": null,
+      "triage_class": "empty_delivery",
+      "age_min": 150,
+      "facts": {"attempts": 1, "families_tried": ["qwen"], "hosts_tried": ["h1"]},
+      "expected": {"action": "rerun_with_other_model_family", "tier": "automatic", "owner": "worker"},
+      "note": "empty delivery ladder, rung one: a different model family"
+    },
+    {
+      "id": "l4-empty-delivery-close-with-evidence",
+      "logjam": 4,
+      "status": "needs-review",
+      "review_state": null,
+      "triage_class": "empty_delivery",
+      "age_min": 2000,
+      "facts": {"attempts": 3, "families_tried": ["qwen", "deepseek"], "hosts_tried": ["h1", "h2"]},
+      "expected": {"action": "close_with_evidence", "tier": "automatic", "owner": "disposition"},
+      "note": "empty delivery ladder exhausted: close with the attempts as evidence instead of sitting forever"
+    },
+    {
+      "id": "l4-fix-exhausted-split",
+      "logjam": 4,
+      "status": "needs-review",
+      "review_state": null,
+      "triage_class": "fix_exhausted",
+      "age_min": 2000,
+      "facts": {"attempts": 3, "families_tried": ["qwen", "deepseek"], "hosts_tried": ["h1"], "diff_lines": 900},
+      "expected": {"action": "split_task", "tier": "automatic", "owner": "worker"},
+      "note": "fix ladder exhausted in two families with a large diff: split, do not park"
+    },
+    {
+      "id": "l5-stale-base-rebase-not-redo",
+      "logjam": 5,
+      "status": "needs-review",
+      "review_state": "approved_mergeable",
+      "triage_class": "stale_base",
+      "age_min": 30,
+      "facts": {"rebase_clean": true},
+      "expected": {"action": "rebase_onto_target", "tier": "automatic", "owner": "merge_train"},
+      "note": "target moved after a history rewrite: rebase the existing commits, no author redo child"
+    },
+    {
+      "id": "l5-stale-base-conflict-asks-submitter",
+      "logjam": 5,
+      "status": "needs-review",
+      "review_state": "approved_mergeable",
+      "triage_class": "stale_base",
+      "age_min": 30,
+      "facts": {"rebase_clean": false, "submitter": "ops"},
+      "expected": {"action": "ask_human", "tier": "needs_approval", "human": "ops"},
+      "note": "rebase conflicts: the submitter chooses resolve by hand or redo"
+    },
+    {
+      "id": "l6-weak-approval-overdue",
+      "logjam": 6,
+      "status": "needs-review",
+      "review_state": "approved",
+      "triage_class": "weak_approval_no_quorum",
+      "age_min": 200,
+      "facts": {},
+      "expected": {"action": "submit_review", "tier": "automatic", "owner": "reviewer"},
+      "note": "one local approval, quorum not met, strong reviewer overdue: resubmit on the next eligible route"
+    },
+    {
+      "id": "l6-strong-approval-merges",
+      "logjam": 6,
+      "status": "needs-review",
+      "review_state": "approved_mergeable",
+      "triage_class": "approved_unmerged",
+      "age_min": 10,
+      "facts": {},
+      "expected": {"action": "merge", "tier": "automatic", "owner": "merge_train"},
+      "note": "strong approval on the exact head: approved and green merges"
+    },
+    {
+      "id": "l6-head-moved-non-code-carries-verdict",
+      "logjam": 6,
+      "status": "needs-review",
+      "review_state": "approved",
+      "triage_class": "review_head_mismatch",
+      "age_min": 20,
+      "facts": {"delta_is_code": false},
+      "expected": {"action": "carry_verdict_to_descendant", "tier": "automatic", "owner": "reviewer"},
+      "note": "head moved by a doc-only delta: the verdict is carried, no re-review"
+    },
+    {
+      "id": "l6-head-moved-code-delta-review",
+      "logjam": 6,
+      "status": "needs-review",
+      "review_state": "approved",
+      "triage_class": "review_head_mismatch",
+      "age_min": 20,
+      "facts": {"delta_is_code": true},
+      "expected": {"action": "submit_delta_review", "tier": "automatic", "owner": "reviewer"},
+      "note": "head moved by a code delta: review only the delta, never a full re-review"
+    },
+    {
+      "id": "l7-pin-unsatisfiable",
+      "logjam": 7,
+      "status": "queued",
+      "review_state": null,
+      "triage_class": "host_pin_unsatisfiable",
+      "age_min": 45,
+      "facts": {},
+      "expected": {"action": "convert_pin_to_requirement", "tier": "automatic", "owner": "placer"},
+      "note": "legacy eligible_hosts names no live host: derive a requirement and re-offer"
+    },
+    {
+      "id": "l7-queued-stuck-past-timeout",
+      "logjam": 7,
+      "status": "queued",
+      "review_state": null,
+      "triage_class": "actionable",
+      "age_min": 300,
+      "facts": {"other_host_available": true},
+      "expected": {"action": "place_on_other_host", "tier": "automatic", "owner": "placer"},
+      "note": "queued for hours with a capable host free: place elsewhere"
+    },
+    {
+      "id": "l8-forge-gate-attribution",
+      "logjam": 8,
+      "status": "needs-review",
+      "review_state": "approved_mergeable",
+      "triage_class": "attribution_violation",
+      "age_min": 10,
+      "facts": {"repo_owner": "repo-owner"},
+      "expected": {"action": "ask_human", "tier": "needs_approval", "human": "repo-owner"},
+      "note": "nearest rule for the design-only forge logjam: a gate failure before any push is never automatic and becomes one named question"
+    },
+    {
+      "id": "l9-merged-not-deployed",
+      "logjam": 9,
+      "status": "done",
+      "review_state": null,
+      "triage_class": "actionable",
+      "age_min": 300,
+      "facts": {},
+      "expected": {"action": "deploy", "tier": "automatic", "owner": "deployer"},
+      "note": "merged on primary with no deploy record: the deployer owns it"
+    },
+    {
+      "id": "l10-unswept-unknown-row",
+      "logjam": 10,
+      "status": "needs-review",
+      "review_state": null,
+      "triage_class": "unknown",
+      "age_min": 10000,
+      "facts": {},
+      "expected": {"action": "ask_human", "tier": "needs_approval", "human": "operator"},
+      "note": "a row no rule matches is still past its timeout: a question with evidence, never a bare wait"
+    },
+    {
+      "id": "l11-loop-crash-rerun",
+      "logjam": 11,
+      "status": "running",
+      "review_state": null,
+      "triage_class": "loop_crash",
+      "age_min": 10,
+      "facts": {"attempts": 1, "hosts_tried": ["h1"]},
+      "expected": {"action": "rerun_on_other_host", "tier": "automatic", "owner": "worker"},
+      "note": "nearest rule for the design-only control-plane churn logjam: a crashed loop reruns elsewhere instead of queueing behind a doctor change"
+    }
+  ]
+}

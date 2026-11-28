@@ -1,0 +1,4788 @@
+{
+  "as_of": "2026-11-17",
+  "providers": [
+    {
+      "budgets": {
+        "daily_usd": null,
+        "monthly_usd": null,
+        "weekly_usd": null
+      },
+      "cap_basis": "fleet admission policy; not API advertised capacity",
+      "concurrency_cap": 6,
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "operator-directive:2026-11-17",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "concurrency policy",
+          "source": "hive/core/reviewer-roster.json",
+          "status": "repository-reported",
+          "value": 6
+        }
+      ],
+      "failure_signals": {
+        "401": "skip-and-alert",
+        "403": "skip-and-alert",
+        "429_rate_limit": "respect Retry-After; release lease and defer",
+        "429_spent_quota": "skip-and-alert",
+        "429_unknown": "skip-and-alert until classified",
+        "503": "release lease; circuit-break and defer; do not hammer",
+        "ban": "skip-and-alert"
+      },
+      "flat_price_usd": null,
+      "id": "agy",
+      "kind": "free",
+      "peak_pricing_windows": [],
+      "prices": [],
+      "quota_group": "agy",
+      "requests_per_minute": null,
+      "reset_behavior": null,
+      "single_host": false,
+      "stop_rule": {
+        "action": "skip-and-alert",
+        "retries": 0,
+        "signals": [
+          "401",
+          "403",
+          "ban",
+          "429_spent_quota"
+        ]
+      },
+      "tokens_per_minute": null,
+      "windows": []
+    },
+    {
+      "budgets": {
+        "daily_usd": null,
+        "monthly_usd": null,
+        "weekly_usd": null
+      },
+      "cap_basis": "registry shared provider cap",
+      "concurrency_cap": 3,
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "shared concurrency cap",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": 3
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "single-host flat-credit plan",
+          "source": "operator-directive:2026-11-17",
+          "status": "operator-declared",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "subscription reset and published tier range",
+          "source": "https://www.alibabacloud.com/help/en/model-studio/token-plan-personal-overview",
+          "status": "public-verified",
+          "value": null
+        }
+      ],
+      "failure_signals": {
+        "401": "skip-and-alert",
+        "403": "skip-and-alert",
+        "429_rate_limit": "respect Retry-After; release lease and defer",
+        "429_spent_quota": "skip-and-alert",
+        "429_unknown": "skip-and-alert until classified",
+        "503": "release lease; circuit-break and defer; do not hammer",
+        "ban": "skip-and-alert"
+      },
+      "flat_price_usd": null,
+      "id": "alibaba-plan",
+      "kind": "plan",
+      "peak_pricing_windows": [],
+      "prices": [
+        {
+          "basis": "registry-ranking-only",
+          "cached_input_usd_per_mtok": null,
+          "date": "2026-11-17",
+          "input_usd_per_mtok": 1.413,
+          "model_id": "qwen4-max",
+          "output_usd_per_mtok": 4.24,
+          "source": "hive/core/model-registry.toml"
+        },
+        {
+          "basis": "registry-ranking-only",
+          "cached_input_usd_per_mtok": null,
+          "date": "2026-11-17",
+          "input_usd_per_mtok": 1.65,
+          "model_id": "qwen3.8-max",
+          "output_usd_per_mtok": 4.951,
+          "source": "hive/core/model-registry.toml"
+        },
+        {
+          "basis": "registry-ranking-only",
+          "cached_input_usd_per_mtok": null,
+          "date": "2026-11-17",
+          "input_usd_per_mtok": 1.4,
+          "model_id": "glm-5.3",
+          "output_usd_per_mtok": 4.4,
+          "source": "hive/core/model-registry.toml"
+        }
+      ],
+      "quota_group": "alibaba-plan",
+      "requests_per_minute": null,
+      "reset_behavior": "Subscription anniversary; exact timestamp unknown. Spent quota pauses admission.",
+      "single_host": true,
+      "stop_rule": {
+        "action": "skip-and-alert",
+        "retries": 0,
+        "signals": [
+          "401",
+          "403",
+          "ban",
+          "429_spent_quota"
+        ]
+      },
+      "tokens_per_minute": null,
+      "windows": [
+        {
+          "credits": null,
+          "period": "subscription-month"
+        }
+      ]
+    },
+    {
+      "budgets": {
+        "daily_usd": null,
+        "monthly_usd": null,
+        "weekly_usd": null
+      },
+      "cap_basis": "local config route cap; shared quota-group cap also applies",
+      "concurrency_cap": 3,
+      "effective_limit_rule": "Apply both route limits and canonical shared-group limits; never sum capacities.",
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "operator-directive:2026-11-17",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "~/.zoder/config.fleet.toml",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "failure_signals": {
+        "401": "skip-and-alert",
+        "403": "skip-and-alert",
+        "429_rate_limit": "respect Retry-After; release lease and defer",
+        "429_spent_quota": "skip-and-alert",
+        "429_unknown": "skip-and-alert until classified",
+        "503": "release lease; circuit-break and defer; do not hammer",
+        "ban": "skip-and-alert"
+      },
+      "flat_price_usd": null,
+      "id": "alibaba-plan-glm-5-3",
+      "inherits_limits_from": "alibaba-plan",
+      "kind": "plan",
+      "peak_pricing_windows": [],
+      "prices": [],
+      "quota_group": "alibaba-plan",
+      "requests_per_minute": 20,
+      "reset_behavior": null,
+      "single_host": true,
+      "stop_rule": {
+        "action": "skip-and-alert",
+        "retries": 0,
+        "signals": [
+          "401",
+          "403",
+          "ban",
+          "429_spent_quota"
+        ]
+      },
+      "tokens_per_minute": null,
+      "windows": []
+    },
+    {
+      "budgets": {
+        "daily_usd": null,
+        "monthly_usd": null,
+        "weekly_usd": null
+      },
+      "cap_basis": "local config route cap; shared quota-group cap also applies",
+      "concurrency_cap": 3,
+      "effective_limit_rule": "Apply both route limits and canonical shared-group limits; never sum capacities.",
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "operator-directive:2026-11-17",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "~/.zoder/config.fleet.toml",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "failure_signals": {
+        "401": "skip-and-alert",
+        "403": "skip-and-alert",
+        "429_rate_limit": "respect Retry-After; release lease and defer",
+        "429_spent_quota": "skip-and-alert",
+        "429_unknown": "skip-and-alert until classified",
+        "503": "release lease; circuit-break and defer; do not hammer",
+        "ban": "skip-and-alert"
+      },
+      "flat_price_usd": null,
+      "id": "alibaba-plan-qwen3-8-flash",
+      "inherits_limits_from": "alibaba-plan",
+      "kind": "plan",
+      "peak_pricing_windows": [],
+      "prices": [],
+      "quota_group": "alibaba-plan",
+      "requests_per_minute": 20,
+      "reset_behavior": null,
+      "single_host": true,
+      "stop_rule": {
+        "action": "skip-and-alert",
+        "retries": 0,
+        "signals": [
+          "401",
+          "403",
+          "ban",
+          "429_spent_quota"
+        ]
+      },
+      "tokens_per_minute": null,
+      "windows": []
+    },
+    {
+      "budgets": {
+        "daily_usd": null,
+        "monthly_usd": null,
+        "weekly_usd": null
+      },
+      "cap_basis": "local config route cap; shared quota-group cap also applies",
+      "concurrency_cap": 3,
+      "effective_limit_rule": "Apply both route limits and canonical shared-group limits; never sum capacities.",
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "operator-directive:2026-11-17",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "~/.zoder/config.fleet.toml",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "failure_signals": {
+        "401": "skip-and-alert",
+        "403": "skip-and-alert",
+        "429_rate_limit": "respect Retry-After; release lease and defer",
+        "429_spent_quota": "skip-and-alert",
+        "429_unknown": "skip-and-alert until classified",
+        "503": "release lease; circuit-break and defer; do not hammer",
+        "ban": "skip-and-alert"
+      },
+      "flat_price_usd": null,
+      "id": "alibaba-plan-qwen3-8-max",
+      "inherits_limits_from": "alibaba-plan",
+      "kind": "plan",
+      "peak_pricing_windows": [],
+      "prices": [],
+      "quota_group": "alibaba-plan",
+      "requests_per_minute": 20,
+      "reset_behavior": null,
+      "single_host": true,
+      "stop_rule": {
+        "action": "skip-and-alert",
+        "retries": 0,
+        "signals": [
+          "401",
+          "403",
+          "ban",
+          "429_spent_quota"
+        ]
+      },
+      "tokens_per_minute": null,
+      "windows": []
+    },
+    {
+      "budgets": {
+        "daily_usd": null,
+        "monthly_usd": null,
+        "weekly_usd": null
+      },
+      "cap_basis": "local config route cap; shared quota-group cap also applies",
+      "concurrency_cap": 3,
+      "effective_limit_rule": "Apply both route limits and canonical shared-group limits; never sum capacities.",
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "operator-directive:2026-11-17",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "~/.zoder/config.fleet.toml",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "failure_signals": {
+        "401": "skip-and-alert",
+        "403": "skip-and-alert",
+        "429_rate_limit": "respect Retry-After; release lease and defer",
+        "429_spent_quota": "skip-and-alert",
+        "429_unknown": "skip-and-alert until classified",
+        "503": "release lease; circuit-break and defer; do not hammer",
+        "ban": "skip-and-alert"
+      },
+      "flat_price_usd": null,
+      "id": "alibaba-plan-qwen4-max",
+      "inherits_limits_from": "alibaba-plan",
+      "kind": "plan",
+      "peak_pricing_windows": [],
+      "prices": [],
+      "quota_group": "alibaba-plan",
+      "requests_per_minute": 20,
+      "reset_behavior": null,
+      "single_host": true,
+      "stop_rule": {
+        "action": "skip-and-alert",
+        "retries": 0,
+        "signals": [
+          "401",
+          "403",
+          "ban",
+          "429_spent_quota"
+        ]
+      },
+      "tokens_per_minute": null,
+      "windows": []
+    },
+    {
+      "budgets": {
+        "daily_usd": null,
+        "monthly_usd": null,
+        "weekly_usd": null
+      },
+      "cap_basis": "fleet admission policy; not API advertised capacity",
+      "concurrency_cap": 2,
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "operator-directive:2026-11-17",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "concurrency policy",
+          "source": "hive/core/reviewer-roster.json",
+          "status": "repository-reported",
+          "value": 2
+        },
+        {
+          "date": "2026-11-12",
+          "metric": "fleet allowance",
+          "source": "docs/REVIEW_QUEUE.md",
+          "status": "repository-reported",
+          "value": {
+            "rpm": 20,
+            "usd_per_30_days": 10
+          }
+        }
+      ],
+      "failure_signals": {
+        "401": "skip-and-alert",
+        "403": "skip-and-alert",
+        "429_rate_limit": "respect Retry-After; release lease and defer",
+        "429_spent_quota": "skip-and-alert",
+        "429_unknown": "skip-and-alert until classified",
+        "503": "release lease; circuit-break and defer; do not hammer",
+        "ban": "skip-and-alert"
+      },
+      "flat_price_usd": null,
+      "id": "amd-tokenlab",
+      "kind": "metered",
+      "peak_pricing_windows": [],
+      "prices": [
+        {
+          "basis": "registry-reported; current invoice unverified",
+          "cached_input_usd_per_mtok": null,
+          "date": "2026-11-17",
+          "input_usd_per_mtok": 0.14,
+          "model_id": "DeepSeek-V4-Flash",
+          "output_usd_per_mtok": 0.28,
+          "source": "hive/core/model-registry.toml"
+        },
+        {
+          "basis": "registry-reported; current invoice unverified",
+          "cached_input_usd_per_mtok": null,
+          "date": "2026-11-17",
+          "input_usd_per_mtok": 0.28,
+          "model_id": "DeepSeek-V4.1-Flash",
+          "output_usd_per_mtok": 0.56,
+          "source": "hive/core/model-registry.toml"
+        },
+        {
+          "basis": "registry-reported; current invoice unverified",
+          "cached_input_usd_per_mtok": null,
+          "date": "2026-11-17",
+          "input_usd_per_mtok": 0.035,
+          "model_id": "Qwen3.8-27B",
+          "output_usd_per_mtok": 0.07,
+          "source": "hive/core/model-registry.toml"
+        },
+        {
+          "basis": "registry-reported; current invoice unverified",
+          "cached_input_usd_per_mtok": null,
+          "date": "2026-11-17",
+          "input_usd_per_mtok": 0.035,
+          "model_id": "Gemma-4-31B-IT",
+          "output_usd_per_mtok": 0.07,
+          "source": "hive/core/model-registry.toml"
+        }
+      ],
+      "quota_group": "amd-tokenlab",
+      "requests_per_minute": 20,
+      "reset_behavior": "Shared fleet key; read quota ledger; rolling versus anniversary unknown.",
+      "single_host": false,
+      "stop_rule": {
+        "action": "skip-and-alert",
+        "retries": 0,
+        "signals": [
+          "401",
+          "403",
+          "ban",
+          "429_spent_quota"
+        ]
+      },
+      "tokens_per_minute": null,
+      "windows": [
+        {
+          "budget_usd": 10,
+          "period": "30-days",
+          "reset_at": null
+        }
+      ]
+    },
+    {
+      "budgets": {
+        "daily_usd": null,
+        "monthly_usd": null,
+        "weekly_usd": null
+      },
+      "cap_basis": "local config route cap; shared quota-group cap also applies",
+      "concurrency_cap": 2,
+      "effective_limit_rule": "Apply both route limits and canonical shared-group limits; never sum capacities.",
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "operator-directive:2026-11-17",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "~/.zoder/config.fleet.toml",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "failure_signals": {
+        "401": "skip-and-alert",
+        "403": "skip-and-alert",
+        "429_rate_limit": "respect Retry-After; release lease and defer",
+        "429_spent_quota": "skip-and-alert",
+        "429_unknown": "skip-and-alert until classified",
+        "503": "release lease; circuit-break and defer; do not hammer",
+        "ban": "skip-and-alert"
+      },
+      "flat_price_usd": null,
+      "id": "amd-tokenlab-deepseek-v4-1-flash",
+      "inherits_limits_from": "amd-tokenlab",
+      "kind": "metered",
+      "peak_pricing_windows": [],
+      "prices": [],
+      "quota_group": "amd-tokenlab",
+      "requests_per_minute": 2,
+      "reset_behavior": null,
+      "single_host": false,
+      "stop_rule": {
+        "action": "skip-and-alert",
+        "retries": 0,
+        "signals": [
+          "401",
+          "403",
+          "ban",
+          "429_spent_quota"
+        ]
+      },
+      "tokens_per_minute": null,
+      "windows": []
+    },
+    {
+      "budgets": {
+        "daily_usd": null,
+        "monthly_usd": null,
+        "weekly_usd": null
+      },
+      "cap_basis": "local config route cap; shared quota-group cap also applies",
+      "concurrency_cap": 2,
+      "effective_limit_rule": "Apply both route limits and canonical shared-group limits; never sum capacities.",
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "operator-directive:2026-11-17",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "~/.zoder/config.fleet.toml",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "failure_signals": {
+        "401": "skip-and-alert",
+        "403": "skip-and-alert",
+        "429_rate_limit": "respect Retry-After; release lease and defer",
+        "429_spent_quota": "skip-and-alert",
+        "429_unknown": "skip-and-alert until classified",
+        "503": "release lease; circuit-break and defer; do not hammer",
+        "ban": "skip-and-alert"
+      },
+      "flat_price_usd": null,
+      "id": "amd-tokenlab-deepseek-v4-flash",
+      "inherits_limits_from": "amd-tokenlab",
+      "kind": "metered",
+      "peak_pricing_windows": [],
+      "prices": [],
+      "quota_group": "amd-tokenlab",
+      "requests_per_minute": 2,
+      "reset_behavior": null,
+      "single_host": false,
+      "stop_rule": {
+        "action": "skip-and-alert",
+        "retries": 0,
+        "signals": [
+          "401",
+          "403",
+          "ban",
+          "429_spent_quota"
+        ]
+      },
+      "tokens_per_minute": null,
+      "windows": []
+    },
+    {
+      "budgets": {
+        "daily_usd": null,
+        "monthly_usd": null,
+        "weekly_usd": null
+      },
+      "cap_basis": "local config route cap; shared quota-group cap also applies",
+      "concurrency_cap": 2,
+      "effective_limit_rule": "Apply both route limits and canonical shared-group limits; never sum capacities.",
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "operator-directive:2026-11-17",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "~/.zoder/config.fleet.toml",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "failure_signals": {
+        "401": "skip-and-alert",
+        "403": "skip-and-alert",
+        "429_rate_limit": "respect Retry-After; release lease and defer",
+        "429_spent_quota": "skip-and-alert",
+        "429_unknown": "skip-and-alert until classified",
+        "503": "release lease; circuit-break and defer; do not hammer",
+        "ban": "skip-and-alert"
+      },
+      "flat_price_usd": null,
+      "id": "amd-tokenlab-gemma-4-31b",
+      "inherits_limits_from": "amd-tokenlab",
+      "kind": "metered",
+      "peak_pricing_windows": [],
+      "prices": [],
+      "quota_group": "amd-tokenlab",
+      "requests_per_minute": 2,
+      "reset_behavior": null,
+      "single_host": false,
+      "stop_rule": {
+        "action": "skip-and-alert",
+        "retries": 0,
+        "signals": [
+          "401",
+          "403",
+          "ban",
+          "429_spent_quota"
+        ]
+      },
+      "tokens_per_minute": null,
+      "windows": []
+    },
+    {
+      "budgets": {
+        "daily_usd": null,
+        "monthly_usd": null,
+        "weekly_usd": null
+      },
+      "cap_basis": "local config route cap; shared quota-group cap also applies",
+      "concurrency_cap": 2,
+      "effective_limit_rule": "Apply both route limits and canonical shared-group limits; never sum capacities.",
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "operator-directive:2026-11-17",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "~/.zoder/config.fleet.toml",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "failure_signals": {
+        "401": "skip-and-alert",
+        "403": "skip-and-alert",
+        "429_rate_limit": "respect Retry-After; release lease and defer",
+        "429_spent_quota": "skip-and-alert",
+        "429_unknown": "skip-and-alert until classified",
+        "503": "release lease; circuit-break and defer; do not hammer",
+        "ban": "skip-and-alert"
+      },
+      "flat_price_usd": null,
+      "id": "amd-tokenlab-qwen3-8-27b",
+      "inherits_limits_from": "amd-tokenlab",
+      "kind": "metered",
+      "peak_pricing_windows": [],
+      "prices": [],
+      "quota_group": "amd-tokenlab",
+      "requests_per_minute": 2,
+      "reset_behavior": null,
+      "single_host": false,
+      "stop_rule": {
+        "action": "skip-and-alert",
+        "retries": 0,
+        "signals": [
+          "401",
+          "403",
+          "ban",
+          "429_spent_quota"
+        ]
+      },
+      "tokens_per_minute": null,
+      "windows": []
+    },
+    {
+      "budgets": {
+        "daily_usd": null,
+        "monthly_usd": null,
+        "weekly_usd": null
+      },
+      "cap_basis": null,
+      "concurrency_cap": null,
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "failure_signals": {
+        "401": "skip-and-alert",
+        "403": "skip-and-alert",
+        "429_rate_limit": "respect Retry-After; release lease and defer",
+        "429_spent_quota": "skip-and-alert",
+        "429_unknown": "skip-and-alert until classified",
+        "503": "release lease; circuit-break and defer; do not hammer",
+        "ban": "skip-and-alert"
+      },
+      "flat_price_usd": null,
+      "id": "anthropic",
+      "kind": "metered",
+      "peak_pricing_windows": [],
+      "prices": [
+        {
+          "basis": "registry-reported; current invoice unverified",
+          "cached_input_usd_per_mtok": null,
+          "date": "2026-11-17",
+          "input_usd_per_mtok": 5.0,
+          "model_id": "claude-opus-4-7",
+          "output_usd_per_mtok": 25.0,
+          "source": "hive/core/model-registry.toml"
+        },
+        {
+          "basis": "registry-reported; current invoice unverified",
+          "cached_input_usd_per_mtok": null,
+          "date": "2026-11-17",
+          "input_usd_per_mtok": 5.0,
+          "model_id": "claude-opus-4-6",
+          "output_usd_per_mtok": 25.0,
+          "source": "hive/core/model-registry.toml"
+        },
+        {
+          "basis": "registry-reported; current invoice unverified",
+          "cached_input_usd_per_mtok": null,
+          "date": "2026-11-17",
+          "input_usd_per_mtok": 3.0,
+          "model_id": "claude-sonnet-4-6",
+          "output_usd_per_mtok": 15.0,
+          "source": "hive/core/model-registry.toml"
+        },
+        {
+          "basis": "registry-reported; current invoice unverified",
+          "cached_input_usd_per_mtok": null,
+          "date": "2026-11-17",
+          "input_usd_per_mtok": 3.0,
+          "model_id": "claude-sonnet-4-7",
+          "output_usd_per_mtok": 15.0,
+          "source": "hive/core/model-registry.toml"
+        },
+        {
+          "basis": "registry-reported; current invoice unverified",
+          "cached_input_usd_per_mtok": null,
+          "date": "2026-11-17",
+          "input_usd_per_mtok": 1.0,
+          "model_id": "claude-haiku-4-5",
+          "output_usd_per_mtok": 5.0,
+          "source": "hive/core/model-registry.toml"
+        },
+        {
+          "basis": "registry-reported; current invoice unverified",
+          "cached_input_usd_per_mtok": null,
+          "date": "2026-11-17",
+          "input_usd_per_mtok": 3.0,
+          "model_id": "*",
+          "output_usd_per_mtok": 15.0,
+          "source": "hive/core/model-registry.toml"
+        },
+        {
+          "basis": "registry-reported; current invoice unverified",
+          "cached_input_usd_per_mtok": null,
+          "date": "2026-11-17",
+          "input_usd_per_mtok": 4.0,
+          "model_id": "claude-opus-5-5",
+          "output_usd_per_mtok": 20.0,
+          "source": "hive/core/model-registry.toml"
+        },
+        {
+          "basis": "registry-reported; current invoice unverified",
+          "cached_input_usd_per_mtok": null,
+          "date": "2026-11-17",
+          "input_usd_per_mtok": 2.0,
+          "model_id": "claude-sonnet-5-5",
+          "output_usd_per_mtok": 10.0,
+          "source": "hive/core/model-registry.toml"
+        },
+        {
+          "basis": "registry-reported; current invoice unverified",
+          "cached_input_usd_per_mtok": null,
+          "date": "2026-11-17",
+          "input_usd_per_mtok": 0.1,
+          "model_id": "claude-haiku-5-5",
+          "output_usd_per_mtok": 0.5,
+          "source": "hive/core/model-registry.toml"
+        }
+      ],
+      "quota_group": "anthropic",
+      "requests_per_minute": null,
+      "reset_behavior": null,
+      "single_host": false,
+      "stop_rule": {
+        "action": "skip-and-alert",
+        "retries": 0,
+        "signals": [
+          "401",
+          "403",
+          "ban",
+          "429_spent_quota"
+        ]
+      },
+      "tokens_per_minute": null,
+      "windows": []
+    },
+    {
+      "budgets": {
+        "daily_usd": null,
+        "monthly_usd": null,
+        "weekly_usd": null
+      },
+      "cap_basis": "fleet admission policy; not API advertised capacity",
+      "concurrency_cap": 4,
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "operator-directive:2026-11-17",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "concurrency policy",
+          "source": "hive/core/reviewer-roster.json",
+          "status": "repository-reported",
+          "value": 4
+        }
+      ],
+      "failure_signals": {
+        "401": "skip-and-alert",
+        "403": "skip-and-alert",
+        "429_rate_limit": "respect Retry-After; release lease and defer",
+        "429_spent_quota": "skip-and-alert",
+        "429_unknown": "skip-and-alert until classified",
+        "503": "release lease; circuit-break and defer; do not hammer",
+        "ban": "skip-and-alert"
+      },
+      "flat_price_usd": null,
+      "id": "arcee",
+      "kind": "metered",
+      "peak_pricing_windows": [],
+      "prices": [
+        {
+          "basis": "registry-reported; current invoice unverified",
+          "cached_input_usd_per_mtok": null,
+          "date": "2026-11-17",
+          "input_usd_per_mtok": 1.4,
+          "model_id": "zai-org/glm-5.3",
+          "output_usd_per_mtok": 4.4,
+          "source": "hive/core/model-registry.toml"
+        }
+      ],
+      "quota_group": "arcee",
+      "requests_per_minute": null,
+      "reset_behavior": null,
+      "single_host": false,
+      "stop_rule": {
+        "action": "skip-and-alert",
+        "retries": 0,
+        "signals": [
+          "401",
+          "403",
+          "ban",
+          "429_spent_quota"
+        ]
+      },
+      "tokens_per_minute": null,
+      "windows": []
+    },
+    {
+      "budgets": {
+        "daily_usd": null,
+        "monthly_usd": null,
+        "weekly_usd": null
+      },
+      "cap_basis": "fleet admission policy; not API advertised capacity",
+      "concurrency_cap": 4,
+      "effective_limit_rule": "Apply both route limits and canonical shared-group limits; never sum capacities.",
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "operator-directive:2026-11-17",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "~/.zoder/config.fleet.toml",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "concurrency policy",
+          "source": "hive/core/reviewer-roster.json",
+          "status": "repository-reported",
+          "value": 4
+        }
+      ],
+      "failure_signals": {
+        "401": "skip-and-alert",
+        "403": "skip-and-alert",
+        "429_rate_limit": "respect Retry-After; release lease and defer",
+        "429_spent_quota": "skip-and-alert",
+        "429_unknown": "skip-and-alert until classified",
+        "503": "release lease; circuit-break and defer; do not hammer",
+        "ban": "skip-and-alert"
+      },
+      "flat_price_usd": null,
+      "id": "arcee-direct",
+      "inherits_limits_from": "arcee",
+      "kind": "metered",
+      "peak_pricing_windows": [],
+      "prices": [],
+      "quota_group": "arcee",
+      "requests_per_minute": null,
+      "reset_behavior": null,
+      "single_host": false,
+      "stop_rule": {
+        "action": "skip-and-alert",
+        "retries": 0,
+        "signals": [
+          "401",
+          "403",
+          "ban",
+          "429_spent_quota"
+        ]
+      },
+      "tokens_per_minute": null,
+      "windows": []
+    },
+    {
+      "budgets": {
+        "daily_usd": null,
+        "monthly_usd": null,
+        "weekly_usd": null
+      },
+      "cap_basis": null,
+      "concurrency_cap": null,
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "failure_signals": {
+        "401": "skip-and-alert",
+        "403": "skip-and-alert",
+        "429_rate_limit": "respect Retry-After; release lease and defer",
+        "429_spent_quota": "skip-and-alert",
+        "429_unknown": "skip-and-alert until classified",
+        "503": "release lease; circuit-break and defer; do not hammer",
+        "ban": "skip-and-alert"
+      },
+      "flat_price_usd": null,
+      "id": "bedrock",
+      "kind": "metered",
+      "peak_pricing_windows": [],
+      "prices": [
+        {
+          "basis": "registry-reported; current invoice unverified",
+          "cached_input_usd_per_mtok": null,
+          "date": "2026-11-17",
+          "input_usd_per_mtok": 0.035,
+          "model_id": "amazon.nova-micro-v1:0",
+          "output_usd_per_mtok": 0.14,
+          "source": "hive/core/model-registry.toml"
+        },
+        {
+          "basis": "registry-reported; current invoice unverified",
+          "cached_input_usd_per_mtok": null,
+          "date": "2026-11-17",
+          "input_usd_per_mtok": 0.06,
+          "model_id": "amazon.nova-lite-v1:0",
+          "output_usd_per_mtok": 0.24,
+          "source": "hive/core/model-registry.toml"
+        },
+        {
+          "basis": "registry-reported; current invoice unverified",
+          "cached_input_usd_per_mtok": null,
+          "date": "2026-11-17",
+          "input_usd_per_mtok": 0.8,
+          "model_id": "amazon.nova-pro-v1:0",
+          "output_usd_per_mtok": 3.2,
+          "source": "hive/core/model-registry.toml"
+        },
+        {
+          "basis": "registry-reported; current invoice unverified",
+          "cached_input_usd_per_mtok": null,
+          "date": "2026-11-17",
+          "input_usd_per_mtok": 0.06,
+          "model_id": "*",
+          "output_usd_per_mtok": 0.24,
+          "source": "hive/core/model-registry.toml"
+        }
+      ],
+      "quota_group": "bedrock",
+      "requests_per_minute": null,
+      "reset_behavior": null,
+      "single_host": false,
+      "stop_rule": {
+        "action": "skip-and-alert",
+        "retries": 0,
+        "signals": [
+          "401",
+          "403",
+          "ban",
+          "429_spent_quota"
+        ]
+      },
+      "tokens_per_minute": null,
+      "windows": []
+    },
+    {
+      "budgets": {
+        "daily_usd": null,
+        "monthly_usd": null,
+        "weekly_usd": null
+      },
+      "cap_basis": "fleet admission policy; not API advertised capacity",
+      "concurrency_cap": 8,
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "operator-directive:2026-11-17",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "~/.zoder/config.fleet.toml",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "concurrency policy",
+          "source": "hive/core/reviewer-roster.json",
+          "status": "repository-reported",
+          "value": 8
+        }
+      ],
+      "failure_signals": {
+        "401": "skip-and-alert",
+        "403": "skip-and-alert",
+        "429_rate_limit": "respect Retry-After; release lease and defer",
+        "429_spent_quota": "skip-and-alert",
+        "429_unknown": "skip-and-alert until classified",
+        "503": "release lease; circuit-break and defer; do not hammer",
+        "ban": "skip-and-alert"
+      },
+      "flat_price_usd": null,
+      "id": "cerberus-reviewer",
+      "kind": "local",
+      "peak_pricing_windows": [],
+      "prices": [],
+      "quota_group": "cerberus-reviewer",
+      "requests_per_minute": null,
+      "reset_behavior": null,
+      "single_host": false,
+      "stop_rule": {
+        "action": "skip-and-alert",
+        "retries": 0,
+        "signals": [
+          "401",
+          "403",
+          "ban",
+          "429_spent_quota"
+        ]
+      },
+      "tokens_per_minute": null,
+      "windows": []
+    },
+    {
+      "budgets": {
+        "daily_usd": null,
+        "monthly_usd": null,
+        "weekly_usd": null
+      },
+      "cap_basis": "fleet admission policy; not API advertised capacity",
+      "concurrency_cap": 4,
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "concurrency policy",
+          "source": "hive/core/reviewer-roster.json",
+          "status": "repository-reported",
+          "value": 4
+        }
+      ],
+      "failure_signals": {
+        "401": "skip-and-alert",
+        "403": "skip-and-alert",
+        "429_rate_limit": "respect Retry-After; release lease and defer",
+        "429_spent_quota": "skip-and-alert",
+        "429_unknown": "skip-and-alert until classified",
+        "503": "release lease; circuit-break and defer; do not hammer",
+        "ban": "skip-and-alert"
+      },
+      "flat_price_usd": null,
+      "id": "claude",
+      "kind": "plan",
+      "peak_pricing_windows": [],
+      "prices": [],
+      "quota_group": "claude",
+      "requests_per_minute": null,
+      "reset_behavior": null,
+      "single_host": true,
+      "stop_rule": {
+        "action": "skip-and-alert",
+        "retries": 0,
+        "signals": [
+          "401",
+          "403",
+          "ban",
+          "429_spent_quota"
+        ]
+      },
+      "tokens_per_minute": null,
+      "windows": []
+    },
+    {
+      "budgets": {
+        "daily_usd": null,
+        "monthly_usd": null,
+        "weekly_usd": null
+      },
+      "cap_basis": "fleet admission policy; not API advertised capacity",
+      "concurrency_cap": 2,
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "operator-directive:2026-11-17",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "concurrency policy",
+          "source": "hive/core/reviewer-roster.json",
+          "status": "repository-reported",
+          "value": 2
+        }
+      ],
+      "failure_signals": {
+        "401": "skip-and-alert",
+        "403": "skip-and-alert",
+        "429_rate_limit": "respect Retry-After; release lease and defer",
+        "429_spent_quota": "skip-and-alert",
+        "429_unknown": "skip-and-alert until classified",
+        "503": "release lease; circuit-break and defer; do not hammer",
+        "ban": "skip-and-alert"
+      },
+      "flat_price_usd": null,
+      "id": "codex",
+      "kind": "plan",
+      "minimum_remaining_percent": 30,
+      "peak_pricing_windows": [],
+      "prices": [],
+      "quota_group": "codex",
+      "requests_per_minute": null,
+      "reset_behavior": null,
+      "single_host": true,
+      "stop_rule": {
+        "action": "skip-and-alert",
+        "retries": 0,
+        "signals": [
+          "401",
+          "403",
+          "ban",
+          "429_spent_quota"
+        ]
+      },
+      "tokens_per_minute": null,
+      "windows": []
+    },
+    {
+      "budgets": {
+        "daily_usd": null,
+        "monthly_usd": null,
+        "weekly_usd": null
+      },
+      "cap_basis": "fleet admission policy; not API advertised capacity",
+      "concurrency_cap": 2,
+      "effective_limit_rule": "Apply both route limits and canonical shared-group limits; never sum capacities.",
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "operator-directive:2026-11-17",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "~/.zoder/config.fleet.toml",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "concurrency policy",
+          "source": "hive/core/reviewer-roster.json",
+          "status": "repository-reported",
+          "value": 2
+        }
+      ],
+      "failure_signals": {
+        "401": "skip-and-alert",
+        "403": "skip-and-alert",
+        "429_rate_limit": "respect Retry-After; release lease and defer",
+        "429_spent_quota": "skip-and-alert",
+        "429_unknown": "skip-and-alert until classified",
+        "503": "release lease; circuit-break and defer; do not hammer",
+        "ban": "skip-and-alert"
+      },
+      "flat_price_usd": null,
+      "id": "codex-worker",
+      "inherits_limits_from": "codex",
+      "kind": "plan",
+      "peak_pricing_windows": [],
+      "prices": [],
+      "quota_group": "codex",
+      "requests_per_minute": null,
+      "reset_behavior": null,
+      "single_host": true,
+      "stop_rule": {
+        "action": "skip-and-alert",
+        "retries": 0,
+        "signals": [
+          "401",
+          "403",
+          "ban",
+          "429_spent_quota"
+        ]
+      },
+      "tokens_per_minute": null,
+      "windows": []
+    },
+    {
+      "budgets": {
+        "daily_usd": null,
+        "monthly_usd": 100,
+        "weekly_usd": null
+      },
+      "bulk_off_peak_only": true,
+      "cap_basis": "fleet admission policy; not API advertised capacity",
+      "concurrency_cap": 24,
+      "effective_limit_rule": "Apply both route limits and canonical shared-group limits; never sum capacities.",
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "concurrency policy",
+          "source": "hive/core/reviewer-roster.json",
+          "status": "repository-reported",
+          "value": 24
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "monthly USD ceiling",
+          "source": "operator-directive:2026-11-17",
+          "status": "operator-declared",
+          "value": 100
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "prices and peak hours",
+          "source": "https://api-docs.deepseek.com/quick_start/pricing/",
+          "status": "public-verified",
+          "value": null
+        }
+      ],
+      "failure_signals": {
+        "401": "skip-and-alert",
+        "403": "skip-and-alert",
+        "429_rate_limit": "respect Retry-After; release lease and defer",
+        "429_spent_quota": "skip-and-alert",
+        "429_unknown": "skip-and-alert until classified",
+        "503": "release lease; circuit-break and defer; do not hammer",
+        "ban": "skip-and-alert"
+      },
+      "flat_price_usd": null,
+      "id": "deepseek",
+      "inherits_limits_from": "deepseek-direct",
+      "kind": "metered",
+      "peak_pricing_windows": [
+        {
+          "end": "04:00",
+          "exclude": "Chinese public holidays; absent verified holiday calendar treat weekday windows as peak",
+          "multiplier": 2,
+          "start": "01:00",
+          "timezone": "UTC",
+          "weekdays": [
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri"
+          ]
+        },
+        {
+          "end": "10:00",
+          "exclude": "Chinese public holidays; absent verified holiday calendar treat weekday windows as peak",
+          "multiplier": 2,
+          "start": "06:00",
+          "timezone": "UTC",
+          "weekdays": [
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri"
+          ]
+        }
+      ],
+      "prices": [
+        {
+          "basis": "registry-reported; current invoice unverified",
+          "cached_input_usd_per_mtok": null,
+          "date": "2026-11-17",
+          "input_usd_per_mtok": 0.435,
+          "model_id": "*",
+          "output_usd_per_mtok": 0.87,
+          "source": "hive/core/model-registry.toml"
+        }
+      ],
+      "published_model_concurrency": {
+        "deepseek-flash": 2500,
+        "deepseek-v4-pro": 500
+      },
+      "quota_group": "deepseek-direct",
+      "requests_per_minute": null,
+      "reset_behavior": "Monthly budget accounting boundary must be read from fleet ledger; do not infer remaining balance.",
+      "single_host": false,
+      "stop_rule": {
+        "action": "skip-and-alert",
+        "retries": 0,
+        "signals": [
+          "401",
+          "403",
+          "ban",
+          "429_spent_quota"
+        ]
+      },
+      "tokens_per_minute": null,
+      "windows": []
+    },
+    {
+      "budgets": {
+        "daily_usd": null,
+        "monthly_usd": 100,
+        "weekly_usd": null
+      },
+      "bulk_off_peak_only": true,
+      "cap_basis": "fleet admission policy; not API advertised capacity",
+      "concurrency_cap": 24,
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "~/.zoder/config.fleet.toml",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "concurrency policy",
+          "source": "hive/core/reviewer-roster.json",
+          "status": "repository-reported",
+          "value": 24
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "monthly USD ceiling",
+          "source": "operator-directive:2026-11-17",
+          "status": "operator-declared",
+          "value": 100
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "prices and peak hours",
+          "source": "https://api-docs.deepseek.com/quick_start/pricing/",
+          "status": "public-verified",
+          "value": null
+        }
+      ],
+      "failure_signals": {
+        "401": "skip-and-alert",
+        "403": "skip-and-alert",
+        "429_rate_limit": "respect Retry-After; release lease and defer",
+        "429_spent_quota": "skip-and-alert",
+        "429_unknown": "skip-and-alert until classified",
+        "503": "release lease; circuit-break and defer; do not hammer",
+        "ban": "skip-and-alert"
+      },
+      "flat_price_usd": null,
+      "id": "deepseek-direct",
+      "kind": "metered",
+      "peak_pricing_windows": [
+        {
+          "end": "04:00",
+          "exclude": "Chinese public holidays; absent verified holiday calendar treat weekday windows as peak",
+          "multiplier": 2,
+          "start": "01:00",
+          "timezone": "UTC",
+          "weekdays": [
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri"
+          ]
+        },
+        {
+          "end": "10:00",
+          "exclude": "Chinese public holidays; absent verified holiday calendar treat weekday windows as peak",
+          "multiplier": 2,
+          "start": "06:00",
+          "timezone": "UTC",
+          "weekdays": [
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri"
+          ]
+        }
+      ],
+      "prices": [
+        {
+          "basis": "registry-reported; current invoice unverified",
+          "cached_input_usd_per_mtok": null,
+          "date": "2026-11-17",
+          "input_usd_per_mtok": 0.435,
+          "model_id": "*",
+          "output_usd_per_mtok": 0.87,
+          "source": "hive/core/model-registry.toml"
+        },
+        {
+          "basis": "public-verified",
+          "cached_input_usd_per_mtok": 0.003,
+          "date": "2026-11-17",
+          "input_usd_per_mtok": 0.15,
+          "model_id": "deepseek-flash",
+          "output_usd_per_mtok": 0.6,
+          "source": "https://api-docs.deepseek.com/quick_start/pricing/"
+        },
+        {
+          "basis": "public-verified",
+          "cached_input_usd_per_mtok": 0.003,
+          "date": "2026-11-17",
+          "input_usd_per_mtok": 0.15,
+          "model_id": "deepseek-v4-flash",
+          "output_usd_per_mtok": 0.6,
+          "source": "https://api-docs.deepseek.com/quick_start/pricing/"
+        },
+        {
+          "basis": "public-verified",
+          "cached_input_usd_per_mtok": 0.022,
+          "date": "2026-11-17",
+          "input_usd_per_mtok": 0.66,
+          "model_id": "deepseek-v4-pro",
+          "output_usd_per_mtok": 1.98,
+          "source": "https://api-docs.deepseek.com/quick_start/pricing/"
+        }
+      ],
+      "published_model_concurrency": {
+        "deepseek-flash": 2500,
+        "deepseek-v4-pro": 500
+      },
+      "quota_group": "deepseek-direct",
+      "requests_per_minute": null,
+      "reset_behavior": "Monthly budget accounting boundary must be read from fleet ledger; do not infer remaining balance.",
+      "single_host": false,
+      "stop_rule": {
+        "action": "skip-and-alert",
+        "retries": 0,
+        "signals": [
+          "401",
+          "403",
+          "ban",
+          "429_spent_quota"
+        ]
+      },
+      "tokens_per_minute": null,
+      "windows": []
+    },
+    {
+      "budgets": {
+        "daily_usd": null,
+        "monthly_usd": null,
+        "weekly_usd": null
+      },
+      "cap_basis": null,
+      "concurrency_cap": null,
+      "effective_limit_rule": "Apply both route limits and canonical shared-group limits; never sum capacities.",
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "operator-directive:2026-11-17",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "failure_signals": {
+        "401": "skip-and-alert",
+        "403": "skip-and-alert",
+        "429_rate_limit": "respect Retry-After; release lease and defer",
+        "429_spent_quota": "skip-and-alert",
+        "429_unknown": "skip-and-alert until classified",
+        "503": "release lease; circuit-break and defer; do not hammer",
+        "ban": "skip-and-alert"
+      },
+      "flat_price_usd": null,
+      "id": "eih",
+      "inherits_limits_from": "nvidia-eih",
+      "kind": "free",
+      "peak_pricing_windows": [],
+      "prices": [],
+      "quota_group": "nvidia-eih",
+      "requests_per_minute": null,
+      "reset_behavior": null,
+      "single_host": false,
+      "stop_rule": {
+        "action": "skip-and-alert",
+        "retries": 0,
+        "signals": [
+          "401",
+          "403",
+          "ban",
+          "429_spent_quota"
+        ]
+      },
+      "tokens_per_minute": null,
+      "windows": []
+    },
+    {
+      "budgets": {
+        "daily_usd": null,
+        "monthly_usd": null,
+        "weekly_usd": null
+      },
+      "cap_basis": "fleet admission policy; not API advertised capacity",
+      "concurrency_cap": 1,
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "operator-directive:2026-11-17",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "concurrency policy",
+          "source": "hive/core/reviewer-roster.json",
+          "status": "repository-reported",
+          "value": 1
+        }
+      ],
+      "failure_signals": {
+        "401": "skip-and-alert",
+        "403": "skip-and-alert",
+        "429_rate_limit": "respect Retry-After; release lease and defer",
+        "429_spent_quota": "skip-and-alert",
+        "429_unknown": "skip-and-alert until classified",
+        "503": "release lease; circuit-break and defer; do not hammer",
+        "ban": "skip-and-alert"
+      },
+      "flat_price_usd": null,
+      "frontier_reservation": "heaviest cross-family reviews only; exact frontier catalog unknown",
+      "id": "freebuff",
+      "kind": "free",
+      "peak_pricing_windows": [],
+      "prices": [],
+      "quota_group": "freebuff",
+      "requests_per_minute": null,
+      "reset_behavior": "Provider day boundary unknown; reserve and atomically debit per model; do not reset on local midnight without telemetry.",
+      "single_host": false,
+      "stop_rule": {
+        "action": "skip-and-alert",
+        "retries": 0,
+        "signals": [
+          "401",
+          "403",
+          "ban",
+          "429_spent_quota"
+        ]
+      },
+      "tokens_per_minute": null,
+      "windows": [
+        {
+          "calls_per_frontier_model": 1,
+          "period": "day",
+          "reset_at": null
+        }
+      ]
+    },
+    {
+      "budgets": {
+        "daily_usd": null,
+        "monthly_usd": null,
+        "weekly_usd": null
+      },
+      "cap_basis": "fleet admission policy; not API advertised capacity",
+      "concurrency_cap": 2,
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "concurrency policy",
+          "source": "hive/core/reviewer-roster.json",
+          "status": "repository-reported",
+          "value": 2
+        }
+      ],
+      "failure_signals": {
+        "401": "skip-and-alert",
+        "403": "skip-and-alert",
+        "429_rate_limit": "respect Retry-After; release lease and defer",
+        "429_spent_quota": "skip-and-alert",
+        "429_unknown": "skip-and-alert until classified",
+        "503": "release lease; circuit-break and defer; do not hammer",
+        "ban": "skip-and-alert"
+      },
+      "flat_price_usd": null,
+      "id": "gemini",
+      "kind": "metered",
+      "peak_pricing_windows": [],
+      "prices": [
+        {
+          "basis": "registry-reported; current invoice unverified",
+          "cached_input_usd_per_mtok": null,
+          "date": "2026-11-17",
+          "input_usd_per_mtok": 0.1,
+          "model_id": "gemini-2.5-flash-lite",
+          "output_usd_per_mtok": 0.4,
+          "source": "hive/core/model-registry.toml"
+        },
+        {
+          "basis": "registry-reported; current invoice unverified",
+          "cached_input_usd_per_mtok": null,
+          "date": "2026-11-17",
+          "input_usd_per_mtok": 0.3,
+          "model_id": "gemini-2.5-flash",
+          "output_usd_per_mtok": 2.5,
+          "source": "hive/core/model-registry.toml"
+        },
+        {
+          "basis": "registry-reported; current invoice unverified",
+          "cached_input_usd_per_mtok": null,
+          "date": "2026-11-17",
+          "input_usd_per_mtok": 2.0,
+          "model_id": "gemini-3.1-pro",
+          "output_usd_per_mtok": 12.0,
+          "source": "hive/core/model-registry.toml"
+        },
+        {
+          "basis": "registry-reported; current invoice unverified",
+          "cached_input_usd_per_mtok": null,
+          "date": "2026-11-17",
+          "input_usd_per_mtok": 1.25,
+          "model_id": "*",
+          "output_usd_per_mtok": 10.0,
+          "source": "hive/core/model-registry.toml"
+        },
+        {
+          "basis": "registry-reported; current invoice unverified",
+          "cached_input_usd_per_mtok": null,
+          "date": "2026-11-17",
+          "input_usd_per_mtok": 2.0,
+          "model_id": "gemini-4-argon",
+          "output_usd_per_mtok": 10.0,
+          "source": "hive/core/model-registry.toml"
+        }
+      ],
+      "quota_group": "gemini",
+      "requests_per_minute": null,
+      "reset_behavior": null,
+      "single_host": false,
+      "stop_rule": {
+        "action": "skip-and-alert",
+        "retries": 0,
+        "signals": [
+          "401",
+          "403",
+          "ban",
+          "429_spent_quota"
+        ]
+      },
+      "tokens_per_minute": null,
+      "windows": []
+    },
+    {
+      "budgets": {
+        "daily_usd": null,
+        "monthly_usd": null,
+        "weekly_usd": null
+      },
+      "cap_basis": null,
+      "concurrency_cap": null,
+      "effective_limit_rule": "Apply both route limits and canonical shared-group limits; never sum capacities.",
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "failure_signals": {
+        "401": "skip-and-alert",
+        "403": "skip-and-alert",
+        "429_rate_limit": "respect Retry-After; release lease and defer",
+        "429_spent_quota": "skip-and-alert",
+        "429_unknown": "skip-and-alert until classified",
+        "503": "release lease; circuit-break and defer; do not hammer",
+        "ban": "skip-and-alert"
+      },
+      "flat_price_usd": null,
+      "id": "gemini-flash",
+      "inherits_limits_from": "gemini",
+      "kind": "metered",
+      "peak_pricing_windows": [],
+      "prices": [],
+      "quota_group": "gemini",
+      "requests_per_minute": null,
+      "reset_behavior": null,
+      "single_host": false,
+      "stop_rule": {
+        "action": "skip-and-alert",
+        "retries": 0,
+        "signals": [
+          "401",
+          "403",
+          "ban",
+          "429_spent_quota"
+        ]
+      },
+      "tokens_per_minute": null,
+      "windows": []
+    },
+    {
+      "budgets": {
+        "daily_usd": null,
+        "monthly_usd": null,
+        "weekly_usd": null
+      },
+      "cap_basis": null,
+      "concurrency_cap": null,
+      "effective_limit_rule": "Apply both route limits and canonical shared-group limits; never sum capacities.",
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "failure_signals": {
+        "401": "skip-and-alert",
+        "403": "skip-and-alert",
+        "429_rate_limit": "respect Retry-After; release lease and defer",
+        "429_spent_quota": "skip-and-alert",
+        "429_unknown": "skip-and-alert until classified",
+        "503": "release lease; circuit-break and defer; do not hammer",
+        "ban": "skip-and-alert"
+      },
+      "flat_price_usd": null,
+      "id": "gemini-pro",
+      "inherits_limits_from": "gemini",
+      "kind": "metered",
+      "peak_pricing_windows": [],
+      "prices": [],
+      "quota_group": "gemini",
+      "requests_per_minute": null,
+      "reset_behavior": null,
+      "single_host": false,
+      "stop_rule": {
+        "action": "skip-and-alert",
+        "retries": 0,
+        "signals": [
+          "401",
+          "403",
+          "ban",
+          "429_spent_quota"
+        ]
+      },
+      "tokens_per_minute": null,
+      "windows": []
+    },
+    {
+      "budgets": {
+        "daily_usd": null,
+        "monthly_usd": null,
+        "weekly_usd": null
+      },
+      "cap_basis": "fleet admission policy; not API advertised capacity",
+      "concurrency_cap": 2,
+      "effective_limit_rule": "Apply both route limits and canonical shared-group limits; never sum capacities.",
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "operator-directive:2026-11-17",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "~/.zoder/config.fleet.toml",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "concurrency policy",
+          "source": "hive/core/reviewer-roster.json",
+          "status": "repository-reported",
+          "value": 2
+        }
+      ],
+      "failure_signals": {
+        "401": "skip-and-alert",
+        "403": "skip-and-alert",
+        "429_rate_limit": "respect Retry-After; release lease and defer",
+        "429_spent_quota": "skip-and-alert",
+        "429_unknown": "skip-and-alert until classified",
+        "503": "release lease; circuit-break and defer; do not hammer",
+        "ban": "skip-and-alert"
+      },
+      "flat_price_usd": null,
+      "id": "google-gemini-argon",
+      "inherits_limits_from": "gemini",
+      "kind": "metered",
+      "peak_pricing_windows": [],
+      "prices": [],
+      "quota_group": "gemini",
+      "requests_per_minute": null,
+      "reset_behavior": null,
+      "single_host": false,
+      "stop_rule": {
+        "action": "skip-and-alert",
+        "retries": 0,
+        "signals": [
+          "401",
+          "403",
+          "ban",
+          "429_spent_quota"
+        ]
+      },
+      "tokens_per_minute": null,
+      "windows": []
+    },
+    {
+      "budgets": {
+        "daily_usd": null,
+        "monthly_usd": null,
+        "weekly_usd": null
+      },
+      "cap_basis": null,
+      "concurrency_cap": null,
+      "effective_limit_rule": "Apply both route limits and canonical shared-group limits; never sum capacities.",
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "operator-directive:2026-11-17",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "~/.zoder/config.fleet.toml",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "failure_signals": {
+        "401": "skip-and-alert",
+        "403": "skip-and-alert",
+        "429_rate_limit": "respect Retry-After; release lease and defer",
+        "429_spent_quota": "skip-and-alert",
+        "429_unknown": "skip-and-alert until classified",
+        "503": "release lease; circuit-break and defer; do not hammer",
+        "ban": "skip-and-alert"
+      },
+      "flat_price_usd": null,
+      "id": "google-gemini-flash",
+      "inherits_limits_from": "gemini",
+      "kind": "metered",
+      "peak_pricing_windows": [],
+      "prices": [],
+      "quota_group": "gemini",
+      "requests_per_minute": null,
+      "reset_behavior": null,
+      "single_host": false,
+      "stop_rule": {
+        "action": "skip-and-alert",
+        "retries": 0,
+        "signals": [
+          "401",
+          "403",
+          "ban",
+          "429_spent_quota"
+        ]
+      },
+      "tokens_per_minute": null,
+      "windows": []
+    },
+    {
+      "budgets": {
+        "daily_usd": null,
+        "monthly_usd": null,
+        "weekly_usd": null
+      },
+      "cap_basis": null,
+      "concurrency_cap": null,
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "failure_signals": {
+        "401": "skip-and-alert",
+        "403": "skip-and-alert",
+        "429_rate_limit": "respect Retry-After; release lease and defer",
+        "429_spent_quota": "skip-and-alert",
+        "429_unknown": "skip-and-alert until classified",
+        "503": "release lease; circuit-break and defer; do not hammer",
+        "ban": "skip-and-alert"
+      },
+      "flat_price_usd": null,
+      "id": "groq",
+      "kind": "metered",
+      "peak_pricing_windows": [],
+      "prices": [
+        {
+          "basis": "registry-reported; current invoice unverified",
+          "cached_input_usd_per_mtok": null,
+          "date": "2026-11-17",
+          "input_usd_per_mtok": 0.59,
+          "model_id": "llama-3.3-70b-versatile",
+          "output_usd_per_mtok": 0.79,
+          "source": "hive/core/model-registry.toml"
+        },
+        {
+          "basis": "registry-reported; current invoice unverified",
+          "cached_input_usd_per_mtok": null,
+          "date": "2026-11-17",
+          "input_usd_per_mtok": 0.05,
+          "model_id": "llama-3.1-8b-instant",
+          "output_usd_per_mtok": 0.08,
+          "source": "hive/core/model-registry.toml"
+        },
+        {
+          "basis": "registry-reported; current invoice unverified",
+          "cached_input_usd_per_mtok": null,
+          "date": "2026-11-17",
+          "input_usd_per_mtok": 0.11,
+          "model_id": "llama-4-scout-17b",
+          "output_usd_per_mtok": 0.34,
+          "source": "hive/core/model-registry.toml"
+        },
+        {
+          "basis": "registry-reported; current invoice unverified",
+          "cached_input_usd_per_mtok": null,
+          "date": "2026-11-17",
+          "input_usd_per_mtok": 0.29,
+          "model_id": "qwen3-32b",
+          "output_usd_per_mtok": 0.59,
+          "source": "hive/core/model-registry.toml"
+        },
+        {
+          "basis": "registry-reported; current invoice unverified",
+          "cached_input_usd_per_mtok": null,
+          "date": "2026-11-17",
+          "input_usd_per_mtok": 0.15,
+          "model_id": "gpt-oss-120b",
+          "output_usd_per_mtok": 0.6,
+          "source": "hive/core/model-registry.toml"
+        },
+        {
+          "basis": "registry-reported; current invoice unverified",
+          "cached_input_usd_per_mtok": null,
+          "date": "2026-11-17",
+          "input_usd_per_mtok": 0.075,
+          "model_id": "gpt-oss-20b",
+          "output_usd_per_mtok": 0.3,
+          "source": "hive/core/model-registry.toml"
+        },
+        {
+          "basis": "registry-reported; current invoice unverified",
+          "cached_input_usd_per_mtok": null,
+          "date": "2026-11-17",
+          "input_usd_per_mtok": 0.29,
+          "model_id": "*",
+          "output_usd_per_mtok": 0.59,
+          "source": "hive/core/model-registry.toml"
+        }
+      ],
+      "quota_group": "groq",
+      "requests_per_minute": null,
+      "reset_behavior": null,
+      "single_host": false,
+      "stop_rule": {
+        "action": "skip-and-alert",
+        "retries": 0,
+        "signals": [
+          "401",
+          "403",
+          "ban",
+          "429_spent_quota"
+        ]
+      },
+      "tokens_per_minute": null,
+      "windows": []
+    },
+    {
+      "budgets": {
+        "daily_usd": null,
+        "monthly_usd": null,
+        "weekly_usd": null
+      },
+      "cap_basis": null,
+      "concurrency_cap": null,
+      "effective_limit_rule": "Apply both route limits and canonical shared-group limits; never sum capacities.",
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "operator-directive:2026-11-17",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "~/.zoder/config.fleet.toml",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "failure_signals": {
+        "401": "skip-and-alert",
+        "403": "skip-and-alert",
+        "429_rate_limit": "respect Retry-After; release lease and defer",
+        "429_spent_quota": "skip-and-alert",
+        "429_unknown": "skip-and-alert until classified",
+        "503": "release lease; circuit-break and defer; do not hammer",
+        "ban": "skip-and-alert"
+      },
+      "flat_price_usd": null,
+      "id": "groq-gpt-oss-120b",
+      "inherits_limits_from": "groq",
+      "kind": "metered",
+      "peak_pricing_windows": [],
+      "prices": [],
+      "quota_group": "groq",
+      "requests_per_minute": null,
+      "reset_behavior": null,
+      "single_host": false,
+      "stop_rule": {
+        "action": "skip-and-alert",
+        "retries": 0,
+        "signals": [
+          "401",
+          "403",
+          "ban",
+          "429_spent_quota"
+        ]
+      },
+      "tokens_per_minute": null,
+      "windows": []
+    },
+    {
+      "budgets": {
+        "daily_usd": null,
+        "monthly_usd": null,
+        "weekly_usd": null
+      },
+      "cap_basis": null,
+      "concurrency_cap": null,
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "failure_signals": {
+        "401": "skip-and-alert",
+        "403": "skip-and-alert",
+        "429_rate_limit": "respect Retry-After; release lease and defer",
+        "429_spent_quota": "skip-and-alert",
+        "429_unknown": "skip-and-alert until classified",
+        "503": "release lease; circuit-break and defer; do not hammer",
+        "ban": "skip-and-alert"
+      },
+      "flat_price_usd": null,
+      "id": "local",
+      "kind": "local",
+      "peak_pricing_windows": [],
+      "prices": [
+        {
+          "basis": "registry-reported; current invoice unverified",
+          "cached_input_usd_per_mtok": null,
+          "date": "2026-11-17",
+          "input_usd_per_mtok": 0.0,
+          "model_id": "qwen38",
+          "output_usd_per_mtok": 0.0,
+          "source": "hive/core/model-registry.toml"
+        },
+        {
+          "basis": "registry-reported; current invoice unverified",
+          "cached_input_usd_per_mtok": null,
+          "date": "2026-11-17",
+          "input_usd_per_mtok": 0.0,
+          "model_id": "gemma4-31b",
+          "output_usd_per_mtok": 0.0,
+          "source": "hive/core/model-registry.toml"
+        }
+      ],
+      "quota_group": "local",
+      "requests_per_minute": null,
+      "reset_behavior": null,
+      "single_host": false,
+      "stop_rule": {
+        "action": "skip-and-alert",
+        "retries": 0,
+        "signals": [
+          "401",
+          "403",
+          "ban",
+          "429_spent_quota"
+        ]
+      },
+      "tokens_per_minute": null,
+      "windows": []
+    },
+    {
+      "budgets": {
+        "daily_usd": null,
+        "monthly_usd": null,
+        "weekly_usd": null
+      },
+      "cap_basis": null,
+      "concurrency_cap": null,
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "failure_signals": {
+        "401": "skip-and-alert",
+        "403": "skip-and-alert",
+        "429_rate_limit": "respect Retry-After; release lease and defer",
+        "429_spent_quota": "skip-and-alert",
+        "429_unknown": "skip-and-alert until classified",
+        "503": "release lease; circuit-break and defer; do not hammer",
+        "ban": "skip-and-alert"
+      },
+      "flat_price_usd": null,
+      "id": "local-llamacpp",
+      "kind": "local",
+      "peak_pricing_windows": [],
+      "prices": [],
+      "quota_group": "local-llamacpp",
+      "requests_per_minute": null,
+      "reset_behavior": null,
+      "single_host": false,
+      "stop_rule": {
+        "action": "skip-and-alert",
+        "retries": 0,
+        "signals": [
+          "401",
+          "403",
+          "ban",
+          "429_spent_quota"
+        ]
+      },
+      "tokens_per_minute": null,
+      "windows": []
+    },
+    {
+      "budgets": {
+        "daily_usd": null,
+        "monthly_usd": null,
+        "weekly_usd": null
+      },
+      "cap_basis": null,
+      "concurrency_cap": null,
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "failure_signals": {
+        "401": "skip-and-alert",
+        "403": "skip-and-alert",
+        "429_rate_limit": "respect Retry-After; release lease and defer",
+        "429_spent_quota": "skip-and-alert",
+        "429_unknown": "skip-and-alert until classified",
+        "503": "release lease; circuit-break and defer; do not hammer",
+        "ban": "skip-and-alert"
+      },
+      "flat_price_usd": null,
+      "id": "local-vllm",
+      "kind": "local",
+      "peak_pricing_windows": [],
+      "prices": [],
+      "quota_group": "local-vllm",
+      "requests_per_minute": null,
+      "reset_behavior": null,
+      "single_host": false,
+      "stop_rule": {
+        "action": "skip-and-alert",
+        "retries": 0,
+        "signals": [
+          "401",
+          "403",
+          "ban",
+          "429_spent_quota"
+        ]
+      },
+      "tokens_per_minute": null,
+      "windows": []
+    },
+    {
+      "budgets": {
+        "daily_usd": null,
+        "monthly_usd": null,
+        "weekly_usd": null
+      },
+      "cap_basis": null,
+      "concurrency_cap": null,
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "operator-directive:2026-11-17",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "failure_signals": {
+        "401": "skip-and-alert",
+        "403": "skip-and-alert",
+        "429_rate_limit": "respect Retry-After; release lease and defer",
+        "429_spent_quota": "skip-and-alert",
+        "429_unknown": "skip-and-alert until classified",
+        "503": "release lease; circuit-break and defer; do not hammer",
+        "ban": "skip-and-alert"
+      },
+      "flat_price_usd": null,
+      "id": "meta",
+      "kind": "metered",
+      "model_quota_groups": {
+        "muse-ember-1.0": "meta:muse-ember-1.0",
+        "muse-spark-1.3-contributor": "meta:muse-spark-1.3-contributor",
+        "muse-wonder-1.0": "meta:muse-wonder-1.0"
+      },
+      "peak_pricing_windows": [],
+      "prices": [
+        {
+          "basis": "public-verified",
+          "cached_input_usd_per_mtok": 0.002,
+          "date": "2026-11-17",
+          "input_usd_per_mtok": 0.1,
+          "model_id": "muse-spark-1.3-contributor",
+          "output_usd_per_mtok": 0.2,
+          "source": "https://dev.meta.ai/docs/pricing-rate-limits"
+        },
+        {
+          "basis": "public-verified",
+          "cached_input_usd_per_mtok": 0.2,
+          "date": "2026-11-17",
+          "input_usd_per_mtok": 4,
+          "model_id": "muse-wonder-1.0",
+          "output_usd_per_mtok": 20,
+          "source": "https://dev.meta.ai/docs/pricing-rate-limits"
+        },
+        {
+          "basis": "public-verified",
+          "cached_input_usd_per_mtok": 0.004,
+          "date": "2026-11-17",
+          "input_token_max": 200000,
+          "input_usd_per_mtok": 0.1,
+          "long_context": {
+            "cached_input_usd_per_mtok": 0.012,
+            "input_usd_per_mtok": 0.3,
+            "output_usd_per_mtok": 1.5
+          },
+          "model_id": "muse-ember-1.0",
+          "output_usd_per_mtok": 0.5,
+          "source": "https://dev.meta.ai/docs/pricing-rate-limits"
+        }
+      ],
+      "quota_group": "meta:model-specific",
+      "requests_per_minute": null,
+      "reset_behavior": null,
+      "single_host": false,
+      "stop_rule": {
+        "action": "skip-and-alert",
+        "retries": 0,
+        "signals": [
+          "401",
+          "403",
+          "ban",
+          "429_spent_quota"
+        ]
+      },
+      "tokens_per_minute": null,
+      "windows": []
+    },
+    {
+      "budgets": {
+        "daily_usd": null,
+        "monthly_usd": null,
+        "weekly_usd": null
+      },
+      "cap_basis": "fleet admission policy; not API advertised capacity",
+      "concurrency_cap": 12,
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "operator-directive:2026-11-17",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "~/.zoder/config.fleet.toml",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "concurrency policy",
+          "source": "tests/cp/test_review_capacity_20261107.py",
+          "status": "repository-reported",
+          "value": 12
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "team-model rate limits",
+          "source": "operator-directive:2026-11-17",
+          "status": "operator-declared",
+          "value": {
+            "rpm": 150,
+            "tpm": 3000000
+          }
+        }
+      ],
+      "failure_signals": {
+        "401": "skip-and-alert",
+        "403": "skip-and-alert",
+        "429_rate_limit": "respect Retry-After; release lease and defer",
+        "429_spent_quota": "skip-and-alert",
+        "429_unknown": "skip-and-alert until classified",
+        "503": "release lease; circuit-break and defer; do not hammer",
+        "ban": "skip-and-alert"
+      },
+      "flat_price_usd": null,
+      "id": "meta-muse-contrib",
+      "kind": "metered",
+      "peak_pricing_windows": [],
+      "prices": [
+        {
+          "basis": "public-verified",
+          "cached_input_usd_per_mtok": 0.002,
+          "date": "2026-11-17",
+          "input_usd_per_mtok": 0.1,
+          "model_id": "muse-spark-1.3-contributor",
+          "output_usd_per_mtok": 0.2,
+          "source": "https://dev.meta.ai/docs/pricing-rate-limits"
+        }
+      ],
+      "quota_group": "meta:muse-spark-1.3-contributor",
+      "requests_per_minute": 150,
+      "reset_behavior": null,
+      "single_host": false,
+      "stop_rule": {
+        "action": "skip-and-alert",
+        "retries": 0,
+        "signals": [
+          "401",
+          "403",
+          "ban",
+          "429_spent_quota"
+        ]
+      },
+      "tokens_per_minute": 3000000,
+      "windows": []
+    },
+    {
+      "budgets": {
+        "daily_usd": null,
+        "monthly_usd": null,
+        "weekly_usd": null
+      },
+      "cap_basis": null,
+      "concurrency_cap": null,
+      "effective_limit_rule": "Apply both route limits and canonical shared-group limits; never sum capacities.",
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "operator-directive:2026-11-17",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "~/.zoder/config.fleet.toml",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "failure_signals": {
+        "401": "skip-and-alert",
+        "403": "skip-and-alert",
+        "429_rate_limit": "respect Retry-After; release lease and defer",
+        "429_spent_quota": "skip-and-alert",
+        "429_unknown": "skip-and-alert until classified",
+        "503": "release lease; circuit-break and defer; do not hammer",
+        "ban": "skip-and-alert"
+      },
+      "flat_price_usd": null,
+      "id": "meta-muse-ember",
+      "inherits_limits_from": "meta",
+      "kind": "metered",
+      "peak_pricing_windows": [],
+      "prices": [
+        {
+          "basis": "public-verified",
+          "cached_input_usd_per_mtok": 0.004,
+          "date": "2026-11-17",
+          "input_token_max": 200000,
+          "input_usd_per_mtok": 0.1,
+          "long_context": {
+            "cached_input_usd_per_mtok": 0.012,
+            "input_usd_per_mtok": 0.3,
+            "output_usd_per_mtok": 1.5
+          },
+          "model_id": "muse-ember-1.0",
+          "output_usd_per_mtok": 0.5,
+          "source": "https://dev.meta.ai/docs/pricing-rate-limits"
+        }
+      ],
+      "quota_group": "meta:muse-ember-1.0",
+      "requests_per_minute": null,
+      "reset_behavior": null,
+      "single_host": false,
+      "stop_rule": {
+        "action": "skip-and-alert",
+        "retries": 0,
+        "signals": [
+          "401",
+          "403",
+          "ban",
+          "429_spent_quota"
+        ]
+      },
+      "tokens_per_minute": null,
+      "windows": []
+    },
+    {
+      "budgets": {
+        "daily_usd": null,
+        "monthly_usd": null,
+        "weekly_usd": null
+      },
+      "cap_basis": "fleet admission policy; not API advertised capacity",
+      "concurrency_cap": 2,
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "operator-directive:2026-11-17",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "~/.zoder/config.fleet.toml",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "concurrency policy",
+          "source": "hive/core/reviewer-roster.json",
+          "status": "repository-reported",
+          "value": 2
+        }
+      ],
+      "failure_signals": {
+        "401": "skip-and-alert",
+        "403": "skip-and-alert",
+        "429_rate_limit": "respect Retry-After; release lease and defer",
+        "429_spent_quota": "skip-and-alert",
+        "429_unknown": "skip-and-alert until classified",
+        "503": "release lease; circuit-break and defer; do not hammer",
+        "ban": "skip-and-alert"
+      },
+      "flat_price_usd": null,
+      "id": "meta-muse-wonder",
+      "kind": "metered",
+      "peak_pricing_windows": [],
+      "prices": [
+        {
+          "basis": "public-verified",
+          "cached_input_usd_per_mtok": 0.2,
+          "date": "2026-11-17",
+          "input_usd_per_mtok": 4,
+          "model_id": "muse-wonder-1.0",
+          "output_usd_per_mtok": 20,
+          "source": "https://dev.meta.ai/docs/pricing-rate-limits"
+        }
+      ],
+      "quota_group": "meta:muse-wonder-1.0",
+      "requests_per_minute": 3000,
+      "reset_behavior": null,
+      "single_host": false,
+      "stop_rule": {
+        "action": "skip-and-alert",
+        "retries": 0,
+        "signals": [
+          "401",
+          "403",
+          "ban",
+          "429_spent_quota"
+        ]
+      },
+      "tokens_per_minute": 4000000,
+      "windows": []
+    },
+    {
+      "budgets": {
+        "daily_usd": null,
+        "monthly_usd": null,
+        "weekly_usd": null
+      },
+      "cap_basis": "proposed conservative shared cap; account maximum unverified",
+      "concurrency_cap": 1,
+      "daily_credit_budget": {
+        "basis": "floor(132000000000 / 365), proposed pacing, not observed allowance",
+        "env": "MIMO_DAILY_CREDIT_BUDGET",
+        "missing_behavior": "disable new plan admissions until explicitly configured",
+        "suggested_value": 361643835,
+        "value": null
+      },
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "operator-directive:2026-11-17",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "annual credits",
+          "source": "operator-directive:2026-11-17",
+          "status": "operator-declared",
+          "value": 132000000000
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "published annual credits",
+          "source": "https://mimo.mi.com/docs/en-US/tokenplan/Token%20Plan/subscription",
+          "status": "public-verified",
+          "value": 132000000000
+        }
+      ],
+      "failure_signals": {
+        "401": "skip-and-alert",
+        "403": "skip-and-alert",
+        "429_rate_limit": "respect Retry-After; release lease and defer",
+        "429_spent_quota": "skip-and-alert",
+        "429_unknown": "skip-and-alert until classified",
+        "503": "release lease; circuit-break and defer; do not hammer",
+        "ban": "skip-and-alert"
+      },
+      "flat_price_usd": null,
+      "id": "mimo",
+      "kind": "plan",
+      "peak_pricing_windows": [],
+      "prices": [],
+      "published_plan": {
+        "annual_usd": 168.96,
+        "credits": 132000000000,
+        "date": "2026-11-17",
+        "source": "https://mimo.mi.com/docs/en-US/tokenplan/Token%20Plan/subscription",
+        "status": "public Standard annual offer, actual purchase price unknown"
+      },
+      "quota_group": "mimo",
+      "requests_per_minute": null,
+      "reset_behavior": "Annual subscription anniversary; read actual credits remaining and expiry, no assumed daily refill.",
+      "single_host": true,
+      "stop_rule": {
+        "action": "skip-and-alert",
+        "retries": 0,
+        "signals": [
+          "401",
+          "403",
+          "ban",
+          "429_spent_quota"
+        ]
+      },
+      "tokens_per_minute": null,
+      "windows": [
+        {
+          "credits": 132000000000,
+          "period": "subscription-year",
+          "reset_at": null
+        }
+      ]
+    },
+    {
+      "availability": {
+        "date": "2026-11-17",
+        "source": "operator-directive:2026-11-17",
+        "state": "spent",
+        "until": "2026-11-20T00:03:00Z"
+      },
+      "budgets": {
+        "daily_usd": null,
+        "monthly_usd": null,
+        "weekly_usd": null
+      },
+      "cap_basis": "proposed conservative fleet shared cap, not a verified service limit",
+      "concurrency_cap": 1,
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "operator-directive:2026-11-17",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "failure_signals": {
+        "401": "skip-and-alert",
+        "403": "skip-and-alert",
+        "429_rate_limit": "respect Retry-After; release lease and defer",
+        "429_spent_quota": "skip-and-alert",
+        "429_unknown": "skip-and-alert until classified",
+        "503": "release lease; circuit-break and defer; do not hammer",
+        "ban": "skip-and-alert"
+      },
+      "flat_price_usd": null,
+      "id": "minimax",
+      "kind": "plan",
+      "peak_pricing_windows": [],
+      "prices": [
+        {
+          "basis": "registry-ranking-only",
+          "cached_input_usd_per_mtok": null,
+          "date": "2026-11-17",
+          "input_usd_per_mtok": 0.4,
+          "model_id": "minimax-m3",
+          "output_usd_per_mtok": 1.2,
+          "source": "hive/core/model-registry.toml"
+        },
+        {
+          "basis": "registry-ranking-only",
+          "cached_input_usd_per_mtok": null,
+          "date": "2026-11-17",
+          "input_usd_per_mtok": 0.4,
+          "model_id": "*",
+          "output_usd_per_mtok": 1.2,
+          "source": "hive/core/model-registry.toml"
+        },
+        {
+          "basis": "registry-ranking-only",
+          "cached_input_usd_per_mtok": null,
+          "date": "2026-11-17",
+          "input_usd_per_mtok": 0.4,
+          "model_id": "minimax-m3.1-flash",
+          "output_usd_per_mtok": 1.2,
+          "source": "hive/core/model-registry.toml"
+        }
+      ],
+      "quota_group": "minimax",
+      "requests_per_minute": null,
+      "reset_behavior": "Require fresh remaining-quota telemetry after reset; timestamp alone does not enable admission.",
+      "single_host": true,
+      "stop_rule": {
+        "action": "skip-and-alert",
+        "retries": 0,
+        "signals": [
+          "401",
+          "403",
+          "ban",
+          "429_spent_quota"
+        ]
+      },
+      "tokens_per_minute": null,
+      "windows": [
+        {
+          "credits": null,
+          "duration_hours": 5,
+          "period": "rolling"
+        },
+        {
+          "credits": null,
+          "next_reset_at": "2026-11-20T00:03:00Z",
+          "period": "weekly"
+        }
+      ]
+    },
+    {
+      "availability": {
+        "date": "2026-11-17",
+        "source": "operator-directive:2026-11-17",
+        "state": "spent",
+        "until": "2026-11-20T00:03:00Z"
+      },
+      "budgets": {
+        "daily_usd": null,
+        "monthly_usd": null,
+        "weekly_usd": null
+      },
+      "cap_basis": "proposed conservative fleet shared cap, not a verified service limit",
+      "concurrency_cap": 1,
+      "effective_limit_rule": "Apply both route limits and canonical shared-group limits; never sum capacities.",
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "operator-directive:2026-11-17",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "~/.zoder/config.fleet.toml",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "failure_signals": {
+        "401": "skip-and-alert",
+        "403": "skip-and-alert",
+        "429_rate_limit": "respect Retry-After; release lease and defer",
+        "429_spent_quota": "skip-and-alert",
+        "429_unknown": "skip-and-alert until classified",
+        "503": "release lease; circuit-break and defer; do not hammer",
+        "ban": "skip-and-alert"
+      },
+      "flat_price_usd": null,
+      "id": "minimax-flash",
+      "inherits_limits_from": "minimax",
+      "kind": "plan",
+      "peak_pricing_windows": [],
+      "prices": [],
+      "quota_group": "minimax",
+      "requests_per_minute": null,
+      "reset_behavior": "Require fresh remaining-quota telemetry after reset; timestamp alone does not enable admission.",
+      "single_host": true,
+      "stop_rule": {
+        "action": "skip-and-alert",
+        "retries": 0,
+        "signals": [
+          "401",
+          "403",
+          "ban",
+          "429_spent_quota"
+        ]
+      },
+      "tokens_per_minute": null,
+      "windows": [
+        {
+          "credits": null,
+          "duration_hours": 5,
+          "period": "rolling"
+        },
+        {
+          "credits": null,
+          "next_reset_at": "2026-11-20T00:03:00Z",
+          "period": "weekly"
+        }
+      ]
+    },
+    {
+      "availability": {
+        "date": "2026-11-17",
+        "source": "operator-directive:2026-11-17",
+        "state": "spent",
+        "until": "2026-11-20T00:03:00Z"
+      },
+      "budgets": {
+        "daily_usd": null,
+        "monthly_usd": null,
+        "weekly_usd": null
+      },
+      "cap_basis": "proposed conservative fleet shared cap, not a verified service limit",
+      "concurrency_cap": 1,
+      "effective_limit_rule": "Apply both route limits and canonical shared-group limits; never sum capacities.",
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "operator-directive:2026-11-17",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "~/.zoder/config.fleet.toml",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "failure_signals": {
+        "401": "skip-and-alert",
+        "403": "skip-and-alert",
+        "429_rate_limit": "respect Retry-After; release lease and defer",
+        "429_spent_quota": "skip-and-alert",
+        "429_unknown": "skip-and-alert until classified",
+        "503": "release lease; circuit-break and defer; do not hammer",
+        "ban": "skip-and-alert"
+      },
+      "flat_price_usd": null,
+      "id": "minimax-m3",
+      "inherits_limits_from": "minimax",
+      "kind": "plan",
+      "peak_pricing_windows": [],
+      "prices": [],
+      "quota_group": "minimax",
+      "requests_per_minute": null,
+      "reset_behavior": "Require fresh remaining-quota telemetry after reset; timestamp alone does not enable admission.",
+      "single_host": true,
+      "stop_rule": {
+        "action": "skip-and-alert",
+        "retries": 0,
+        "signals": [
+          "401",
+          "403",
+          "ban",
+          "429_spent_quota"
+        ]
+      },
+      "tokens_per_minute": null,
+      "windows": [
+        {
+          "credits": null,
+          "duration_hours": 5,
+          "period": "rolling"
+        },
+        {
+          "credits": null,
+          "next_reset_at": "2026-11-20T00:03:00Z",
+          "period": "weekly"
+        }
+      ]
+    },
+    {
+      "budgets": {
+        "daily_usd": null,
+        "monthly_usd": null,
+        "weekly_usd": null
+      },
+      "cap_basis": "fleet admission policy; not API advertised capacity",
+      "concurrency_cap": 12,
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "operator-directive:2026-11-17",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "concurrency policy",
+          "source": "tests/cp/test_review_capacity_20261107.py",
+          "status": "repository-reported",
+          "value": 12
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "team-model rate limits",
+          "source": "operator-directive:2026-11-17",
+          "status": "operator-declared",
+          "value": {
+            "rpm": 150,
+            "tpm": 3000000
+          }
+        }
+      ],
+      "failure_signals": {
+        "401": "skip-and-alert",
+        "403": "skip-and-alert",
+        "429_rate_limit": "respect Retry-After; release lease and defer",
+        "429_spent_quota": "skip-and-alert",
+        "429_unknown": "skip-and-alert until classified",
+        "503": "release lease; circuit-break and defer; do not hammer",
+        "ban": "skip-and-alert"
+      },
+      "flat_price_usd": null,
+      "id": "muse-contributor",
+      "kind": "metered",
+      "peak_pricing_windows": [],
+      "prices": [
+        {
+          "basis": "public-verified",
+          "cached_input_usd_per_mtok": 0.002,
+          "date": "2026-11-17",
+          "input_usd_per_mtok": 0.1,
+          "model_id": "muse-spark-1.3-contributor",
+          "output_usd_per_mtok": 0.2,
+          "source": "https://dev.meta.ai/docs/pricing-rate-limits"
+        }
+      ],
+      "quota_group": "meta:muse-spark-1.3-contributor",
+      "requests_per_minute": 150,
+      "reset_behavior": null,
+      "single_host": false,
+      "stop_rule": {
+        "action": "skip-and-alert",
+        "retries": 0,
+        "signals": [
+          "401",
+          "403",
+          "ban",
+          "429_spent_quota"
+        ]
+      },
+      "tokens_per_minute": 3000000,
+      "windows": []
+    },
+    {
+      "budgets": {
+        "daily_usd": null,
+        "monthly_usd": null,
+        "weekly_usd": null
+      },
+      "cap_basis": null,
+      "concurrency_cap": null,
+      "effective_limit_rule": "Apply both route limits and canonical shared-group limits; never sum capacities.",
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "failure_signals": {
+        "401": "skip-and-alert",
+        "403": "skip-and-alert",
+        "429_rate_limit": "respect Retry-After; release lease and defer",
+        "429_spent_quota": "skip-and-alert",
+        "429_unknown": "skip-and-alert until classified",
+        "503": "release lease; circuit-break and defer; do not hammer",
+        "ban": "skip-and-alert"
+      },
+      "flat_price_usd": null,
+      "id": "ngc",
+      "inherits_limits_from": "nvidia-eih",
+      "kind": "free",
+      "peak_pricing_windows": [],
+      "prices": [],
+      "quota_group": "nvidia-eih",
+      "requests_per_minute": null,
+      "reset_behavior": null,
+      "single_host": false,
+      "stop_rule": {
+        "action": "skip-and-alert",
+        "retries": 0,
+        "signals": [
+          "401",
+          "403",
+          "ban",
+          "429_spent_quota"
+        ]
+      },
+      "tokens_per_minute": null,
+      "windows": []
+    },
+    {
+      "budgets": {
+        "daily_usd": null,
+        "monthly_usd": null,
+        "weekly_usd": null
+      },
+      "cap_basis": null,
+      "concurrency_cap": null,
+      "effective_limit_rule": "Apply both route limits and canonical shared-group limits; never sum capacities.",
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "failure_signals": {
+        "401": "skip-and-alert",
+        "403": "skip-and-alert",
+        "429_rate_limit": "respect Retry-After; release lease and defer",
+        "429_spent_quota": "skip-and-alert",
+        "429_unknown": "skip-and-alert until classified",
+        "503": "release lease; circuit-break and defer; do not hammer",
+        "ban": "skip-and-alert"
+      },
+      "flat_price_usd": null,
+      "id": "nvidia",
+      "inherits_limits_from": "nvidia-eih",
+      "kind": "free",
+      "peak_pricing_windows": [],
+      "prices": [
+        {
+          "basis": "registry-reported; current invoice unverified",
+          "cached_input_usd_per_mtok": null,
+          "date": "2026-11-17",
+          "input_usd_per_mtok": 0.0,
+          "model_id": "nemotron-3-ultra-550b-a55b",
+          "output_usd_per_mtok": 0.0,
+          "source": "hive/core/model-registry.toml"
+        },
+        {
+          "basis": "registry-reported; current invoice unverified",
+          "cached_input_usd_per_mtok": null,
+          "date": "2026-11-17",
+          "input_usd_per_mtok": 0.0,
+          "model_id": "nemotron-35",
+          "output_usd_per_mtok": 0.0,
+          "source": "hive/core/model-registry.toml"
+        }
+      ],
+      "quota_group": "nvidia-eih",
+      "requests_per_minute": null,
+      "reset_behavior": null,
+      "single_host": false,
+      "stop_rule": {
+        "action": "skip-and-alert",
+        "retries": 0,
+        "signals": [
+          "401",
+          "403",
+          "ban",
+          "429_spent_quota"
+        ]
+      },
+      "tokens_per_minute": null,
+      "windows": []
+    },
+    {
+      "budgets": {
+        "daily_usd": null,
+        "monthly_usd": null,
+        "weekly_usd": null
+      },
+      "cap_basis": "fleet admission policy; not API advertised capacity",
+      "concurrency_cap": 2,
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "operator-directive:2026-11-17",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "~/.zoder/config.fleet.toml",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "concurrency policy",
+          "source": "hive/core/reviewer-roster.json",
+          "status": "repository-reported",
+          "value": 2
+        }
+      ],
+      "failure_signals": {
+        "401": "skip-and-alert",
+        "403": "skip-and-alert",
+        "429_rate_limit": "respect Retry-After; release lease and defer",
+        "429_spent_quota": "skip-and-alert",
+        "429_unknown": "skip-and-alert until classified",
+        "503": "release lease; circuit-break and defer; do not hammer",
+        "ban": "skip-and-alert"
+      },
+      "flat_price_usd": null,
+      "id": "nvidia-eih",
+      "kind": "free",
+      "peak_pricing_windows": [],
+      "prices": [],
+      "quota_group": "nvidia-eih",
+      "requests_per_minute": null,
+      "reset_behavior": null,
+      "single_host": false,
+      "stop_rule": {
+        "action": "skip-and-alert",
+        "retries": 0,
+        "signals": [
+          "401",
+          "403",
+          "ban",
+          "429_spent_quota"
+        ]
+      },
+      "tokens_per_minute": null,
+      "windows": []
+    },
+    {
+      "budgets": {
+        "daily_usd": null,
+        "monthly_usd": null,
+        "weekly_usd": null
+      },
+      "cap_basis": null,
+      "concurrency_cap": null,
+      "effective_limit_rule": "Apply both route limits and canonical shared-group limits; never sum capacities.",
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "failure_signals": {
+        "401": "skip-and-alert",
+        "403": "skip-and-alert",
+        "429_rate_limit": "respect Retry-After; release lease and defer",
+        "429_spent_quota": "skip-and-alert",
+        "429_unknown": "skip-and-alert until classified",
+        "503": "release lease; circuit-break and defer; do not hammer",
+        "ban": "skip-and-alert"
+      },
+      "flat_price_usd": null,
+      "id": "nvidia-ngc",
+      "inherits_limits_from": "nvidia-eih",
+      "kind": "free",
+      "peak_pricing_windows": [],
+      "prices": [],
+      "quota_group": "nvidia-eih",
+      "requests_per_minute": null,
+      "reset_behavior": null,
+      "single_host": false,
+      "stop_rule": {
+        "action": "skip-and-alert",
+        "retries": 0,
+        "signals": [
+          "401",
+          "403",
+          "ban",
+          "429_spent_quota"
+        ]
+      },
+      "tokens_per_minute": null,
+      "windows": []
+    },
+    {
+      "budgets": {
+        "daily_usd": null,
+        "monthly_usd": null,
+        "weekly_usd": null
+      },
+      "cap_basis": null,
+      "concurrency_cap": null,
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "failure_signals": {
+        "401": "skip-and-alert",
+        "403": "skip-and-alert",
+        "429_rate_limit": "respect Retry-After; release lease and defer",
+        "429_spent_quota": "skip-and-alert",
+        "429_unknown": "skip-and-alert until classified",
+        "503": "release lease; circuit-break and defer; do not hammer",
+        "ban": "skip-and-alert"
+      },
+      "flat_price_usd": null,
+      "id": "ollama",
+      "kind": "local",
+      "peak_pricing_windows": [],
+      "prices": [],
+      "quota_group": "ollama",
+      "requests_per_minute": null,
+      "reset_behavior": null,
+      "single_host": false,
+      "stop_rule": {
+        "action": "skip-and-alert",
+        "retries": 0,
+        "signals": [
+          "401",
+          "403",
+          "ban",
+          "429_spent_quota"
+        ]
+      },
+      "tokens_per_minute": null,
+      "windows": []
+    },
+    {
+      "budgets": {
+        "daily_usd": null,
+        "monthly_usd": null,
+        "weekly_usd": null
+      },
+      "cap_basis": null,
+      "concurrency_cap": null,
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "failure_signals": {
+        "401": "skip-and-alert",
+        "403": "skip-and-alert",
+        "429_rate_limit": "respect Retry-After; release lease and defer",
+        "429_spent_quota": "skip-and-alert",
+        "429_unknown": "skip-and-alert until classified",
+        "503": "release lease; circuit-break and defer; do not hammer",
+        "ban": "skip-and-alert"
+      },
+      "flat_price_usd": null,
+      "id": "ollama-cerberus",
+      "kind": "local",
+      "peak_pricing_windows": [],
+      "prices": [],
+      "quota_group": "ollama-cerberus",
+      "requests_per_minute": null,
+      "reset_behavior": null,
+      "single_host": false,
+      "stop_rule": {
+        "action": "skip-and-alert",
+        "retries": 0,
+        "signals": [
+          "401",
+          "403",
+          "ban",
+          "429_spent_quota"
+        ]
+      },
+      "tokens_per_minute": null,
+      "windows": []
+    },
+    {
+      "budgets": {
+        "daily_usd": null,
+        "monthly_usd": null,
+        "weekly_usd": null
+      },
+      "cap_basis": null,
+      "concurrency_cap": null,
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "failure_signals": {
+        "401": "skip-and-alert",
+        "403": "skip-and-alert",
+        "429_rate_limit": "respect Retry-After; release lease and defer",
+        "429_spent_quota": "skip-and-alert",
+        "429_unknown": "skip-and-alert until classified",
+        "503": "release lease; circuit-break and defer; do not hammer",
+        "ban": "skip-and-alert"
+      },
+      "flat_price_usd": null,
+      "id": "openai",
+      "kind": "metered",
+      "peak_pricing_windows": [],
+      "prices": [
+        {
+          "basis": "registry-reported; current invoice unverified",
+          "cached_input_usd_per_mtok": null,
+          "date": "2026-11-17",
+          "input_usd_per_mtok": 5.0,
+          "model_id": "gpt-5.5",
+          "output_usd_per_mtok": 30.0,
+          "source": "hive/core/model-registry.toml"
+        },
+        {
+          "basis": "registry-reported; current invoice unverified",
+          "cached_input_usd_per_mtok": null,
+          "date": "2026-11-17",
+          "input_usd_per_mtok": 30.0,
+          "model_id": "gpt-5.5-pro",
+          "output_usd_per_mtok": 180.0,
+          "source": "hive/core/model-registry.toml"
+        },
+        {
+          "basis": "registry-reported; current invoice unverified",
+          "cached_input_usd_per_mtok": null,
+          "date": "2026-11-17",
+          "input_usd_per_mtok": 0.2,
+          "model_id": "gpt-5.4-nano",
+          "output_usd_per_mtok": 1.25,
+          "source": "hive/core/model-registry.toml"
+        },
+        {
+          "basis": "registry-reported; current invoice unverified",
+          "cached_input_usd_per_mtok": null,
+          "date": "2026-11-17",
+          "input_usd_per_mtok": 0.55,
+          "model_id": "o4-mini",
+          "output_usd_per_mtok": 2.2,
+          "source": "hive/core/model-registry.toml"
+        },
+        {
+          "basis": "registry-reported; current invoice unverified",
+          "cached_input_usd_per_mtok": null,
+          "date": "2026-11-17",
+          "input_usd_per_mtok": 2.0,
+          "model_id": "o3",
+          "output_usd_per_mtok": 8.0,
+          "source": "hive/core/model-registry.toml"
+        },
+        {
+          "basis": "registry-reported; current invoice unverified",
+          "cached_input_usd_per_mtok": null,
+          "date": "2026-11-17",
+          "input_usd_per_mtok": 5.0,
+          "model_id": "*",
+          "output_usd_per_mtok": 30.0,
+          "source": "hive/core/model-registry.toml"
+        }
+      ],
+      "quota_group": "openai",
+      "requests_per_minute": null,
+      "reset_behavior": null,
+      "single_host": false,
+      "stop_rule": {
+        "action": "skip-and-alert",
+        "retries": 0,
+        "signals": [
+          "401",
+          "403",
+          "ban",
+          "429_spent_quota"
+        ]
+      },
+      "tokens_per_minute": null,
+      "windows": []
+    },
+    {
+      "budgets": {
+        "daily_usd": null,
+        "monthly_usd": null,
+        "weekly_usd": null
+      },
+      "cap_basis": null,
+      "concurrency_cap": null,
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "failure_signals": {
+        "401": "skip-and-alert",
+        "403": "skip-and-alert",
+        "429_rate_limit": "respect Retry-After; release lease and defer",
+        "429_spent_quota": "skip-and-alert",
+        "429_unknown": "skip-and-alert until classified",
+        "503": "release lease; circuit-break and defer; do not hammer",
+        "ban": "skip-and-alert"
+      },
+      "flat_price_usd": null,
+      "id": "openai-gpt55",
+      "kind": "metered",
+      "peak_pricing_windows": [],
+      "prices": [],
+      "quota_group": "openai-gpt55",
+      "requests_per_minute": null,
+      "reset_behavior": null,
+      "single_host": false,
+      "stop_rule": {
+        "action": "skip-and-alert",
+        "retries": 0,
+        "signals": [
+          "401",
+          "403",
+          "ban",
+          "429_spent_quota"
+        ]
+      },
+      "tokens_per_minute": null,
+      "windows": []
+    },
+    {
+      "budgets": {
+        "daily_usd": null,
+        "monthly_usd": null,
+        "weekly_usd": null
+      },
+      "cap_basis": null,
+      "concurrency_cap": null,
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "failure_signals": {
+        "401": "skip-and-alert",
+        "403": "skip-and-alert",
+        "429_rate_limit": "respect Retry-After; release lease and defer",
+        "429_spent_quota": "skip-and-alert",
+        "429_unknown": "skip-and-alert until classified",
+        "503": "release lease; circuit-break and defer; do not hammer",
+        "ban": "skip-and-alert"
+      },
+      "flat_price_usd": null,
+      "id": "openai-mini",
+      "kind": "metered",
+      "peak_pricing_windows": [],
+      "prices": [],
+      "quota_group": "openai-mini",
+      "requests_per_minute": null,
+      "reset_behavior": null,
+      "single_host": false,
+      "stop_rule": {
+        "action": "skip-and-alert",
+        "retries": 0,
+        "signals": [
+          "401",
+          "403",
+          "ban",
+          "429_spent_quota"
+        ]
+      },
+      "tokens_per_minute": null,
+      "windows": []
+    },
+    {
+      "budgets": {
+        "daily_usd": null,
+        "monthly_usd": null,
+        "weekly_usd": null
+      },
+      "cap_basis": null,
+      "concurrency_cap": null,
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "failure_signals": {
+        "401": "skip-and-alert",
+        "403": "skip-and-alert",
+        "429_rate_limit": "respect Retry-After; release lease and defer",
+        "429_spent_quota": "skip-and-alert",
+        "429_unknown": "skip-and-alert until classified",
+        "503": "release lease; circuit-break and defer; do not hammer",
+        "ban": "skip-and-alert"
+      },
+      "flat_price_usd": null,
+      "id": "openai-pro",
+      "kind": "metered",
+      "peak_pricing_windows": [],
+      "prices": [],
+      "quota_group": "openai-pro",
+      "requests_per_minute": null,
+      "reset_behavior": null,
+      "single_host": false,
+      "stop_rule": {
+        "action": "skip-and-alert",
+        "retries": 0,
+        "signals": [
+          "401",
+          "403",
+          "ban",
+          "429_spent_quota"
+        ]
+      },
+      "tokens_per_minute": null,
+      "windows": []
+    },
+    {
+      "budgets": {
+        "daily_usd": null,
+        "monthly_usd": null,
+        "weekly_usd": null
+      },
+      "cap_basis": null,
+      "concurrency_cap": null,
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "operator-directive:2026-11-17",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "failure_signals": {
+        "401": "skip-and-alert",
+        "403": "skip-and-alert",
+        "429_rate_limit": "respect Retry-After; release lease and defer",
+        "429_spent_quota": "skip-and-alert",
+        "429_unknown": "skip-and-alert until classified",
+        "503": "release lease; circuit-break and defer; do not hammer",
+        "ban": "skip-and-alert"
+      },
+      "flat_price_usd": null,
+      "id": "openrouter",
+      "kind": "metered",
+      "peak_pricing_windows": [],
+      "prices": [],
+      "quota_group": "openrouter",
+      "requests_per_minute": null,
+      "reset_behavior": null,
+      "single_host": false,
+      "stop_rule": {
+        "action": "skip-and-alert",
+        "retries": 0,
+        "signals": [
+          "401",
+          "403",
+          "ban",
+          "429_spent_quota"
+        ]
+      },
+      "tokens_per_minute": null,
+      "windows": []
+    },
+    {
+      "budgets": {
+        "daily_usd": null,
+        "monthly_usd": null,
+        "weekly_usd": null
+      },
+      "cap_basis": null,
+      "concurrency_cap": null,
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "failure_signals": {
+        "401": "skip-and-alert",
+        "403": "skip-and-alert",
+        "429_rate_limit": "respect Retry-After; release lease and defer",
+        "429_spent_quota": "skip-and-alert",
+        "429_unknown": "skip-and-alert until classified",
+        "503": "release lease; circuit-break and defer; do not hammer",
+        "ban": "skip-and-alert"
+      },
+      "flat_price_usd": null,
+      "id": "pantheon",
+      "kind": "local",
+      "peak_pricing_windows": [],
+      "prices": [],
+      "quota_group": "pantheon",
+      "requests_per_minute": null,
+      "reset_behavior": null,
+      "single_host": false,
+      "stop_rule": {
+        "action": "skip-and-alert",
+        "retries": 0,
+        "signals": [
+          "401",
+          "403",
+          "ban",
+          "429_spent_quota"
+        ]
+      },
+      "tokens_per_minute": null,
+      "windows": []
+    },
+    {
+      "budgets": {
+        "daily_usd": null,
+        "monthly_usd": null,
+        "weekly_usd": null
+      },
+      "cap_basis": null,
+      "concurrency_cap": null,
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "failure_signals": {
+        "401": "skip-and-alert",
+        "403": "skip-and-alert",
+        "429_rate_limit": "respect Retry-After; release lease and defer",
+        "429_spent_quota": "skip-and-alert",
+        "429_unknown": "skip-and-alert until classified",
+        "503": "release lease; circuit-break and defer; do not hammer",
+        "ban": "skip-and-alert"
+      },
+      "flat_price_usd": null,
+      "id": "perplexity",
+      "kind": "metered",
+      "peak_pricing_windows": [],
+      "prices": [
+        {
+          "basis": "registry-reported; current invoice unverified",
+          "cached_input_usd_per_mtok": null,
+          "date": "2026-11-17",
+          "input_usd_per_mtok": 1.0,
+          "model_id": "sonar",
+          "output_usd_per_mtok": 1.0,
+          "source": "hive/core/model-registry.toml"
+        },
+        {
+          "basis": "registry-reported; current invoice unverified",
+          "cached_input_usd_per_mtok": null,
+          "date": "2026-11-17",
+          "input_usd_per_mtok": 3.0,
+          "model_id": "sonar-pro",
+          "output_usd_per_mtok": 15.0,
+          "source": "hive/core/model-registry.toml"
+        },
+        {
+          "basis": "registry-reported; current invoice unverified",
+          "cached_input_usd_per_mtok": null,
+          "date": "2026-11-17",
+          "input_usd_per_mtok": 1.0,
+          "model_id": "*",
+          "output_usd_per_mtok": 1.0,
+          "source": "hive/core/model-registry.toml"
+        }
+      ],
+      "quota_group": "perplexity",
+      "requests_per_minute": null,
+      "reset_behavior": null,
+      "single_host": false,
+      "stop_rule": {
+        "action": "skip-and-alert",
+        "retries": 0,
+        "signals": [
+          "401",
+          "403",
+          "ban",
+          "429_spent_quota"
+        ]
+      },
+      "tokens_per_minute": null,
+      "windows": []
+    },
+    {
+      "budgets": {
+        "daily_usd": null,
+        "monthly_usd": null,
+        "weekly_usd": null
+      },
+      "cap_basis": null,
+      "concurrency_cap": null,
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "operator-directive:2026-11-17",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "failure_signals": {
+        "401": "skip-and-alert",
+        "403": "skip-and-alert",
+        "429_rate_limit": "respect Retry-After; release lease and defer",
+        "429_spent_quota": "skip-and-alert",
+        "429_unknown": "skip-and-alert until classified",
+        "503": "release lease; circuit-break and defer; do not hammer",
+        "ban": "skip-and-alert"
+      },
+      "flat_price_usd": null,
+      "id": "radium",
+      "kind": "metered",
+      "peak_pricing_windows": [],
+      "prices": [
+        {
+          "basis": "registry-reported; current invoice unverified",
+          "cached_input_usd_per_mtok": null,
+          "date": "2026-11-17",
+          "input_usd_per_mtok": 0.5,
+          "model_id": "tycho-1.0",
+          "output_usd_per_mtok": 2.25,
+          "source": "hive/core/model-registry.toml"
+        },
+        {
+          "basis": "registry-reported; current invoice unverified",
+          "cached_input_usd_per_mtok": null,
+          "date": "2026-11-17",
+          "input_usd_per_mtok": 1.5,
+          "model_id": "clarke-1.0",
+          "output_usd_per_mtok": 7.0,
+          "source": "hive/core/model-registry.toml"
+        },
+        {
+          "basis": "registry-reported; current invoice unverified",
+          "cached_input_usd_per_mtok": null,
+          "date": "2026-11-17",
+          "input_usd_per_mtok": 2.75,
+          "model_id": "hal-1.0",
+          "output_usd_per_mtok": 13.75,
+          "source": "hive/core/model-registry.toml"
+        }
+      ],
+      "quota_group": "radium",
+      "requests_per_minute": null,
+      "reset_behavior": null,
+      "single_host": false,
+      "stop_rule": {
+        "action": "skip-and-alert",
+        "retries": 0,
+        "signals": [
+          "401",
+          "403",
+          "ban",
+          "429_spent_quota"
+        ]
+      },
+      "tokens_per_minute": null,
+      "windows": []
+    },
+    {
+      "budgets": {
+        "daily_usd": null,
+        "monthly_usd": null,
+        "weekly_usd": null
+      },
+      "cap_basis": null,
+      "concurrency_cap": null,
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "operator-directive:2026-11-17",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "failure_signals": {
+        "401": "skip-and-alert",
+        "403": "skip-and-alert",
+        "429_rate_limit": "respect Retry-After; release lease and defer",
+        "429_spent_quota": "skip-and-alert",
+        "429_unknown": "skip-and-alert until classified",
+        "503": "release lease; circuit-break and defer; do not hammer",
+        "ban": "skip-and-alert"
+      },
+      "flat_price_usd": null,
+      "id": "stepfun",
+      "kind": "metered",
+      "peak_pricing_windows": [],
+      "prices": [],
+      "quota_group": "stepfun",
+      "requests_per_minute": null,
+      "reset_behavior": null,
+      "single_host": false,
+      "stop_rule": {
+        "action": "skip-and-alert",
+        "retries": 0,
+        "signals": [
+          "401",
+          "403",
+          "ban",
+          "429_spent_quota"
+        ]
+      },
+      "tokens_per_minute": null,
+      "windows": []
+    },
+    {
+      "budgets": {
+        "daily_usd": null,
+        "monthly_usd": null,
+        "weekly_usd": null
+      },
+      "cap_basis": null,
+      "concurrency_cap": null,
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "failure_signals": {
+        "401": "skip-and-alert",
+        "403": "skip-and-alert",
+        "429_rate_limit": "respect Retry-After; release lease and defer",
+        "429_spent_quota": "skip-and-alert",
+        "429_unknown": "skip-and-alert until classified",
+        "503": "release lease; circuit-break and defer; do not hammer",
+        "ban": "skip-and-alert"
+      },
+      "flat_price_usd": null,
+      "id": "together",
+      "kind": "metered",
+      "peak_pricing_windows": [],
+      "prices": [
+        {
+          "basis": "registry-reported; current invoice unverified",
+          "cached_input_usd_per_mtok": null,
+          "date": "2026-11-17",
+          "input_usd_per_mtok": 2.1,
+          "model_id": "deepseek-v4-pro",
+          "output_usd_per_mtok": 4.4,
+          "source": "hive/core/model-registry.toml"
+        },
+        {
+          "basis": "registry-reported; current invoice unverified",
+          "cached_input_usd_per_mtok": null,
+          "date": "2026-11-17",
+          "input_usd_per_mtok": 1.2,
+          "model_id": "kimi-k2.6",
+          "output_usd_per_mtok": 4.4,
+          "source": "hive/core/model-registry.toml"
+        },
+        {
+          "basis": "registry-reported; current invoice unverified",
+          "cached_input_usd_per_mtok": null,
+          "date": "2026-11-17",
+          "input_usd_per_mtok": 0.1,
+          "model_id": "glm-3.5-90",
+          "output_usd_per_mtok": 0.15,
+          "source": "hive/core/model-registry.toml"
+        },
+        {
+          "basis": "registry-reported; current invoice unverified",
+          "cached_input_usd_per_mtok": null,
+          "date": "2026-11-17",
+          "input_usd_per_mtok": 0.05,
+          "model_id": "qwen2.5-coder-32b",
+          "output_usd_per_mtok": 0.12,
+          "source": "hive/core/model-registry.toml"
+        },
+        {
+          "basis": "registry-reported; current invoice unverified",
+          "cached_input_usd_per_mtok": null,
+          "date": "2026-11-17",
+          "input_usd_per_mtok": 0.4,
+          "model_id": "*",
+          "output_usd_per_mtok": 1.2,
+          "source": "hive/core/model-registry.toml"
+        }
+      ],
+      "quota_group": "together",
+      "requests_per_minute": null,
+      "reset_behavior": null,
+      "single_host": false,
+      "stop_rule": {
+        "action": "skip-and-alert",
+        "retries": 0,
+        "signals": [
+          "401",
+          "403",
+          "ban",
+          "429_spent_quota"
+        ]
+      },
+      "tokens_per_minute": null,
+      "windows": []
+    },
+    {
+      "budgets": {
+        "daily_usd": null,
+        "monthly_usd": null,
+        "weekly_usd": null
+      },
+      "cap_basis": null,
+      "concurrency_cap": null,
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "failure_signals": {
+        "401": "skip-and-alert",
+        "403": "skip-and-alert",
+        "429_rate_limit": "respect Retry-After; release lease and defer",
+        "429_spent_quota": "skip-and-alert",
+        "429_unknown": "skip-and-alert until classified",
+        "503": "release lease; circuit-break and defer; do not hammer",
+        "ban": "skip-and-alert"
+      },
+      "flat_price_usd": null,
+      "id": "together-pro",
+      "kind": "metered",
+      "peak_pricing_windows": [],
+      "prices": [],
+      "quota_group": "together-pro",
+      "requests_per_minute": null,
+      "reset_behavior": null,
+      "single_host": false,
+      "stop_rule": {
+        "action": "skip-and-alert",
+        "retries": 0,
+        "signals": [
+          "401",
+          "403",
+          "ban",
+          "429_spent_quota"
+        ]
+      },
+      "tokens_per_minute": null,
+      "windows": []
+    },
+    {
+      "budgets": {
+        "daily_usd": null,
+        "monthly_usd": null,
+        "weekly_usd": null
+      },
+      "cap_basis": "fleet admission policy; not API advertised capacity",
+      "concurrency_cap": 24,
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "operator-directive:2026-11-17",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "~/.zoder/config.fleet.toml",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "concurrency policy",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": 24
+        }
+      ],
+      "failure_signals": {
+        "401": "skip-and-alert",
+        "403": "skip-and-alert",
+        "429_rate_limit": "respect Retry-After; release lease and defer",
+        "429_spent_quota": "skip-and-alert",
+        "429_unknown": "skip-and-alert until classified",
+        "503": "release lease; circuit-break and defer; do not hammer",
+        "ban": "skip-and-alert"
+      },
+      "flat_price_usd": null,
+      "id": "tydeus-coder",
+      "kind": "local",
+      "peak_pricing_windows": [],
+      "prices": [],
+      "quota_group": "tydeus-coder",
+      "requests_per_minute": null,
+      "reset_behavior": null,
+      "single_host": false,
+      "stop_rule": {
+        "action": "skip-and-alert",
+        "retries": 0,
+        "signals": [
+          "401",
+          "403",
+          "ban",
+          "429_spent_quota"
+        ]
+      },
+      "tokens_per_minute": null,
+      "windows": []
+    },
+    {
+      "budgets": {
+        "daily_usd": null,
+        "monthly_usd": null,
+        "weekly_usd": null
+      },
+      "cap_basis": "fleet admission policy; not API advertised capacity",
+      "concurrency_cap": 4,
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "operator-directive:2026-11-17",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "~/.zoder/config.fleet.toml",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "concurrency policy",
+          "source": "hive/core/reviewer-roster.json",
+          "status": "repository-reported",
+          "value": 4
+        }
+      ],
+      "failure_signals": {
+        "401": "skip-and-alert",
+        "403": "skip-and-alert",
+        "429_rate_limit": "respect Retry-After; release lease and defer",
+        "429_spent_quota": "skip-and-alert",
+        "429_unknown": "skip-and-alert until classified",
+        "503": "release lease; circuit-break and defer; do not hammer",
+        "ban": "skip-and-alert"
+      },
+      "flat_price_usd": null,
+      "id": "tydeus-reviewer",
+      "kind": "local",
+      "peak_pricing_windows": [],
+      "prices": [],
+      "quota_group": "tydeus-reviewer",
+      "requests_per_minute": null,
+      "reset_behavior": null,
+      "single_host": false,
+      "stop_rule": {
+        "action": "skip-and-alert",
+        "retries": 0,
+        "signals": [
+          "401",
+          "403",
+          "ban",
+          "429_spent_quota"
+        ]
+      },
+      "tokens_per_minute": null,
+      "windows": []
+    },
+    {
+      "availability": {
+        "reason": "Unresolved provider identity",
+        "state": "disabled"
+      },
+      "budgets": {
+        "daily_usd": null,
+        "monthly_usd": null,
+        "weekly_usd": null
+      },
+      "cap_basis": null,
+      "concurrency_cap": null,
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "failure_signals": {
+        "401": "skip-and-alert",
+        "403": "skip-and-alert",
+        "429_rate_limit": "respect Retry-After; release lease and defer",
+        "429_spent_quota": "skip-and-alert",
+        "429_unknown": "skip-and-alert until classified",
+        "503": "release lease; circuit-break and defer; do not hammer",
+        "ban": "skip-and-alert"
+      },
+      "flat_price_usd": null,
+      "id": "unknown",
+      "kind": "metered",
+      "peak_pricing_windows": [],
+      "prices": [],
+      "quota_group": "unknown",
+      "requests_per_minute": null,
+      "reset_behavior": null,
+      "single_host": false,
+      "stop_rule": {
+        "action": "skip-and-alert",
+        "retries": 0,
+        "signals": [
+          "401",
+          "403",
+          "ban",
+          "429_spent_quota"
+        ]
+      },
+      "tokens_per_minute": null,
+      "windows": []
+    },
+    {
+      "budgets": {
+        "daily_usd": null,
+        "monthly_usd": null,
+        "weekly_usd": null
+      },
+      "cap_basis": null,
+      "concurrency_cap": null,
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "failure_signals": {
+        "401": "skip-and-alert",
+        "403": "skip-and-alert",
+        "429_rate_limit": "respect Retry-After; release lease and defer",
+        "429_spent_quota": "skip-and-alert",
+        "429_unknown": "skip-and-alert until classified",
+        "503": "release lease; circuit-break and defer; do not hammer",
+        "ban": "skip-and-alert"
+      },
+      "flat_price_usd": null,
+      "id": "xai",
+      "kind": "metered",
+      "peak_pricing_windows": [],
+      "prices": [
+        {
+          "basis": "registry-reported; current invoice unverified",
+          "cached_input_usd_per_mtok": null,
+          "date": "2026-11-17",
+          "input_usd_per_mtok": 1.25,
+          "model_id": "grok-4.3",
+          "output_usd_per_mtok": 2.5,
+          "source": "hive/core/model-registry.toml"
+        },
+        {
+          "basis": "registry-reported; current invoice unverified",
+          "cached_input_usd_per_mtok": null,
+          "date": "2026-11-17",
+          "input_usd_per_mtok": 0.2,
+          "model_id": "grok-4.1-fast",
+          "output_usd_per_mtok": 0.5,
+          "source": "hive/core/model-registry.toml"
+        },
+        {
+          "basis": "registry-reported; current invoice unverified",
+          "cached_input_usd_per_mtok": null,
+          "date": "2026-11-17",
+          "input_usd_per_mtok": 2.0,
+          "model_id": "grok-4.20",
+          "output_usd_per_mtok": 6.0,
+          "source": "hive/core/model-registry.toml"
+        },
+        {
+          "basis": "registry-reported; current invoice unverified",
+          "cached_input_usd_per_mtok": null,
+          "date": "2026-11-17",
+          "input_usd_per_mtok": 1.25,
+          "model_id": "*",
+          "output_usd_per_mtok": 2.5,
+          "source": "hive/core/model-registry.toml"
+        }
+      ],
+      "quota_group": "xai",
+      "requests_per_minute": null,
+      "reset_behavior": null,
+      "single_host": false,
+      "stop_rule": {
+        "action": "skip-and-alert",
+        "retries": 0,
+        "signals": [
+          "401",
+          "403",
+          "ban",
+          "429_spent_quota"
+        ]
+      },
+      "tokens_per_minute": null,
+      "windows": []
+    },
+    {
+      "budgets": {
+        "daily_usd": null,
+        "monthly_usd": null,
+        "weekly_usd": null
+      },
+      "cap_basis": "proposed conservative shared cap; account maximum unverified",
+      "concurrency_cap": 1,
+      "daily_credit_budget": {
+        "basis": "floor(132000000000 / 365), proposed pacing, not observed allowance",
+        "env": "MIMO_DAILY_CREDIT_BUDGET",
+        "missing_behavior": "disable new plan admissions until explicitly configured",
+        "suggested_value": 361643835,
+        "value": null
+      },
+      "effective_limit_rule": "Apply both route limits and canonical shared-group limits; never sum capacities.",
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "operator-directive:2026-11-17",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "annual credits",
+          "source": "operator-directive:2026-11-17",
+          "status": "operator-declared",
+          "value": 132000000000
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "published annual credits",
+          "source": "https://mimo.mi.com/docs/en-US/tokenplan/Token%20Plan/subscription",
+          "status": "public-verified",
+          "value": 132000000000
+        }
+      ],
+      "failure_signals": {
+        "401": "skip-and-alert",
+        "403": "skip-and-alert",
+        "429_rate_limit": "respect Retry-After; release lease and defer",
+        "429_spent_quota": "skip-and-alert",
+        "429_unknown": "skip-and-alert until classified",
+        "503": "release lease; circuit-break and defer; do not hammer",
+        "ban": "skip-and-alert"
+      },
+      "flat_price_usd": null,
+      "id": "xiaomi",
+      "inherits_limits_from": "mimo",
+      "kind": "plan",
+      "peak_pricing_windows": [],
+      "prices": [
+        {
+          "basis": "registry-ranking-only",
+          "cached_input_usd_per_mtok": null,
+          "date": "2026-11-17",
+          "input_usd_per_mtok": 0.14,
+          "model_id": "mimo-v2.6-flash",
+          "output_usd_per_mtok": 0.28,
+          "source": "hive/core/model-registry.toml"
+        }
+      ],
+      "published_plan": {
+        "annual_usd": 168.96,
+        "credits": 132000000000,
+        "date": "2026-11-17",
+        "source": "https://mimo.mi.com/docs/en-US/tokenplan/Token%20Plan/subscription",
+        "status": "public Standard annual offer, actual purchase price unknown"
+      },
+      "quota_group": "mimo",
+      "requests_per_minute": null,
+      "reset_behavior": "Annual subscription anniversary; read actual credits remaining and expiry, no assumed daily refill.",
+      "single_host": true,
+      "stop_rule": {
+        "action": "skip-and-alert",
+        "retries": 0,
+        "signals": [
+          "401",
+          "403",
+          "ban",
+          "429_spent_quota"
+        ]
+      },
+      "tokens_per_minute": null,
+      "windows": [
+        {
+          "credits": 132000000000,
+          "period": "subscription-year",
+          "reset_at": null
+        }
+      ]
+    }
+  ],
+  "schema_version": 1,
+  "spread_policy": {
+    "algorithm": [
+      "Partition by required band and lane; select only known scores meeting floor and roles_allowed.",
+      "Exclude author family and any already-counted reviewer families; Qwen/Arete share alibaba family. Unknown author family blocks automatic review.",
+      "Apply authorization, opt-in, plan host ownership, atomic shared quota leases, remaining budget and provider health before weighting.",
+      "Dispatch to eligible local capacity first. Local shares are planning estimates, not caps; unused local capacity may exceed target.",
+      "For overflow use weighted deficit rotation across remaining same-band providers; renormalize eligible positive weights. Zero-weight reserves need explicit admission policy, never an implicit ladder.",
+      "Clip admissions by min(shared concurrency free, RPM remaining, TPM remaining / estimated tokens, quota remaining / estimated credits, budget remaining / estimated cost). Unknown quota or budget required for admission blocks that route.",
+      "Reallocate unmet share only among eligible same-band routes, otherwise queue; no quality downgrade.",
+      "Reserve strong reviews for S1; Freebuff current Flash seat is S2 and is not a strong-review candidate.",
+      "No paid benchmark calls in this data task."
+    ],
+    "budget": {
+      "date": "2026-11-17",
+      "deepseek_monthly_usd_ceiling": 100,
+      "include": "all actual metered bills and allocated subscription charges; free credits tracked separately",
+      "missing_balance_behavior": "block metered admissions until ledger and token estimate are available",
+      "source": "operator-directive:2026-11-17",
+      "weekly_usd_exclusive_ceiling": 200
+    },
+    "capacity_derivation": {
+      "actual_feasible_share_percent": null,
+      "formula": "feasible_calls/day <= min(concurrency*86400/mean_service_seconds, RPM*1440, TPM*1440/mean_tokens, remaining_credits/credits_per_call, remaining_USD/USD_per_call); unknown inputs remain null.",
+      "hard": "60/30/10 prior concentrates cost-efficient S1 DeepSeek and preserves Google/Meta diversity. Spending can reduce this to zero.",
+      "local": "70% coding/bulk planning prior reflects about 69.69% observed local calls; admission remains engine-limited, not a share cap.",
+      "measured_service_seconds": null,
+      "measured_tokens_per_call": null,
+      "muse": "25% coding overflow prior; 150 RPM and 3M TPM are upper bounds, not proof of achieved capacity.",
+      "plans": "25% bulk reserved between MiMo and Alibaba to use sunk subscriptions; credits and service times must confirm feasibility.",
+      "review": "Provisional mixed light/standard/strong demand; no author-family histogram available. Strong subqueue uses separate 50/30/20 weights."
+    },
+    "current_overrides": {
+      "claude": "explicit seat approval only",
+      "codex": "explicit operator selection; never automatic Astra",
+      "freebuff": "no percentage; reserve one verified frontier call per model per provider day for heaviest eligible review",
+      "mimo": "zero effective share until MIMO_DAILY_CREDIT_BUDGET and balance supplied",
+      "minimax": "zero until fresh quota confirms reset",
+      "unknown-score": "zero automatic share"
+    },
+    "post_minimax_reset": "After fresh balance: S3 bulk remote pool MiMo 50%, Alibaba 30%, MiniMax M3 20%; S4 MiniMax Flash only on S4 tasks. These are conditional remote weights, not a new global target.",
+    "quota_group_rule": "Resolve provider and model-specific quota group before leasing; aliases of the same model/account share tokens, requests, spend and concurrency. Canonical group identifiers containing a colon are model-scoped buckets, not new accounts.",
+    "review_strong_share_percent": {
+      "deepseek-direct": 50,
+      "google-gemini-argon": 30,
+      "meta-muse-wonder": 20
+    },
+    "status": "proposed capacity-aware starting weights, not measured optimum or guaranteed shares",
+    "target_share_percent": {
+      "bulk": {
+        "agy": 0,
+        "alibaba-plan": 10,
+        "alibaba-plan-glm-5-3": 0,
+        "alibaba-plan-qwen3-8-flash": 0,
+        "alibaba-plan-qwen3-8-max": 0,
+        "alibaba-plan-qwen4-max": 0,
+        "amd-tokenlab": 0,
+        "amd-tokenlab-deepseek-v4-1-flash": 0,
+        "amd-tokenlab-deepseek-v4-flash": 0,
+        "amd-tokenlab-gemma-4-31b": 0,
+        "amd-tokenlab-qwen3-8-27b": 0,
+        "anthropic": 0,
+        "arcee": 0,
+        "arcee-direct": 0,
+        "bedrock": 0,
+        "cerberus-reviewer": 0,
+        "claude": 0,
+        "codex": 0,
+        "codex-worker": 0,
+        "deepseek": 0,
+        "deepseek-direct": 0,
+        "eih": 0,
+        "freebuff": 0,
+        "gemini": 0,
+        "gemini-flash": 0,
+        "gemini-pro": 0,
+        "google-gemini-argon": 0,
+        "google-gemini-flash": 0,
+        "groq": 0,
+        "groq-gpt-oss-120b": 0,
+        "local": 0,
+        "local-llamacpp": 0,
+        "local-vllm": 0,
+        "meta": 0,
+        "meta-muse-contrib": 0,
+        "meta-muse-ember": 0,
+        "meta-muse-wonder": 0,
+        "mimo": 15,
+        "minimax": 0,
+        "minimax-flash": 0,
+        "minimax-m3": 0,
+        "muse-contributor": 5,
+        "ngc": 0,
+        "nvidia": 0,
+        "nvidia-eih": 0,
+        "nvidia-ngc": 0,
+        "ollama": 0,
+        "ollama-cerberus": 0,
+        "openai": 0,
+        "openai-gpt55": 0,
+        "openai-mini": 0,
+        "openai-pro": 0,
+        "openrouter": 0,
+        "pantheon": 0,
+        "perplexity": 0,
+        "radium": 0,
+        "stepfun": 0,
+        "together": 0,
+        "together-pro": 0,
+        "tydeus-coder": 70,
+        "tydeus-reviewer": 0,
+        "unknown": 0,
+        "xai": 0,
+        "xiaomi": 0
+      },
+      "coding": {
+        "agy": 0,
+        "alibaba-plan": 0,
+        "alibaba-plan-glm-5-3": 0,
+        "alibaba-plan-qwen3-8-flash": 0,
+        "alibaba-plan-qwen3-8-max": 0,
+        "alibaba-plan-qwen4-max": 0,
+        "amd-tokenlab": 0,
+        "amd-tokenlab-deepseek-v4-1-flash": 0,
+        "amd-tokenlab-deepseek-v4-flash": 0,
+        "amd-tokenlab-gemma-4-31b": 0,
+        "amd-tokenlab-qwen3-8-27b": 0,
+        "anthropic": 0,
+        "arcee": 0,
+        "arcee-direct": 0,
+        "bedrock": 0,
+        "cerberus-reviewer": 0,
+        "claude": 0,
+        "codex": 0,
+        "codex-worker": 0,
+        "deepseek": 0,
+        "deepseek-direct": 0,
+        "eih": 0,
+        "freebuff": 0,
+        "gemini": 0,
+        "gemini-flash": 0,
+        "gemini-pro": 0,
+        "google-gemini-argon": 0,
+        "google-gemini-flash": 5,
+        "groq": 0,
+        "groq-gpt-oss-120b": 0,
+        "local": 0,
+        "local-llamacpp": 0,
+        "local-vllm": 0,
+        "meta": 0,
+        "meta-muse-contrib": 0,
+        "meta-muse-ember": 0,
+        "meta-muse-wonder": 0,
+        "mimo": 0,
+        "minimax": 0,
+        "minimax-flash": 0,
+        "minimax-m3": 0,
+        "muse-contributor": 25,
+        "ngc": 0,
+        "nvidia": 0,
+        "nvidia-eih": 0,
+        "nvidia-ngc": 0,
+        "ollama": 0,
+        "ollama-cerberus": 0,
+        "openai": 0,
+        "openai-gpt55": 0,
+        "openai-mini": 0,
+        "openai-pro": 0,
+        "openrouter": 0,
+        "pantheon": 0,
+        "perplexity": 0,
+        "radium": 0,
+        "stepfun": 0,
+        "together": 0,
+        "together-pro": 0,
+        "tydeus-coder": 70,
+        "tydeus-reviewer": 0,
+        "unknown": 0,
+        "xai": 0,
+        "xiaomi": 0
+      },
+      "hard": {
+        "agy": 0,
+        "alibaba-plan": 0,
+        "alibaba-plan-glm-5-3": 0,
+        "alibaba-plan-qwen3-8-flash": 0,
+        "alibaba-plan-qwen3-8-max": 0,
+        "alibaba-plan-qwen4-max": 0,
+        "amd-tokenlab": 0,
+        "amd-tokenlab-deepseek-v4-1-flash": 0,
+        "amd-tokenlab-deepseek-v4-flash": 0,
+        "amd-tokenlab-gemma-4-31b": 0,
+        "amd-tokenlab-qwen3-8-27b": 0,
+        "anthropic": 0,
+        "arcee": 0,
+        "arcee-direct": 0,
+        "bedrock": 0,
+        "cerberus-reviewer": 0,
+        "claude": 0,
+        "codex": 0,
+        "codex-worker": 0,
+        "deepseek": 0,
+        "deepseek-direct": 60,
+        "eih": 0,
+        "freebuff": 0,
+        "gemini": 0,
+        "gemini-flash": 0,
+        "gemini-pro": 0,
+        "google-gemini-argon": 30,
+        "google-gemini-flash": 0,
+        "groq": 0,
+        "groq-gpt-oss-120b": 0,
+        "local": 0,
+        "local-llamacpp": 0,
+        "local-vllm": 0,
+        "meta": 0,
+        "meta-muse-contrib": 0,
+        "meta-muse-ember": 0,
+        "meta-muse-wonder": 10,
+        "mimo": 0,
+        "minimax": 0,
+        "minimax-flash": 0,
+        "minimax-m3": 0,
+        "muse-contributor": 0,
+        "ngc": 0,
+        "nvidia": 0,
+        "nvidia-eih": 0,
+        "nvidia-ngc": 0,
+        "ollama": 0,
+        "ollama-cerberus": 0,
+        "openai": 0,
+        "openai-gpt55": 0,
+        "openai-mini": 0,
+        "openai-pro": 0,
+        "openrouter": 0,
+        "pantheon": 0,
+        "perplexity": 0,
+        "radium": 0,
+        "stepfun": 0,
+        "together": 0,
+        "together-pro": 0,
+        "tydeus-coder": 0,
+        "tydeus-reviewer": 0,
+        "unknown": 0,
+        "xai": 0,
+        "xiaomi": 0
+      },
+      "review": {
+        "agy": 0,
+        "alibaba-plan": 10,
+        "alibaba-plan-glm-5-3": 0,
+        "alibaba-plan-qwen3-8-flash": 0,
+        "alibaba-plan-qwen3-8-max": 0,
+        "alibaba-plan-qwen4-max": 0,
+        "amd-tokenlab": 0,
+        "amd-tokenlab-deepseek-v4-1-flash": 0,
+        "amd-tokenlab-deepseek-v4-flash": 0,
+        "amd-tokenlab-gemma-4-31b": 0,
+        "amd-tokenlab-qwen3-8-27b": 0,
+        "anthropic": 0,
+        "arcee": 0,
+        "arcee-direct": 0,
+        "bedrock": 0,
+        "cerberus-reviewer": 0,
+        "claude": 0,
+        "codex": 0,
+        "codex-worker": 0,
+        "deepseek": 0,
+        "deepseek-direct": 5,
+        "eih": 0,
+        "freebuff": 0,
+        "gemini": 0,
+        "gemini-flash": 0,
+        "gemini-pro": 0,
+        "google-gemini-argon": 5,
+        "google-gemini-flash": 0,
+        "groq": 0,
+        "groq-gpt-oss-120b": 0,
+        "local": 0,
+        "local-llamacpp": 0,
+        "local-vllm": 0,
+        "meta": 0,
+        "meta-muse-contrib": 0,
+        "meta-muse-ember": 0,
+        "meta-muse-wonder": 5,
+        "mimo": 0,
+        "minimax": 0,
+        "minimax-flash": 0,
+        "minimax-m3": 0,
+        "muse-contributor": 25,
+        "ngc": 0,
+        "nvidia": 0,
+        "nvidia-eih": 10,
+        "nvidia-ngc": 0,
+        "ollama": 0,
+        "ollama-cerberus": 0,
+        "openai": 0,
+        "openai-gpt55": 0,
+        "openai-mini": 0,
+        "openai-pro": 0,
+        "openrouter": 0,
+        "pantheon": 0,
+        "perplexity": 0,
+        "radium": 0,
+        "stepfun": 0,
+        "together": 0,
+        "together-pro": 0,
+        "tydeus-coder": 30,
+        "tydeus-reviewer": 10,
+        "unknown": 0,
+        "xai": 0,
+        "xiaomi": 0
+      }
+    },
+    "unit": "percent of admitted tasks within each lane; separate score band queues; never downgrade to meet shares"
+  },
+  "worked_example": {
+    "assumed_lane_mix": {
+      "bulk": 0.5,
+      "coding": 0.4,
+      "hard": 0.05,
+      "review": 0.05
+    },
+    "assumptions": "Illustrative demand and sufficient health/quota/family eligibility; not inferable from call totals. MiMo desired share requires configured daily budget. Task counts approximate calls only for this illustration.",
+    "date": "2026-11-17",
+    "delta_calls": {
+      "alibaba-plan": 10647,
+      "deepseek-direct": -27405,
+      "google-gemini-argon": 3390,
+      "google-gemini-flash": 3874,
+      "meta-muse-wonder": 1453,
+      "mimo": 14528,
+      "minimax": 0,
+      "muse-contributor": 1635,
+      "nvidia-eih": 969,
+      "tydeus-coder": -10059,
+      "tydeus-reviewer": 968
+    },
+    "desired_calls": {
+      "alibaba-plan": 10654,
+      "deepseek-direct": 6295,
+      "google-gemini-argon": 3390,
+      "google-gemini-flash": 3874,
+      "meta-muse-wonder": 1453,
+      "mimo": 14528,
+      "muse-contributor": 26635,
+      "nvidia-eih": 969,
+      "tydeus-coder": 124941,
+      "tydeus-reviewer": 968
+    },
+    "desired_share_percent": {
+      "alibaba-plan": 5.5,
+      "deepseek-direct": 3.25,
+      "google-gemini-argon": 1.75,
+      "google-gemini-flash": 2.0,
+      "meta-muse-wonder": 0.75,
+      "mimo": 7.5,
+      "muse-contributor": 13.75,
+      "nvidia-eih": 0.5,
+      "tydeus-coder": 64.5,
+      "tydeus-reviewer": 0.5
+    },
+    "observed_calls": {
+      "alibaba-plan": 7,
+      "deepseek-direct": 33700,
+      "mimo": 0,
+      "minimax": 0,
+      "muse-contributor": 25000,
+      "tydeus-coder": 135000
+    },
+    "observed_share_percent": {
+      "alibaba-plan": 0.003614,
+      "deepseek-direct": 17.397409,
+      "mimo": 0.0,
+      "minimax": 0.0,
+      "muse-contributor": 12.90609,
+      "tydeus-coder": 69.692887
+    },
+    "source": "operator-directive:2026-11-17",
+    "total_calls": 193707
+  }
+}

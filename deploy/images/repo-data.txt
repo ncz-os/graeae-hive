@@ -1,0 +1,11 @@
+# Repository files the hive package reads by a path relative to the directory that CONTAINS it
+# (Path(__file__).parents[...] / dirname x3): in a checkout that is the repo root, in an image it is
+# site-packages. build.sh stages these from the committed tree and the Python images copy them there,
+# so an image resolves exactly what a checkout resolves. tests/test_product_images_20261112.py keeps this
+# list and the code's lookups in step. Moving them into the package is the later, reviewed fix.
+data/repos.json
+data/repos_overlay.json
+docs/doctor_v2_rules.toml
+docs/DOCTOR_PLAYBOOK.md
+docs/control-plane/review-groups.overlay.json
+docs/control-plane/prototype/disposition.py.txt

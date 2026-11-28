@@ -1,0 +1,2767 @@
+{
+  "_meta": {
+    "count": 126,
+    "generated_by": "hive.registry.build_registry",
+    "r2_buckets": [
+      "mnemos",
+      "ncz-apt"
+    ],
+    "sources": [
+      "argonas",
+      "buildkite",
+      "github",
+      "gitlab",
+      "overlay"
+    ]
+  },
+  "repos": [
+    {
+      "argonas_bare": "/mnt/argonas_git/amd64-kernel-edge.git",
+      "argonas_present": true,
+      "clone_nfs": "/mnt/argonas_git/amd64-kernel-edge.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/amd64-kernel-edge.git",
+      "gitlab": {
+        "default_branch": "master",
+        "http_url_to_repo": "https://gitlab.com/ncz-os/amd64-kernel-edge.git",
+        "last_activity_at": "2026-10-14T17:17:10.129Z",
+        "path_with_namespace": "ncz-os/amd64-kernel-edge",
+        "ssh_url_to_repo": "git@gitlab.com:ncz-os/amd64-kernel-edge.git",
+        "url": "https://gitlab.com/ncz-os/amd64-kernel-edge",
+        "visibility": "private"
+      },
+      "id": "amd64-kernel-edge",
+      "sources": [
+        "gitlab",
+        "argonas"
+      ]
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/amd64-kernel-t2.git",
+      "argonas_present": true,
+      "clone_nfs": "/mnt/argonas_git/amd64-kernel-t2.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/amd64-kernel-t2.git",
+      "gitlab": {
+        "default_branch": "master",
+        "http_url_to_repo": "https://gitlab.com/ncz-os/amd64-kernel-t2.git",
+        "last_activity_at": "2026-10-14T17:19:03.967Z",
+        "path_with_namespace": "ncz-os/amd64-kernel-t2",
+        "ssh_url_to_repo": "git@gitlab.com:ncz-os/amd64-kernel-t2.git",
+        "url": "https://gitlab.com/ncz-os/amd64-kernel-t2",
+        "visibility": "private"
+      },
+      "id": "amd64-kernel-t2",
+      "sources": [
+        "gitlab",
+        "argonas"
+      ]
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/applesmc-t2-rebase-v73rc4.git",
+      "argonas_present": true,
+      "clone_nfs": "/mnt/argonas_git/applesmc-t2-rebase-v73rc4.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/applesmc-t2-rebase-v73rc4.git",
+      "id": "applesmc-t2-rebase-v73rc4",
+      "sources": [
+        "argonas"
+      ]
+    },
+    {
+      "buildkite": {
+        "default_branch": "master",
+        "org": "ncz-os",
+        "pipeline": "artistpack",
+        "repository": "ncz-os/artistpack",
+        "web_url": "https://buildkite.com/ncz-os/artistpack"
+      },
+      "github": {
+        "clone_url": "https://github.com/perlowja/artistpack.git",
+        "default_branch": "master",
+        "full_name": "perlowja/artistpack",
+        "private": false,
+        "pushed_at": "2026-09-17T22:20:35Z",
+        "ssh_url": "git@github.com:perlowja/artistpack.git",
+        "url": "https://github.com/perlowja/artistpack"
+      },
+      "gitlab": {
+        "default_branch": "master",
+        "http_url_to_repo": "https://gitlab.com/ncz-os/artistpack.git",
+        "last_activity_at": "2026-10-14T17:17:11.613Z",
+        "path_with_namespace": "ncz-os/artistpack",
+        "ssh_url_to_repo": "git@gitlab.com:ncz-os/artistpack.git",
+        "url": "https://gitlab.com/ncz-os/artistpack",
+        "visibility": "private"
+      },
+      "id": "artistpack",
+      "sources": [
+        "gitlab",
+        "github",
+        "buildkite"
+      ]
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/bench-nvfp4.git",
+      "argonas_present": true,
+      "clone_nfs": "/mnt/argonas_git/bench-nvfp4.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/bench-nvfp4.git",
+      "id": "bench-nvfp4",
+      "sources": [
+        "argonas"
+      ]
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/calliope.git",
+      "argonas_present": true,
+      "clone_nfs": "/mnt/argonas_git/calliope.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/calliope.git",
+      "gitlab": {
+        "default_branch": "main",
+        "http_url_to_repo": "https://gitlab.com/argonautsystems/calliope.git",
+        "last_activity_at": "2026-06-14T17:28:40.958Z",
+        "path_with_namespace": "argonautsystems/calliope",
+        "ssh_url_to_repo": "git@gitlab.com:argonautsystems/calliope.git",
+        "url": "https://gitlab.com/argonautsystems/calliope",
+        "visibility": "public"
+      },
+      "id": "calliope",
+      "sources": [
+        "gitlab",
+        "argonas"
+      ]
+    },
+    {
+      "buildkite": {
+        "default_branch": "main",
+        "org": "ncz-os",
+        "pipeline": "charon",
+        "repository": "git@github.com:ncz-os/charon.git",
+        "web_url": "https://buildkite.com/ncz-os/charon"
+      },
+      "gitlab": {
+        "default_branch": "main",
+        "http_url_to_repo": "https://gitlab.com/ncz-os/charon.git",
+        "last_activity_at": "2026-10-13T21:06:42.337Z",
+        "path_with_namespace": "ncz-os/charon",
+        "ssh_url_to_repo": "git@gitlab.com:ncz-os/charon.git",
+        "url": "https://gitlab.com/ncz-os/charon",
+        "visibility": "public"
+      },
+      "id": "charon",
+      "sources": [
+        "gitlab",
+        "buildkite"
+      ]
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/chromium-ncz-sky1.git",
+      "argonas_present": true,
+      "clone_nfs": "/mnt/argonas_git/chromium-ncz-sky1.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/chromium-ncz-sky1.git",
+      "gitlab": {
+        "default_branch": "main",
+        "http_url_to_repo": "https://gitlab.com/ncz-os/chromium-ncz-sky1.git",
+        "last_activity_at": "2026-10-14T17:18:10.439Z",
+        "path_with_namespace": "ncz-os/chromium-ncz-sky1",
+        "ssh_url_to_repo": "git@gitlab.com:ncz-os/chromium-ncz-sky1.git",
+        "url": "https://gitlab.com/ncz-os/chromium-ncz-sky1",
+        "visibility": "public"
+      },
+      "id": "chromium-ncz-sky1",
+      "sources": [
+        "gitlab",
+        "argonas"
+      ]
+    },
+    {
+      "buildkite": {
+        "default_branch": "main",
+        "org": "ncz-os",
+        "pipeline": "cix-gen",
+        "repository": "git@github.com:ncz-os/cix-gen.git",
+        "web_url": "https://buildkite.com/ncz-os/cix-gen"
+      },
+      "gitlab": {
+        "default_branch": "main",
+        "http_url_to_repo": "https://gitlab.com/ncz-os/cix-gen.git",
+        "last_activity_at": "2026-10-13T14:09:36.207Z",
+        "path_with_namespace": "ncz-os/cix-gen",
+        "ssh_url_to_repo": "git@gitlab.com:ncz-os/cix-gen.git",
+        "url": "https://gitlab.com/ncz-os/cix-gen",
+        "visibility": "public"
+      },
+      "id": "cix-gen",
+      "sources": [
+        "gitlab",
+        "buildkite"
+      ]
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/cix-installer.git",
+      "argonas_present": true,
+      "buildkite": {
+        "default_branch": "main",
+        "org": "ncz-os",
+        "pipeline": "cix-installer",
+        "repository": "git@github.com:ncz-os/cix-installer.git",
+        "web_url": "https://buildkite.com/ncz-os/cix-installer"
+      },
+      "clone_nfs": "/mnt/argonas_git/cix-installer.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/cix-installer.git",
+      "github": {
+        "clone_url": "https://github.com/perlowja/cix-installer.git",
+        "default_branch": "main",
+        "full_name": "perlowja/cix-installer",
+        "private": true,
+        "pushed_at": "2026-09-06T05:38:50Z",
+        "ssh_url": "git@github.com:perlowja/cix-installer.git",
+        "url": "https://github.com/perlowja/cix-installer"
+      },
+      "gitlab": {
+        "default_branch": "main",
+        "http_url_to_repo": "https://gitlab.com/ncz-os/cix-installer.git",
+        "last_activity_at": "2026-10-15T18:03:10.933Z",
+        "path_with_namespace": "ncz-os/cix-installer",
+        "ssh_url_to_repo": "git@gitlab.com:ncz-os/cix-installer.git",
+        "url": "https://gitlab.com/ncz-os/cix-installer",
+        "visibility": "public"
+      },
+      "id": "cix-installer",
+      "sources": [
+        "gitlab",
+        "github",
+        "buildkite",
+        "argonas"
+      ]
+    },
+    {
+      "github": {
+        "clone_url": "https://github.com/perlowja/cix-linux-main.git",
+        "default_branch": "main",
+        "full_name": "perlowja/cix-linux-main",
+        "private": false,
+        "pushed_at": "2026-07-29T21:06:01Z",
+        "ssh_url": "git@github.com:perlowja/cix-linux-main.git",
+        "url": "https://github.com/perlowja/cix-linux-main"
+      },
+      "id": "cix-linux-main",
+      "sources": [
+        "github"
+      ]
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/cix-port-kit.git",
+      "argonas_present": true,
+      "clone_nfs": "/mnt/argonas_git/cix-port-kit.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/cix-port-kit.git",
+      "id": "cix-port-kit",
+      "sources": [
+        "argonas"
+      ]
+    },
+    {
+      "github": {
+        "clone_url": "https://github.com/perlowja/cix_opensource__gpu_kernel.git",
+        "default_branch": "cix_p1_k6.6_master",
+        "full_name": "perlowja/cix_opensource__gpu_kernel",
+        "private": false,
+        "pushed_at": "2026-07-23T04:59:26Z",
+        "ssh_url": "git@github.com:perlowja/cix_opensource__gpu_kernel.git",
+        "url": "https://github.com/perlowja/cix_opensource__gpu_kernel"
+      },
+      "id": "cix_opensource__gpu_kernel",
+      "sources": [
+        "github"
+      ]
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/cixmini-kernel-work.git",
+      "argonas_present": true,
+      "clone_nfs": "/mnt/argonas_git/cixmini-kernel-work.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/cixmini-kernel-work.git",
+      "id": "cixmini-kernel-work",
+      "sources": [
+        "argonas"
+      ]
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/clio.git",
+      "argonas_present": true,
+      "clone_nfs": "/mnt/argonas_git/clio.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/clio.git",
+      "deps": [],
+      "display_name": "clio",
+      "gitlab": {
+        "default_branch": "main",
+        "http_url_to_repo": "https://gitlab.com/argonautsystems/clio.git",
+        "last_activity_at": "2026-06-19T20:06:23.716Z",
+        "path_with_namespace": "argonautsystems/clio",
+        "ssh_url_to_repo": "git@gitlab.com:argonautsystems/clio.git",
+        "url": "https://gitlab.com/argonautsystems/clio",
+        "visibility": "public"
+      },
+      "id": "clio",
+      "mnemos": {
+        "required": false,
+        "tags": [
+          "clio"
+        ]
+      },
+      "notes": "PRIVATE dep of ic-engine \u2014 needs CI_JOB_TOKEN for gitlab pulls.",
+      "owner": "ncz-os",
+      "sources": [
+        "gitlab",
+        "argonas",
+        "overlay"
+      ],
+      "status": "active",
+      "visibility": "private"
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/dashboards.git",
+      "argonas_present": true,
+      "clone_nfs": "/mnt/argonas_git/dashboards.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/dashboards.git",
+      "id": "dashboards",
+      "sources": [
+        "argonas"
+      ]
+    },
+    {
+      "buildkite": {
+        "default_branch": "main",
+        "org": "ncz-os",
+        "pipeline": "debs",
+        "repository": "git@github.com:ncz-os/debs.git",
+        "web_url": "https://buildkite.com/ncz-os/debs"
+      },
+      "gitlab": {
+        "default_branch": "master",
+        "http_url_to_repo": "https://gitlab.com/ncz-os/debs.git",
+        "last_activity_at": "2026-10-14T17:16:55.051Z",
+        "path_with_namespace": "ncz-os/debs",
+        "ssh_url_to_repo": "git@gitlab.com:ncz-os/debs.git",
+        "url": "https://gitlab.com/ncz-os/debs",
+        "visibility": "public"
+      },
+      "id": "debs",
+      "sources": [
+        "gitlab",
+        "buildkite"
+      ]
+    },
+    {
+      "gitlab": {
+        "default_branch": "main",
+        "http_url_to_repo": "https://gitlab.com/ncz-os/distro-core.git",
+        "last_activity_at": "2026-10-13T19:26:54.492Z",
+        "path_with_namespace": "ncz-os/distro-core",
+        "ssh_url_to_repo": "git@gitlab.com:ncz-os/distro-core.git",
+        "url": "https://gitlab.com/ncz-os/distro-core",
+        "visibility": "public"
+      },
+      "id": "distro-core",
+      "sources": [
+        "gitlab"
+      ]
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/documents.git",
+      "argonas_present": true,
+      "clone_nfs": "/mnt/argonas_git/documents.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/documents.git",
+      "id": "documents",
+      "sources": [
+        "argonas"
+      ]
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/etlantis.git",
+      "argonas_present": true,
+      "clone_nfs": "/mnt/argonas_git/etlantis.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/etlantis.git",
+      "gitlab": {
+        "default_branch": "main",
+        "http_url_to_repo": "https://gitlab.com/argonautsystems/etlantis.git",
+        "last_activity_at": "2026-09-07T21:57:53.219Z",
+        "path_with_namespace": "argonautsystems/etlantis",
+        "ssh_url_to_repo": "git@gitlab.com:argonautsystems/etlantis.git",
+        "url": "https://gitlab.com/argonautsystems/etlantis",
+        "visibility": "public"
+      },
+      "id": "etlantis",
+      "sources": [
+        "gitlab",
+        "argonas"
+      ]
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/fleet-auth.git",
+      "argonas_present": true,
+      "clone_nfs": "/mnt/argonas_git/fleet-auth.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/fleet-auth.git",
+      "deps": [],
+      "display_name": "fleet-auth",
+      "id": "fleet-auth",
+      "mnemos": {
+        "required": false,
+        "tags": [
+          "fleet-auth"
+        ]
+      },
+      "notes": "root-owned; sshpass+root for push.",
+      "owner": "ncz-os",
+      "sources": [
+        "argonas",
+        "overlay"
+      ],
+      "status": "active"
+    },
+    {
+      "aliases": [
+        "gitops"
+      ],
+      "argonas_bare": "/mnt/argonas_git/fleet-config.git",
+      "argonas_present": true,
+      "clone_nfs": "/mnt/argonas_git/fleet-config.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/fleet-config.git",
+      "deps": [],
+      "display_name": "fleet-config",
+      "id": "fleet-config",
+      "mnemos": {
+        "queries": [
+          "fleet zoder-config routes providers",
+          "gitops fleet opencode-config"
+        ],
+        "required": true,
+        "tags": [
+          "fleet-config",
+          "gitops"
+        ]
+      },
+      "notes": "FleetOps: gitops/fleet/zoder-config/, gitops/fleet/opencode-config/. REDACT credentials; inject into live host config only.",
+      "owner": "ncz-os",
+      "sources": [
+        "argonas",
+        "overlay"
+      ],
+      "status": "active"
+    },
+    {
+      "gitlab": {
+        "default_branch": "main",
+        "http_url_to_repo": "https://gitlab.com/ncz-os/fleet-llm-bench-deletion_scheduled-84872528.git",
+        "last_activity_at": "2026-10-14T16:38:36.382Z",
+        "path_with_namespace": "ncz-os/fleet-llm-bench-deletion_scheduled-84872528",
+        "ssh_url_to_repo": "git@gitlab.com:ncz-os/fleet-llm-bench-deletion_scheduled-84872528.git",
+        "url": "https://gitlab.com/ncz-os/fleet-llm-bench-deletion_scheduled-84872528",
+        "visibility": "private"
+      },
+      "id": "fleet-llm-bench-deletion_scheduled-84872528",
+      "sources": [
+        "gitlab"
+      ]
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/fleet-ops.git",
+      "argonas_present": true,
+      "clone_nfs": "/mnt/argonas_git/fleet-ops.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/fleet-ops.git",
+      "id": "fleet-ops",
+      "sources": [
+        "argonas"
+      ]
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/florida-licenses.git",
+      "argonas_present": true,
+      "clone_nfs": "/mnt/argonas_git/florida-licenses.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/florida-licenses.git",
+      "github": {
+        "clone_url": "https://github.com/perlowja/florida-licenses.git",
+        "default_branch": "master",
+        "full_name": "perlowja/florida-licenses",
+        "private": true,
+        "pushed_at": "2026-06-13T18:01:28Z",
+        "ssh_url": "git@github.com:perlowja/florida-licenses.git",
+        "url": "https://github.com/perlowja/florida-licenses"
+      },
+      "gitlab": {
+        "default_branch": "master",
+        "http_url_to_repo": "https://gitlab.com/argonautsystems/florida-licenses.git",
+        "last_activity_at": "2026-06-13T17:49:48.081Z",
+        "path_with_namespace": "argonautsystems/florida-licenses",
+        "ssh_url_to_repo": "git@gitlab.com:argonautsystems/florida-licenses.git",
+        "url": "https://gitlab.com/argonautsystems/florida-licenses",
+        "visibility": "private"
+      },
+      "id": "florida-licenses",
+      "sources": [
+        "gitlab",
+        "github",
+        "argonas"
+      ]
+    },
+    {
+      "github": {
+        "clone_url": "https://github.com/perlowja/freebsd-port.git",
+        "default_branch": "main",
+        "full_name": "perlowja/freebsd-port",
+        "private": false,
+        "pushed_at": "2026-06-04T14:02:37Z",
+        "ssh_url": "git@github.com:perlowja/freebsd-port.git",
+        "url": "https://github.com/perlowja/freebsd-port"
+      },
+      "id": "freebsd-port",
+      "sources": [
+        "github"
+      ]
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/graeae.git",
+      "argonas_present": true,
+      "buildkite": {
+        "default_branch": "main",
+        "org": "ncz-os",
+        "pipeline": "graeae",
+        "repository": "git@github.com:ncz-os/graeae.git",
+        "web_url": "https://buildkite.com/ncz-os/graeae"
+      },
+      "clone_nfs": "/mnt/argonas_git/graeae.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/graeae.git",
+      "deps": [
+        "mnemos"
+      ],
+      "display_name": "GRAEAE consensus",
+      "gitlab": {
+        "default_branch": "main",
+        "http_url_to_repo": "https://gitlab.com/ncz-os/graeae.git",
+        "last_activity_at": "2026-10-13T22:28:02.865Z",
+        "path_with_namespace": "ncz-os/graeae",
+        "ssh_url_to_repo": "git@gitlab.com:ncz-os/graeae.git",
+        "url": "https://gitlab.com/ncz-os/graeae",
+        "visibility": "public"
+      },
+      "id": "graeae",
+      "language": "python",
+      "live": [
+        {
+          "host": "pythia",
+          "path": "(container)",
+          "service": "mnemos-api"
+        }
+      ],
+      "mnemos": {
+        "queries": [
+          "graeae consensus consultation engine",
+          "graeae provider budget pricing"
+        ],
+        "required": true,
+        "tags": [
+          "graeae"
+        ]
+      },
+      "notes": "Multi-LLM consensus PYTHIA :5002/v1/consultations + PANTHEON router. Provider rates come from each provider's own TOML block.",
+      "owner": "ncz-os",
+      "sources": [
+        "gitlab",
+        "buildkite",
+        "argonas",
+        "overlay"
+      ],
+      "status": "active"
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/graeae-hive.git",
+      "argonas_present": true,
+      "clone_nfs": "/mnt/argonas_git/graeae-hive.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/graeae-hive.git",
+      "id": "graeae-hive",
+      "sources": [
+        "argonas"
+      ]
+    },
+    {
+      "aliases": [
+        "hive",
+        "hive-mind",
+        "agent-bus"
+      ],
+      "argonas_bare": "/mnt/argonas_git/graeae-hive-mind.git",
+      "argonas_present": true,
+      "buildkite": {
+        "default_branch": "main",
+        "org": "ncz-os",
+        "pipeline": "graeae-hive-mind",
+        "repository": "git@github.com:ncz-os/graeae-hive-mind.git",
+        "web_url": "https://buildkite.com/ncz-os/graeae-hive-mind"
+      },
+      "clone_nfs": "/mnt/argonas_git/graeae-hive-mind.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/graeae-hive-mind.git",
+      "commands": {
+        "lint": "ruff check --fix && ruff format",
+        "test": "python3 -m unittest test_defect_fixes test_harness_adapters test_queue_logic"
+      },
+      "deps": [
+        "mnemos",
+        "graeae"
+      ],
+      "display_name": "GRAEAE Hive Mind",
+      "gitlab": {
+        "default_branch": "master",
+        "http_url_to_repo": "https://gitlab.com/ncz-os/graeae-hive-mind.git",
+        "last_activity_at": "2026-10-13T14:21:21.883Z",
+        "path_with_namespace": "ncz-os/graeae-hive-mind",
+        "ssh_url_to_repo": "git@gitlab.com:ncz-os/graeae-hive-mind.git",
+        "url": "https://gitlab.com/ncz-os/graeae-hive-mind",
+        "visibility": "public"
+      },
+      "id": "graeae-hive-mind",
+      "language": "python",
+      "live": [
+        {
+          "host": "pythia",
+          "path": "/srv/agent-bus",
+          "service": "graeae-hive.service"
+        }
+      ],
+      "mnemos": {
+        "queries": [
+          "graeae-hive-mind architecture job lifecycle",
+          "hive harness-agnostic refactor"
+        ],
+        "required": true,
+        "tags": [
+          "graeae-hive",
+          "hive-mind"
+        ]
+      },
+      "notes": "The bus. Live PYTHIA :5005 via /srv/agent-bus; 10-min auto-commit daemon pushes HEAD:master; backend=oracle. Deploy: ff /srv/agent-bus to origin/master + restart graeae-hive.service.",
+      "owner": "ncz-os",
+      "sources": [
+        "gitlab",
+        "buildkite",
+        "argonas",
+        "overlay"
+      ],
+      "status": "active"
+    },
+    {
+      "github": {
+        "clone_url": "https://github.com/perlowja/gtk4-layer-shell.git",
+        "default_branch": "main",
+        "full_name": "perlowja/gtk4-layer-shell",
+        "private": false,
+        "pushed_at": "2026-08-10T21:29:20Z",
+        "ssh_url": "git@github.com:perlowja/gtk4-layer-shell.git",
+        "url": "https://github.com/perlowja/gtk4-layer-shell"
+      },
+      "id": "gtk4-layer-shell",
+      "sources": [
+        "github"
+      ]
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/hermes-agent.git",
+      "argonas_present": true,
+      "clone_nfs": "/mnt/argonas_git/hermes-agent.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/hermes-agent.git",
+      "github": {
+        "clone_url": "https://github.com/perlowja/hermes-agent.git",
+        "default_branch": "main",
+        "full_name": "perlowja/hermes-agent",
+        "private": false,
+        "pushed_at": "2026-10-13T18:36:32Z",
+        "ssh_url": "git@github.com:perlowja/hermes-agent.git",
+        "url": "https://github.com/perlowja/hermes-agent"
+      },
+      "id": "hermes-agent",
+      "sources": [
+        "github",
+        "argonas"
+      ]
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/ic-engine.git",
+      "argonas_present": true,
+      "clone_nfs": "/mnt/argonas_git/ic-engine.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/ic-engine.git",
+      "deps": [
+        "mnemos-ic-runtime",
+        "clio",
+        "InvestorClaw"
+      ],
+      "display_name": "ic-engine",
+      "gitlab": {
+        "default_branch": "main",
+        "http_url_to_repo": "https://gitlab.com/argonautsystems/ic-engine.git",
+        "last_activity_at": "2026-10-13T16:26:08.001Z",
+        "path_with_namespace": "argonautsystems/ic-engine",
+        "ssh_url_to_repo": "git@gitlab.com:argonautsystems/ic-engine.git",
+        "url": "https://gitlab.com/argonautsystems/ic-engine",
+        "visibility": "public"
+      },
+      "id": "ic-engine",
+      "language": "python",
+      "live": [
+        {
+          "host": "typhon",
+          "path": "(container)",
+          "service": "ic-engine"
+        }
+      ],
+      "mnemos": {
+        "queries": [
+          "ic-engine investorclaw pipeline"
+        ],
+        "required": true,
+        "tags": [
+          "ic-engine",
+          "investorclaw"
+        ]
+      },
+      "notes": "Live TYPHON ic-engine container. clio is a PRIVATE dep (needs CI_JOB_TOKEN for gitlab pulls).",
+      "owner": "argonautsystems",
+      "sources": [
+        "gitlab",
+        "argonas",
+        "overlay"
+      ],
+      "status": "active"
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/investorclaude.git",
+      "argonas_present": true,
+      "clone_nfs": "/mnt/argonas_git/investorclaude.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/investorclaude.git",
+      "id": "investorclaude",
+      "sources": [
+        "argonas"
+      ]
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/investorclaw.git",
+      "argonas_present": true,
+      "clone_nfs": "/mnt/argonas_git/investorclaw.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/investorclaw.git",
+      "deps": [],
+      "display_name": "InvestorClaw (umbrella)",
+      "gitlab": {
+        "default_branch": "main",
+        "http_url_to_repo": "https://gitlab.com/argonautsystems/InvestorClaw.git",
+        "last_activity_at": "2026-06-19T20:09:10.491Z",
+        "path_with_namespace": "argonautsystems/InvestorClaw",
+        "ssh_url_to_repo": "git@gitlab.com:argonautsystems/InvestorClaw.git",
+        "url": "https://gitlab.com/argonautsystems/InvestorClaw",
+        "visibility": "public"
+      },
+      "id": "investorclaw",
+      "mnemos": {
+        "queries": [
+          "InvestorClaw umbrella read-only"
+        ],
+        "required": true,
+        "tags": [
+          "investorclaw"
+        ]
+      },
+      "notes": "HAND-AUTHORED \u2014 read-only for agents (CLAUDE.md directive 6).",
+      "owner": "argonautsystems",
+      "sources": [
+        "gitlab",
+        "argonas",
+        "overlay"
+      ],
+      "status": "active"
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/investorclaw-enterprise.git",
+      "argonas_present": true,
+      "clone_nfs": "/mnt/argonas_git/investorclaw-enterprise.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/investorclaw-enterprise.git",
+      "gitlab": {
+        "default_branch": "main",
+        "http_url_to_repo": "https://gitlab.com/argonautsystems/investorclaw-enterprise.git",
+        "last_activity_at": "2026-05-29T05:08:31.030Z",
+        "path_with_namespace": "argonautsystems/investorclaw-enterprise",
+        "ssh_url_to_repo": "git@gitlab.com:argonautsystems/investorclaw-enterprise.git",
+        "url": "https://gitlab.com/argonautsystems/investorclaw-enterprise",
+        "visibility": "private"
+      },
+      "id": "investorclaw-enterprise",
+      "sources": [
+        "gitlab",
+        "argonas"
+      ]
+    },
+    {
+      "github": {
+        "clone_url": "https://github.com/perlowja/KaiT2en-Fedora.git",
+        "default_branch": "main",
+        "full_name": "perlowja/KaiT2en-Fedora",
+        "private": false,
+        "pushed_at": "2026-10-06T18:38:27Z",
+        "ssh_url": "git@github.com:perlowja/KaiT2en-Fedora.git",
+        "url": "https://github.com/perlowja/KaiT2en-Fedora"
+      },
+      "id": "kait2en-fedora",
+      "sources": [
+        "github"
+      ]
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/knemon.git",
+      "argonas_present": true,
+      "buildkite": {
+        "default_branch": "main",
+        "org": "ncz-os",
+        "pipeline": "knemon",
+        "repository": "git@github.com:ncz-os/knemon.git",
+        "web_url": "https://buildkite.com/ncz-os/knemon"
+      },
+      "clone_nfs": "/mnt/argonas_git/knemon.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/knemon.git",
+      "gitlab": {
+        "default_branch": "main",
+        "http_url_to_repo": "https://gitlab.com/ncz-os/knemon.git",
+        "last_activity_at": "2026-10-13T22:27:55.117Z",
+        "path_with_namespace": "ncz-os/knemon",
+        "ssh_url_to_repo": "git@gitlab.com:ncz-os/knemon.git",
+        "url": "https://gitlab.com/ncz-os/knemon",
+        "visibility": "public"
+      },
+      "id": "knemon",
+      "sources": [
+        "gitlab",
+        "buildkite",
+        "argonas"
+      ]
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/l10-backup-singularity.git",
+      "argonas_present": true,
+      "clone_nfs": "/mnt/argonas_git/l10-backup-singularity.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/l10-backup-singularity.git",
+      "id": "l10-backup-singularity",
+      "sources": [
+        "argonas"
+      ]
+    },
+    {
+      "github": {
+        "clone_url": "https://github.com/perlowja/labwc.git",
+        "default_branch": "singularity",
+        "full_name": "perlowja/labwc",
+        "private": false,
+        "pushed_at": "2026-09-17T14:42:06Z",
+        "ssh_url": "git@github.com:perlowja/labwc.git",
+        "url": "https://github.com/perlowja/labwc"
+      },
+      "id": "labwc",
+      "sources": [
+        "github"
+      ]
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/lethe.git",
+      "argonas_present": true,
+      "clone_nfs": "/mnt/argonas_git/lethe.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/lethe.git",
+      "id": "lethe",
+      "sources": [
+        "argonas"
+      ]
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/libsingularity.git",
+      "argonas_present": true,
+      "clone_nfs": "/mnt/argonas_git/libsingularity.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/libsingularity.git",
+      "github": {
+        "clone_url": "https://github.com/perlowja/libsingularity.git",
+        "default_branch": "main",
+        "full_name": "perlowja/libsingularity",
+        "private": false,
+        "pushed_at": "2026-10-14T16:11:02Z",
+        "ssh_url": "git@github.com:perlowja/libsingularity.git",
+        "url": "https://github.com/perlowja/libsingularity"
+      },
+      "id": "libsingularity",
+      "sources": [
+        "github",
+        "argonas"
+      ]
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/linux-cix.git",
+      "argonas_present": true,
+      "buildkite": {
+        "default_branch": "main",
+        "org": "ncz-os",
+        "pipeline": "linux-cix",
+        "repository": "git@github.com:ncz-os/linux-cix.git",
+        "web_url": "https://buildkite.com/ncz-os/linux-cix"
+      },
+      "clone_nfs": "/mnt/argonas_git/linux-cix.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/linux-cix.git",
+      "gitlab": {
+        "default_branch": "release/sky1-7.3.0-rc7-r289",
+        "http_url_to_repo": "https://gitlab.com/ncz-os/linux-cix.git",
+        "last_activity_at": "2026-10-14T00:57:42.094Z",
+        "path_with_namespace": "ncz-os/linux-cix",
+        "ssh_url_to_repo": "git@gitlab.com:ncz-os/linux-cix.git",
+        "url": "https://gitlab.com/ncz-os/linux-cix",
+        "visibility": "public"
+      },
+      "id": "linux-cix",
+      "sources": [
+        "gitlab",
+        "buildkite",
+        "argonas"
+      ]
+    },
+    {
+      "gitlab": {
+        "default_branch": "main",
+        "http_url_to_repo": "https://gitlab.com/ncz-os/linux-rpi.git",
+        "last_activity_at": "2026-07-08T16:54:19.969Z",
+        "path_with_namespace": "ncz-os/linux-rpi",
+        "ssh_url_to_repo": "git@gitlab.com:ncz-os/linux-rpi.git",
+        "url": "https://gitlab.com/ncz-os/linux-rpi",
+        "visibility": "public"
+      },
+      "id": "linux-rpi",
+      "sources": [
+        "gitlab"
+      ]
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/linux-t2-ncz.git",
+      "argonas_present": true,
+      "clone_nfs": "/mnt/argonas_git/linux-t2-ncz.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/linux-t2-ncz.git",
+      "gitlab": {
+        "default_branch": "main",
+        "http_url_to_repo": "https://gitlab.com/ncz-os/linux-t2-ncz.git",
+        "last_activity_at": "2026-10-13T03:28:55.236Z",
+        "path_with_namespace": "ncz-os/linux-t2-ncz",
+        "ssh_url_to_repo": "git@gitlab.com:ncz-os/linux-t2-ncz.git",
+        "url": "https://gitlab.com/ncz-os/linux-t2-ncz",
+        "visibility": "public"
+      },
+      "id": "linux-t2-ncz",
+      "sources": [
+        "gitlab",
+        "argonas"
+      ]
+    },
+    {
+      "github": {
+        "clone_url": "https://github.com/perlowja/linux-t2-patches.git",
+        "default_branch": "main",
+        "full_name": "perlowja/linux-t2-patches",
+        "private": false,
+        "pushed_at": "2026-10-06T00:03:16Z",
+        "ssh_url": "git@github.com:perlowja/linux-t2-patches.git",
+        "url": "https://github.com/perlowja/linux-t2-patches"
+      },
+      "id": "linux-t2-patches",
+      "sources": [
+        "github"
+      ]
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/mcp-contracts.git",
+      "argonas_present": true,
+      "buildkite": {
+        "default_branch": "main",
+        "org": "ncz-os",
+        "pipeline": "mcp-contracts",
+        "repository": "git@github.com:ncz-os/mcp-contracts.git",
+        "web_url": "https://buildkite.com/ncz-os/mcp-contracts"
+      },
+      "clone_nfs": "/mnt/argonas_git/mcp-contracts.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/mcp-contracts.git",
+      "gitlab": {
+        "default_branch": "main",
+        "http_url_to_repo": "https://gitlab.com/ncz-os/mcp-contracts.git",
+        "last_activity_at": "2026-08-13T22:13:50.038Z",
+        "path_with_namespace": "ncz-os/mcp-contracts",
+        "ssh_url_to_repo": "git@gitlab.com:ncz-os/mcp-contracts.git",
+        "url": "https://gitlab.com/ncz-os/mcp-contracts",
+        "visibility": "public"
+      },
+      "id": "mcp-contracts",
+      "sources": [
+        "gitlab",
+        "buildkite",
+        "argonas"
+      ]
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/mcp-stdio-rs.git",
+      "argonas_present": true,
+      "buildkite": {
+        "default_branch": "main",
+        "org": "ncz-os",
+        "pipeline": "mcp-stdio-rs",
+        "repository": "git@github.com:ncz-os/mcp-stdio-rs.git",
+        "web_url": "https://buildkite.com/ncz-os/mcp-stdio-rs"
+      },
+      "clone_nfs": "/mnt/argonas_git/mcp-stdio-rs.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/mcp-stdio-rs.git",
+      "gitlab": {
+        "default_branch": "master",
+        "http_url_to_repo": "https://gitlab.com/ncz-os/mcp-stdio-rs.git",
+        "last_activity_at": "2026-08-13T22:13:51.762Z",
+        "path_with_namespace": "ncz-os/mcp-stdio-rs",
+        "ssh_url_to_repo": "git@gitlab.com:ncz-os/mcp-stdio-rs.git",
+        "url": "https://gitlab.com/ncz-os/mcp-stdio-rs",
+        "visibility": "public"
+      },
+      "id": "mcp-stdio-rs",
+      "sources": [
+        "gitlab",
+        "buildkite",
+        "argonas"
+      ]
+    },
+    {
+      "buildkite": {
+        "default_branch": "main",
+        "org": "ncz-os",
+        "pipeline": "meta",
+        "repository": "git@github.com:ncz-os/meta.git",
+        "web_url": "https://buildkite.com/ncz-os/meta"
+      },
+      "gitlab": {
+        "default_branch": "main",
+        "http_url_to_repo": "https://gitlab.com/ncz-os/meta.git",
+        "last_activity_at": "2026-10-13T19:26:47.859Z",
+        "path_with_namespace": "ncz-os/meta",
+        "ssh_url_to_repo": "git@gitlab.com:ncz-os/meta.git",
+        "url": "https://gitlab.com/ncz-os/meta",
+        "visibility": "public"
+      },
+      "id": "meta",
+      "sources": [
+        "gitlab",
+        "buildkite"
+      ]
+    },
+    {
+      "buildkite": {
+        "default_branch": "main",
+        "org": "ncz-os",
+        "pipeline": "meta-base",
+        "repository": "git@github.com:ncz-os/meta-base.git",
+        "web_url": "https://buildkite.com/ncz-os/meta-base"
+      },
+      "gitlab": {
+        "default_branch": "main",
+        "http_url_to_repo": "https://gitlab.com/ncz-os/meta-base.git",
+        "last_activity_at": "2026-10-13T14:20:51.434Z",
+        "path_with_namespace": "ncz-os/meta-base",
+        "ssh_url_to_repo": "git@gitlab.com:ncz-os/meta-base.git",
+        "url": "https://gitlab.com/ncz-os/meta-base",
+        "visibility": "public"
+      },
+      "id": "meta-base",
+      "sources": [
+        "gitlab",
+        "buildkite"
+      ]
+    },
+    {
+      "aliases": [
+        "nclawzero-yocto"
+      ],
+      "argonas_bare": "/mnt/argonas_git/meta-cix.git",
+      "argonas_present": true,
+      "buildkite": {
+        "default_branch": "main",
+        "org": "ncz-os",
+        "pipeline": "meta-cix",
+        "repository": "git@github.com:ncz-os/meta-cix.git",
+        "web_url": "https://buildkite.com/ncz-os/meta-cix"
+      },
+      "clone_nfs": "/mnt/argonas_git/meta-cix.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/meta-cix.git",
+      "deps": [],
+      "display_name": "meta-cix (Yocto)",
+      "gitlab": {
+        "default_branch": "main",
+        "http_url_to_repo": "https://gitlab.com/ncz-os/meta-cix.git",
+        "last_activity_at": "2026-10-14T00:58:01.912Z",
+        "path_with_namespace": "ncz-os/meta-cix",
+        "ssh_url_to_repo": "git@gitlab.com:ncz-os/meta-cix.git",
+        "url": "https://gitlab.com/ncz-os/meta-cix",
+        "visibility": "public"
+      },
+      "id": "meta-cix",
+      "live": [
+        {
+          "host": "argos",
+          "path": "/mnt/argonas/datapool/projects/nclawzero-yocto"
+        }
+      ],
+      "mnemos": {
+        "queries": [
+          "cixmini yocto BSP cix-npu-kmd",
+          "CIX Sky1 NPU runtime gates"
+        ],
+        "required": true,
+        "tags": [
+          "yocto",
+          "cix",
+          "npu"
+        ]
+      },
+      "notes": "Yocto/kernel builds on ARGOS only \u2014 never oversubscribe ARGOS. Kernelwatch rules apply.",
+      "owner": "ncz-os",
+      "sources": [
+        "gitlab",
+        "buildkite",
+        "argonas",
+        "overlay"
+      ],
+      "status": "active"
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/meta-nclawzero.git",
+      "argonas_present": true,
+      "clone_nfs": "/mnt/argonas_git/meta-nclawzero.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/meta-nclawzero.git",
+      "id": "meta-nclawzero",
+      "sources": [
+        "argonas"
+      ]
+    },
+    {
+      "github": {
+        "clone_url": "https://github.com/perlowja/MIF.git",
+        "default_branch": "main",
+        "full_name": "perlowja/MIF",
+        "private": false,
+        "pushed_at": "2026-07-17T20:39:50Z",
+        "ssh_url": "git@github.com:perlowja/MIF.git",
+        "url": "https://github.com/perlowja/MIF"
+      },
+      "id": "mif",
+      "sources": [
+        "github"
+      ]
+    },
+    {
+      "github": {
+        "clone_url": "https://github.com/perlowja/mif-converters.git",
+        "default_branch": "main",
+        "full_name": "perlowja/mif-converters",
+        "private": false,
+        "pushed_at": "2026-06-25T15:02:02Z",
+        "ssh_url": "git@github.com:perlowja/mif-converters.git",
+        "url": "https://github.com/perlowja/mif-converters"
+      },
+      "id": "mif-converters",
+      "sources": [
+        "github"
+      ]
+    },
+    {
+      "aliases": [
+        "mnemos-production",
+        "mnemos-api"
+      ],
+      "argonas_bare": "/mnt/argonas_git/mnemos.git",
+      "argonas_present": true,
+      "buildkite": {
+        "default_branch": "master",
+        "org": "ncz-os",
+        "pipeline": "mnemos",
+        "repository": "git@github.com:ncz-os/mnemos.git",
+        "web_url": "https://buildkite.com/ncz-os/mnemos"
+      },
+      "clone_nfs": "/mnt/argonas_git/mnemos.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/mnemos.git",
+      "deps": [],
+      "display_name": "MNEMOS",
+      "gitlab": {
+        "default_branch": "master",
+        "http_url_to_repo": "https://gitlab.com/ncz-os/mnemos.git",
+        "last_activity_at": "2026-10-13T22:26:46.181Z",
+        "path_with_namespace": "ncz-os/mnemos",
+        "ssh_url_to_repo": "git@gitlab.com:ncz-os/mnemos.git",
+        "url": "https://gitlab.com/ncz-os/mnemos",
+        "visibility": "public"
+      },
+      "id": "mnemos",
+      "language": "python",
+      "live": [
+        {
+          "host": "pythia",
+          "path": "(container)",
+          "service": "mnemos-api"
+        }
+      ],
+      "mnemos": {
+        "queries": [
+          "mnemos architecture providers persistence",
+          "mnemos memory schema"
+        ],
+        "required": true,
+        "tags": [
+          "mnemos"
+        ]
+      },
+      "notes": "Cross-session memory authority, :5002. Backends: PostgreSQL + Oracle 23ai + SQLite edge replicas. Hot dev branch feat/db2-native. R2 bucket 'mnemos' backs StyX.",
+      "owner": "ncz-os",
+      "sources": [
+        "gitlab",
+        "buildkite",
+        "argonas",
+        "overlay"
+      ],
+      "status": "active"
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/mnemos-bridge-aider.git",
+      "argonas_present": true,
+      "buildkite": {
+        "default_branch": "main",
+        "org": "ncz-os",
+        "pipeline": "mnemos-bridge-aider",
+        "repository": "git@github.com:ncz-os/mnemos-bridge-aider.git",
+        "web_url": "https://buildkite.com/ncz-os/mnemos-bridge-aider"
+      },
+      "clone_nfs": "/mnt/argonas_git/mnemos-bridge-aider.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/mnemos-bridge-aider.git",
+      "gitlab": {
+        "default_branch": "master",
+        "http_url_to_repo": "https://gitlab.com/ncz-os/mnemos-bridge-aider.git",
+        "last_activity_at": "2026-08-13T23:24:23.031Z",
+        "path_with_namespace": "ncz-os/mnemos-bridge-aider",
+        "ssh_url_to_repo": "git@gitlab.com:ncz-os/mnemos-bridge-aider.git",
+        "url": "https://gitlab.com/ncz-os/mnemos-bridge-aider",
+        "visibility": "public"
+      },
+      "id": "mnemos-bridge-aider",
+      "sources": [
+        "gitlab",
+        "buildkite",
+        "argonas"
+      ]
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/mnemos-bridge-anthropic.git",
+      "argonas_present": true,
+      "buildkite": {
+        "default_branch": "main",
+        "org": "ncz-os",
+        "pipeline": "mnemos-bridge-anthropic",
+        "repository": "git@github.com:ncz-os/mnemos-bridge-anthropic.git",
+        "web_url": "https://buildkite.com/ncz-os/mnemos-bridge-anthropic"
+      },
+      "clone_nfs": "/mnt/argonas_git/mnemos-bridge-anthropic.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/mnemos-bridge-anthropic.git",
+      "gitlab": {
+        "default_branch": "master",
+        "http_url_to_repo": "https://gitlab.com/ncz-os/mnemos-bridge-anthropic.git",
+        "last_activity_at": "2026-09-09T15:43:35.680Z",
+        "path_with_namespace": "ncz-os/mnemos-bridge-anthropic",
+        "ssh_url_to_repo": "git@gitlab.com:ncz-os/mnemos-bridge-anthropic.git",
+        "url": "https://gitlab.com/ncz-os/mnemos-bridge-anthropic",
+        "visibility": "public"
+      },
+      "id": "mnemos-bridge-anthropic",
+      "sources": [
+        "gitlab",
+        "buildkite",
+        "argonas"
+      ]
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/mnemos-bridge-claude-connector.git",
+      "argonas_present": true,
+      "buildkite": {
+        "default_branch": "main",
+        "org": "ncz-os",
+        "pipeline": "mnemos-bridge-claude-connector",
+        "repository": "git@github.com:ncz-os/mnemos-bridge-claude-connector.git",
+        "web_url": "https://buildkite.com/ncz-os/mnemos-bridge-claude-connector"
+      },
+      "clone_nfs": "/mnt/argonas_git/mnemos-bridge-claude-connector.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/mnemos-bridge-claude-connector.git",
+      "gitlab": {
+        "default_branch": "master",
+        "http_url_to_repo": "https://gitlab.com/ncz-os/mnemos-bridge-claude-connector.git",
+        "last_activity_at": "2026-09-09T16:17:45.757Z",
+        "path_with_namespace": "ncz-os/mnemos-bridge-claude-connector",
+        "ssh_url_to_repo": "git@gitlab.com:ncz-os/mnemos-bridge-claude-connector.git",
+        "url": "https://gitlab.com/ncz-os/mnemos-bridge-claude-connector",
+        "visibility": "public"
+      },
+      "id": "mnemos-bridge-claude-connector",
+      "sources": [
+        "gitlab",
+        "buildkite",
+        "argonas"
+      ]
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/mnemos-bridge-core.git",
+      "argonas_present": true,
+      "buildkite": {
+        "default_branch": "main",
+        "org": "ncz-os",
+        "pipeline": "mnemos-bridge-core",
+        "repository": "git@github.com:ncz-os/mnemos-bridge-core.git",
+        "web_url": "https://buildkite.com/ncz-os/mnemos-bridge-core"
+      },
+      "clone_nfs": "/mnt/argonas_git/mnemos-bridge-core.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/mnemos-bridge-core.git",
+      "gitlab": {
+        "default_branch": "master",
+        "http_url_to_repo": "https://gitlab.com/ncz-os/mnemos-bridge-core.git",
+        "last_activity_at": "2026-09-09T15:43:38.864Z",
+        "path_with_namespace": "ncz-os/mnemos-bridge-core",
+        "ssh_url_to_repo": "git@gitlab.com:ncz-os/mnemos-bridge-core.git",
+        "url": "https://gitlab.com/ncz-os/mnemos-bridge-core",
+        "visibility": "public"
+      },
+      "id": "mnemos-bridge-core",
+      "sources": [
+        "gitlab",
+        "buildkite",
+        "argonas"
+      ]
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/mnemos-bridge-crewai.git",
+      "argonas_present": true,
+      "buildkite": {
+        "default_branch": "main",
+        "org": "ncz-os",
+        "pipeline": "mnemos-bridge-crewai",
+        "repository": "git@github.com:ncz-os/mnemos-bridge-crewai.git",
+        "web_url": "https://buildkite.com/ncz-os/mnemos-bridge-crewai"
+      },
+      "clone_nfs": "/mnt/argonas_git/mnemos-bridge-crewai.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/mnemos-bridge-crewai.git",
+      "gitlab": {
+        "default_branch": "master",
+        "http_url_to_repo": "https://gitlab.com/ncz-os/mnemos-bridge-crewai.git",
+        "last_activity_at": "2026-10-13T21:06:44.743Z",
+        "path_with_namespace": "ncz-os/mnemos-bridge-crewai",
+        "ssh_url_to_repo": "git@gitlab.com:ncz-os/mnemos-bridge-crewai.git",
+        "url": "https://gitlab.com/ncz-os/mnemos-bridge-crewai",
+        "visibility": "public"
+      },
+      "id": "mnemos-bridge-crewai",
+      "sources": [
+        "gitlab",
+        "buildkite",
+        "argonas"
+      ]
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/mnemos-bridge-gemini.git",
+      "argonas_present": true,
+      "buildkite": {
+        "default_branch": "main",
+        "org": "ncz-os",
+        "pipeline": "mnemos-bridge-gemini",
+        "repository": "git@github.com:ncz-os/mnemos-bridge-gemini.git",
+        "web_url": "https://buildkite.com/ncz-os/mnemos-bridge-gemini"
+      },
+      "clone_nfs": "/mnt/argonas_git/mnemos-bridge-gemini.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/mnemos-bridge-gemini.git",
+      "gitlab": {
+        "default_branch": "master",
+        "http_url_to_repo": "https://gitlab.com/ncz-os/mnemos-bridge-gemini.git",
+        "last_activity_at": "2026-09-09T15:43:40.565Z",
+        "path_with_namespace": "ncz-os/mnemos-bridge-gemini",
+        "ssh_url_to_repo": "git@gitlab.com:ncz-os/mnemos-bridge-gemini.git",
+        "url": "https://gitlab.com/ncz-os/mnemos-bridge-gemini",
+        "visibility": "public"
+      },
+      "id": "mnemos-bridge-gemini",
+      "sources": [
+        "gitlab",
+        "buildkite",
+        "argonas"
+      ]
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/mnemos-bridge-openai.git",
+      "argonas_present": true,
+      "buildkite": {
+        "default_branch": "main",
+        "org": "ncz-os",
+        "pipeline": "mnemos-bridge-openai",
+        "repository": "git@github.com:ncz-os/mnemos-bridge-openai.git",
+        "web_url": "https://buildkite.com/ncz-os/mnemos-bridge-openai"
+      },
+      "clone_nfs": "/mnt/argonas_git/mnemos-bridge-openai.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/mnemos-bridge-openai.git",
+      "gitlab": {
+        "default_branch": "master",
+        "http_url_to_repo": "https://gitlab.com/ncz-os/mnemos-bridge-openai.git",
+        "last_activity_at": "2026-09-09T15:43:37.140Z",
+        "path_with_namespace": "ncz-os/mnemos-bridge-openai",
+        "ssh_url_to_repo": "git@gitlab.com:ncz-os/mnemos-bridge-openai.git",
+        "url": "https://gitlab.com/ncz-os/mnemos-bridge-openai",
+        "visibility": "public"
+      },
+      "id": "mnemos-bridge-openai",
+      "sources": [
+        "gitlab",
+        "buildkite",
+        "argonas"
+      ]
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/mnemos-dev.git",
+      "argonas_present": true,
+      "clone_nfs": "/mnt/argonas_git/mnemos-dev.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/mnemos-dev.git",
+      "id": "mnemos-dev",
+      "sources": [
+        "argonas"
+      ]
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/mnemos-embedkit.git",
+      "argonas_present": true,
+      "buildkite": {
+        "default_branch": "main",
+        "org": "ncz-os",
+        "pipeline": "mnemos-embedkit",
+        "repository": "git@github.com:ncz-os/mnemos-embedkit.git",
+        "web_url": "https://buildkite.com/ncz-os/mnemos-embedkit"
+      },
+      "clone_nfs": "/mnt/argonas_git/mnemos-embedkit.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/mnemos-embedkit.git",
+      "gitlab": {
+        "default_branch": "main",
+        "http_url_to_repo": "https://gitlab.com/ncz-os/mnemos-embedkit.git",
+        "last_activity_at": "2026-10-13T19:58:21.061Z",
+        "path_with_namespace": "ncz-os/mnemos-embedkit",
+        "ssh_url_to_repo": "git@gitlab.com:ncz-os/mnemos-embedkit.git",
+        "url": "https://gitlab.com/ncz-os/mnemos-embedkit",
+        "visibility": "public"
+      },
+      "id": "mnemos-embedkit",
+      "sources": [
+        "gitlab",
+        "buildkite",
+        "argonas"
+      ]
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/mnemos-fleet-audit-findings.git",
+      "argonas_present": true,
+      "clone_nfs": "/mnt/argonas_git/mnemos-fleet-audit-findings.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/mnemos-fleet-audit-findings.git",
+      "id": "mnemos-fleet-audit-findings",
+      "sources": [
+        "argonas"
+      ]
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/mnemos-hot-rs.git",
+      "argonas_present": true,
+      "clone_nfs": "/mnt/argonas_git/mnemos-hot-rs.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/mnemos-hot-rs.git",
+      "gitlab": {
+        "default_branch": "master",
+        "http_url_to_repo": "https://gitlab.com/ncz-os/mnemos-hot-rs.git",
+        "last_activity_at": "2026-10-13T17:17:24.027Z",
+        "path_with_namespace": "ncz-os/mnemos-hot-rs",
+        "ssh_url_to_repo": "git@gitlab.com:ncz-os/mnemos-hot-rs.git",
+        "url": "https://gitlab.com/ncz-os/mnemos-hot-rs",
+        "visibility": "public"
+      },
+      "id": "mnemos-hot-rs",
+      "sources": [
+        "gitlab",
+        "argonas"
+      ]
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/mnemos-mcp-ops.git",
+      "argonas_present": true,
+      "clone_nfs": "/mnt/argonas_git/mnemos-mcp-ops.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/mnemos-mcp-ops.git",
+      "id": "mnemos-mcp-ops",
+      "sources": [
+        "argonas"
+      ]
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/mnemos-mobile.git",
+      "argonas_present": true,
+      "clone_nfs": "/mnt/argonas_git/mnemos-mobile.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/mnemos-mobile.git",
+      "github": {
+        "clone_url": "https://github.com/perlowja/mnemos-mobile.git",
+        "default_branch": "main",
+        "full_name": "perlowja/mnemos-mobile",
+        "private": true,
+        "pushed_at": "2026-06-13T20:41:13Z",
+        "ssh_url": "git@github.com:perlowja/mnemos-mobile.git",
+        "url": "https://github.com/perlowja/mnemos-mobile"
+      },
+      "gitlab": {
+        "default_branch": "main",
+        "http_url_to_repo": "https://gitlab.com/jperlow1/mnemos-mobile.git",
+        "last_activity_at": "2026-06-13T20:41:14.624Z",
+        "path_with_namespace": "jperlow1/mnemos-mobile",
+        "ssh_url_to_repo": "git@gitlab.com:jperlow1/mnemos-mobile.git",
+        "url": "https://gitlab.com/jperlow1/mnemos-mobile",
+        "visibility": "private"
+      },
+      "id": "mnemos-mobile",
+      "sources": [
+        "gitlab",
+        "github",
+        "argonas"
+      ]
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/mnemos-rs.git",
+      "argonas_present": true,
+      "clone_nfs": "/mnt/argonas_git/mnemos-rs.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/mnemos-rs.git",
+      "commands": {
+        "build": "cargo build --release",
+        "lint": "cargo fmt --all",
+        "test": "cargo test"
+      },
+      "deps": [],
+      "display_name": "mnemos-rs",
+      "gitlab": {
+        "default_branch": "master",
+        "http_url_to_repo": "https://gitlab.com/ncz-os/mnemos-rs.git",
+        "last_activity_at": "2026-10-13T17:17:25.724Z",
+        "path_with_namespace": "ncz-os/mnemos-rs",
+        "ssh_url_to_repo": "git@gitlab.com:ncz-os/mnemos-rs.git",
+        "url": "https://gitlab.com/ncz-os/mnemos-rs",
+        "visibility": "public"
+      },
+      "id": "mnemos-rs",
+      "language": "rust",
+      "mnemos": {
+        "required": false,
+        "tags": [
+          "mnemos-rs"
+        ]
+      },
+      "notes": "Heavy Rust builds go to a build host (ULTRA arm64 / x86 pool), never STUDIO.",
+      "owner": "ncz-os",
+      "sources": [
+        "gitlab",
+        "argonas",
+        "overlay"
+      ],
+      "status": "active"
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/mnemos-stiphos.git",
+      "argonas_present": true,
+      "buildkite": {
+        "default_branch": "main",
+        "org": "ncz-os",
+        "pipeline": "mnemos-stiphos",
+        "repository": "git@github.com:ncz-os/mnemos-stiphos.git",
+        "web_url": "https://buildkite.com/ncz-os/mnemos-stiphos"
+      },
+      "clone_nfs": "/mnt/argonas_git/mnemos-stiphos.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/mnemos-stiphos.git",
+      "gitlab": {
+        "default_branch": "main",
+        "http_url_to_repo": "https://gitlab.com/ncz-os/mnemos-stiphos.git",
+        "last_activity_at": "2026-10-13T22:28:00.567Z",
+        "path_with_namespace": "ncz-os/mnemos-stiphos",
+        "ssh_url_to_repo": "git@gitlab.com:ncz-os/mnemos-stiphos.git",
+        "url": "https://gitlab.com/ncz-os/mnemos-stiphos",
+        "visibility": "public"
+      },
+      "id": "mnemos-stiphos",
+      "sources": [
+        "gitlab",
+        "buildkite",
+        "argonas"
+      ]
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/mnemosctl.git",
+      "argonas_present": true,
+      "buildkite": {
+        "default_branch": "main",
+        "org": "ncz-os",
+        "pipeline": "mnemosctl",
+        "repository": "git@github.com:ncz-os/mnemosctl.git",
+        "web_url": "https://buildkite.com/ncz-os/mnemosctl"
+      },
+      "clone_nfs": "/mnt/argonas_git/mnemosctl.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/mnemosctl.git",
+      "gitlab": {
+        "default_branch": "master",
+        "http_url_to_repo": "https://gitlab.com/ncz-os/mnemosctl.git",
+        "last_activity_at": "2026-10-13T14:21:06.669Z",
+        "path_with_namespace": "ncz-os/mnemosctl",
+        "ssh_url_to_repo": "git@gitlab.com:ncz-os/mnemosctl.git",
+        "url": "https://gitlab.com/ncz-os/mnemosctl",
+        "visibility": "public"
+      },
+      "id": "mnemosctl",
+      "sources": [
+        "gitlab",
+        "buildkite",
+        "argonas"
+      ]
+    },
+    {
+      "github": {
+        "clone_url": "https://github.com/perlowja/mnemostack.git",
+        "default_branch": "main",
+        "full_name": "perlowja/mnemostack",
+        "private": false,
+        "pushed_at": "2026-04-24T06:56:39Z",
+        "ssh_url": "git@github.com:perlowja/mnemostack.git",
+        "url": "https://github.com/perlowja/mnemostack"
+      },
+      "id": "mnemostack",
+      "sources": [
+        "github"
+      ]
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/mpf.git",
+      "argonas_present": true,
+      "buildkite": {
+        "default_branch": "main",
+        "org": "ncz-os",
+        "pipeline": "mpf",
+        "repository": "git@github.com:ncz-os/mpf.git",
+        "web_url": "https://buildkite.com/ncz-os/mpf"
+      },
+      "clone_nfs": "/mnt/argonas_git/mpf.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/mpf.git",
+      "gitlab": {
+        "default_branch": "master",
+        "http_url_to_repo": "https://gitlab.com/ncz-os/mpf.git",
+        "last_activity_at": "2026-10-13T18:27:36.966Z",
+        "path_with_namespace": "ncz-os/mpf",
+        "ssh_url_to_repo": "git@gitlab.com:ncz-os/mpf.git",
+        "url": "https://gitlab.com/ncz-os/mpf",
+        "visibility": "public"
+      },
+      "id": "mpf",
+      "sources": [
+        "gitlab",
+        "buildkite",
+        "argonas"
+      ]
+    },
+    {
+      "aliases": [
+        "nclawzero-debs-internal"
+      ],
+      "argonas_bare": "/mnt/argonas_git/nclawzero-debs.git",
+      "argonas_present": true,
+      "clone_nfs": "/mnt/argonas_git/nclawzero-debs.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/nclawzero-debs.git",
+      "deps": [],
+      "display_name": "nclawzero debs",
+      "id": "nclawzero-debs",
+      "live": [
+        {
+          "host": "argos",
+          "path": "/mnt/argonas/datapool/projects/nclawzero-debs"
+        }
+      ],
+      "mnemos": {
+        "queries": [
+          "ncz-apt R2 bucket debs"
+        ],
+        "required": false,
+        "tags": [
+          "nclawzero-debs"
+        ]
+      },
+      "notes": "Internal apt staging \u2192 R2 bucket 'ncz-apt'.",
+      "owner": "ncz-os",
+      "sources": [
+        "argonas",
+        "overlay"
+      ],
+      "status": "active"
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/nclawzero-web.git",
+      "argonas_present": true,
+      "clone_nfs": "/mnt/argonas_git/nclawzero-web.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/nclawzero-web.git",
+      "id": "nclawzero-web",
+      "sources": [
+        "argonas"
+      ]
+    },
+    {
+      "gitlab": {
+        "default_branch": "main",
+        "http_url_to_repo": "https://gitlab.com/ncz-os/ncz-os-security-policy-project.git",
+        "last_activity_at": "2026-05-29T19:14:36.690Z",
+        "path_with_namespace": "ncz-os/ncz-os-security-policy-project",
+        "ssh_url_to_repo": "git@gitlab.com:ncz-os/ncz-os-security-policy-project.git",
+        "url": "https://gitlab.com/ncz-os/ncz-os-security-policy-project",
+        "visibility": "public"
+      },
+      "id": "ncz-os-security-policy-project",
+      "sources": [
+        "gitlab"
+      ]
+    },
+    {
+      "aliases": [],
+      "argonas_bare": "/mnt/argonas_git/ncz-os-site.git",
+      "argonas_present": true,
+      "clone_nfs": "/mnt/argonas_git/ncz-os-site.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/ncz-os-site.git",
+      "default_branch": "main",
+      "display_name": "ncz-os-site",
+      "id": "ncz-os-site",
+      "sources": [
+        "argonas",
+        "overlay"
+      ],
+      "status": "active"
+    },
+    {
+      "gitlab": {
+        "default_branch": "main",
+        "http_url_to_repo": "https://gitlab.com/ncz-os/ncz-packaging.git",
+        "last_activity_at": "2026-10-14T17:17:09.275Z",
+        "path_with_namespace": "ncz-os/ncz-packaging",
+        "ssh_url_to_repo": "git@gitlab.com:ncz-os/ncz-packaging.git",
+        "url": "https://gitlab.com/ncz-os/ncz-packaging",
+        "visibility": "private"
+      },
+      "id": "ncz-packaging",
+      "sources": [
+        "gitlab"
+      ]
+    },
+    {
+      "buildkite": {
+        "default_branch": "main",
+        "org": "ncz-os",
+        "pipeline": "ncz-ports",
+        "repository": "git@github.com:ncz-os/ncz-ports.git",
+        "web_url": "https://buildkite.com/ncz-os/ncz-ports"
+      },
+      "gitlab": {
+        "default_branch": "main",
+        "http_url_to_repo": "https://gitlab.com/ncz-os/ncz-ports.git",
+        "last_activity_at": "2026-07-08T16:42:06.471Z",
+        "path_with_namespace": "ncz-os/ncz-ports",
+        "ssh_url_to_repo": "git@gitlab.com:ncz-os/ncz-ports.git",
+        "url": "https://gitlab.com/ncz-os/ncz-ports",
+        "visibility": "public"
+      },
+      "id": "ncz-ports",
+      "sources": [
+        "gitlab",
+        "buildkite"
+      ]
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/ncz-screensavers.git",
+      "argonas_present": true,
+      "clone_nfs": "/mnt/argonas_git/ncz-screensavers.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/ncz-screensavers.git",
+      "github": {
+        "clone_url": "https://github.com/perlowja/ncz-screensavers.git",
+        "default_branch": "master",
+        "full_name": "perlowja/ncz-screensavers",
+        "private": true,
+        "pushed_at": "2026-10-05T22:35:22Z",
+        "ssh_url": "git@github.com:perlowja/ncz-screensavers.git",
+        "url": "https://github.com/perlowja/ncz-screensavers"
+      },
+      "gitlab": {
+        "default_branch": "master",
+        "http_url_to_repo": "https://gitlab.com/ncz-os/ncz-screensavers.git",
+        "last_activity_at": "2026-10-15T03:30:01.079Z",
+        "path_with_namespace": "ncz-os/ncz-screensavers",
+        "ssh_url_to_repo": "git@gitlab.com:ncz-os/ncz-screensavers.git",
+        "url": "https://gitlab.com/ncz-os/ncz-screensavers",
+        "visibility": "private"
+      },
+      "id": "ncz-screensavers",
+      "sources": [
+        "gitlab",
+        "github",
+        "argonas"
+      ]
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/ncz-tools.git",
+      "argonas_present": true,
+      "buildkite": {
+        "default_branch": "main",
+        "org": "ncz-os",
+        "pipeline": "ncz-tools",
+        "repository": "git@github.com:ncz-os/ncz-tools.git",
+        "web_url": "https://buildkite.com/ncz-os/ncz-tools"
+      },
+      "clone_nfs": "/mnt/argonas_git/ncz-tools.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/ncz-tools.git",
+      "gitlab": {
+        "default_branch": "main",
+        "http_url_to_repo": "https://gitlab.com/ncz-os/ncz-tools.git",
+        "last_activity_at": "2026-10-13T18:44:53.668Z",
+        "path_with_namespace": "ncz-os/ncz-tools",
+        "ssh_url_to_repo": "git@gitlab.com:ncz-os/ncz-tools.git",
+        "url": "https://gitlab.com/ncz-os/ncz-tools",
+        "visibility": "public"
+      },
+      "id": "ncz-tools",
+      "sources": [
+        "gitlab",
+        "buildkite",
+        "argonas"
+      ]
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/ncz-wayland-screenhack.git",
+      "argonas_present": true,
+      "clone_nfs": "/mnt/argonas_git/ncz-wayland-screenhack.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/ncz-wayland-screenhack.git",
+      "gitlab": {
+        "default_branch": "master",
+        "http_url_to_repo": "https://gitlab.com/ncz-os/ncz-wayland-screenhack.git",
+        "last_activity_at": "2026-10-05T20:56:24.736Z",
+        "path_with_namespace": "ncz-os/ncz-wayland-screenhack",
+        "ssh_url_to_repo": "git@gitlab.com:ncz-os/ncz-wayland-screenhack.git",
+        "url": "https://gitlab.com/ncz-os/ncz-wayland-screenhack",
+        "visibility": "public"
+      },
+      "id": "ncz-wayland-screenhack",
+      "sources": [
+        "gitlab",
+        "argonas"
+      ]
+    },
+    {
+      "github": {
+        "clone_url": "https://github.com/perlowja/NemoClaw.git",
+        "default_branch": "main",
+        "full_name": "perlowja/NemoClaw",
+        "private": false,
+        "pushed_at": "2026-04-28T17:19:29Z",
+        "ssh_url": "git@github.com:perlowja/NemoClaw.git",
+        "url": "https://github.com/perlowja/NemoClaw"
+      },
+      "id": "nemoclaw",
+      "sources": [
+        "github"
+      ]
+    },
+    {
+      "github": {
+        "clone_url": "https://github.com/perlowja/nemoclaw-zeroclaw.git",
+        "default_branch": "main",
+        "full_name": "perlowja/nemoclaw-zeroclaw",
+        "private": false,
+        "pushed_at": "2026-06-02T14:29:07Z",
+        "ssh_url": "git@github.com:perlowja/nemoclaw-zeroclaw.git",
+        "url": "https://github.com/perlowja/nemoclaw-zeroclaw"
+      },
+      "id": "nemoclaw-zeroclaw",
+      "sources": [
+        "github"
+      ]
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/netwatch.git",
+      "argonas_present": true,
+      "clone_nfs": "/mnt/argonas_git/netwatch.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/netwatch.git",
+      "github": {
+        "clone_url": "https://github.com/perlowja/netwatch.git",
+        "default_branch": "main",
+        "full_name": "perlowja/netwatch",
+        "private": false,
+        "pushed_at": "2026-06-10T18:06:32Z",
+        "ssh_url": "git@github.com:perlowja/netwatch.git",
+        "url": "https://github.com/perlowja/netwatch"
+      },
+      "id": "netwatch",
+      "sources": [
+        "github",
+        "argonas"
+      ]
+    },
+    {
+      "github": {
+        "clone_url": "https://github.com/perlowja/nexus.git",
+        "default_branch": "main",
+        "full_name": "perlowja/nexus",
+        "private": false,
+        "pushed_at": "2026-05-23T21:25:32Z",
+        "ssh_url": "git@github.com:perlowja/nexus.git",
+        "url": "https://github.com/perlowja/nexus"
+      },
+      "id": "nexus",
+      "sources": [
+        "github"
+      ]
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/nvzoder.git",
+      "argonas_present": true,
+      "clone_nfs": "/mnt/argonas_git/nvzoder.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/nvzoder.git",
+      "id": "nvzoder",
+      "sources": [
+        "argonas"
+      ]
+    },
+    {
+      "github": {
+        "clone_url": "https://github.com/perlowja/openclaw.git",
+        "default_branch": "main",
+        "full_name": "perlowja/openclaw",
+        "private": false,
+        "pushed_at": "2026-07-02T20:41:58Z",
+        "ssh_url": "git@github.com:perlowja/openclaw.git",
+        "url": "https://github.com/perlowja/openclaw"
+      },
+      "id": "openclaw",
+      "sources": [
+        "github"
+      ]
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/openclaw-skills.git",
+      "argonas_present": true,
+      "clone_nfs": "/mnt/argonas_git/openclaw-skills.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/openclaw-skills.git",
+      "id": "openclaw-skills",
+      "sources": [
+        "argonas"
+      ]
+    },
+    {
+      "github": {
+        "clone_url": "https://github.com/perlowja/OpenShell.git",
+        "default_branch": "main",
+        "full_name": "perlowja/OpenShell",
+        "private": false,
+        "pushed_at": "2026-04-28T17:16:30Z",
+        "ssh_url": "git@github.com:perlowja/OpenShell.git",
+        "url": "https://github.com/perlowja/OpenShell"
+      },
+      "id": "openshell",
+      "sources": [
+        "github"
+      ]
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/pantheon.git",
+      "argonas_present": true,
+      "buildkite": {
+        "default_branch": "main",
+        "org": "ncz-os",
+        "pipeline": "pantheon",
+        "repository": "git@github.com:ncz-os/pantheon.git",
+        "web_url": "https://buildkite.com/ncz-os/pantheon"
+      },
+      "clone_nfs": "/mnt/argonas_git/pantheon.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/pantheon.git",
+      "gitlab": {
+        "default_branch": "main",
+        "http_url_to_repo": "https://gitlab.com/ncz-os/pantheon.git",
+        "last_activity_at": "2026-10-13T22:09:22.539Z",
+        "path_with_namespace": "ncz-os/pantheon",
+        "ssh_url_to_repo": "git@gitlab.com:ncz-os/pantheon.git",
+        "url": "https://gitlab.com/ncz-os/pantheon",
+        "visibility": "public"
+      },
+      "id": "pantheon",
+      "sources": [
+        "gitlab",
+        "buildkite",
+        "argonas"
+      ]
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/pi-gen.git",
+      "argonas_present": true,
+      "buildkite": {
+        "default_branch": "main",
+        "org": "ncz-os",
+        "pipeline": "pi-gen",
+        "repository": "git@github.com:ncz-os/pi-gen.git",
+        "web_url": "https://buildkite.com/ncz-os/pi-gen"
+      },
+      "clone_nfs": "/mnt/argonas_git/pi-gen.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/pi-gen.git",
+      "deps": [],
+      "display_name": "pi-gen",
+      "gitlab": {
+        "default_branch": "master",
+        "http_url_to_repo": "https://gitlab.com/ncz-os/pi-gen.git",
+        "last_activity_at": "2026-10-13T19:26:50.590Z",
+        "path_with_namespace": "ncz-os/pi-gen",
+        "ssh_url_to_repo": "git@gitlab.com:ncz-os/pi-gen.git",
+        "url": "https://gitlab.com/ncz-os/pi-gen",
+        "visibility": "public"
+      },
+      "id": "pi-gen",
+      "language": "bash",
+      "live": [
+        {
+          "host": "argos",
+          "path": "/mnt/argonas/datapool/projects/pi-gen-nclawzero"
+        }
+      ],
+      "mnemos": {
+        "queries": [
+          "pi-gen nclawzero image build",
+          "cixmini image build"
+        ],
+        "required": true,
+        "tags": [
+          "pi-gen",
+          "yocto"
+        ]
+      },
+      "notes": "Builds on ARGOS only. Never build images on STUDIO.",
+      "owner": "ncz-os",
+      "sources": [
+        "gitlab",
+        "buildkite",
+        "argonas",
+        "overlay"
+      ],
+      "status": "active"
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/rescue-20261006.git",
+      "argonas_present": true,
+      "clone_nfs": "/mnt/argonas_git/rescue-20261006.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/rescue-20261006.git",
+      "id": "rescue-20261006",
+      "sources": [
+        "argonas"
+      ]
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/riskyeats.git",
+      "argonas_present": true,
+      "clone_nfs": "/mnt/argonas_git/riskyeats.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/riskyeats.git",
+      "commands": {
+        "test": "affected tests + preflight dimensions + zoder approval"
+      },
+      "deps": [],
+      "display_name": "RiskyEats",
+      "github": {
+        "clone_url": "https://github.com/perlowja/riskyeats.git",
+        "default_branch": "main",
+        "full_name": "perlowja/riskyeats",
+        "private": true,
+        "pushed_at": "2026-09-07T04:06:35Z",
+        "ssh_url": "git@github.com:perlowja/riskyeats.git",
+        "url": "https://github.com/perlowja/riskyeats"
+      },
+      "gitlab": {
+        "default_branch": "main",
+        "http_url_to_repo": "https://gitlab.com/argonautsystems/riskyeats.git",
+        "last_activity_at": "2026-10-15T03:07:30.042Z",
+        "path_with_namespace": "argonautsystems/riskyeats",
+        "ssh_url_to_repo": "git@gitlab.com:argonautsystems/riskyeats.git",
+        "url": "https://gitlab.com/argonautsystems/riskyeats",
+        "visibility": "private"
+      },
+      "id": "riskyeats",
+      "language": "python",
+      "live": [
+        {
+          "host": "argos",
+          "path": "/mnt/argonas/datapool/projects/riskyeats",
+          "service": "render+cron"
+        }
+      ],
+      "mnemos": {
+        "queries": [
+          "riskyeats pipeline render publish",
+          "riskyeats dbpr stall gate"
+        ],
+        "required": true,
+        "tags": [
+          "riskyeats"
+        ]
+      },
+      "notes": "ARGOS production: ONE heavy Python job max; never git add -A; do not commit from pipeline runners. Never use gold_master* or RiskyEats_Pipeline (retired).",
+      "owner": "argonautsystems",
+      "sources": [
+        "gitlab",
+        "github",
+        "argonas",
+        "overlay"
+      ],
+      "status": "active"
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/riskyeats-social-capture.git",
+      "argonas_present": true,
+      "clone_nfs": "/mnt/argonas_git/riskyeats-social-capture.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/riskyeats-social-capture.git",
+      "id": "riskyeats-social-capture",
+      "sources": [
+        "argonas"
+      ]
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/rvmaps.git",
+      "argonas_present": true,
+      "clone_nfs": "/mnt/argonas_git/rvmaps.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/rvmaps.git",
+      "id": "rvmaps",
+      "sources": [
+        "argonas"
+      ]
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/singularity-desktop.git",
+      "argonas_present": true,
+      "buildkite": {
+        "default_branch": "master",
+        "org": "ncz-os",
+        "pipeline": "singularity-desktop",
+        "repository": "ncz-os/singularity-desktop",
+        "web_url": "https://buildkite.com/ncz-os/singularity-desktop"
+      },
+      "clone_nfs": "/mnt/argonas_git/singularity-desktop.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/singularity-desktop.git",
+      "github": {
+        "clone_url": "https://github.com/perlowja/singularity-desktop.git",
+        "default_branch": "master",
+        "full_name": "perlowja/singularity-desktop",
+        "private": false,
+        "pushed_at": "2026-10-14T10:57:27Z",
+        "ssh_url": "git@github.com:perlowja/singularity-desktop.git",
+        "url": "https://github.com/perlowja/singularity-desktop"
+      },
+      "gitlab": {
+        "default_branch": "master",
+        "http_url_to_repo": "https://gitlab.com/ncz-os/singularity-desktop.git",
+        "last_activity_at": "2026-10-15T07:16:02.355Z",
+        "path_with_namespace": "ncz-os/singularity-desktop",
+        "ssh_url_to_repo": "git@gitlab.com:ncz-os/singularity-desktop.git",
+        "url": "https://gitlab.com/ncz-os/singularity-desktop",
+        "visibility": "private"
+      },
+      "id": "singularity-desktop",
+      "sources": [
+        "gitlab",
+        "github",
+        "buildkite",
+        "argonas"
+      ]
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/singularity-greeter.git",
+      "argonas_present": true,
+      "clone_nfs": "/mnt/argonas_git/singularity-greeter.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/singularity-greeter.git",
+      "github": {
+        "clone_url": "https://github.com/perlowja/singularity-greeter.git",
+        "default_branch": "main",
+        "full_name": "perlowja/singularity-greeter",
+        "private": false,
+        "ssh_url": "git@github.com:perlowja/singularity-greeter.git",
+        "url": "https://github.com/perlowja/singularity-greeter"
+      },
+      "id": "singularity-greeter",
+      "sources": [
+        "github",
+        "argonas"
+      ]
+    },
+    {
+      "github": {
+        "clone_url": "https://github.com/perlowja/singularity-leafs.git",
+        "default_branch": "main",
+        "full_name": "perlowja/singularity-leafs",
+        "private": false,
+        "pushed_at": "2026-10-14T15:32:08Z",
+        "ssh_url": "git@github.com:perlowja/singularity-leafs.git",
+        "url": "https://github.com/perlowja/singularity-leafs"
+      },
+      "id": "singularity-leafs",
+      "sources": [
+        "github"
+      ]
+    },
+    {
+      "github": {
+        "clone_url": "https://github.com/perlowja/singularity-loginui.git",
+        "default_branch": "main",
+        "full_name": "perlowja/singularity-loginui",
+        "private": false,
+        "pushed_at": "2026-10-14T16:11:06Z",
+        "ssh_url": "git@github.com:perlowja/singularity-loginui.git",
+        "url": "https://github.com/perlowja/singularity-loginui"
+      },
+      "id": "singularity-loginui",
+      "sources": [
+        "github"
+      ]
+    },
+    {
+      "github": {
+        "clone_url": "https://github.com/perlowja/singularity-nearby.git",
+        "default_branch": "main",
+        "full_name": "perlowja/singularity-nearby",
+        "private": false,
+        "pushed_at": "2026-10-14T15:32:10Z",
+        "ssh_url": "git@github.com:perlowja/singularity-nearby.git",
+        "url": "https://github.com/perlowja/singularity-nearby"
+      },
+      "id": "singularity-nearby",
+      "sources": [
+        "github"
+      ]
+    },
+    {
+      "aliases": [],
+      "argonas_bare": "/mnt/argonas_git/singularity-phylax.git",
+      "argonas_present": true,
+      "clone_nfs": "/mnt/argonas_git/singularity-phylax.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/singularity-phylax.git",
+      "default_branch": "main",
+      "display_name": "singularity-phylax",
+      "id": "singularity-phylax",
+      "sources": [
+        "argonas",
+        "overlay"
+      ],
+      "status": "active"
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/singularity-plugins.git",
+      "argonas_present": true,
+      "clone_nfs": "/mnt/argonas_git/singularity-plugins.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/singularity-plugins.git",
+      "github": {
+        "clone_url": "https://github.com/perlowja/singularity-plugins.git",
+        "default_branch": "main",
+        "full_name": "perlowja/singularity-plugins",
+        "private": false,
+        "pushed_at": "2026-10-14T16:28:14Z",
+        "ssh_url": "git@github.com:perlowja/singularity-plugins.git",
+        "url": "https://github.com/perlowja/singularity-plugins"
+      },
+      "gitlab": {
+        "default_branch": "main",
+        "http_url_to_repo": "https://gitlab.com/ncz-os/singularity-plugins.git",
+        "last_activity_at": "2026-10-14T16:40:07.449Z",
+        "path_with_namespace": "ncz-os/singularity-plugins",
+        "ssh_url_to_repo": "git@gitlab.com:ncz-os/singularity-plugins.git",
+        "url": "https://gitlab.com/ncz-os/singularity-plugins",
+        "visibility": "public"
+      },
+      "id": "singularity-plugins",
+      "sources": [
+        "gitlab",
+        "github",
+        "argonas"
+      ]
+    },
+    {
+      "github": {
+        "clone_url": "https://github.com/perlowja/singularity-session.git",
+        "default_branch": "main",
+        "full_name": "perlowja/singularity-session",
+        "private": false,
+        "pushed_at": "2026-10-14T16:11:09Z",
+        "ssh_url": "git@github.com:perlowja/singularity-session.git",
+        "url": "https://github.com/perlowja/singularity-session"
+      },
+      "id": "singularity-session",
+      "sources": [
+        "github"
+      ]
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/singularity-shell.git",
+      "argonas_present": true,
+      "clone_nfs": "/mnt/argonas_git/singularity-shell.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/singularity-shell.git",
+      "github": {
+        "clone_url": "https://github.com/perlowja/singularity-shell.git",
+        "default_branch": "main",
+        "full_name": "perlowja/singularity-shell",
+        "private": false,
+        "pushed_at": "2026-10-14T16:28:13Z",
+        "ssh_url": "git@github.com:perlowja/singularity-shell.git",
+        "url": "https://github.com/perlowja/singularity-shell"
+      },
+      "gitlab": {
+        "default_branch": "fix/thermals-lock-freeze-20261012",
+        "http_url_to_repo": "https://gitlab.com/ncz-os/singularity-shell.git",
+        "last_activity_at": "2026-10-14T17:17:18.362Z",
+        "path_with_namespace": "ncz-os/singularity-shell",
+        "ssh_url_to_repo": "git@gitlab.com:ncz-os/singularity-shell.git",
+        "url": "https://gitlab.com/ncz-os/singularity-shell",
+        "visibility": "private"
+      },
+      "id": "singularity-shell",
+      "sources": [
+        "gitlab",
+        "github",
+        "argonas"
+      ]
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/singularity-wallpaper-rotator.git",
+      "argonas_present": true,
+      "clone_nfs": "/mnt/argonas_git/singularity-wallpaper-rotator.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/singularity-wallpaper-rotator.git",
+      "gitlab": {
+        "default_branch": "main",
+        "http_url_to_repo": "https://gitlab.com/ncz-os/singularity-wallpaper-rotator.git",
+        "last_activity_at": "2026-10-05T20:56:22.964Z",
+        "path_with_namespace": "ncz-os/singularity-wallpaper-rotator",
+        "ssh_url_to_repo": "git@gitlab.com:ncz-os/singularity-wallpaper-rotator.git",
+        "url": "https://gitlab.com/ncz-os/singularity-wallpaper-rotator",
+        "visibility": "public"
+      },
+      "id": "singularity-wallpaper-rotator",
+      "sources": [
+        "gitlab",
+        "argonas"
+      ]
+    },
+    {
+      "github": {
+        "clone_url": "https://github.com/perlowja/singularity-write.git",
+        "default_branch": "main",
+        "full_name": "perlowja/singularity-write",
+        "private": false,
+        "pushed_at": "2026-10-14T16:11:08Z",
+        "ssh_url": "git@github.com:perlowja/singularity-write.git",
+        "url": "https://github.com/perlowja/singularity-write"
+      },
+      "id": "singularity-write",
+      "sources": [
+        "github"
+      ]
+    },
+    {
+      "github": {
+        "clone_url": "https://github.com/perlowja/sinty-nm.git",
+        "default_branch": "main",
+        "full_name": "perlowja/sinty-nm",
+        "private": false,
+        "pushed_at": "2026-09-10T10:25:07Z",
+        "ssh_url": "git@github.com:perlowja/sinty-nm.git",
+        "url": "https://github.com/perlowja/sinty-nm"
+      },
+      "id": "sinty-nm",
+      "sources": [
+        "github"
+      ]
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/spark-triage.git",
+      "argonas_present": true,
+      "clone_nfs": "/mnt/argonas_git/spark-triage.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/spark-triage.git",
+      "id": "spark-triage",
+      "sources": [
+        "argonas"
+      ]
+    },
+    {
+      "github": {
+        "clone_url": "https://github.com/perlowja/T2-Debian-and-Ubuntu-Kernel.git",
+        "default_branch": "Mainline",
+        "full_name": "perlowja/T2-Debian-and-Ubuntu-Kernel",
+        "private": false,
+        "pushed_at": "2026-09-21T20:13:38Z",
+        "ssh_url": "git@github.com:perlowja/T2-Debian-and-Ubuntu-Kernel.git",
+        "url": "https://github.com/perlowja/T2-Debian-and-Ubuntu-Kernel"
+      },
+      "id": "t2-debian-and-ubuntu-kernel",
+      "sources": [
+        "github"
+      ]
+    },
+    {
+      "github": {
+        "clone_url": "https://github.com/perlowja/thorium.git",
+        "default_branch": "main",
+        "full_name": "perlowja/thorium",
+        "private": false,
+        "pushed_at": "2026-08-09T15:45:43Z",
+        "ssh_url": "git@github.com:perlowja/thorium.git",
+        "url": "https://github.com/perlowja/thorium"
+      },
+      "id": "thorium",
+      "sources": [
+        "github"
+      ]
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/tokenomics.git",
+      "argonas_present": true,
+      "buildkite": {
+        "default_branch": "main",
+        "org": "ncz-os",
+        "pipeline": "tokenomics",
+        "repository": "git@github.com:ncz-os/tokenomics.git",
+        "web_url": "https://buildkite.com/ncz-os/tokenomics"
+      },
+      "clone_nfs": "/mnt/argonas_git/tokenomics.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/tokenomics.git",
+      "gitlab": {
+        "default_branch": "main",
+        "http_url_to_repo": "https://gitlab.com/ncz-os/tokenomics.git",
+        "last_activity_at": "2026-10-13T18:39:19.891Z",
+        "path_with_namespace": "ncz-os/tokenomics",
+        "ssh_url_to_repo": "git@gitlab.com:ncz-os/tokenomics.git",
+        "url": "https://gitlab.com/ncz-os/tokenomics",
+        "visibility": "public"
+      },
+      "id": "tokenomics",
+      "sources": [
+        "gitlab",
+        "buildkite",
+        "argonas"
+      ]
+    },
+    {
+      "github": {
+        "clone_url": "https://github.com/perlowja/tokenomics-openclaw.git",
+        "default_branch": "main",
+        "full_name": "perlowja/tokenomics-openclaw",
+        "private": false,
+        "pushed_at": "2026-06-29T20:40:51Z",
+        "ssh_url": "git@github.com:perlowja/tokenomics-openclaw.git",
+        "url": "https://github.com/perlowja/tokenomics-openclaw"
+      },
+      "id": "tokenomics-openclaw",
+      "sources": [
+        "github"
+      ]
+    },
+    {
+      "github": {
+        "clone_url": "https://github.com/perlowja/vllm.git",
+        "default_branch": "main",
+        "full_name": "perlowja/vllm",
+        "private": false,
+        "pushed_at": "2026-07-16T16:06:01Z",
+        "ssh_url": "git@github.com:perlowja/vllm.git",
+        "url": "https://github.com/perlowja/vllm"
+      },
+      "id": "vllm",
+      "sources": [
+        "github"
+      ]
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/wayshade.git",
+      "argonas_present": true,
+      "clone_nfs": "/mnt/argonas_git/wayshade.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/wayshade.git",
+      "gitlab": {
+        "default_branch": "main",
+        "http_url_to_repo": "https://gitlab.com/ncz-os/wayshade.git",
+        "last_activity_at": "2026-10-15T15:12:31.990Z",
+        "path_with_namespace": "ncz-os/wayshade",
+        "ssh_url_to_repo": "git@gitlab.com:ncz-os/wayshade.git",
+        "url": "https://gitlab.com/ncz-os/wayshade",
+        "visibility": "public"
+      },
+      "id": "wayshade",
+      "sources": [
+        "gitlab",
+        "argonas"
+      ]
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/website.git",
+      "argonas_present": true,
+      "clone_nfs": "/mnt/argonas_git/website.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/website.git",
+      "github": {
+        "clone_url": "https://github.com/perlowja/website.git",
+        "default_branch": "v2",
+        "full_name": "perlowja/website",
+        "private": false,
+        "pushed_at": "2026-10-14T10:48:00Z",
+        "ssh_url": "git@github.com:perlowja/website.git",
+        "url": "https://github.com/perlowja/website"
+      },
+      "id": "website",
+      "sources": [
+        "github",
+        "argonas"
+      ]
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/weederboard.git",
+      "argonas_present": true,
+      "clone_nfs": "/mnt/argonas_git/weederboard.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/weederboard.git",
+      "id": "weederboard",
+      "sources": [
+        "argonas"
+      ]
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/worker-hive-relay.git",
+      "argonas_present": true,
+      "buildkite": {
+        "default_branch": "main",
+        "org": "ncz-os",
+        "pipeline": "worker-hive-relay",
+        "repository": "git@github.com:ncz-os/worker-hive-relay.git",
+        "web_url": "https://buildkite.com/ncz-os/worker-hive-relay"
+      },
+      "clone_nfs": "/mnt/argonas_git/worker-hive-relay.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/worker-hive-relay.git",
+      "github": {
+        "clone_url": "https://github.com/perlowja/worker-hive-relay.git",
+        "default_branch": "main",
+        "full_name": "perlowja/worker-hive-relay",
+        "private": true,
+        "pushed_at": "2026-06-23T05:53:40Z",
+        "ssh_url": "git@github.com:perlowja/worker-hive-relay.git",
+        "url": "https://github.com/perlowja/worker-hive-relay"
+      },
+      "gitlab": {
+        "default_branch": "main",
+        "http_url_to_repo": "https://gitlab.com/ncz-os/worker-hive-relay.git",
+        "last_activity_at": "2026-08-13T23:24:18.879Z",
+        "path_with_namespace": "ncz-os/worker-hive-relay",
+        "ssh_url_to_repo": "git@gitlab.com:ncz-os/worker-hive-relay.git",
+        "url": "https://gitlab.com/ncz-os/worker-hive-relay",
+        "visibility": "public"
+      },
+      "id": "worker-hive-relay",
+      "sources": [
+        "gitlab",
+        "github",
+        "buildkite",
+        "argonas"
+      ]
+    },
+    {
+      "gitlab": {
+        "default_branch": "main",
+        "http_url_to_repo": "https://gitlab.com/ncz-os/zcon.git",
+        "last_activity_at": "2026-07-08T16:42:15.010Z",
+        "path_with_namespace": "ncz-os/zcon",
+        "ssh_url_to_repo": "git@gitlab.com:ncz-os/zcon.git",
+        "url": "https://gitlab.com/ncz-os/zcon",
+        "visibility": "public"
+      },
+      "id": "zcon",
+      "sources": [
+        "gitlab"
+      ]
+    },
+    {
+      "gitlab": {
+        "default_branch": "main",
+        "http_url_to_repo": "https://gitlab.com/ncz-os/zepo.git",
+        "last_activity_at": "2026-10-13T19:26:58.695Z",
+        "path_with_namespace": "ncz-os/zepo",
+        "ssh_url_to_repo": "git@gitlab.com:ncz-os/zepo.git",
+        "url": "https://gitlab.com/ncz-os/zepo",
+        "visibility": "public"
+      },
+      "id": "zepo",
+      "sources": [
+        "gitlab"
+      ]
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/zepo-nvidia-scorecard.git",
+      "argonas_present": true,
+      "clone_nfs": "/mnt/argonas_git/zepo-nvidia-scorecard.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/zepo-nvidia-scorecard.git",
+      "id": "zepo-nvidia-scorecard",
+      "sources": [
+        "argonas"
+      ]
+    },
+    {
+      "aliases": [
+        "zc"
+      ],
+      "argonas_bare": "/mnt/argonas_git/zeroclaw.git",
+      "argonas_present": true,
+      "buildkite": {
+        "default_branch": "main",
+        "org": "ncz-os",
+        "pipeline": "zeroclaw",
+        "repository": "git@github.com:ncz-os/zeroclaw.git",
+        "web_url": "https://buildkite.com/ncz-os/zeroclaw"
+      },
+      "clone_nfs": "/mnt/argonas_git/zeroclaw.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/zeroclaw.git",
+      "commands": {
+        "build": "cargo build --release",
+        "lint": "cargo fmt --all",
+        "test": "cargo test"
+      },
+      "deps": [],
+      "display_name": "zeroclaw",
+      "github": {
+        "clone_url": "https://github.com/perlowja/zeroclaw.git",
+        "default_branch": "master",
+        "full_name": "perlowja/zeroclaw",
+        "private": false,
+        "pushed_at": "2026-10-13T18:36:34Z",
+        "ssh_url": "git@github.com:perlowja/zeroclaw.git",
+        "url": "https://github.com/perlowja/zeroclaw"
+      },
+      "gitlab": {
+        "default_branch": "master",
+        "http_url_to_repo": "https://gitlab.com/ncz-os/zeroclaw.git",
+        "last_activity_at": "2026-10-11T00:08:29.335Z",
+        "path_with_namespace": "ncz-os/zeroclaw",
+        "ssh_url_to_repo": "git@gitlab.com:ncz-os/zeroclaw.git",
+        "url": "https://gitlab.com/ncz-os/zeroclaw",
+        "visibility": "private"
+      },
+      "id": "zeroclaw",
+      "language": "rust",
+      "mnemos": {
+        "queries": [
+          "zoder zeroclaw engine routing",
+          "zeroclaw WSS gateway"
+        ],
+        "required": true,
+        "tags": [
+          "zeroclaw",
+          "zoder"
+        ]
+      },
+      "notes": "Primary engine behind zoder. Anthropic forbidden as provider in this stack. Builds on a build host, never STUDIO.",
+      "owner": "zeroclaw-labs",
+      "sources": [
+        "gitlab",
+        "github",
+        "buildkite",
+        "argonas",
+        "overlay"
+      ],
+      "status": "active"
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/zeroclaw-contrib.git",
+      "argonas_present": true,
+      "clone_nfs": "/mnt/argonas_git/zeroclaw-contrib.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/zeroclaw-contrib.git",
+      "id": "zeroclaw-contrib",
+      "sources": [
+        "argonas"
+      ]
+    },
+    {
+      "github": {
+        "clone_url": "https://github.com/perlowja/zerodroid.git",
+        "default_branch": "main",
+        "full_name": "perlowja/zerodroid",
+        "private": true,
+        "pushed_at": "2026-09-07T04:43:13Z",
+        "ssh_url": "git@github.com:perlowja/zerodroid.git",
+        "url": "https://github.com/perlowja/zerodroid"
+      },
+      "id": "zerodroid",
+      "sources": [
+        "github"
+      ]
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/zoder.git",
+      "argonas_present": true,
+      "buildkite": {
+        "default_branch": "master",
+        "org": "ncz-os",
+        "pipeline": "zoder",
+        "repository": "git@github.com:ncz-os/zoder.git",
+        "web_url": "https://buildkite.com/ncz-os/zoder"
+      },
+      "clone_nfs": "/mnt/argonas_git/zoder.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/zoder.git",
+      "commands": {
+        "build": "cargo build --release",
+        "lint": "cargo fmt --all",
+        "test": "cargo test"
+      },
+      "deps": [
+        "zeroclaw"
+      ],
+      "display_name": "zoder",
+      "gitlab": {
+        "default_branch": "master",
+        "http_url_to_repo": "https://gitlab.com/ncz-os/zoder.git",
+        "last_activity_at": "2026-10-13T18:39:21.196Z",
+        "path_with_namespace": "ncz-os/zoder",
+        "ssh_url_to_repo": "git@gitlab.com:ncz-os/zoder.git",
+        "url": "https://gitlab.com/ncz-os/zoder",
+        "visibility": "public"
+      },
+      "id": "zoder",
+      "language": "rust",
+      "mnemos": {
+        "queries": [
+          "zoder config routes providers",
+          "zoder review paid gate"
+        ],
+        "required": true,
+        "tags": [
+          "zoder"
+        ]
+      },
+      "notes": "Fleet's long-range coding tool + adversarial reviewer. FIXES to zoder are authored by opencode, built on a build host, reviewed by zoder before MR. zoder never authors its own fixes.",
+      "owner": "ncz-os",
+      "sources": [
+        "gitlab",
+        "buildkite",
+        "argonas",
+        "overlay"
+      ],
+      "status": "active"
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/zoder-fleet-config.git",
+      "argonas_present": true,
+      "clone_nfs": "/mnt/argonas_git/zoder-fleet-config.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/zoder-fleet-config.git",
+      "id": "zoder-fleet-config",
+      "sources": [
+        "argonas"
+      ]
+    },
+    {
+      "argonas_bare": "/mnt/argonas_git/zterm.git",
+      "argonas_present": true,
+      "clone_nfs": "/mnt/argonas_git/zterm.git",
+      "clone_ssh": "ssh://jasonperlow@192.168.207.101/mnt/datapool/git/zterm.git",
+      "id": "zterm",
+      "sources": [
+        "argonas"
+      ]
+    }
+  ]
+}

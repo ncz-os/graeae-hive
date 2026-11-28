@@ -1,0 +1,1521 @@
+{
+ "_doc": "Sanitised live review children from the Hive bus, 2026-11-15 02:40Z (GET /v1/jobs); tails, envelopes and tokens dropped.",
+ "alias_mismatch": [
+  {
+   "claimed_model": "MiniMax-M3.1-Flash",
+   "ended_at": null,
+   "id": "01a1dba6-4af3-76f7-b494-56a368869d63",
+   "kind": "review:build:zeroclaw",
+   "parent_job_id": "01a1db33-89e1-794c-be6c-d2f8ccdf40b4",
+   "preferred_models": null,
+   "result": {
+    "base_sha": "b912d2612ba54db26bd1c3c2b173fd6371559e5d",
+    "branch": "review/freebuff/FB800-20261107-01a1dba6-4af3-76f7-b494-56a368869d63",
+    "error": "review incomplete: review chunk 1/1: policy check during reviewer turn: policy violation during reviewer turn: reviewer provenance mismatch: requested qwen38, response model tydeus-coder; additionally failed to persist routing health: No such file or directory (os error 2)",
+    "files_changed": [
+     "REVIEW_VERDICT_freebuff-FB800-20261107.json"
+    ],
+    "head_sha": "14a98e16ca7a3be7085b7e0d7dfed85f698eae98",
+    "remote_sha": "14a98e16ca7a3be7085b7e0d7dfed85f698eae98",
+    "remote_verified": true,
+    "reviewer": {
+     "model": "qwen38",
+     "models": [
+      "qwen38"
+     ],
+     "source": "launched_route",
+     "verdict": null
+    }
+   },
+   "status": "cancelled"
+  },
+  {
+   "claimed_model": "qwen38",
+   "ended_at": 1794665295.9505663,
+   "id": "01a1da3b-1806-7c33-8b3c-388e291afcd1",
+   "kind": "review:build:zeroclaw",
+   "parent_job_id": "01a1d3b5-029e-7d29-bc77-9e27645957ca",
+   "preferred_models": [
+    "qwen38"
+   ],
+   "result": {
+    "base_sha": "d4dcb597cc4f00c8f926783b3dabb976419b3d0a",
+    "branch": "hv/bk-ng-nc-07-20261112",
+    "error": "review incomplete: review chunk 1/1: policy check during reviewer turn: policy violation during reviewer turn: reviewer provenance mismatch: requested qwen38, response model tydeus-coder; additionally failed to persist routing health: No such file or directory (os error 2)",
+    "files_changed": [
+     "REVIEW_VERDICT_hv-bk-ng-nc-07-20261112.json"
+    ],
+    "head_sha": "afdd4fba577ee489737a27a2eca8ea2ce5c8f1eb",
+    "remote_sha": "afdd4fba577ee489737a27a2eca8ea2ce5c8f1eb",
+    "remote_verified": true,
+    "reviewer": {
+     "model": "qwen38",
+     "models": [
+      "qwen38"
+     ],
+     "source": "launched_route",
+     "verdict": null
+    }
+   },
+   "status": "cancelled"
+  }
+ ],
+ "children": [
+  {
+   "claimed_model": "qwen38",
+   "ended_at": 1794710060.4851346,
+   "id": "01a1dd0d-8c33-7974-9be1-412402191318",
+   "kind": "review:build:zeroclaw",
+   "parent_job_id": "01a1d4f3-29a1-7669-9edd-13bbef979b14",
+   "preferred_models": [
+    "qwen38"
+   ],
+   "result": {
+    "base_sha": "e2d9458e454d02569e26c51b647e470c1529799a",
+    "branch": "review/hv/bk-ng-gh-77-20261112-01a1dd0d-8c33-7974-9be1-412402191318",
+    "files_changed": [
+     "REVIEW_VERDICT_hv-bk-ng-gh-77-20261112.json"
+    ],
+    "head_sha": "9492ff9e6628d3586badbec2470aa853e4512d1e",
+    "remote_sha": "9492ff9e6628d3586badbec2470aa853e4512d1e",
+    "remote_verified": true,
+    "review_evidence": {
+     "failed_models": 1,
+     "failure": {
+      "class": "transient",
+      "code": "reviewers_unavailable",
+      "detail": {
+       "message": "review failed: 0/1 reviewers completed (all errors; see diagnostics above). A review that no model produced must not be reported as success."
+      }
+     },
+     "ok_models": 0,
+     "requested": 1,
+     "reviewers": [
+      {
+       "model": "qwen38",
+       "verdict": "request_changes"
+      }
+     ]
+    },
+    "review_verdict": "request_changes",
+    "reviewed_head": "e2d9458e454d02569e26c51b647e470c1529799a",
+    "reviewer": {
+     "model": "qwen38",
+     "models": [
+      "qwen38"
+     ],
+     "source": "zoder_verdict",
+     "verdict": "request_changes"
+    },
+    "reviewer_route": "qwen38"
+   },
+   "status": "done"
+  },
+  {
+   "claimed_model": "cerberus-reviewer",
+   "ended_at": 1794709695.1499822,
+   "id": "01a1dd08-989a-7c2f-bd4e-42149c80594c",
+   "kind": "review:build:zeroclaw",
+   "parent_job_id": "01a1da7e-5542-71a5-a486-d8a054121f7b",
+   "preferred_models": [
+    "cerberus-reviewer"
+   ],
+   "result": {
+    "base_sha": "956e33318b65dbe095d510b9e630bcdb8c813de7",
+    "branch": "review/freebuff/FB880-20261107-01a1dd08-989a-7c2f-bd4e-42149c80594c",
+    "files_changed": [
+     "REVIEW_VERDICT_freebuff-FB880-20261107.json"
+    ],
+    "head_sha": "4a411d07db651924b0405b2f285c12594ae2d559",
+    "remote_sha": "4a411d07db651924b0405b2f285c12594ae2d559",
+    "remote_verified": true,
+    "review_evidence": {
+     "failed_models": 1,
+     "failure": {
+      "class": "permanent",
+      "code": "diff_truncated",
+      "detail": {
+       "message": "the review diff was truncated during acquisition at 1048576 bytes, so the tail of the change was never captured; refusing to review (or approve) a partial diff. Narrow the scope (--scope working-tree, a nearer --base), exclude generated files (--exclude <glob>), or review the change in pieces"
+      }
+     },
+     "ok_models": 0,
+     "requested": 1,
+     "reviewers": [
+      {
+       "model": "(truncated)",
+       "ok": false,
+       "summary": "reviewer failed: the review diff was truncated during acquisition at 1048576 bytes, so the tail of the change was never ",
+       "verdict": "comment"
+      }
+     ]
+    },
+    "review_verdict": "request_changes",
+    "reviewed_head": "956e33318b65dbe095d510b9e630bcdb8c813de7",
+    "reviewer": {
+     "model": "cerberus-reviewer",
+     "models": [
+      "cerberus-reviewer"
+     ],
+     "source": "launched_route",
+     "verdict": null
+    },
+    "reviewer_route": "cerberus-reviewer"
+   },
+   "status": "done"
+  },
+  {
+   "claimed_model": "zai-org/glm-5.3",
+   "ended_at": 1794702758.7638438,
+   "id": "01a1dc9e-c09c-7ad3-9e64-02a5ece0cab1",
+   "kind": "review:build:zeroclaw",
+   "parent_job_id": "01a1d964-aa20-7274-bde2-7b80e26c42a2",
+   "preferred_models": [
+    "zai-org/glm-5.3"
+   ],
+   "result": {
+    "base_sha": "1f347296c97415c237ccc2637ba43e0874051888",
+    "branch": "review/hv/ty-mn-mnemos-tunnels-cloudflare-bridge-20261105-01a1dc9e-c09c-7ad3-9e64-02a5ece0cab1",
+    "files_changed": [
+     "REVIEW_VERDICT_hv-ty-mn-mnemos-tunnels-cloudflare-bridge-20261105.json"
+    ],
+    "head_sha": "80b8ea9da10dc08b6e06421fc306365aae9464b4",
+    "remote_sha": "80b8ea9da10dc08b6e06421fc306365aae9464b4",
+    "remote_verified": true,
+    "review_evidence": {
+     "failed_models": 1,
+     "failure": {
+      "class": "transient",
+      "code": "reviewers_unavailable",
+      "detail": {
+       "message": "review failed: 0/1 reviewers completed (all errors; see diagnostics above). A review that no model produced must not be reported as success."
+      }
+     },
+     "ok_models": 0,
+     "requested": 1,
+     "reviewers": [
+      {
+       "model": "zai-org/glm-5.3",
+       "verdict": "request_changes"
+      }
+     ]
+    },
+    "review_verdict": "request_changes",
+    "reviewed_head": "1f347296c97415c237ccc2637ba43e0874051888",
+    "reviewer": {
+     "model": "zai-org/glm-5.3",
+     "models": [
+      "zai-org/glm-5.3"
+     ],
+     "source": "zoder_verdict",
+     "verdict": "request_changes"
+    },
+    "reviewer_route": "zai-org/glm-5.3"
+   },
+   "status": "done"
+  },
+  {
+   "claimed_model": "cerberus-reviewer",
+   "ended_at": 1794701697.5114994,
+   "id": "01a1dc8d-b878-7d35-99f0-cee65a439c29",
+   "kind": "review:freebuff",
+   "parent_job_id": "01a1b854-622f-7860-bb7f-d0352ca4a631",
+   "preferred_models": [
+    "cerberus-reviewer"
+   ],
+   "result": {
+    "base_sha": "04f0ca6384a89bc6d3c33b220e5066042db215df",
+    "branch": "review/freebuff/fb7-20261029-01a1dc8d-b878-7d35-99f0-cee65a439c29",
+    "files_changed": [
+     "REVIEW_VERDICT_freebuff-fb7-20261029.json"
+    ],
+    "head_sha": "d8686ccfb5ba7aecee3eb0a73b7152f7b5518528",
+    "remote_sha": "d8686ccfb5ba7aecee3eb0a73b7152f7b5518528",
+    "remote_verified": true,
+    "review_evidence": {
+     "failed_models": 0,
+     "ok_models": 1,
+     "requested": 1,
+     "reviewers": [
+      {
+       "model": "cerberus-reviewer",
+       "ok": true,
+       "summary": "The diff adds documentation, host configuration files, timer adjustments and two new helper scripts with tests for the F",
+       "verdict": "approve"
+      }
+     ]
+    },
+    "review_verdict": "approve",
+    "reviewed_head": "04f0ca6384a89bc6d3c33b220e5066042db215df",
+    "reviewer": {
+     "model": "cerberus-reviewer",
+     "models": [
+      "cerberus-reviewer"
+     ],
+     "source": "zoder_verdict",
+     "verdict": "approve"
+    },
+    "reviewer_route": "cerberus-reviewer"
+   },
+   "status": "done"
+  },
+  {
+   "claimed_model": "deepseek-flash",
+   "ended_at": 1794697983.81351,
+   "id": "01a1dc55-d054-7c55-bbca-b169fe5207cd",
+   "kind": "review:build:zeroclaw",
+   "parent_job_id": "01a1d914-e82a-7e42-9b82-c80ac1624a17",
+   "preferred_models": [
+    "deepseek-flash"
+   ],
+   "result": {
+    "base_sha": "72338794acd33d8ce0f4128d4e1bdf2d256f9060",
+    "branch": "review/hv/lt-dlq-text-keys-copy-20261111-01a1dc55-d054-7c55-bbca-b169fe5207cd",
+    "files_changed": [
+     "REVIEW_VERDICT_hv-lt-dlq-text-keys-copy-20261111.json"
+    ],
+    "head_sha": "7de6ccaff6a9ea7e098ae76e7f830511afe1cb1f",
+    "remote_sha": "7de6ccaff6a9ea7e098ae76e7f830511afe1cb1f",
+    "remote_verified": true,
+    "review_evidence": {
+     "failed_models": 0,
+     "ok_models": 1,
+     "requested": 1,
+     "reviewers": [
+      {
+       "model": "deepseek-flash",
+       "ok": true,
+       "summary": "The core change (copying disposition.DLQ_TEXT_KEYS into EXTRA_COLUMNS and backfilling them from the bus row's result) is",
+       "verdict": "comment"
+      }
+     ]
+    },
+    "review_verdict": "approve",
+    "reviewed_head": "72338794acd33d8ce0f4128d4e1bdf2d256f9060",
+    "reviewer": {
+     "model": "deepseek-flash",
+     "models": [
+      "deepseek-flash"
+     ],
+     "source": "zoder_verdict",
+     "verdict": "comment"
+    },
+    "reviewer_route": "deepseek-flash"
+   },
+   "status": "done"
+  },
+  {
+   "claimed_model": "gemini-3.8-flash",
+   "ended_at": 1794697145.4442906,
+   "id": "01a1dc42-4416-7787-ad6d-9dd524da450e",
+   "kind": "review:build:zeroclaw",
+   "parent_job_id": "01a1d77e-5808-742a-a1ea-2bc43253752c",
+   "preferred_models": [
+    "studio-freebuff-reviewer"
+   ],
+   "result": {
+    "base_sha": "c3cd62283f86efffaf3bdc194c2f380db7385216",
+    "branch": "review/hv/bk-ng-nc-26-20261112-01a1dc42-4416-7787-ad6d-9dd524da450e",
+    "files_changed": [
+     "REVIEW_VERDICT_hv-bk-ng-nc-26-20261112.json"
+    ],
+    "head_sha": "066e3be0908d91ee88a897e86733ef4cd8022e74",
+    "remote_sha": "066e3be0908d91ee88a897e86733ef4cd8022e74",
+    "remote_verified": true,
+    "review_evidence": {
+     "reviewers": [
+      {
+       "model": "deepseek-v4.1-flash",
+       "verdict": "approve"
+      }
+     ]
+    },
+    "review_verdict": "approve",
+    "reviewed_head": "c3cd62283f86efffaf3bdc194c2f380db7385216",
+    "reviewer": {
+     "head": "c3cd62283f86efffaf3bdc194c2f380db7385216",
+     "model": "deepseek-v4.1-flash",
+     "models": [
+      "deepseek-v4.1-flash"
+     ],
+     "source": "zoder_verdict",
+     "verdict": "approve"
+    },
+    "reviewer_route": "studio-freebuff-reviewer"
+   },
+   "status": "done"
+  },
+  {
+   "claimed_model": "muse-spark-1.3-contributor",
+   "ended_at": 1794695537.911734,
+   "id": "01a1dc2f-ef0c-7b1f-aaa0-c0e9bcd14e83",
+   "kind": "review:build:zeroclaw",
+   "parent_job_id": "01a1d242-5cd8-74a0-b792-fc57726a9d89",
+   "preferred_models": [
+    "muse-spark-1.3-contributor"
+   ],
+   "result": {
+    "base_sha": "96641bf1fe8a69ab72ab6968416c54d43d8860ff",
+    "branch": "review/hv/bk-ng-nc-01-20261112-01a1dc2f-ef0c-7b1f-aaa0-c0e9bcd14e83",
+    "files_changed": [
+     "REVIEW_VERDICT_hv-bk-ng-nc-01-20261112.json"
+    ],
+    "head_sha": "ea847bc72438c6bf71feb133255297a21630e75a",
+    "remote_sha": "ea847bc72438c6bf71feb133255297a21630e75a",
+    "remote_verified": true,
+    "review_evidence": {
+     "failed_models": 1,
+     "failure": {
+      "class": "permanent",
+      "code": "diff_truncated",
+      "detail": {
+       "message": "the review diff was truncated during acquisition at 1048576 bytes, so the tail of the change was never captured; refusing to review (or approve) a partial diff. Narrow the scope (--scope working-tree, a nearer --base), exclude generated files (--exclude <glob>), or review the change in pieces"
+      }
+     },
+     "ok_models": 0,
+     "requested": 1,
+     "reviewers": [
+      {
+       "model": "(truncated)",
+       "ok": false,
+       "summary": "reviewer failed: the review diff was truncated during acquisition at 1048576 bytes, so the tail of the change was never ",
+       "verdict": "comment"
+      }
+     ]
+    },
+    "review_verdict": "request_changes",
+    "reviewed_head": "96641bf1fe8a69ab72ab6968416c54d43d8860ff",
+    "reviewer": {
+     "model": "muse-spark-1.3-contributor",
+     "models": [
+      "muse-spark-1.3-contributor"
+     ],
+     "source": "launched_route",
+     "verdict": null
+    },
+    "reviewer_route": "muse-spark-1.3-contributor"
+   },
+   "status": "done"
+  },
+  {
+   "claimed_model": "cerberus-reviewer",
+   "ended_at": 1794694430.756136,
+   "id": "01a1dc05-715d-7de5-969a-b98c0e2fa68c",
+   "kind": "review:build:zeroclaw",
+   "parent_job_id": "01a1da7e-5542-71a5-a486-d8a054121f7b",
+   "preferred_models": [
+    "cerberus-reviewer"
+   ],
+   "result": {
+    "base_sha": "956e33318b65dbe095d510b9e630bcdb8c813de7",
+    "branch": "review/freebuff/FB880-20261107-01a1dc05-715d-7de5-969a-b98c0e2fa68c",
+    "files_changed": [
+     "REVIEW_VERDICT_freebuff-FB880-20261107.json"
+    ],
+    "head_sha": "75e228f827a8b3a9149a9a1dfcefdca5f4b7058d",
+    "remote_sha": "15333b703b4a4f04aabbb7271bc514c8642994b3",
+    "remote_verified": false,
+    "review_evidence": {
+     "failed_models": 1,
+     "failure": {
+      "class": "permanent",
+      "code": "diff_truncated",
+      "detail": {
+       "message": "the review diff was truncated during acquisition at 1048576 bytes, so the tail of the change was never captured; refusing to review (or approve) a partial diff. Narrow the scope (--scope working-tree, a nearer --base), exclude generated files (--exclude <glob>), or review the change in pieces"
+      }
+     },
+     "ok_models": 0,
+     "requested": 1,
+     "reviewers": [
+      {
+       "model": "(truncated)",
+       "ok": false,
+       "summary": "reviewer failed: the review diff was truncated during acquisition at 1048576 bytes, so the tail of the change was never ",
+       "verdict": "comment"
+      }
+     ]
+    },
+    "review_verdict": "request_changes",
+    "reviewed_head": "956e33318b65dbe095d510b9e630bcdb8c813de7",
+    "reviewer": {
+     "model": "cerberus-reviewer",
+     "models": [
+      "cerberus-reviewer"
+     ],
+     "source": "launched_route",
+     "verdict": null
+    },
+    "reviewer_route": "cerberus-reviewer"
+   },
+   "status": "cancelled"
+  },
+  {
+   "claimed_model": "qwen38",
+   "ended_at": 1794693075.5552778,
+   "id": "01a1dc04-dcb5-7343-8d8e-026df432bc22",
+   "kind": "review:build:zeroclaw",
+   "parent_job_id": "01a1d77e-5808-742a-a1ea-2bc43253752c",
+   "preferred_models": [
+    "cerberus-reviewer"
+   ],
+   "result": {
+    "base_sha": "b7c6c6d28e058df61b396256b8ba79a59f3e4848",
+    "branch": "review/hv/bk-ng-nc-26-20261112-01a1dc04-dcb5-7343-8d8e-026df432bc22",
+    "files_changed": [
+     "REVIEW_VERDICT_hv-bk-ng-nc-26-20261112.json"
+    ],
+    "head_sha": "7b97bedc9537e24b7a74efee6dab662df2aaafa8",
+    "remote_sha": "7b97bedc9537e24b7a74efee6dab662df2aaafa8",
+    "remote_verified": true,
+    "review_evidence": {
+     "failed_models": 1,
+     "failure": {
+      "class": "transient",
+      "code": "reviewers_unavailable",
+      "detail": {
+       "message": "review failed: 0/1 reviewers completed (all errors; see diagnostics above). A review that no model produced must not be reported as success."
+      }
+     },
+     "ok_models": 0,
+     "requested": 1,
+     "reviewers": [
+      {
+       "model": "cerberus-reviewer",
+       "verdict": "request_changes"
+      }
+     ]
+    },
+    "review_verdict": "request_changes",
+    "reviewed_head": "b7c6c6d28e058df61b396256b8ba79a59f3e4848",
+    "reviewer": {
+     "model": "cerberus-reviewer",
+     "models": [
+      "cerberus-reviewer"
+     ],
+     "source": "zoder_verdict",
+     "verdict": "request_changes"
+    },
+    "reviewer_route": "cerberus-reviewer"
+   },
+   "status": "done"
+  },
+  {
+   "claimed_model": "gemini-4-argon",
+   "ended_at": 1794692763.313402,
+   "id": "01a1dc05-71a0-7cef-b456-5fca9c74535f",
+   "kind": "review:build:zeroclaw",
+   "parent_job_id": "01a1d969-4c36-7a3e-84cb-f2244fda4536",
+   "preferred_models": [
+    "gemini-4-argon"
+   ],
+   "result": {
+    "base_sha": "8ce081d59746894991a9d062ba80dd7d21074463",
+    "branch": "review/hv/ncz-lt-kver-stable-guard-20261111-01a1dc05-71a0-7cef-b456-5fca9c74535f",
+    "files_changed": [
+     "REVIEW_VERDICT_hv-ncz-lt-kver-stable-guard-20261111.json"
+    ],
+    "head_sha": "729d830d70611d94f8f763fafad087ce593ed74b",
+    "remote_sha": "729d830d70611d94f8f763fafad087ce593ed74b",
+    "remote_verified": true,
+    "review_evidence": {
+     "failed_models": 1,
+     "failure": {
+      "class": "permanent",
+      "code": "diff_truncated",
+      "detail": {
+       "message": "the review diff was truncated during acquisition at 1048576 bytes, so the tail of the change was never captured; refusing to review (or approve) a partial diff. Narrow the scope (--scope working-tree, a nearer --base), exclude generated files (--exclude <glob>), or review the change in pieces"
+      }
+     },
+     "ok_models": 0,
+     "requested": 1,
+     "reviewers": [
+      {
+       "model": "(truncated)",
+       "ok": false,
+       "summary": "reviewer failed: the review diff was truncated during acquisition at 1048576 bytes, so the tail of the change was never ",
+       "verdict": "comment"
+      }
+     ]
+    },
+    "review_verdict": "request_changes",
+    "reviewed_head": "8ce081d59746894991a9d062ba80dd7d21074463",
+    "reviewer": {
+     "model": "gemini-4-argon",
+     "models": [
+      "gemini-4-argon"
+     ],
+     "source": "launched_route",
+     "verdict": null
+    },
+    "reviewer_route": "gemini-4-argon"
+   },
+   "status": "done"
+  },
+  {
+   "claimed_model": "tydeus-reviewer",
+   "ended_at": 1794691954.5180914,
+   "id": "01a1dbf4-6f9f-745c-8a24-ea1976c0d39b",
+   "kind": "review:build:zeroclaw",
+   "parent_job_id": "01a1d242-5cd8-74a0-b792-fc57726a9d89",
+   "preferred_models": [
+    "tydeus-reviewer"
+   ],
+   "result": {
+    "base_sha": "96641bf1fe8a69ab72ab6968416c54d43d8860ff",
+    "branch": "review/hv/bk-ng-nc-01-20261112-01a1dbf4-6f9f-745c-8a24-ea1976c0d39b",
+    "files_changed": [
+     "REVIEW_VERDICT_hv-bk-ng-nc-01-20261112.json"
+    ],
+    "head_sha": "52565d506c97607335ed4f561ab6665a751e0735",
+    "remote_sha": "52565d506c97607335ed4f561ab6665a751e0735",
+    "remote_verified": true,
+    "review_evidence": {
+     "failed_models": 1,
+     "failure": {
+      "class": "permanent",
+      "code": "diff_truncated",
+      "detail": {
+       "message": "the review diff was truncated during acquisition at 1048576 bytes, so the tail of the change was never captured; refusing to review (or approve) a partial diff. Narrow the scope (--scope working-tree, a nearer --base), exclude generated files (--exclude <glob>), or review the change in pieces"
+      }
+     },
+     "ok_models": 0,
+     "requested": 1,
+     "reviewers": [
+      {
+       "model": "(truncated)",
+       "ok": false,
+       "summary": "reviewer failed: the review diff was truncated during acquisition at 1048576 bytes, so the tail of the change was never ",
+       "verdict": "comment"
+      }
+     ]
+    },
+    "review_verdict": "request_changes",
+    "reviewed_head": "96641bf1fe8a69ab72ab6968416c54d43d8860ff",
+    "reviewer": {
+     "model": "tydeus-reviewer",
+     "models": [
+      "tydeus-reviewer"
+     ],
+     "source": "launched_route",
+     "verdict": null
+    },
+    "reviewer_route": "tydeus-reviewer"
+   },
+   "status": "done"
+  },
+  {
+   "claimed_model": "Gemma-4-31B-IT",
+   "ended_at": 1794689064.1803896,
+   "id": "01a1dbbc-e3d0-78ad-880a-683a933294d2",
+   "kind": "review:build:zeroclaw",
+   "parent_job_id": "01a1d3b5-029e-7d29-bc77-9e27645957ca",
+   "preferred_models": [
+    "Gemma-4-31B-IT"
+   ],
+   "result": {
+    "base_sha": "0bf6e253e8ba8ff0026fc150f15c1247f10d3b8a",
+    "branch": "review/hv/bk-ng-nc-07-20261112-01a1dbbc-e3d0-78ad-880a-683a933294d2",
+    "files_changed": [
+     "REVIEW_VERDICT_hv-bk-ng-nc-07-20261112.json"
+    ],
+    "head_sha": "1d4ad60c4fe9743807eed4abf7310122b5db575c",
+    "remote_sha": "1d4ad60c4fe9743807eed4abf7310122b5db575c",
+    "remote_verified": true,
+    "review_evidence": {
+     "failed_models": 0,
+     "ok_models": 1,
+     "requested": 1,
+     "reviewers": [
+      {
+       "model": "Gemma-4-31B-IT",
+       "ok": true,
+       "summary": "The change implements a robust, pinned, and cached fetch mechanism for libdrm source inputs, replacing a live-pool curl ",
+       "verdict": "approve"
+      }
+     ]
+    },
+    "review_verdict": "approve",
+    "reviewed_head": "0bf6e253e8ba8ff0026fc150f15c1247f10d3b8a",
+    "reviewer": {
+     "model": "Gemma-4-31B-IT",
+     "models": [
+      "Gemma-4-31B-IT"
+     ],
+     "source": "zoder_verdict",
+     "verdict": "approve"
+    },
+    "reviewer_route": "Gemma-4-31B-IT"
+   },
+   "status": "done"
+  },
+  {
+   "claimed_model": "muse-wonder-1.0",
+   "ended_at": 1794682908.5562868,
+   "id": "01a1db6f-1ed9-762a-8fa8-32f0a55b0323",
+   "kind": "review:build:zeroclaw-20261114",
+   "parent_job_id": "",
+   "preferred_models": [
+    "muse-wonder-1.0"
+   ],
+   "result": {
+    "base_sha": "b7c6c6d28e058df61b396256b8ba79a59f3e4848",
+    "branch": "review/hv/bk-ng-nc-26-20261112-01a1db6f-1ed9-762a-8fa8-32f0a55b0323",
+    "files_changed": [
+     "REVIEW_VERDICT_hv-bk-ng-nc-26-20261112.json"
+    ],
+    "head_sha": "3673c1864d7c7ac5f5b6eaa84ac19479e6a2d3e5",
+    "remote_sha": "3673c1864d7c7ac5f5b6eaa84ac19479e6a2d3e5",
+    "remote_verified": true,
+    "review_evidence": {
+     "failed_models": 1,
+     "failure": {
+      "class": "permanent",
+      "code": "diff_truncated",
+      "detail": {
+       "message": "the review diff was truncated during acquisition at 1048576 bytes, so the tail of the change was never captured; refusing to review (or approve) a partial diff. Narrow the scope (--scope working-tree, a nearer --base), exclude generated files (--exclude <glob>), or review the change in pieces"
+      }
+     },
+     "ok_models": 0,
+     "requested": 1,
+     "reviewers": [
+      {
+       "model": "(truncated)",
+       "ok": false,
+       "summary": "reviewer failed: the review diff was truncated during acquisition at 1048576 bytes, so the tail of the change was never ",
+       "verdict": "comment"
+      }
+     ]
+    },
+    "review_verdict": "request_changes",
+    "reviewed_head": "b7c6c6d28e058df61b396256b8ba79a59f3e4848",
+    "reviewer": {
+     "model": "muse-wonder-1.0",
+     "models": [
+      "muse-wonder-1.0"
+     ],
+     "source": "launched_route",
+     "verdict": null
+    },
+    "reviewer_route": "muse-wonder-1.0"
+   },
+   "status": "done"
+  },
+  {
+   "claimed_model": "Qwen3.8-27B",
+   "ended_at": 1794679088.2998486,
+   "id": "01a1db34-d7ea-70b7-b48e-752961bc0743",
+   "kind": "review:build:zeroclaw",
+   "parent_job_id": "01a1d0d3-ddea-7ed8-9190-b5091700670a",
+   "preferred_models": [
+    "Qwen3.8-27B"
+   ],
+   "result": {
+    "base_sha": "ebb4efe240c3513d36815b0b17d03f443a47135c",
+    "branch": "review/freebuff/FB1129-20261107-01a1db34-d7ea-70b7-b48e-752961bc0743",
+    "files_changed": [
+     "REVIEW_VERDICT_freebuff-FB1129-20261107.json"
+    ],
+    "head_sha": "d5e6135557a932b4b3cd15b9ce10d9d1e8477c5d",
+    "remote_sha": "d5e6135557a932b4b3cd15b9ce10d9d1e8477c5d",
+    "remote_verified": true,
+    "review_evidence": {
+     "failed_models": 0,
+     "ok_models": 1,
+     "requested": 1,
+     "reviewers": [
+      {
+       "model": "Qwen3.8-27B",
+       "ok": true,
+       "summary": "The diff addresses a critical ReDoS vulnerability in the secret detection module, optimizes async I/O by offloading heav",
+       "verdict": "approve"
+      }
+     ]
+    },
+    "review_verdict": "approve",
+    "reviewed_head": "ebb4efe240c3513d36815b0b17d03f443a47135c",
+    "reviewer": {
+     "model": "Qwen3.8-27B",
+     "models": [
+      "Qwen3.8-27B"
+     ],
+     "source": "zoder_verdict",
+     "verdict": "approve"
+    },
+    "reviewer_route": "Qwen3.8-27B"
+   },
+   "status": "done"
+  },
+  {
+   "claimed_model": "gemini-4-argon",
+   "ended_at": 1794678861.7432714,
+   "id": "01a1db31-511b-7ce9-a336-5bc513493771",
+   "kind": "review:build:zeroclaw",
+   "parent_job_id": "01a1ccd7-556a-7d1c-9035-165fcdd3ee31",
+   "preferred_models": [
+    "gemini-4-argon"
+   ],
+   "result": {
+    "base_sha": "0f971c59008246274f13143297636493f60b8e7f",
+    "branch": "review/hv/adr-d-mn6-20261107-01a1db31-511b-7ce9-a336-5bc513493771",
+    "files_changed": [
+     "REVIEW_VERDICT_hv-adr-d-mn6-20261107.json"
+    ],
+    "head_sha": "19d9ff43f46c800e6fff0daa855f272d5c84a5ad",
+    "remote_sha": "19d9ff43f46c800e6fff0daa855f272d5c84a5ad",
+    "remote_verified": true,
+    "review_evidence": {
+     "failed_models": 0,
+     "failure": {
+      "class": "blocked",
+      "code": "review_blocked",
+      "detail": {
+       "message": "review blocked: aggregate verdict `request_changes` requests changes (a blocking review must not exit 0)"
+      }
+     },
+     "ok_models": 1,
+     "requested": 1,
+     "reviewers": [
+      {
+       "model": "gemini-4-argon",
+       "ok": true,
+       "summary": "Chunk 1/12: Reviewed part 1 of 3 of the new ADR document `docs/adr/ADR-D-MN6-migration-ledger-semantics-mn-21.md`. No de",
+       "verdict": "request_changes"
+      }
+     ]
+    },
+    "review_verdict": "request_changes",
+    "reviewed_head": "0f971c59008246274f13143297636493f60b8e7f",
+    "reviewer": {
+     "model": "gemini-4-argon",
+     "models": [
+      "gemini-4-argon"
+     ],
+     "source": "zoder_verdict",
+     "verdict": "request_changes"
+    },
+    "reviewer_route": "gemini-4-argon"
+   },
+   "status": "done"
+  },
+  {
+   "claimed_model": "deepseek-flash",
+   "ended_at": 1794678818.178567,
+   "id": "01a1db31-50bd-7da1-b032-604389e825e9",
+   "kind": "review:build:zeroclaw",
+   "parent_job_id": "01a1d9f0-66ab-794c-8692-bf0c89778a29",
+   "preferred_models": [
+    "deepseek-flash"
+   ],
+   "result": {
+    "base_sha": "5467b14377f31ccac531bf0c6976873bb10c890c",
+    "branch": "review/hv/adr-d-dsh4-20261107-01a1db31-50bd-7da1-b032-604389e825e9",
+    "files_changed": [
+     "REVIEW_VERDICT_hv-adr-d-dsh4-20261107.json"
+    ],
+    "head_sha": "105372415097eecc4502e64ce7f086a459745a0f",
+    "remote_sha": "105372415097eecc4502e64ce7f086a459745a0f",
+    "remote_verified": true,
+    "review_evidence": {
+     "failed_models": 0,
+     "failure": {
+      "class": "blocked",
+      "code": "review_blocked",
+      "detail": {
+       "message": "review blocked: aggregate verdict `request_changes` requests changes (a blocking review must not exit 0)"
+      }
+     },
+     "ok_models": 1,
+     "requested": 1,
+     "reviewers": [
+      {
+       "model": "deepseek-flash",
+       "ok": true,
+       "summary": "The diff appends roughly 2,240 lines to LANDING-NOTE-hv-adr-d-dsh4-20261107.md, but the content is not a record of disti",
+       "verdict": "request_changes"
+      }
+     ]
+    },
+    "review_verdict": "request_changes",
+    "reviewed_head": "5467b14377f31ccac531bf0c6976873bb10c890c",
+    "reviewer": {
+     "model": "deepseek-flash",
+     "models": [
+      "deepseek-flash"
+     ],
+     "source": "zoder_verdict",
+     "verdict": "request_changes"
+    },
+    "reviewer_route": "deepseek-flash"
+   },
+   "status": "done"
+  },
+  {
+   "claimed_model": "claude-sonnet-5-5",
+   "ended_at": 1794678627.8407624,
+   "id": "01a1db2d-6da5-7302-98c8-f6bec11fdad2",
+   "kind": "review:build:zeroclaw",
+   "parent_job_id": "01a1d9b4-708f-74b5-8778-9e3ee3d1d92c",
+   "preferred_models": [
+    "studio-claude-reviewer"
+   ],
+   "result": {
+    "base_sha": "b8e6744a7826f931f597dd9534d9c70086bf5827",
+    "branch": "review/hv/bl-ct-doctor-author-gap-20261107-01a1db2d-6da5-7302-98c8-f6bec11fdad2",
+    "files_changed": [
+     "REVIEW_VERDICT_hv-bl-ct-doctor-author-gap-20261107.json"
+    ],
+    "head_sha": "48909e1d5382da7e1fe9b207b63250cf4d10d71a",
+    "remote_sha": "48909e1d5382da7e1fe9b207b63250cf4d10d71a",
+    "remote_verified": true,
+    "review_evidence": {
+     "reviewers": [
+      {
+       "model": "claude-sonnet-5-5",
+       "verdict": "approve"
+      }
+     ]
+    },
+    "review_verdict": "approve",
+    "reviewed_head": "b8e6744a7826f931f597dd9534d9c70086bf5827",
+    "reviewer": {
+     "head": "b8e6744a7826f931f597dd9534d9c70086bf5827",
+     "model": "claude-sonnet-5-5",
+     "models": [
+      "claude-sonnet-5-5"
+     ],
+     "source": "zoder_verdict",
+     "verdict": "approve"
+    },
+    "reviewer_route": "studio-claude-reviewer"
+   },
+   "status": "done"
+  },
+  {
+   "claimed_model": "deepseek-flash",
+   "ended_at": 1794678298.9442863,
+   "id": "01a1db28-c239-70a3-9a14-87da9926cc90",
+   "kind": "review:build:zeroclaw",
+   "parent_job_id": "01a1d969-4c36-7a3e-84cb-f2244fda4536",
+   "preferred_models": [
+    "deepseek-flash"
+   ],
+   "result": {
+    "base_sha": "8ce081d59746894991a9d062ba80dd7d21074463",
+    "branch": "review/hv/ncz-lt-kver-stable-guard-20261111-01a1db28-c239-70a3-9a14-87da9926cc90",
+    "files_changed": [
+     "REVIEW_VERDICT_hv-ncz-lt-kver-stable-guard-20261111.json"
+    ],
+    "head_sha": "1eb9f79246d663a289bc3246ca1d89e6e2ebe6df",
+    "remote_sha": "1eb9f79246d663a289bc3246ca1d89e6e2ebe6df",
+    "remote_verified": true,
+    "review_evidence": {
+     "failed_models": 1,
+     "failure": {
+      "class": "permanent",
+      "code": "diff_truncated",
+      "detail": {
+       "message": "the review diff was truncated during acquisition at 1048576 bytes, so the tail of the change was never captured; refusing to review (or approve) a partial diff. Narrow the scope (--scope working-tree, a nearer --base), exclude generated files (--exclude <glob>), or review the change in pieces"
+      }
+     },
+     "ok_models": 0,
+     "requested": 1,
+     "reviewers": [
+      {
+       "model": "(truncated)",
+       "ok": false,
+       "summary": "reviewer failed: the review diff was truncated during acquisition at 1048576 bytes, so the tail of the change was never ",
+       "verdict": "comment"
+      }
+     ]
+    },
+    "review_verdict": "request_changes",
+    "reviewed_head": "8ce081d59746894991a9d062ba80dd7d21074463",
+    "reviewer": {
+     "model": "deepseek-flash",
+     "models": [
+      "deepseek-flash"
+     ],
+     "source": "launched_route",
+     "verdict": null
+    },
+    "reviewer_route": "deepseek-flash"
+   },
+   "status": "done"
+  },
+  {
+   "claimed_model": "MiniMax-M3",
+   "ended_at": 1794678296.6654215,
+   "id": "01a1db28-c2a8-7c3c-a433-facef881e1e5",
+   "kind": "review:build:zeroclaw",
+   "parent_job_id": "01a1c9a2-7463-7cdc-b877-fd3b30dbdf24",
+   "preferred_models": [
+    "MiniMax-M3"
+   ],
+   "result": {
+    "base_sha": "7042bf038ed41945f9e062e550b21d85d84e188b",
+    "branch": "review/hv/lt-no-snapshot-fixture-20261111-01a1db28-c2a8-7c3c-a433-facef881e1e5",
+    "files_changed": [
+     "REVIEW_VERDICT_hv-lt-no-snapshot-fixture-20261111.json"
+    ],
+    "head_sha": "44d94d1a7a8f63fe739d90eafd0f22c63363a6ae",
+    "remote_sha": "44d94d1a7a8f63fe739d90eafd0f22c63363a6ae",
+    "remote_verified": true,
+    "review_evidence": {
+     "failed_models": 0,
+     "ok_models": 1,
+     "requested": 1,
+     "reviewers": [
+      {
+       "model": "MiniMax-M3",
+       "ok": true,
+       "summary": "The test-only fixtures isolate the affected suites from any host-level model-strength configuration by pointing the poli",
+       "verdict": "approve"
+      }
+     ]
+    },
+    "review_verdict": "approve",
+    "reviewed_head": "7042bf038ed41945f9e062e550b21d85d84e188b",
+    "reviewer": {
+     "model": "MiniMax-M3",
+     "models": [
+      "MiniMax-M3"
+     ],
+     "source": "zoder_verdict",
+     "verdict": "approve"
+    },
+    "reviewer_route": "MiniMax-M3"
+   },
+   "status": "done"
+  },
+  {
+   "claimed_model": "MiniMax-M3.1-Flash",
+   "ended_at": 1794678256.213709,
+   "id": "01a1db28-c2da-77b4-8162-7a5fee09e217",
+   "kind": "review:build:zeroclaw",
+   "parent_job_id": "01a1d67a-f8df-73ae-8a7c-6a9ca1f6eb1e",
+   "preferred_models": [
+    "MiniMax-M3.1-Flash"
+   ],
+   "result": {
+    "base_sha": "7bbc920825ebac7421a3d8ae9d3e2df3b935cb5c",
+    "branch": "review/hv/bk-ng2-mn-009-20261113-01a1db28-c2da-77b4-8162-7a5fee09e217",
+    "files_changed": [
+     "REVIEW_VERDICT_hv-bk-ng2-mn-009-20261113.json"
+    ],
+    "head_sha": "0b8ac693cfe9f20c6acf1630e8e411e11b08e5ac",
+    "remote_sha": "0b8ac693cfe9f20c6acf1630e8e411e11b08e5ac",
+    "remote_verified": true,
+    "review_evidence": {
+     "failed_models": 0,
+     "ok_models": 1,
+     "requested": 1,
+     "reviewers": [
+      {
+       "model": "MiniMax-M3.1-Flash",
+       "ok": true,
+       "summary": "The diff adds bounded and validated federation response handling, improves embedding batch correspondence and dimensiona",
+       "verdict": "approve"
+      }
+     ]
+    },
+    "review_verdict": "approve",
+    "reviewed_head": "7bbc920825ebac7421a3d8ae9d3e2df3b935cb5c",
+    "reviewer": {
+     "model": "MiniMax-M3.1-Flash",
+     "models": [
+      "MiniMax-M3.1-Flash"
+     ],
+     "source": "zoder_verdict",
+     "verdict": "approve"
+    },
+    "reviewer_route": "MiniMax-M3.1-Flash"
+   },
+   "status": "done"
+  },
+  {
+   "claimed_model": "cerberus-reviewer",
+   "ended_at": 1794678241.3137262,
+   "id": "01a1db20-2fab-7e16-9a25-78e4d0accb62",
+   "kind": "review:build:zeroclaw",
+   "parent_job_id": "01a1b84d-9776-7d7c-85ab-90388fa97bf3",
+   "preferred_models": [
+    "cerberus-reviewer"
+   ],
+   "result": {
+    "base_sha": "2e8cb45d56c2cfad1053a36b8af68533583b63cd",
+    "branch": "review/hv/bl-zc-02-20261107-01a1db20-2fab-7e16-9a25-78e4d0accb62",
+    "files_changed": [
+     "REVIEW_VERDICT_hv-bl-zc-02-20261107.json"
+    ],
+    "head_sha": "0fad8cbd822f8f2d5e43888818cbfe99ae2b48d2",
+    "remote_sha": "0fad8cbd822f8f2d5e43888818cbfe99ae2b48d2",
+    "remote_verified": true,
+    "review_evidence": {
+     "failed_models": 0,
+     "failure": {
+      "class": "blocked",
+      "code": "review_blocked",
+      "detail": {
+       "message": "review blocked: aggregate verdict `request_changes` requests changes (a blocking review must not exit 0)"
+      }
+     },
+     "ok_models": 1,
+     "requested": 1,
+     "reviewers": [
+      {
+       "model": "cerberus-reviewer",
+       "ok": true,
+       "summary": "The diff adds a shared in-flight reservation mechanism to prevent concurrent workers from overshooting the daily/monthly",
+       "verdict": "request_changes"
+      }
+     ]
+    },
+    "review_verdict": "request_changes",
+    "reviewed_head": "2e8cb45d56c2cfad1053a36b8af68533583b63cd",
+    "reviewer": {
+     "model": "cerberus-reviewer",
+     "models": [
+      "cerberus-reviewer"
+     ],
+     "source": "zoder_verdict",
+     "verdict": "request_changes"
+    },
+    "reviewer_route": "cerberus-reviewer"
+   },
+   "status": "done"
+  },
+  {
+   "claimed_model": "gemini-4-argon",
+   "ended_at": 1794677739.1863625,
+   "id": "01a1db20-2f3f-7ee2-a9df-70619ce278cb",
+   "kind": "review:build:zeroclaw",
+   "parent_job_id": "01a1c1db-19d4-75e5-a1b7-27bfd996f2fb",
+   "preferred_models": [
+    "gemini-4-argon"
+   ],
+   "result": {
+    "base_sha": "68d6b102b45952cf84c943e4854c7d0d5a5ffda3",
+    "branch": "review/hv/work-item-ledger-20261106-01a1db20-2f3f-7ee2-a9df-70619ce278cb",
+    "files_changed": [
+     "REVIEW_VERDICT_hv-work-item-ledger-20261106.json"
+    ],
+    "head_sha": "aba2f6409cfdd4574f534c5d44ddce2c2c93e3cd",
+    "remote_sha": "aba2f6409cfdd4574f534c5d44ddce2c2c93e3cd",
+    "remote_verified": true,
+    "review_evidence": {
+     "failed_models": 0,
+     "ok_models": 1,
+     "requested": 1,
+     "reviewers": [
+      {
+       "model": "gemini-4-argon",
+       "ok": true,
+       "summary": "Chunk 1/18: Reviewed part 1 of 18. The added review verdict artifact and the `#wi-panel` ledger table markup in `dashboa",
+       "verdict": "approve"
+      }
+     ]
+    },
+    "review_verdict": "approve",
+    "reviewed_head": "68d6b102b45952cf84c943e4854c7d0d5a5ffda3",
+    "reviewer": {
+     "model": "gemini-4-argon",
+     "models": [
+      "gemini-4-argon"
+     ],
+     "source": "zoder_verdict",
+     "verdict": "approve"
+    },
+    "reviewer_route": "gemini-4-argon"
+   },
+   "status": "done"
+  },
+  {
+   "claimed_model": "tydeus-reviewer",
+   "ended_at": 1794677237.0501027,
+   "id": "01a1db18-17d7-706d-8439-814aa36c4b99",
+   "kind": "review:build:zeroclaw",
+   "parent_job_id": "01a1c8d8-9cda-7dc6-b96d-ede36973b033",
+   "preferred_models": [
+    "tydeus-reviewer"
+   ],
+   "result": {
+    "base_sha": "2b428d073f0217083d1f02e0aade41a8a3d56b08",
+    "branch": "review/hv/bl-ct-workspace-20261107-01a1db18-17d7-706d-8439-814aa36c4b99",
+    "files_changed": [
+     "REVIEW_VERDICT_hv-bl-ct-workspace-20261107.json"
+    ],
+    "head_sha": "a3af9a4d0706b9405d9d1551d07b401e42ac7f4f",
+    "remote_sha": "a3af9a4d0706b9405d9d1551d07b401e42ac7f4f",
+    "remote_verified": true,
+    "review_evidence": {
+     "failed_models": 0,
+     "ok_models": 1,
+     "requested": 1,
+     "reviewers": [
+      {
+       "model": "tydeus-reviewer",
+       "ok": true,
+       "summary": "Chunk 1/4: The first part of the characterisation test suite for `hive/bus/domain/workspace.py` is well-structured and p",
+       "verdict": "comment"
+      }
+     ]
+    },
+    "review_verdict": "approve",
+    "reviewed_head": "2b428d073f0217083d1f02e0aade41a8a3d56b08",
+    "reviewer": {
+     "model": "tydeus-reviewer",
+     "models": [
+      "tydeus-reviewer"
+     ],
+     "source": "zoder_verdict",
+     "verdict": "comment"
+    },
+    "reviewer_route": "tydeus-reviewer"
+   },
+   "status": "done"
+  },
+  {
+   "claimed_model": "MiniMax-M3",
+   "ended_at": 1794676984.6312037,
+   "id": "01a1db0f-ec64-7b67-9765-6fe9a66cf8fe",
+   "kind": "review:build:zeroclaw",
+   "parent_job_id": "01a1c642-1c97-72b1-9c5e-4d85d90ff8c3",
+   "preferred_models": [
+    "MiniMax-M3"
+   ],
+   "result": {
+    "base_sha": "897e63e4acc506734403742541a2c435c6d0f247",
+    "branch": "review/freebuff/FB967-20261107-01a1db0f-ec64-7b67-9765-6fe9a66cf8fe",
+    "files_changed": [
+     "REVIEW_VERDICT_freebuff-FB967-20261107.json"
+    ],
+    "head_sha": "b9823d8cae0d5cc842d40d4d73f6b7eb3c634efb",
+    "remote_sha": "b9823d8cae0d5cc842d40d4d73f6b7eb3c634efb",
+    "remote_verified": true,
+    "review_evidence": {
+     "failed_models": 1,
+     "failure": {
+      "class": "transient",
+      "code": "reviewers_unavailable",
+      "detail": {
+       "message": "review failed: 0/1 reviewers completed (all errors; see diagnostics above). A review that no model produced must not be reported as success."
+      }
+     },
+     "ok_models": 0,
+     "requested": 1,
+     "reviewers": [
+      {
+       "model": "MiniMax-M3",
+       "verdict": "request_changes"
+      }
+     ]
+    },
+    "review_verdict": "request_changes",
+    "reviewed_head": "897e63e4acc506734403742541a2c435c6d0f247",
+    "reviewer": {
+     "model": "MiniMax-M3",
+     "models": [
+      "MiniMax-M3"
+     ],
+     "source": "zoder_verdict",
+     "verdict": "request_changes"
+    },
+    "reviewer_route": "MiniMax-M3"
+   },
+   "status": "done"
+  },
+  {
+   "claimed_model": "muse-spark-1.3-contributor",
+   "ended_at": 1794676183.6830456,
+   "id": "01a1db07-f93c-7d8e-86ac-de34e0445a03",
+   "kind": "review:build:zeroclaw",
+   "parent_job_id": "01a1d770-080a-7db9-96d7-87eab34bbe7c",
+   "preferred_models": [
+    "muse-spark-1.3-contributor"
+   ],
+   "result": {
+    "base_sha": "ea7c6cfc5fd4fa1bfc04a9978257119609eeef4d",
+    "branch": "review/hv/bk-nf-cx-03-20261112-01a1db07-f93c-7d8e-86ac-de34e0445a03",
+    "files_changed": [
+     "REVIEW_VERDICT_hv-bk-nf-cx-03-20261112.json"
+    ],
+    "head_sha": "e6161a30bdd4b0a2baeedaf31deab388f177b4cc",
+    "remote_sha": "e6161a30bdd4b0a2baeedaf31deab388f177b4cc",
+    "remote_verified": true,
+    "review_evidence": {
+     "failed_models": 0,
+     "ok_models": 1,
+     "requested": 1,
+     "reviewers": [
+      {
+       "model": "muse-spark-1.3-contributor",
+       "ok": true,
+       "summary": "Chunk 1/2: Test updates switch to explicit NCZ-48 marker extraction and extend identity-duplication checks to both deskt",
+       "verdict": "comment"
+      }
+     ]
+    },
+    "review_verdict": "approve",
+    "reviewed_head": "ea7c6cfc5fd4fa1bfc04a9978257119609eeef4d",
+    "reviewer": {
+     "model": "muse-spark-1.3-contributor",
+     "models": [
+      "muse-spark-1.3-contributor"
+     ],
+     "source": "zoder_verdict",
+     "verdict": "comment"
+    },
+    "reviewer_route": "muse-spark-1.3-contributor"
+   },
+   "status": "done"
+  },
+  {
+   "claimed_model": "muse-wonder-1.0",
+   "ended_at": 1794671697.1271856,
+   "id": "01a1daa0-f393-7b42-aaaa-70dcb0f31c07",
+   "kind": "review:build:zeroclaw",
+   "parent_job_id": "01a1d770-080a-7db9-96d7-87eab34bbe7c",
+   "preferred_models": [
+    "muse-wonder-1.0"
+   ],
+   "result": {
+    "base_sha": "a1000c28f787afc4bb11bb3170fd9a1149fde0ef",
+    "branch": "review/hv/bk-nf-cx-03-20261112-01a1daa0-f393-7b42-aaaa-70dcb0f31c07",
+    "files_changed": [
+     "REVIEW_VERDICT_hv-bk-nf-cx-03-20261112.json"
+    ],
+    "head_sha": "81d699415a0a5e7921c8a8e4bfce9847cd6afacb",
+    "remote_sha": "9d4decf0d51e8a1c18554ce22f0049a58f804b45",
+    "remote_verified": false,
+    "review_evidence": {
+     "failed_models": 0,
+     "failure": {
+      "class": "blocked",
+      "code": "review_blocked",
+      "detail": {
+       "message": "review blocked: aggregate verdict `request_changes` requests changes (a blocking review must not exit 0)"
+      }
+     },
+     "ok_models": 1,
+     "requested": 1,
+     "reviewers": [
+      {
+       "model": "muse-wonder-1.0",
+       "ok": true,
+       "summary": "The server-medium banner reintroduces the duplicated product/version identity that /etc/issue already provides, and the ",
+       "verdict": "request_changes"
+      }
+     ]
+    },
+    "review_verdict": "request_changes",
+    "reviewed_head": "a1000c28f787afc4bb11bb3170fd9a1149fde0ef",
+    "reviewer": {
+     "model": "muse-wonder-1.0",
+     "models": [
+      "muse-wonder-1.0"
+     ],
+     "source": "zoder_verdict",
+     "verdict": "request_changes"
+    },
+    "reviewer_route": "muse-wonder-1.0"
+   },
+   "status": "cancelled"
+  },
+  {
+   "claimed_model": "nvidia/nemotron-3-ultra-550b-a55b",
+   "ended_at": 1794670445.6018713,
+   "id": "01a1dab1-94a7-7e38-9d59-382b04f632f7",
+   "kind": "review:build:zeroclaw",
+   "parent_job_id": "01a1da4f-f7ae-7d1a-b0f1-3d2096622e3d",
+   "preferred_models": [
+    "nvidia/nemotron-3-ultra-550b-a55b"
+   ],
+   "result": {
+    "base_sha": "241a1f0bc81ac36c79bee92922028d75d7d75a83",
+    "branch": "review/hv/ty-mnemos-domain-headroom-library-20261105-01a1dab1-94a7-7e38-9d59-382b04f632f7",
+    "files_changed": [
+     "REVIEW_VERDICT_hv-ty-mnemos-domain-headroom-library-20261105.json"
+    ],
+    "head_sha": "d9a2707d0ef5092a83a8f19d902bba1894bca954",
+    "remote_sha": "d9a2707d0ef5092a83a8f19d902bba1894bca954",
+    "remote_verified": true,
+    "review_evidence": {
+     "failed_models": 0,
+     "ok_models": 1,
+     "requested": 1,
+     "reviewers": [
+      {
+       "model": "nvidia/nemotron-3-ultra-550b-a55b",
+       "ok": true,
+       "summary": "Chunk 1/2: The diff adds comprehensive characterisation tests for mnemos.domain.headroom.library (compress_text, compres",
+       "verdict": "approve"
+      }
+     ]
+    },
+    "review_verdict": "approve",
+    "reviewed_head": "241a1f0bc81ac36c79bee92922028d75d7d75a83",
+    "reviewer": {
+     "model": "nvidia/nemotron-3-ultra-550b-a55b",
+     "models": [
+      "nvidia/nemotron-3-ultra-550b-a55b"
+     ],
+     "source": "zoder_verdict",
+     "verdict": "approve"
+    },
+    "reviewer_route": "nvidia/nemotron-3-ultra-550b-a55b"
+   },
+   "status": "done"
+  },
+  {
+   "claimed_model": "zai-org/glm-5.3",
+   "ended_at": 1794669332.0494738,
+   "id": "01a1da8b-4605-78b4-9a6b-88f9d2df4027",
+   "kind": "review:build:zeroclaw",
+   "parent_job_id": "01a1d3c7-e178-7d3c-af2f-876cccf7969c",
+   "preferred_models": [
+    "zai-org/glm-5.3"
+   ],
+   "result": {
+    "base_sha": "6c1e901a6d7125262bd5c19295528bc23f1f52d6",
+    "branch": "review/hv/bk-ng-gh-69-20261112-01a1da8b-4605-78b4-9a6b-88f9d2df4027",
+    "files_changed": [
+     "REVIEW_VERDICT_hv-bk-ng-gh-69-20261112.json"
+    ],
+    "head_sha": "c3147aed118c8c6bb60a4aa947680a327f1cefe8",
+    "remote_sha": "758da668619fbe8a6d4dc45fa4905f2c51d1ac81",
+    "remote_verified": false,
+    "review_evidence": {
+     "failed_models": 1,
+     "failure": {
+      "class": "transient",
+      "code": "reviewers_unavailable",
+      "detail": {
+       "message": "review failed: 0/1 reviewers completed (all errors; see diagnostics above). A review that no model produced must not be reported as success."
+      }
+     },
+     "ok_models": 0,
+     "requested": 1,
+     "reviewers": [
+      {
+       "model": "zai-org/glm-5.3",
+       "verdict": "request_changes"
+      }
+     ]
+    },
+    "review_verdict": "request_changes",
+    "reviewed_head": "6c1e901a6d7125262bd5c19295528bc23f1f52d6",
+    "reviewer": {
+     "model": "zai-org/glm-5.3",
+     "models": [
+      "zai-org/glm-5.3"
+     ],
+     "source": "zoder_verdict",
+     "verdict": "request_changes"
+    },
+    "reviewer_route": "zai-org/glm-5.3"
+   },
+   "status": "cancelled"
+  },
+  {
+   "claimed_model": "Gemma-4-31B-IT",
+   "ended_at": 1794668639.3259013,
+   "id": "01a1da93-86ab-788f-b4c6-141ab13893c1",
+   "kind": "review:build:zeroclaw",
+   "parent_job_id": "01a1d49e-7924-78ca-a7a3-7f21986699ff",
+   "preferred_models": [
+    "Gemma-4-31B-IT"
+   ],
+   "result": {
+    "base_sha": "80aa3a9c62247e3234c675c6c6a49fe7cf7f9a4e",
+    "branch": "review/hv/bk-ng-en-082-20261112-01a1da93-86ab-788f-b4c6-141ab13893c1",
+    "files_changed": [
+     "REVIEW_VERDICT_hv-bk-ng-en-082-20261112.json"
+    ],
+    "head_sha": "d4100fa9c009c700ecae1c7dab9c372a82b250c5",
+    "remote_sha": "d4100fa9c009c700ecae1c7dab9c372a82b250c5",
+    "remote_verified": true,
+    "review_evidence": {
+     "failed_models": 1,
+     "failure": {
+      "class": "transient",
+      "code": "reviewers_unavailable",
+      "detail": {
+       "message": "review failed: 0/1 reviewers completed (all errors; see diagnostics above). A review that no model produced must not be reported as success."
+      }
+     },
+     "ok_models": 0,
+     "requested": 1,
+     "reviewers": [
+      {
+       "model": "Gemma-4-31B-IT",
+       "verdict": "request_changes"
+      }
+     ]
+    },
+    "review_verdict": "request_changes",
+    "reviewed_head": "80aa3a9c62247e3234c675c6c6a49fe7cf7f9a4e",
+    "reviewer": {
+     "model": "Gemma-4-31B-IT",
+     "models": [
+      "Gemma-4-31B-IT"
+     ],
+     "source": "zoder_verdict",
+     "verdict": "request_changes"
+    },
+    "reviewer_route": "Gemma-4-31B-IT"
+   },
+   "status": "done"
+  },
+  {
+   "claimed_model": "tydeus-reviewer",
+   "ended_at": 1794667845.0146494,
+   "id": "01a1da7e-5781-731d-b04a-1841f88accd0",
+   "kind": "review:build:zeroclaw",
+   "parent_job_id": "01a1d242-5cd8-74a0-b792-fc57726a9d89",
+   "preferred_models": [
+    "tydeus-reviewer"
+   ],
+   "result": {
+    "base_sha": "96641bf1fe8a69ab72ab6968416c54d43d8860ff",
+    "branch": "review/hv/bk-ng-nc-01-20261112-01a1da7e-5781-731d-b04a-1841f88accd0",
+    "files_changed": [
+     "REVIEW_VERDICT_hv-bk-ng-nc-01-20261112.json"
+    ],
+    "head_sha": "b3b1e3a79a5d9f248419b25eba69a7e0d1b04ab8",
+    "remote_sha": "48286de7ee129dc4a27c56bc4ec34fe0c846a592",
+    "remote_verified": false,
+    "review_evidence": {
+     "failed_models": 1,
+     "failure": {
+      "class": "permanent",
+      "code": "diff_truncated",
+      "detail": {
+       "message": "the review diff was truncated during acquisition at 1048576 bytes, so the tail of the change was never captured; refusing to review (or approve) a partial diff. Narrow the scope (--scope working-tree, a nearer --base), exclude generated files (--exclude <glob>), or review the change in pieces"
+      }
+     },
+     "ok_models": 0,
+     "requested": 1,
+     "reviewers": [
+      {
+       "model": "(truncated)",
+       "ok": false,
+       "summary": "reviewer failed: the review diff was truncated during acquisition at 1048576 bytes, so the tail of the change was never ",
+       "verdict": "comment"
+      }
+     ]
+    },
+    "review_verdict": "request_changes",
+    "reviewed_head": "96641bf1fe8a69ab72ab6968416c54d43d8860ff",
+    "reviewer": {
+     "model": "tydeus-reviewer",
+     "models": [
+      "tydeus-reviewer"
+     ],
+     "source": "launched_route",
+     "verdict": null
+    },
+    "reviewer_route": "tydeus-reviewer"
+   },
+   "status": "cancelled"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+  "_comment": [
+    "The nine merge_ready rows frozen by the base-branch vs merge-table mismatch (logjam 1).",
+    "Shapes are the bus jobs columns the merge pass reads (id, repo, head_branch, base_branch) plus",
+    "two facts the merge pass gathers from git: base_merged_into_target is the answer of",
+    "`git merge-base --is-ancestor <base tip> <target tip>` (null = not checked). age_min is the",
+    "time in merge_ready. Branch names and ids are placeholders."
+  ],
+  "rows": [
+    {"id": "k1", "repo": "kernel", "head_branch": "hv/k1-sched-fix", "base_branch": "release/6.6", "submitter": "kernel-submitter", "base_merged_into_target": true, "age_min": 4320},
+    {"id": "k2", "repo": "kernel", "head_branch": "hv/k2-driver-probe", "base_branch": "release/6.6", "submitter": "kernel-submitter", "base_merged_into_target": true, "age_min": 4300},
+    {"id": "k3", "repo": "kernel", "head_branch": "hv/k3-dts-overlay", "base_branch": "release/6.6", "submitter": "kernel-submitter", "base_merged_into_target": true, "age_min": 4100},
+    {"id": "k4", "repo": "kernel", "head_branch": "hv/k4-config-fragment", "base_branch": "release/6.6", "submitter": "kernel-submitter", "base_merged_into_target": true, "age_min": 3900},
+    {"id": "k5", "repo": "kernel", "head_branch": "hv/k5-thermal-trip", "base_branch": "release/6.6", "submitter": "kernel-submitter", "base_merged_into_target": true, "age_min": 3600},
+    {"id": "fo1", "repo": "fleet-ops", "head_branch": "hv/fo1-unit-file", "base_branch": "main", "submitter": "fleet-submitter", "repo_owner": "fleet-ops-owner", "base_merged_into_target": null, "age_min": 2900},
+    {"id": "w1", "repo": "worker", "head_branch": "hv/w1-heartbeat-caps", "base_branch": "deploy/integrate-20261017", "submitter": "worker-submitter", "base_merged_into_target": null, "age_min": 2500},
+    {"id": "w2", "repo": "worker", "head_branch": "hv/w2-claim-lease", "base_branch": "deploy/integrate-20261017", "submitter": "worker-submitter", "base_merged_into_target": null, "age_min": 2400},
+    {"id": "inst1", "repo": "installer", "head_branch": "hv/inst1-partition-layout", "base_branch": "develop", "submitter": "installer-submitter", "base_merged_into_target": true, "age_min": 1800}
+  ]
+}

@@ -1,0 +1,910 @@
+{
+ "_source": "live GET /v1/jobs snapshot 2026-11-07 (PYTHIA bus), verify children of three heads, results trimmed",
+ "jobs": [
+  {
+   "base_branch": "main",
+   "claimed_at": 1794032195.7029686,
+   "claimed_by": "urn:agent:zeroclaw:achilles:d1b95b3e-3ad3-45a1-aad2-71709163c5c3",
+   "description": "[verify] read-only verification of b893d75571c1. Run the repository suite on the base (main) and again on the exact delivered commit b893d75571c1dd9987c29f43da8be70eae992d7b in a detached checkout (resolve and verify this full SHA before running tests), change nothing, and report pass/fail counts for both as JSON (tests_base, tests_head, head_sha). Do not modify the branch, do not push.",
+   "ended_at": 1794051326.8861263,
+   "head_branch": "freebuff/FB164-20261103",
+   "id": "01a1b47c-3e7e-774b-9498-3bb36a91fcf5",
+   "kind": "verify:build:zeroclaw",
+   "parent_job_id": "01a1af13-38db-76e5-9898-a7778a364a7d",
+   "repo": "fleet-ops",
+   "result": {
+    "base_sha": "e3c946efa05a8051691053a806be565b32ee5df5",
+    "head_moved": false,
+    "head_sha": "b893d75571c1dd9987c29f43da8be70eae992d7b",
+    "hive_reviews": [
+     {
+      "model": "MiniMax-M3",
+      "review_text": "VERDICT: APPROVE",
+      "reviewed_at": 1794051326.8849757
+     }
+    ],
+    "repo": "fleet-ops",
+    "requested_head": "b893d75571c1",
+    "tests_base": {
+     "failed": 16,
+     "passed": 116
+    },
+    "tests_head": {
+     "failed": 16,
+     "passed": 134
+    },
+    "verdict": {
+     "verdict": "measured"
+    },
+    "verified_at": 1794032232.2830288,
+    "verify": true,
+    "via": "hive_worker"
+   },
+   "started_at": 1794029403.7743473,
+   "status": "done"
+  },
+  {
+   "base_branch": "master",
+   "claimed_at": 1794038337.6543567,
+   "claimed_by": "urn:agent:zeroclaw:cerberus:0425e72b-f5b9-46ba-a704-a70b54e438dd",
+   "description": "[verify] read-only verification of faf367dbcc9b. Run the repository suite on the base (master) and again on the exact delivered commit faf367dbcc9b2507221ed7f52ba2b6a82ac2c5d7 in a detached checkout (resolve and verify this full SHA before running tests), change nothing, and report pass/fail counts for both as JSON (tests_base, tests_head, head_sha). Do not modify the branch, do not push.",
+   "ended_at": 1794056311.6286612,
+   "head_branch": "freebuff/fb81-20261101",
+   "id": "01a1b503-ede3-7139-b6b0-af6a9db9faac",
+   "kind": "verify:build:zeroclaw",
+   "parent_job_id": "01a1a68e-a97d-704e-ba88-aa98b5eae0f0",
+   "repo": "mnemos",
+   "result": {
+    "base_sha": "24497c97c9350bc3307dd267216891cfb7e94774",
+    "head_moved": false,
+    "head_sha": "faf367dbcc9b2507221ed7f52ba2b6a82ac2c5d7",
+    "hive_reviews": [
+     {
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "review_text": "VERDICT: APPROVE",
+      "reviewed_at": 1794056311.6262138
+     }
+    ],
+    "repo": "mnemos",
+    "requested_head": "faf367dbcc9b",
+    "tests_base": {
+     "failed": 9,
+     "passed": 5959
+    },
+    "tests_head": {
+     "failed": 9,
+     "passed": 5917
+    },
+    "verdict": {
+     "verdict": "measured"
+    },
+    "verified_at": 1794040020.3741565,
+    "verify": true,
+    "via": "hive_worker"
+   },
+   "started_at": 1794038296.0350344,
+   "status": "done"
+  },
+  {
+   "base_branch": "master",
+   "claimed_at": 1794040158.7085745,
+   "claimed_by": "urn:agent:zeroclaw:tydeus:cd28272b-978b-44e6-8ea1-99ddb01c9971",
+   "description": "[verify] read-only verification of faf367dbcc9b. Run the repository suite on the base (master) and again on the exact delivered commit faf367dbcc9b2507221ed7f52ba2b6a82ac2c5d7 in a detached checkout (resolve and verify this full SHA before running tests), change nothing, and report pass/fail counts for both as JSON (tests_base, tests_head, head_sha). Do not modify the branch, do not push.",
+   "ended_at": 1794057766.4923124,
+   "head_branch": "freebuff/fb81-20261101",
+   "id": "01a1b51f-c52d-712d-b10a-a4165f795780",
+   "kind": "verify:build:zeroclaw",
+   "parent_job_id": "01a1a68e-a97d-704e-ba88-aa98b5eae0f0",
+   "repo": "mnemos",
+   "result": {
+    "base_sha": "24497c97c9350bc3307dd267216891cfb7e94774",
+    "head_moved": false,
+    "head_sha": "faf367dbcc9b2507221ed7f52ba2b6a82ac2c5d7",
+    "hive_reviews": [
+     {
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "review_text": "VERDICT: APPROVE",
+      "reviewed_at": 1794057766.491176
+     }
+    ],
+    "repo": "mnemos",
+    "requested_head": "faf367dbcc9b",
+    "tests_base": {
+     "failed": 4,
+     "passed": 5924
+    },
+    "tests_head": {
+     "failed": 4,
+     "passed": 5882
+    },
+    "verdict": {
+     "verdict": "measured"
+    },
+    "verified_at": 1794040937.36771,
+    "verify": true,
+    "via": "hive_worker"
+   },
+   "started_at": 1794040120.6211877,
+   "status": "done"
+  },
+  {
+   "base_branch": "master",
+   "claimed_at": 1794042159.292464,
+   "claimed_by": "urn:agent:zeroclaw:tydeus:e8bbca5d-547b-4b6a-8f70-dbc9c719bdcb",
+   "description": "[verify] read-only verification of faf367dbcc9b. Run the repository suite on the base (master) and again on the exact delivered commit faf367dbcc9b2507221ed7f52ba2b6a82ac2c5d7 in a detached checkout (resolve and verify this full SHA before running tests), change nothing, and report pass/fail counts for both as JSON (tests_base, tests_head, head_sha). Do not modify the branch, do not push.",
+   "ended_at": 1794060297.0705063,
+   "head_branch": "freebuff/fb81-20261101",
+   "id": "01a1b53b-a0c2-7e40-ab7f-56063c3ac654",
+   "kind": "verify:build:zeroclaw",
+   "parent_job_id": "01a1a68e-a97d-704e-ba88-aa98b5eae0f0",
+   "repo": "mnemos",
+   "result": {
+    "base_sha": "24497c97c9350bc3307dd267216891cfb7e94774",
+    "head_moved": false,
+    "head_sha": "faf367dbcc9b2507221ed7f52ba2b6a82ac2c5d7",
+    "hive_reviews": [
+     {
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "review_text": "VERDICT: APPROVE",
+      "reviewed_at": 1794060297.069691
+     }
+    ],
+    "repo": "mnemos",
+    "requested_head": "faf367dbcc9b",
+    "tests_base": {
+     "failed": 4,
+     "passed": 5924
+    },
+    "tests_head": {
+     "failed": 4,
+     "passed": 5882
+    },
+    "verdict": {
+     "verdict": "measured"
+    },
+    "verified_at": 1794042871.8812695,
+    "verify": true,
+    "via": "hive_worker"
+   },
+   "started_at": 1794041946.3069065,
+   "status": "done"
+  },
+  {
+   "base_branch": "master",
+   "claimed_at": 1794043846.7319655,
+   "claimed_by": "urn:agent:zeroclaw:cerberus:be81819c-e238-4cb1-873f-6594a9eb7ce8",
+   "description": "[verify] read-only verification of faf367dbcc9b. Run the repository suite on the base (master) and again on the exact delivered commit faf367dbcc9b2507221ed7f52ba2b6a82ac2c5d7 in a detached checkout (resolve and verify this full SHA before running tests), change nothing, and report pass/fail counts for both as JSON (tests_base, tests_head, head_sha). Do not modify the branch, do not push.",
+   "ended_at": 1794062151.8775697,
+   "head_branch": "freebuff/fb81-20261101",
+   "id": "01a1b557-4fb3-771b-a6aa-f33b548327be",
+   "kind": "verify:build:zeroclaw",
+   "parent_job_id": "01a1a68e-a97d-704e-ba88-aa98b5eae0f0",
+   "repo": "mnemos",
+   "result": {
+    "base_sha": "24497c97c9350bc3307dd267216891cfb7e94774",
+    "head_moved": false,
+    "head_sha": "faf367dbcc9b2507221ed7f52ba2b6a82ac2c5d7",
+    "hive_reviews": [
+     {
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "review_text": "VERDICT: APPROVE",
+      "reviewed_at": 1794062151.8762925
+     }
+    ],
+    "repo": "mnemos",
+    "requested_head": "faf367dbcc9b",
+    "tests_base": {
+     "failed": 9,
+     "passed": 5959
+    },
+    "tests_head": {
+     "failed": 9,
+     "passed": 5917
+    },
+    "verdict": {
+     "verdict": "measured"
+    },
+    "verified_at": 1794045554.4483318,
+    "verify": true,
+    "via": "hive_worker"
+   },
+   "started_at": 1794043760.5633225,
+   "status": "done"
+  },
+  {
+   "base_branch": "main",
+   "claimed_at": 1794044528.983005,
+   "claimed_by": "urn:agent:zeroclaw:argos:3fad6342-b26f-4907-aecd-15ee6c4b5abc",
+   "description": "[verify] read-only verification of b893d75571c1. Run the repository suite on the base (main) and again on the exact delivered commit b893d75571c1dd9987c29f43da8be70eae992d7b in a detached checkout (resolve and verify this full SHA before running tests), change nothing, and report pass/fail counts for both as JSON (tests_base, tests_head, head_sha). Do not modify the branch, do not push.",
+   "ended_at": 1794044566.4075842,
+   "head_branch": "freebuff/FB164-20261103",
+   "id": "01a1b55f-ee62-725e-bddc-3c2f5a634111",
+   "kind": "verify:build:zeroclaw",
+   "parent_job_id": "01a1af13-38db-76e5-9898-a7778a364a7d",
+   "repo": "fleet-ops",
+   "result": {
+    "base_sha": "e3c946efa05a8051691053a806be565b32ee5df5",
+    "head_moved": false,
+    "head_sha": "b893d75571c1dd9987c29f43da8be70eae992d7b",
+    "repo": "fleet-ops",
+    "requested_head": "b893d75571c1",
+    "tests_base": {
+     "failed": 16,
+     "passed": 116
+    },
+    "tests_head": {
+     "failed": 16,
+     "passed": 134
+    },
+    "verdict": {
+     "verdict": "measured"
+    },
+    "verified_at": 1794044566.4053485,
+    "verify": true,
+    "via": "hive_worker"
+   },
+   "started_at": 1794044325.4748778,
+   "status": "done"
+  },
+  {
+   "base_branch": "master",
+   "claimed_at": 1794045699.332178,
+   "claimed_by": "urn:agent:zeroclaw:proteus:60e6df45-7b9d-42a1-9e49-44b141a93eae",
+   "description": "[verify] read-only verification of faf367dbcc9b. Run the repository suite on the base (master) and again on the exact delivered commit faf367dbcc9b2507221ed7f52ba2b6a82ac2c5d7 in a detached checkout (resolve and verify this full SHA before running tests), change nothing, and report pass/fail counts for both as JSON (tests_base, tests_head, head_sha). Do not modify the branch, do not push.",
+   "ended_at": 1794046081.6345825,
+   "head_branch": "freebuff/fb81-20261101",
+   "id": "01a1b574-621b-7e60-930b-3a0df5794c4e",
+   "kind": "verify:build:zeroclaw",
+   "parent_job_id": "01a1a68e-a97d-704e-ba88-aa98b5eae0f0",
+   "repo": "mnemos",
+   "result": {
+    "base_sha": "663221ee42f7125ceda4e6ccf9a5675292d73c9b",
+    "head_moved": false,
+    "head_sha": "faf367dbcc9b2507221ed7f52ba2b6a82ac2c5d7",
+    "repo": "mnemos",
+    "requested_head": "faf367dbcc9b",
+    "tests_base": {
+     "failed": 23,
+     "passed": 6028
+    },
+    "tests_head": {
+     "failed": 23,
+     "passed": 5850
+    },
+    "verdict": {
+     "verdict": "measured"
+    },
+    "verified_at": 1794046081.6315413,
+    "verify": true,
+    "via": "hive_worker"
+   },
+   "started_at": 1794045665.8193676,
+   "status": "done"
+  },
+  {
+   "base_branch": "main",
+   "claimed_at": 1794046453.3771856,
+   "claimed_by": "urn:agent:zeroclaw:cerberus:42c882ff-af78-4c6a-b43c-caa8a026cb49",
+   "description": "[verify] read-only verification of b893d75571c1. Run the repository suite on the base (main) and again on the exact delivered commit b893d75571c1dd9987c29f43da8be70eae992d7b in a detached checkout (resolve and verify this full SHA before running tests), change nothing, and report pass/fail counts for both as JSON (tests_base, tests_head, head_sha). Do not modify the branch, do not push.",
+   "ended_at": 1794046497.2640927,
+   "head_branch": "freebuff/FB164-20261103",
+   "id": "01a1b57c-35bf-7c65-bc8f-9fa16b423c53",
+   "kind": "verify:build:zeroclaw",
+   "parent_job_id": "01a1af13-38db-76e5-9898-a7778a364a7d",
+   "repo": "fleet-ops",
+   "result": {
+    "base_sha": "e3c946efa05a8051691053a806be565b32ee5df5",
+    "head_moved": false,
+    "head_sha": "b893d75571c1dd9987c29f43da8be70eae992d7b",
+    "repo": "fleet-ops",
+    "requested_head": "b893d75571c1",
+    "tests_base": {
+     "failed": 16,
+     "passed": 116
+    },
+    "tests_head": {
+     "failed": 16,
+     "passed": 134
+    },
+    "verdict": {
+     "verdict": "measured"
+    },
+    "verified_at": 1794046497.2645543,
+    "verify": true,
+    "via": "hive_worker"
+   },
+   "started_at": 1794046178.7511027,
+   "status": "done"
+  },
+  {
+   "base_branch": "master",
+   "claimed_at": 1794047663.7809331,
+   "claimed_by": "urn:agent:zeroclaw:proteus:528f5bd4-bd25-4b09-ae28-7f29fa0eb9fe",
+   "description": "[verify] read-only verification of faf367dbcc9b. Run the repository suite on the base (master) and again on the exact delivered commit faf367dbcc9b2507221ed7f52ba2b6a82ac2c5d7 in a detached checkout (resolve and verify this full SHA before running tests), change nothing, and report pass/fail counts for both as JSON (tests_base, tests_head, head_sha). Do not modify the branch, do not push.",
+   "ended_at": 1794066838.550827,
+   "head_branch": "freebuff/fb81-20261101",
+   "id": "01a1b590-1c76-7097-af93-e6ff39f72392",
+   "kind": "verify:build:zeroclaw",
+   "parent_job_id": "01a1a68e-a97d-704e-ba88-aa98b5eae0f0",
+   "repo": "mnemos",
+   "result": {
+    "base_sha": "663221ee42f7125ceda4e6ccf9a5675292d73c9b",
+    "head_moved": false,
+    "head_sha": "faf367dbcc9b2507221ed7f52ba2b6a82ac2c5d7",
+    "hive_reviews": [
+     {
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "review_text": "VERDICT: APPROVE",
+      "reviewed_at": 1794066838.5495412
+     }
+    ],
+    "repo": "mnemos",
+    "requested_head": "faf367dbcc9b",
+    "tests_base": {
+     "failed": 23,
+     "passed": 6028
+    },
+    "tests_head": {
+     "failed": 23,
+     "passed": 5850
+    },
+    "verdict": {
+     "verdict": "measured"
+    },
+    "verified_at": 1794048096.643617,
+    "verify": true,
+    "via": "hive_worker"
+   },
+   "started_at": 1794047482.9986699,
+   "status": "done"
+  },
+  {
+   "base_branch": "main",
+   "claimed_at": 1794048136.7789814,
+   "claimed_by": "urn:agent:zeroclaw:argos:bfe38292-d698-4f4f-8029-7b40411fccee",
+   "description": "[verify] read-only verification of b893d75571c1. Run the repository suite on the base (main) and again on the exact delivered commit b893d75571c1dd9987c29f43da8be70eae992d7b in a detached checkout (resolve and verify this full SHA before running tests), change nothing, and report pass/fail counts for both as JSON (tests_base, tests_head, head_sha). Do not modify the branch, do not push.",
+   "ended_at": 1794048174.5277581,
+   "head_branch": "freebuff/FB164-20261103",
+   "id": "01a1b598-8e89-76e3-97f0-c777ab0d92b7",
+   "kind": "verify:build:zeroclaw",
+   "parent_job_id": "01a1af13-38db-76e5-9898-a7778a364a7d",
+   "repo": "fleet-ops",
+   "result": {
+    "base_sha": "e3c946efa05a8051691053a806be565b32ee5df5",
+    "head_moved": false,
+    "head_sha": "b893d75571c1dd9987c29f43da8be70eae992d7b",
+    "repo": "fleet-ops",
+    "requested_head": "b893d75571c1",
+    "tests_base": {
+     "failed": 16,
+     "passed": 116
+    },
+    "tests_head": {
+     "failed": 16,
+     "passed": 134
+    },
+    "verdict": {
+     "verdict": "measured"
+    },
+    "verified_at": 1794048174.5173619,
+    "verify": true,
+    "via": "hive_worker"
+   },
+   "started_at": 1794048036.4898112,
+   "status": "done"
+  },
+  {
+   "base_branch": "master",
+   "claimed_at": 1794049849.994749,
+   "claimed_by": "urn:agent:zeroclaw:proteus:ce9ef4ed-5403-4fc9-b7f4-316f14b34537",
+   "description": "[verify] read-only verification of faf367dbcc9b. Run the repository suite on the base (master) and again on the exact delivered commit faf367dbcc9b2507221ed7f52ba2b6a82ac2c5d7 in a detached checkout (resolve and verify this full SHA before running tests), change nothing, and report pass/fail counts for both as JSON (tests_base, tests_head, head_sha). Do not modify the branch, do not push.",
+   "ended_at": 1794069197.3265045,
+   "head_branch": "freebuff/fb81-20261101",
+   "id": "01a1b5ac-b261-7076-917b-fc1c78a437f9",
+   "kind": "verify:build:zeroclaw",
+   "parent_job_id": "01a1a68e-a97d-704e-ba88-aa98b5eae0f0",
+   "repo": "mnemos",
+   "result": {
+    "base_sha": "663221ee42f7125ceda4e6ccf9a5675292d73c9b",
+    "head_moved": true,
+    "head_sha": "cffcdc2ed0007f60ee4f3d13a93e6b945d4b4af1",
+    "hive_reviews": [
+     {
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "review_text": "VERDICT: APPROVE",
+      "reviewed_at": 1794069197.325615
+     }
+    ],
+    "repo": "mnemos",
+    "requested_head": "faf367dbcc9b",
+    "tests_base": {
+     "failed": 23,
+     "passed": 6028
+    },
+    "tests_head": {
+     "failed": 23,
+     "passed": 6028
+    },
+    "verdict": {
+     "verdict": "measured"
+    },
+    "verified_at": 1794050044.0242288,
+    "verify": true,
+    "via": "hive_worker"
+   },
+   "started_at": 1794049356.3851976,
+   "status": "done"
+  },
+  {
+   "base_branch": "main",
+   "claimed_at": 1794051162.294472,
+   "claimed_by": "urn:agent:zeroclaw:proteus:ce9ef4ed-5403-4fc9-b7f4-316f14b34537",
+   "description": "[verify] read-only verification of b893d75571c1. Run the repository suite on the base (main) and again on the exact delivered commit b893d75571c1dd9987c29f43da8be70eae992d7b in a detached checkout (resolve and verify this full SHA before running tests), change nothing, and report pass/fail counts for both as JSON (tests_base, tests_head, head_sha). Do not modify the branch, do not push.",
+   "ended_at": 1794051199.2474697,
+   "head_branch": "freebuff/FB164-20261103",
+   "id": "01a1b5b5-16ca-7d49-bc02-4d30ca39d30e",
+   "kind": "verify:build:zeroclaw",
+   "parent_job_id": "01a1af13-38db-76e5-9898-a7778a364a7d",
+   "repo": "fleet-ops",
+   "result": {
+    "base_sha": "e3c946efa05a8051691053a806be565b32ee5df5",
+    "head_moved": false,
+    "head_sha": "b893d75571c1dd9987c29f43da8be70eae992d7b",
+    "repo": "fleet-ops",
+    "requested_head": "b893d75571c1",
+    "tests_base": {
+     "failed": 16,
+     "passed": 116
+    },
+    "tests_head": {
+     "failed": 16,
+     "passed": 134
+    },
+    "verdict": {
+     "verdict": "measured"
+    },
+    "verified_at": 1794051199.2473752,
+    "verify": true,
+    "via": "hive_worker"
+   },
+   "started_at": 1794049906.378266,
+   "status": "done"
+  },
+  {
+   "base_branch": "master",
+   "claimed_at": 1794051961.3566113,
+   "claimed_by": "urn:agent:zeroclaw:proteus:a2a47ace-878e-4376-ae09-6aa2b7f20d54",
+   "description": "[verify] read-only verification of faf367dbcc9b. Run the repository suite on the base (master) and again on the exact delivered commit faf367dbcc9b2507221ed7f52ba2b6a82ac2c5d7 in a detached checkout (resolve and verify this full SHA before running tests), change nothing, and report pass/fail counts for both as JSON (tests_base, tests_head, head_sha). Do not modify the branch, do not push.",
+   "ended_at": 1794051963.37214,
+   "head_branch": "freebuff/fb81-20261101",
+   "id": "01a1b5c9-58e9-7a6e-88e5-eb10c8dbaac2",
+   "kind": "verify:build:zeroclaw",
+   "parent_job_id": "01a1a68e-a97d-704e-ba88-aa98b5eae0f0",
+   "repo": "mnemos",
+   "result": {
+    "base_sha": "663221ee42f7125ceda4e6ccf9a5675292d73c9b",
+    "from_cache": true,
+    "head_moved": true,
+    "head_sha": "cffcdc2ed0007f60ee4f3d13a93e6b945d4b4af1",
+    "repo": "mnemos",
+    "requested_head": "faf367dbcc9b",
+    "tests_base": {
+     "failed": 23,
+     "passed": 6028
+    },
+    "tests_head": {
+     "failed": 23,
+     "passed": 6028
+    },
+    "verdict": {
+     "verdict": "measured"
+    },
+    "verified_at": 1794051963.3718817,
+    "verify": true,
+    "via": "hive_worker"
+   },
+   "started_at": 1794051234.0258932,
+   "status": "done"
+  },
+  {
+   "base_branch": "main",
+   "claimed_at": 1794052174.927245,
+   "claimed_by": "urn:agent:zeroclaw:achilles:63b537af-7434-4a74-8142-2b6d48b2636b",
+   "description": "[verify] read-only verification of b893d75571c1. Run the repository suite on the base (main) and again on the exact delivered commit b893d75571c1dd9987c29f43da8be70eae992d7b in a detached checkout (resolve and verify this full SHA before running tests), change nothing, and report pass/fail counts for both as JSON (tests_base, tests_head, head_sha). Do not modify the branch, do not push.",
+   "ended_at": 1794052196.7710896,
+   "head_branch": "freebuff/FB164-20261103",
+   "id": "01a1b5d1-a6e6-7b78-8ed5-bf803272f5cf",
+   "kind": "verify:build:zeroclaw",
+   "parent_job_id": "01a1af13-38db-76e5-9898-a7778a364a7d",
+   "repo": "fleet-ops",
+   "result": {
+    "base_sha": "e3c946efa05a8051691053a806be565b32ee5df5",
+    "head_moved": false,
+    "head_sha": "b893d75571c1dd9987c29f43da8be70eae992d7b",
+    "repo": "fleet-ops",
+    "requested_head": "b893d75571c1",
+    "tests_base": {
+     "failed": 16,
+     "passed": 116
+    },
+    "tests_head": {
+     "failed": 16,
+     "passed": 134
+    },
+    "verdict": {
+     "verdict": "measured"
+    },
+    "verified_at": 1794052196.7687764,
+    "verify": true,
+    "via": "hive_worker"
+   },
+   "started_at": 1794051778.2786062,
+   "status": "done"
+  },
+  {
+   "base_branch": "master",
+   "claimed_at": 1794054183.8433928,
+   "claimed_by": "urn:agent:zeroclaw:achilles:90cc4064-22f2-4dbc-b98e-4c560ac8de3b",
+   "description": "[verify] read-only verification of faf367dbcc9b. Run the repository suite on the base (master) and again on the exact delivered commit faf367dbcc9b2507221ed7f52ba2b6a82ac2c5d7 in a detached checkout (resolve and verify this full SHA before running tests), change nothing, and report pass/fail counts for both as JSON (tests_base, tests_head, head_sha). Do not modify the branch, do not push.",
+   "ended_at": 1794072866.1471634,
+   "head_branch": "freebuff/fb81-20261101",
+   "id": "01a1b5e6-202c-7e93-a918-feaccb16e410",
+   "kind": "verify:build:zeroclaw",
+   "parent_job_id": "01a1a68e-a97d-704e-ba88-aa98b5eae0f0",
+   "repo": "mnemos",
+   "result": {
+    "base_sha": "663221ee42f7125ceda4e6ccf9a5675292d73c9b",
+    "head_moved": true,
+    "head_sha": "cffcdc2ed0007f60ee4f3d13a93e6b945d4b4af1",
+    "hive_reviews": [
+     {
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "review_text": "VERDICT: APPROVE",
+      "reviewed_at": 1794072866.1455607
+     }
+    ],
+    "repo": "mnemos",
+    "requested_head": "faf367dbcc9b",
+    "tests_base": {
+     "failed": 135,
+     "passed": 5926
+    },
+    "tests_head": {
+     "failed": 135,
+     "passed": 5926
+    },
+    "verdict": {
+     "verdict": "measured"
+    },
+    "verified_at": 1794054678.1814337,
+    "verify": true,
+    "via": "hive_worker"
+   },
+   "started_at": 1794053120.0446665,
+   "status": "done"
+  },
+  {
+   "base_branch": "main",
+   "claimed_at": 1794054552.542981,
+   "claimed_by": "urn:agent:zeroclaw:minos:aa83ea61-9437-461e-b653-034e88bd18db",
+   "description": "[verify] read-only verification of b893d75571c1. Run the repository suite on the base (main) and again on the exact delivered commit b893d75571c1dd9987c29f43da8be70eae992d7b in a detached checkout (resolve and verify this full SHA before running tests), change nothing, and report pass/fail counts for both as JSON (tests_base, tests_head, head_sha). Do not modify the branch, do not push.",
+   "ended_at": 1794054590.4831498,
+   "head_branch": "freebuff/FB164-20261103",
+   "id": "01a1b5ee-b1a8-713d-8669-d6c0a369513c",
+   "kind": "verify:build:zeroclaw",
+   "parent_job_id": "01a1af13-38db-76e5-9898-a7778a364a7d",
+   "repo": "fleet-ops",
+   "result": {
+    "base_sha": "e3c946efa05a8051691053a806be565b32ee5df5",
+    "head_moved": false,
+    "head_sha": "b893d75571c1dd9987c29f43da8be70eae992d7b",
+    "repo": "fleet-ops",
+    "requested_head": "b893d75571c1",
+    "tests_base": {
+     "failed": 16,
+     "passed": 116
+    },
+    "tests_head": {
+     "failed": 16,
+     "passed": 134
+    },
+    "verdict": {
+     "verdict": "measured"
+    },
+    "verified_at": 1794054588.2328932,
+    "verify": true,
+    "via": "hive_worker"
+   },
+   "started_at": 1794053681.5765934,
+   "status": "done"
+  },
+  {
+   "base_branch": "master",
+   "claimed_at": 1794055159.2268305,
+   "claimed_by": "urn:agent:zeroclaw:tydeus:33379c6f-e7a8-4b3e-9212-4ef30e2ad3e2",
+   "description": "[verify] read-only verification of faf367dbcc9b. Run the repository suite on the base (master) and again on the exact delivered commit faf367dbcc9b2507221ed7f52ba2b6a82ac2c5d7 in a detached checkout (resolve and verify this full SHA before running tests), change nothing, and report pass/fail counts for both as JSON (tests_base, tests_head, head_sha). Do not modify the branch, do not push.",
+   "ended_at": 1794055504.4424706,
+   "head_branch": "freebuff/fb81-20261101",
+   "id": "01a1b603-3ac1-71ec-8649-c13874892ca0",
+   "kind": "verify:build:zeroclaw",
+   "parent_job_id": "01a1a68e-a97d-704e-ba88-aa98b5eae0f0",
+   "repo": "mnemos",
+   "result": {
+    "base_sha": "663221ee42f7125ceda4e6ccf9a5675292d73c9b",
+    "head_moved": true,
+    "head_sha": "cffcdc2ed0007f60ee4f3d13a93e6b945d4b4af1",
+    "repo": "mnemos",
+    "requested_head": "faf367dbcc9b",
+    "tests_base": {
+     "failed": 96,
+     "passed": 5932
+    },
+    "tests_head": {
+     "failed": 95,
+     "passed": 5933
+    },
+    "verdict": {
+     "verdict": "measured"
+    },
+    "verified_at": 1794055504.4378648,
+    "verify": true,
+    "via": "hive_worker"
+   },
+   "started_at": 1794055027.3937309,
+   "status": "done"
+  },
+  {
+   "base_branch": "main",
+   "claimed_at": 1794055625.6955562,
+   "claimed_by": "urn:agent:zeroclaw:tydeus:63251efa-d2cd-49a8-bc9b-e7c374679e71",
+   "description": "[verify] read-only verification of b893d75571c1. Run the repository suite on the base (main) and again on the exact delivered commit b893d75571c1dd9987c29f43da8be70eae992d7b in a detached checkout (resolve and verify this full SHA before running tests), change nothing, and report pass/fail counts for both as JSON (tests_base, tests_head, head_sha). Do not modify the branch, do not push.",
+   "ended_at": 1794055679.4216292,
+   "head_branch": "freebuff/FB164-20261103",
+   "id": "01a1b60b-be5e-7316-91b2-677276f336c5",
+   "kind": "verify:build:zeroclaw",
+   "parent_job_id": "01a1af13-38db-76e5-9898-a7778a364a7d",
+   "repo": "fleet-ops",
+   "result": {
+    "base_sha": "e3c946efa05a8051691053a806be565b32ee5df5",
+    "head_moved": false,
+    "head_sha": "b893d75571c1dd9987c29f43da8be70eae992d7b",
+    "repo": "fleet-ops",
+    "requested_head": "b893d75571c1",
+    "tests_base": {
+     "failed": 16,
+     "passed": 116
+    },
+    "tests_head": {
+     "failed": 16,
+     "passed": 134
+    },
+    "verdict": {
+     "verdict": "measured"
+    },
+    "verified_at": 1794055679.4066222,
+    "verify": true,
+    "via": "hive_worker"
+   },
+   "started_at": 1794055585.3741248,
+   "status": "done"
+  },
+  {
+   "base_branch": "main",
+   "claimed_at": 1794061892.8542435,
+   "claimed_by": "urn:agent:zeroclaw:cerberus:7e182145-ac5a-4427-9e5d-e656cc6cd7ac",
+   "description": "[verify] read-only verification of b893d75571c1. Run the repository suite on the base (main) and again on the exact delivered commit b893d75571c1dd9987c29f43da8be70eae992d7b in a detached checkout (resolve and verify this full SHA before running tests), change nothing, and report pass/fail counts for both as JSON (tests_base, tests_head, head_sha). Do not modify the branch, do not push.",
+   "ended_at": 1794061920.8387427,
+   "head_branch": "freebuff/FB164-20261103",
+   "id": "01a1b627-7f08-77b2-b4ae-72d6d269f550",
+   "kind": "verify:build:zeroclaw",
+   "parent_job_id": "01a1af13-38db-76e5-9898-a7778a364a7d",
+   "repo": "fleet-ops",
+   "result": {
+    "base_sha": "e3c946efa05a8051691053a806be565b32ee5df5",
+    "head_moved": false,
+    "head_sha": "b893d75571c1dd9987c29f43da8be70eae992d7b",
+    "repo": "fleet-ops",
+    "requested_head": "b893d75571c1",
+    "tests_base": {
+     "failed": 16,
+     "passed": 116
+    },
+    "tests_head": {
+     "failed": 16,
+     "passed": 134
+    },
+    "verdict": {
+     "verdict": "measured"
+    },
+    "verified_at": 1794061920.836395,
+    "verify": true,
+    "via": "hive_worker"
+   },
+   "started_at": 1794057404.1689749,
+   "status": "done"
+  },
+  {
+   "base_branch": "main",
+   "claimed_at": 1794063194.683008,
+   "claimed_by": "urn:agent:zeroclaw:cerberus:4783f6cd-a8e5-4412-9120-db856acfef31",
+   "description": "[verify] read-only verification of b893d75571c1. Run the repository suite on the base (main) and again on the exact delivered commit b893d75571c1dd9987c29f43da8be70eae992d7b in a detached checkout (resolve and verify this full SHA before running tests), change nothing, and report pass/fail counts for both as JSON (tests_base, tests_head, head_sha). Do not modify the branch, do not push.",
+   "ended_at": 1794063237.1820798,
+   "head_branch": "freebuff/FB164-20261103",
+   "id": "01a1b67c-678b-7b05-933a-55912e8c507b",
+   "kind": "verify:build:zeroclaw",
+   "parent_job_id": "01a1af13-38db-76e5-9898-a7778a364a7d",
+   "repo": "fleet-ops",
+   "result": {
+    "base_sha": "e3c946efa05a8051691053a806be565b32ee5df5",
+    "head_moved": false,
+    "head_sha": "b893d75571c1dd9987c29f43da8be70eae992d7b",
+    "repo": "fleet-ops",
+    "requested_head": "b893d75571c1",
+    "tests_base": {
+     "failed": 16,
+     "passed": 116
+    },
+    "tests_head": {
+     "failed": 16,
+     "passed": 134
+    },
+    "verdict": {
+     "verdict": "measured"
+    },
+    "verified_at": 1794063237.1806178,
+    "verify": true,
+    "via": "hive_worker"
+   },
+   "started_at": 1794062968.7154639,
+   "status": "done"
+  },
+  {
+   "base_branch": "main",
+   "claimed_at": 1794068438.7487583,
+   "claimed_by": "urn:agent:zeroclaw:cerberus:7b38d688-33b3-4ed6-b8eb-76ebef32f281",
+   "description": "[verify] read-only verification of b893d75571c1. Run the repository suite on the base (main) and again on the exact delivered commit b893d75571c1dd9987c29f43da8be70eae992d7b in a detached checkout (resolve and verify this full SHA before running tests), change nothing, and report pass/fail counts for both as JSON (tests_base, tests_head, head_sha). Do not modify the branch, do not push.",
+   "ended_at": 1794068439.7600133,
+   "head_branch": "freebuff/FB164-20261103",
+   "id": "01a1b698-1ad5-7e4f-87d7-e7c10354e7ad",
+   "kind": "verify:build:zeroclaw",
+   "parent_job_id": "01a1af13-38db-76e5-9898-a7778a364a7d",
+   "repo": "fleet-ops",
+   "result": {
+    "base_sha": "e3c946efa05a8051691053a806be565b32ee5df5",
+    "from_cache": true,
+    "head_moved": false,
+    "head_sha": "b893d75571c1dd9987c29f43da8be70eae992d7b",
+    "repo": "fleet-ops",
+    "requested_head": "b893d75571c1",
+    "tests_base": {
+     "failed": 16,
+     "passed": 116
+    },
+    "tests_head": {
+     "failed": 16,
+     "passed": 134
+    },
+    "verdict": {
+     "verdict": "measured"
+    },
+    "verified_at": 1794068439.7576768,
+    "verify": true,
+    "via": "hive_worker"
+   },
+   "started_at": 1794064784.0857463,
+   "status": "done"
+  },
+  {
+   "base_branch": "main",
+   "claimed_at": 1794069389.5425677,
+   "claimed_by": "urn:agent:zeroclaw:proteus:675adb6b-4c07-49a0-a3ed-edc54016f150",
+   "description": "[verify] read-only verification of b893d75571c1. Run the repository suite on the base (main) and again on the exact delivered commit b893d75571c1dd9987c29f43da8be70eae992d7b in a detached checkout (resolve and verify this full SHA before running tests), change nothing, and report pass/fail counts for both as JSON (tests_base, tests_head, head_sha). Do not modify the branch, do not push.",
+   "ended_at": 1794069426.6395912,
+   "head_branch": "freebuff/FB164-20261103",
+   "id": "01a1b6aa-92e2-74bc-b4f0-ef9704ff8ff2",
+   "kind": "verify:build:zeroclaw",
+   "parent_job_id": "01a1b3e6-da47-768c-a29f-024fc8fab2cc",
+   "repo": "fleet-ops",
+   "result": {
+    "base_sha": "9b4069e5e3fd4255d66a067d00cf0f2938608913",
+    "head_moved": false,
+    "head_sha": "b893d75571c1dd9987c29f43da8be70eae992d7b",
+    "repo": "fleet-ops",
+    "requested_head": "b893d75571c1",
+    "tests_base": {
+     "failed": 16,
+     "passed": 116
+    },
+    "tests_head": {
+     "failed": 16,
+     "passed": 134
+    },
+    "verdict": {
+     "verdict": "measured"
+    },
+    "verified_at": 1794069426.6383603,
+    "verify": true,
+    "via": "hive_worker"
+   },
+   "started_at": 1794065994.466797,
+   "status": "done"
+  },
+  {
+   "base_branch": "master",
+   "claimed_at": 1794070067.5424106,
+   "claimed_by": "urn:agent:zeroclaw:achilles:1a6ead0a-76a8-4bc8-a23f-c60c3425739c",
+   "description": "[verify] read-only verification of 886d63716161. Run the repository suite on the base (master) and again on the exact delivered commit 886d637161610c24564c69ed12f1bfb81a9c62f5 in a detached checkout (resolve and verify this full SHA before running tests), change nothing, and report pass/fail counts for both as JSON (tests_base, tests_head, head_sha). Do not modify the branch, do not push.",
+   "ended_at": 1794070896.95272,
+   "head_branch": "hv/mnemos-federation-bootstrap-speed-20261106",
+   "id": "01a1b6cc-0ddd-752f-9fd1-36f5e664279f",
+   "kind": "verify:build:zeroclaw",
+   "parent_job_id": "01a1b486-bc6b-7c61-8577-53a0e1a3985e",
+   "repo": "mnemos",
+   "result": {
+    "base_sha": "7641b22b9ed64fcd50db6e1de57ccd4b4a9f10f3",
+    "head_moved": false,
+    "head_sha": "886d637161610c24564c69ed12f1bfb81a9c62f5",
+    "repo": "mnemos",
+    "requested_head": "886d63716161",
+    "tests_base": {
+     "failed": 141,
+     "passed": 6098
+    },
+    "tests_head": {
+     "failed": 136,
+     "passed": 6022
+    },
+    "verdict": {
+     "verdict": "measured"
+    },
+    "verified_at": 1794070896.945024,
+    "verify": true,
+    "via": "hive_worker"
+   },
+   "started_at": 1794068188.6376097,
+   "status": "done"
+  },
+  {
+   "base_branch": "master",
+   "claimed_at": 1794070327.856065,
+   "claimed_by": "urn:agent:zeroclaw:cerberus:7b38d688-33b3-4ed6-b8eb-76ebef32f281",
+   "description": "[verify] read-only verification of 886d63716161. Run the repository suite on the base (master) and again on the exact delivered commit 886d637161610c24564c69ed12f1bfb81a9c62f5 in a detached checkout (resolve and verify this full SHA before running tests), change nothing, and report pass/fail counts for both as JSON (tests_base, tests_head, head_sha). Do not modify the branch, do not push.",
+   "ended_at": 1794077789.075253,
+   "head_branch": "hv/mnemos-federation-bootstrap-speed-20261106",
+   "id": "01a1b6e0-acad-7777-933a-45cd4fc825d7",
+   "kind": "verify:build:zeroclaw",
+   "parent_job_id": "01a1b5c7-9a52-7f9f-bdf0-22a7e4e376cc",
+   "repo": "mnemos",
+   "result": {
+    "base_sha": "7641b22b9ed64fcd50db6e1de57ccd4b4a9f10f3",
+    "head_moved": false,
+    "head_sha": "886d637161610c24564c69ed12f1bfb81a9c62f5",
+    "hive_reviews": [
+     {
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "review_text": "VERDICT: APPROVE",
+      "reviewed_at": 1794077789.073032
+     }
+    ],
+    "repo": "mnemos",
+    "requested_head": "886d63716161",
+    "tests_base": {
+     "failed": 9,
+     "passed": 6273
+    },
+    "tests_head": {
+     "failed": 9,
+     "passed": 6192
+    },
+    "verdict": {
+     "verdict": "measured"
+    },
+    "verified_at": 1794070667.8737583,
+    "verify": true,
+    "via": "hive_worker"
+   },
+   "started_at": 1794069540.0139287,
+   "status": "done"
+  }
+ ]
+}

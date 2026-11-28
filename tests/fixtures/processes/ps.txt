@@ -1,0 +1,5 @@
+  PID  PPID ELAPSED %CPU RSS COMM ARGS
+  101 1 1-02:03:04 2.5 2048 python3 python3 /Users/jason/fbseat.py --token=sk-fake012345678901234567890123456789
+  102 1 10:00 1.0 1024 claude claude --session hello
+  103 1 02:01 3.0 4096 claude claude
+  104 1 00:05 0.5 512 codex codex exec run

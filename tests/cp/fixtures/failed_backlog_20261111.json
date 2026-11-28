@@ -1,0 +1,4109 @@
+{
+ "_comment": "GET /v1/jobs?status=failed on 2026-11-11 (64 rows), reduced to the fields the failure classifiers read; identities, addresses, hosts and paths replaced.",
+ "jobs": [
+  {
+   "id": "01a1cc65-3aba-7cb2-8db2-f89190a08f50",
+   "kind": "build:zeroclaw",
+   "repo": "graeae-hive",
+   "project": "graeae-hive",
+   "status": "failed",
+   "parent_job_id": null,
+   "retry_count": 0,
+   "max_retries": 2,
+   "ended_at": 1794433436.015896,
+   "claimed_by": "urn:agent:zeroclaw:host-i:80130638-339d-4542-b18e-93aaa807be4d",
+   "claimed_model": "host-b-reviewer",
+   "head_branch": "hv/cp-port-row24-25-34-33-pool-20261111",
+   "base_branch": "deploy/integrate-20261017",
+   "result": {
+    "failure_reason": "reviewer_unavailable",
+    "error": "no commits on top of base 28e620952180; exit code 20: \"total_cost_usd\": 0.0 | } | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"left shared zeroclaw daemon pid=2558814 running (the pid recorded for the daemon socket); it serves every zoder on this host, not just this run\",\"target\":\"zoder::op\",\"ts\":\"2026-11-11T21:43:50.565Z\"} | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"error: loop ended unres",
+    "exit_code": 20,
+    "finalizer": {
+     "status": "nothing_to_commit",
+     "committed": false,
+     "pushed": false,
+     "skipped": [],
+     "job_id": "01a1cc65-3aba-7cb2-8db2-f89190a08f50",
+     "commits": [],
+     "branch": "hv/cp-port-row24-25-34-33-pool-20261111",
+     "kind": "build:zeroclaw"
+    },
+    "commits": [],
+    "files_changed": [],
+    "remote_verified": false,
+    "head_sha": "28e620952180c3a85549656465833e3b81fcfb0f",
+    "base_sha": "28e620952180c3a85549656465833e3b81fcfb0f",
+    "attribution": {
+     "status": "nothing_delivered",
+     "configured_identity": "Operator <operator@example.invalid>",
+     "stripped": [],
+     "violations": [],
+     "checked_commits": []
+    },
+    "elapsed_s": 2272.4,
+    "total_cost": 0.0,
+    "verification_error": "`rev-parse --symbolic-full-name @{upstream}` exited 128: fatal: no upstream configured for branch 'hv/cp-port-row24-25-34-33-pool-20261111'",
+    "close_reason": {
+     "reason": "reviewer_unavailable",
+     "actor": "urn:agent:zeroclaw:host-i:80130638-339d-4542-b18e-93aaa807be4d",
+     "at": 1794433436.015896
+    },
+    "tail": "rovider.\",\"target\":\"zoder::op\",\"ts\":\"2026-11-11T21:43:50.566Z\"}\n{\"cancel_outcome\":\"not_needed\",\"command\":\"loop\",\"deadline_hit\":false,\"duration_ms\":2272425,\"error\":\"loop ended unresolved after 4 iteration(s); last recorded reason: The selected model provider failed. Review provider configuration or choose another provider.\",\"exit_code\":20,\"level\":\"INFO\",\"schema\":\"zoder.run/1\",\"sessions_cancelled\":0,\"sessions_seen\":1,\"sessions_settled\":1,\"sessions_unreachable\":0,\"target\":\"zoder::run\",\"ts\":\"2026-11-11T21:43:50.566Z\"}\n",
+    "loop_result": {
+     "teardown": {
+      "cost_usd": 0.0,
+      "deadline_reached": false,
+      "deadline_secs": 6480,
+      "duration_s": 2272,
+      "final_verdict": "reviewer_unavailable",
+      "iterations": 4,
+      "last_good_head_sha": "28e620952180c3a85549656465833e3b81fcfb0f",
+      "max_iters": 6,
+      "reason": "author_failed",
+      "resolved": false
+     }
+    }
+   }
+  },
+  {
+   "id": "01a1cc8f-5c31-78f6-81ce-d7b0ec0971a5",
+   "kind": "review:build:zeroclaw",
+   "repo": "mnemos",
+   "project": "mnemos",
+   "status": "failed",
+   "parent_job_id": "01a1cc4f-6eaf-7723-a06d-893ed6198616",
+   "retry_count": 2,
+   "max_retries": 2,
+   "ended_at": 1794433423.4648883,
+   "claimed_by": "urn:agent:zeroclaw:host-j:0cc8cf21-9bc3-480c-8099-71eaaccd1a10",
+   "claimed_model": "host-b-reviewer",
+   "head_branch": "freebuff/FB1127-20261107",
+   "base_branch": "master",
+   "result": {
+    "failure_reason": "reviewer_unavailable",
+    "error": "exit code 20: \"total_cost_usd\": 0.0 | } | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"left shared zeroclaw daemon pid=1960844 running (the pid recorded for the daemon socket); it serves every zoder on this host, not just this run\",\"target\":\"zoder::op\",\"ts\":\"2026-11-11T21:43:19.021Z\"} | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"error: loop ended unresolved after 1 iteration(s); last recorde",
+    "exit_code": 20,
+    "finalizer": {
+     "status": "nothing_to_commit",
+     "committed": false,
+     "pushed": false,
+     "skipped": [],
+     "job_id": "01a1cc8f-5c31-78f6-81ce-d7b0ec0971a5",
+     "commits": [],
+     "branch": "freebuff/FB1127-20261107",
+     "kind": "review:build:zeroclaw"
+    },
+    "commits": [],
+    "files_changed": [],
+    "pushed": true,
+    "remote_verified": true,
+    "remote_sha": "d84f18d67e9939bb1745cecacfda61b2e095f971",
+    "head_sha": "d84f18d67e9939bb1745cecacfda61b2e095f971",
+    "base_sha": "d84f18d67e9939bb1745cecacfda61b2e095f971",
+    "attribution": {
+     "status": "nothing_delivered",
+     "configured_identity": "Operator <operator@example.invalid>",
+     "stripped": [],
+     "violations": [],
+     "checked_commits": []
+    },
+    "elapsed_s": 0.7,
+    "total_cost": 0.0,
+    "close_reason": {
+     "reason": "reviewer_unavailable",
+     "actor": "urn:agent:zeroclaw:host-j:0cc8cf21-9bc3-480c-8099-71eaaccd1a10",
+     "at": 1794433423.4648883
+    },
+    "tail": "cancel_outcome\":\"no_session\",\"command\":\"loop\",\"deadline_hit\":false,\"duration_ms\":675,\"error\":\"loop ended unresolved after 1 iteration(s); last recorded reason: model \\\"host-b-reviewer\\\" is configured on multiple engine agents (host-b-coder, reviewer); pass --agent <alias> to select one or configure [acp].default_agent\",\"exit_code\":20,\"level\":\"INFO\",\"schema\":\"zoder.run/1\",\"sessions_cancelled\":0,\"sessions_seen\":0,\"sessions_settled\":0,\"sessions_unreachable\":0,\"target\":\"zoder::run\",\"ts\":\"2026-11-11T21:43:19.021Z\"}\n",
+    "loop_result": {
+     "teardown": {
+      "cost_usd": 0.0,
+      "deadline_reached": false,
+      "deadline_secs": 1500,
+      "duration_s": 0,
+      "final_verdict": "reviewer_unavailable",
+      "iterations": 1,
+      "last_good_head_sha": "d84f18d67e9939bb1745cecacfda61b2e095f971",
+      "max_iters": 6,
+      "reason": "author_failed",
+      "resolved": false
+     }
+    }
+   }
+  },
+  {
+   "id": "01a1cc48-9401-7d70-84bb-796ea0f30133",
+   "kind": "review:build:zeroclaw",
+   "repo": "graeae-hive",
+   "project": null,
+   "status": "failed",
+   "parent_job_id": "01a1cb37-363d-77f9-a9e6-fedb90f63067",
+   "retry_count": 2,
+   "max_retries": 2,
+   "ended_at": 1794433341.3963656,
+   "claimed_by": "urn:agent:zeroclaw:host-h:9c3a9d56-f6b8-4fd5-a776-4204c6d42093",
+   "claimed_model": "coder-model",
+   "head_branch": "hv/fix-inflight-review-visibility-20261106",
+   "base_branch": "deploy/integrate-20261017",
+   "result": {
+    "failure_reason": "review_push_failed",
+    "error": "review_direct: verdict push to review/hv/fix-inflight-review-visibility-20261106-01a1cc48-9401-7d70-84bb-796ea0f30133 not verified (push exit 1)",
+    "files_changed": [
+     "REVIEW_VERDICT_hv-fix-inflight-review-visibility-20261106.json"
+    ],
+    "remote_verified": false,
+    "remote_sha": "fa764deb135721d336674d91c46e6c07f83a9ab6",
+    "head_sha": "a8562126947c5f7d6da439cdca8fb5712ece51bb",
+    "base_sha": "84e4963b3fd122e0794fcb9550d9105af1ce5fe7",
+    "review_direct": true,
+    "close_reason": {
+     "reason": "review_push_failed",
+     "actor": "urn:agent:zeroclaw:host-h:9c3a9d56-f6b8-4fd5-a776-4204c6d42093",
+     "at": 1794433341.3963656
+    }
+   }
+  },
+  {
+   "id": "01a1cc8b-f9b7-79ae-9f1d-4f6691a29dd5",
+   "kind": "verify:build:zeroclaw",
+   "repo": "ncz-screensavers",
+   "project": null,
+   "status": "failed",
+   "parent_job_id": "01a1cbb6-c76e-7012-ae87-2a1bae124828",
+   "retry_count": 2,
+   "max_retries": 2,
+   "ended_at": 1794433229.7365756,
+   "claimed_by": "urn:agent:zeroclaw:pool-host-m:860fc857-4e4b-4656-9026-82c2beb5cbb4",
+   "claimed_model": "coder-model",
+   "head_branch": "hv/bh-physics-ref-20261108",
+   "base_branch": "release/0.8.19-20261029",
+   "result": {
+    "failure_reason": "suite_unmeasurable",
+    "error": "suite tests produced no pass/fail summary (exit 5)",
+    "head_sha": "ef1bc6367a4b029dc2442ce08eb9b1fd719b9d59",
+    "base_sha": "3ef12512692f8460502470c53d22c38733da3fa6",
+    "close_reason": {
+     "reason": "suite_unmeasurable",
+     "actor": "urn:agent:zeroclaw:pool-host-m:860fc857-4e4b-4656-9026-82c2beb5cbb4",
+     "at": 1794433229.7365756
+    },
+    "tail": "n 3.14.10, pytest-9.1.1, pluggy-1.6.0 | rootdir: /home/user/hive-workspaces/01a1cc8b-f9b7-79ae-9f1d-4f6691a29dd5 | plugins: anyio-4.15.1, hypothesis-6.170.14, asyncio-1.4.1, cov-7.1.0 | asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function | collected 0 items | - generated xml file: /home/user/hive-workspaces/hive-verify-01a1cc8b-f9b7-79ae-9f1d-4f6691a29dd5-tests.xml - | ============================ no tests ran in 0.11s ============================="
+   }
+  },
+  {
+   "id": "01a1cc65-39f4-7ca8-b324-d846662bbff4",
+   "kind": "build:zeroclaw",
+   "repo": "graeae-hive",
+   "project": "graeae-hive",
+   "status": "failed",
+   "parent_job_id": null,
+   "retry_count": 0,
+   "max_retries": 2,
+   "ended_at": 1794433036.1322575,
+   "claimed_by": "urn:agent:zeroclaw:host-a:26a6851c-a838-43e9-9ac7-b186a326e981",
+   "claimed_model": "host-b-reviewer",
+   "head_branch": "hv/cp-port-row36-18-playbook-20261111",
+   "base_branch": "deploy/integrate-20261017",
+   "result": {
+    "failure_reason": "reviewer_unavailable",
+    "error": "no commits on top of base 28e620952180; exit code 20: \"total_cost_usd\": 0.0 | } | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"left shared zeroclaw daemon pid=3864082 running (/proc/<pid>/exe is the zeroclaw binary); it serves every zoder on this host, not just this run\",\"target\":\"zoder::op\",\"ts\":\"2026-11-11T21:37:15.714Z\"} | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"error: loop ended unres",
+    "exit_code": 20,
+    "finalizer": {
+     "status": "nothing_to_commit",
+     "committed": false,
+     "pushed": false,
+     "skipped": [],
+     "job_id": "01a1cc65-39f4-7ca8-b324-d846662bbff4",
+     "commits": [],
+     "branch": "hv/cp-port-row36-18-playbook-20261111",
+     "kind": "build:zeroclaw"
+    },
+    "commits": [],
+    "files_changed": [],
+    "remote_verified": false,
+    "head_sha": "28e620952180c3a85549656465833e3b81fcfb0f",
+    "base_sha": "28e620952180c3a85549656465833e3b81fcfb0f",
+    "attribution": {
+     "status": "nothing_delivered",
+     "configured_identity": "Operator <operator@example.invalid>",
+     "stripped": [],
+     "violations": [],
+     "checked_commits": []
+    },
+    "elapsed_s": 2036.7,
+    "total_cost": 0.0,
+    "verification_error": "`rev-parse --symbolic-full-name @{upstream}` exited 128: fatal: no upstream configured for branch 'hv/cp-port-row36-18-playbook-20261111'",
+    "close_reason": {
+     "reason": "reviewer_unavailable",
+     "actor": "urn:agent:zeroclaw:host-a:26a6851c-a838-43e9-9ac7-b186a326e981",
+     "at": 1794433036.1322575
+    },
+    "tail": "rovider.\",\"target\":\"zoder::op\",\"ts\":\"2026-11-11T21:37:15.718Z\"}\n{\"cancel_outcome\":\"not_needed\",\"command\":\"loop\",\"deadline_hit\":false,\"duration_ms\":2036709,\"error\":\"loop ended unresolved after 4 iteration(s); last recorded reason: The selected model provider failed. Review provider configuration or choose another provider.\",\"exit_code\":20,\"level\":\"INFO\",\"schema\":\"zoder.run/1\",\"sessions_cancelled\":0,\"sessions_seen\":1,\"sessions_settled\":1,\"sessions_unreachable\":0,\"target\":\"zoder::run\",\"ts\":\"2026-11-11T21:37:15.718Z\"}\n",
+    "loop_result": {
+     "teardown": {
+      "cost_usd": 0.0,
+      "deadline_reached": false,
+      "deadline_secs": 6480,
+      "duration_s": 2036,
+      "final_verdict": "reviewer_unavailable",
+      "iterations": 4,
+      "last_good_head_sha": "28e620952180c3a85549656465833e3b81fcfb0f",
+      "max_iters": 6,
+      "reason": "author_failed",
+      "resolved": false
+     }
+    }
+   }
+  },
+  {
+   "id": "01a1cc3e-593d-7836-a270-66e08d467513",
+   "kind": "review:build:zeroclaw",
+   "repo": "ncz-screensavers",
+   "project": null,
+   "status": "failed",
+   "parent_job_id": "01a1cbb6-c76e-7012-ae87-2a1bae124828",
+   "retry_count": 2,
+   "max_retries": 2,
+   "ended_at": 1794432910.0032358,
+   "claimed_by": "urn:agent:zeroclaw:host-c:f9b1176a-00ca-484f-85d2-ff412642b89b",
+   "claimed_model": "muse-spark-1.3-contributor",
+   "head_branch": "hv/bh-physics-ref-20261108",
+   "base_branch": "release/0.8.19-20261029",
+   "result": {
+    "failure_reason": "review_push_failed",
+    "error": "review_direct: verdict push to review/hv/bh-physics-ref-20261108-01a1cc3e-593d-7836-a270-66e08d467513 not verified (push exit 1)",
+    "files_changed": [
+     "REVIEW_VERDICT_hv-bh-physics-ref-20261108.json"
+    ],
+    "remote_verified": false,
+    "remote_sha": "be383b127d7afd4b2eafe47e1bfccdb155c99aa5",
+    "head_sha": "a2257a166817433003e13472dc67ff2aa5bfef69",
+    "base_sha": "ef1bc6367a4b029dc2442ce08eb9b1fd719b9d59",
+    "review_direct": true,
+    "close_reason": {
+     "reason": "review_push_failed",
+     "actor": "urn:agent:zeroclaw:host-c:f9b1176a-00ca-484f-85d2-ff412642b89b",
+     "at": 1794432910.0032358
+    }
+   }
+  },
+  {
+   "id": "01a1cc7a-0c4b-7a0f-b4f2-8cd5f1750b7c",
+   "kind": "build:zeroclaw",
+   "repo": "mnemos",
+   "project": "mnemos",
+   "status": "failed",
+   "parent_job_id": "01a1be52-94d0-7024-88c1-d2ca99ede56b",
+   "retry_count": 0,
+   "max_retries": 2,
+   "ended_at": 1794432617.2613285,
+   "claimed_by": "urn:agent:zeroclaw:host-b:a7d36725-b1f6-4558-98c6-97158e348d6e",
+   "claimed_model": "host-b-reviewer",
+   "head_branch": "hv/bl-mn-17-20261107",
+   "base_branch": "master",
+   "result": {
+    "failure_reason": "reviewer_unavailable",
+    "error": "no commits on top of base c1fbd048b17f; exit code 20: \"total_cost_usd\": 0.0 | } | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"left shared zeroclaw daemon pid=3407129 running (the pid recorded for the daemon socket); it serves every zoder on this host, not just this run\",\"target\":\"zoder::op\",\"ts\":\"2026-11-11T21:30:16.740Z\"} | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"error: loop ended unres",
+    "exit_code": 20,
+    "finalizer": {
+     "status": "nothing_to_commit",
+     "committed": false,
+     "pushed": false,
+     "skipped": [],
+     "job_id": "01a1cc7a-0c4b-7a0f-b4f2-8cd5f1750b7c",
+     "commits": [],
+     "branch": "hv/bl-mn-17-20261107",
+     "kind": "build:zeroclaw"
+    },
+    "commits": [],
+    "files_changed": [],
+    "pushed": true,
+    "remote_verified": true,
+    "remote_sha": "c1fbd048b17f7e50dcdcbf7cb7765604ef989b42",
+    "head_sha": "c1fbd048b17f7e50dcdcbf7cb7765604ef989b42",
+    "base_sha": "c1fbd048b17f7e50dcdcbf7cb7765604ef989b42",
+    "attribution": {
+     "status": "nothing_delivered",
+     "configured_identity": "Operator <operator@example.invalid>",
+     "stripped": [],
+     "violations": [],
+     "checked_commits": []
+    },
+    "elapsed_s": 536.0,
+    "total_cost": 0.0,
+    "close_reason": {
+     "reason": "reviewer_unavailable",
+     "actor": "urn:agent:zeroclaw:host-b:a7d36725-b1f6-4558-98c6-97158e348d6e",
+     "at": 1794432617.2613285
+    },
+    "tail": "provider.\",\"target\":\"zoder::op\",\"ts\":\"2026-11-11T21:30:16.741Z\"}\n{\"cancel_outcome\":\"not_needed\",\"command\":\"loop\",\"deadline_hit\":false,\"duration_ms\":535976,\"error\":\"loop ended unresolved after 1 iteration(s); last recorded reason: The selected model provider failed. Review provider configuration or choose another provider.\",\"exit_code\":20,\"level\":\"INFO\",\"schema\":\"zoder.run/1\",\"sessions_cancelled\":0,\"sessions_seen\":1,\"sessions_settled\":1,\"sessions_unreachable\":0,\"target\":\"zoder::run\",\"ts\":\"2026-11-11T21:30:16.741Z\"}\n",
+    "loop_result": {
+     "teardown": {
+      "cost_usd": 0.0,
+      "deadline_reached": false,
+      "deadline_secs": 6480,
+      "duration_s": 535,
+      "final_verdict": "reviewer_unavailable",
+      "iterations": 1,
+      "last_good_head_sha": "c1fbd048b17f7e50dcdcbf7cb7765604ef989b42",
+      "max_iters": 6,
+      "reason": "author_failed",
+      "resolved": false
+     }
+    }
+   }
+  },
+  {
+   "id": "01a1cc65-33a7-7eac-9ffd-745b1873df6b",
+   "kind": "build:zeroclaw",
+   "repo": "graeae-hive",
+   "project": "graeae-hive",
+   "status": "failed",
+   "parent_job_id": null,
+   "retry_count": 0,
+   "max_retries": 2,
+   "ended_at": 1794432616.936151,
+   "claimed_by": "urn:agent:zeroclaw:host-a:552dc74b-b36b-45ce-97cc-e032bf7727d7",
+   "claimed_model": "host-b-reviewer",
+   "head_branch": "hv/cp-port-row12-14-settle-20261111",
+   "base_branch": "deploy/integrate-20261017",
+   "result": {
+    "failure_reason": "reviewer_unavailable",
+    "error": "no commits on top of base 28e620952180; exit code 20: \"total_cost_usd\": 0.0 | } | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"left shared zeroclaw daemon pid=3864082 running (/proc/<pid>/exe is the zeroclaw binary); it serves every zoder on this host, not just this run\",\"target\":\"zoder::op\",\"ts\":\"2026-11-11T21:30:16.553Z\"} | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"error: loop ended unres",
+    "exit_code": 20,
+    "finalizer": {
+     "status": "nothing_to_commit",
+     "committed": false,
+     "pushed": false,
+     "skipped": [],
+     "job_id": "01a1cc65-33a7-7eac-9ffd-745b1873df6b",
+     "commits": [],
+     "branch": "hv/cp-port-row12-14-settle-20261111",
+     "kind": "build:zeroclaw"
+    },
+    "commits": [],
+    "files_changed": [],
+    "remote_verified": false,
+    "head_sha": "28e620952180c3a85549656465833e3b81fcfb0f",
+    "base_sha": "28e620952180c3a85549656465833e3b81fcfb0f",
+    "attribution": {
+     "status": "nothing_delivered",
+     "configured_identity": "Operator <operator@example.invalid>",
+     "stripped": [],
+     "violations": [],
+     "checked_commits": []
+    },
+    "elapsed_s": 2064.9,
+    "total_cost": 0.0,
+    "verification_error": "`rev-parse --symbolic-full-name @{upstream}` exited 128: fatal: no upstream configured for branch 'hv/cp-port-row12-14-settle-20261111'",
+    "close_reason": {
+     "reason": "reviewer_unavailable",
+     "actor": "urn:agent:zeroclaw:host-a:552dc74b-b36b-45ce-97cc-e032bf7727d7",
+     "at": 1794432616.936151
+    },
+    "tail": "rovider.\",\"target\":\"zoder::op\",\"ts\":\"2026-11-11T21:30:16.558Z\"}\n{\"cancel_outcome\":\"not_needed\",\"command\":\"loop\",\"deadline_hit\":false,\"duration_ms\":2064875,\"error\":\"loop ended unresolved after 3 iteration(s); last recorded reason: The selected model provider failed. Review provider configuration or choose another provider.\",\"exit_code\":20,\"level\":\"INFO\",\"schema\":\"zoder.run/1\",\"sessions_cancelled\":0,\"sessions_seen\":1,\"sessions_settled\":1,\"sessions_unreachable\":0,\"target\":\"zoder::run\",\"ts\":\"2026-11-11T21:30:16.558Z\"}\n",
+    "loop_result": {
+     "teardown": {
+      "cost_usd": 0.0,
+      "deadline_reached": false,
+      "deadline_secs": 6480,
+      "duration_s": 2064,
+      "final_verdict": "reviewer_unavailable",
+      "iterations": 3,
+      "last_good_head_sha": "28e620952180c3a85549656465833e3b81fcfb0f",
+      "max_iters": 6,
+      "reason": "author_failed",
+      "resolved": false
+     }
+    }
+   }
+  },
+  {
+   "id": "01a1cc75-2abb-7e1b-9192-1bd0556546e3",
+   "kind": "review:build:zeroclaw",
+   "repo": "mnemos",
+   "project": null,
+   "status": "failed",
+   "parent_job_id": "01a1cc41-d0fe-7c63-84be-598118571890",
+   "retry_count": 2,
+   "max_retries": 2,
+   "ended_at": 1794432612.7669497,
+   "claimed_by": "urn:agent:zeroclaw:host-c:f9b1176a-00ca-484f-85d2-ff412642b89b",
+   "claimed_model": "muse-spark-1.3-contributor",
+   "head_branch": "hv/ty-mnemos-domain-portability-allowlist-20261105-r1-r1",
+   "base_branch": "master",
+   "result": {
+    "failure_reason": "empty_diff",
+    "error": "review incomplete: no review chunks were generated (empty diff)",
+    "base_sha": "28a7f798b30fd77c0481a974c9596a9c166b5b71",
+    "review_direct": true,
+    "close_reason": {
+     "reason": "empty_diff",
+     "actor": "urn:agent:zeroclaw:host-c:f9b1176a-00ca-484f-85d2-ff412642b89b",
+     "at": 1794432612.7669497
+    }
+   }
+  },
+  {
+   "id": "01a1cc68-658e-7cbd-a9b3-cb507a7c9e64",
+   "kind": "review:build:zeroclaw",
+   "repo": "graeae-hive",
+   "project": null,
+   "status": "failed",
+   "parent_job_id": "01a1caa1-fcfb-77c5-b2bc-5821640931b6",
+   "retry_count": 2,
+   "max_retries": 2,
+   "ended_at": 1794432193.3958716,
+   "claimed_by": "urn:agent:zeroclaw:host-c:e80b3fa0-79dd-463b-be7e-41aa52934cce",
+   "claimed_model": "muse-spark-1.3-contributor",
+   "head_branch": "freebuff/FB859-20261107",
+   "base_branch": "deploy/integrate-20261017",
+   "result": {
+    "failure_reason": "review_push_failed",
+    "error": "review_direct: verdict push to review/freebuff/FB859-20261107-01a1cc68-658e-7cbd-a9b3-cb507a7c9e64 not verified (push exit 1)",
+    "files_changed": [
+     "REVIEW_VERDICT_freebuff-FB859-20261107.json"
+    ],
+    "remote_verified": false,
+    "remote_sha": "a5681c6550706da0668a2846974c6ee07c5fd3ac",
+    "head_sha": "24a746b4e15accffa44d91b79fa7019cdf622816",
+    "base_sha": "b40f4650c57e7a2b09cdb349d65a40234014840d",
+    "review_direct": true,
+    "close_reason": {
+     "reason": "review_push_failed",
+     "actor": "urn:agent:zeroclaw:host-c:e80b3fa0-79dd-463b-be7e-41aa52934cce",
+     "at": 1794432193.3958716
+    }
+   }
+  },
+  {
+   "id": "01a1cc67-d46f-75b2-a7df-240499df88c4",
+   "kind": "build:zeroclaw",
+   "repo": "graeae-hive",
+   "project": "graeae-hive",
+   "status": "failed",
+   "parent_job_id": null,
+   "retry_count": 0,
+   "max_retries": 2,
+   "ended_at": 1794432103.0009649,
+   "claimed_by": "urn:agent:zeroclaw:host-h:6076001f-816b-4209-9d02-0f5cdbcedd8a",
+   "claimed_model": "coder-model",
+   "head_branch": "hv/bk-dsh-02-20261109",
+   "base_branch": "deploy/integrate-20261017",
+   "result": {
+    "failure_reason": "reviewer_unavailable",
+    "error": "no commits on top of base 28e620952180; exit code 20: } | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"left shared zeroclaw daemon pid=2684032 running (the pid recorded for the daemon socket); it serves every zoder on this host, not just this run\",\"target\":\"zoder::op\",\"ts\":\"2026-11-11T21:21:42.689Z\"} | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"left shared zeroclaw daemon pid=3257716 running",
+    "exit_code": 20,
+    "finalizer": {
+     "status": "nothing_to_commit",
+     "committed": false,
+     "pushed": false,
+     "skipped": [],
+     "job_id": "01a1cc67-d46f-75b2-a7df-240499df88c4",
+     "commits": [],
+     "branch": "host-k",
+     "kind": "build:zeroclaw"
+    },
+    "commits": [],
+    "files_changed": [],
+    "remote_verified": false,
+    "head_sha": "f5e6a6c31cf09be66645909f9217933eb8f25953",
+    "base_sha": "28e620952180c3a85549656465833e3b81fcfb0f",
+    "attribution": {
+     "status": "nothing_delivered",
+     "configured_identity": "Operator <operator@example.invalid>",
+     "stripped": [],
+     "violations": [],
+     "checked_commits": []
+    },
+    "elapsed_s": 1379.0,
+    "total_cost": 0.0,
+    "verification_error": "`merge-base --is-ancestor 28e620952180c3a85549656465833e3b81fcfb0f f5e6a6c31cf09be66645909f9217933eb8f25953` exited 1",
+    "close_reason": {
+     "reason": "reviewer_unavailable",
+     "actor": "urn:agent:zeroclaw:host-h:6076001f-816b-4209-9d02-0f5cdbcedd8a",
+     "at": 1794432103.0009649
+    },
+    "tail": "\",\"target\":\"zoder::op\",\"ts\":\"2026-11-11T21:21:42.692Z\"}\n{\"cancel_outcome\":\"not_needed\",\"command\":\"loop\",\"deadline_hit\":false,\"duration_ms\":1378955,\"error\":\"loop ended unresolved after 1 iteration(s); last recorded reason: review incomplete: review chunk 11/29: reviewer host-a-reviewer: request timeout: no response in 120s\",\"exit_code\":20,\"level\":\"INFO\",\"schema\":\"zoder.run/1\",\"sessions_cancelled\":0,\"sessions_seen\":1,\"sessions_settled\":1,\"sessions_unreachable\":0,\"target\":\"zoder::run\",\"ts\":\"2026-11-11T21:21:42.692Z\"}\n",
+    "loop_result": {
+     "teardown": {
+      "cost_usd": 0.0,
+      "deadline_reached": false,
+      "deadline_secs": 6480,
+      "duration_s": 1378,
+      "final_verdict": "reviewer_unavailable",
+      "iterations": 1,
+      "last_good_head_sha": "f5e6a6c31cf09be66645909f9217933eb8f25953",
+      "max_iters": 6,
+      "reason": "reviewer_unavailable",
+      "resolved": false
+     }
+    }
+   }
+  },
+  {
+   "id": "01a1cc7a-1043-74bf-83b2-ad8f8dfa6a85",
+   "kind": "review:build:zeroclaw",
+   "repo": "linux-t2-ncz",
+   "project": "linux-t2-ncz",
+   "status": "failed",
+   "parent_job_id": "01a1c8a1-ed6c-7919-b24f-29ccbd4be491",
+   "retry_count": 2,
+   "max_retries": 2,
+   "ended_at": 1794432080.0452456,
+   "claimed_by": "urn:agent:zeroclaw:host-c:f9b1176a-00ca-484f-85d2-ff412642b89b",
+   "claimed_model": "nvidia/nemotron-3-host-h-550b-a55b",
+   "head_branch": "hv/ncz-lt-kernel-stage-gates-20261111",
+   "base_branch": "kernel-dev/amd64-7.4-rc2-r3",
+   "result": {
+    "failure_reason": "empty_diff",
+    "error": "review incomplete: no review chunks were generated (empty diff)",
+    "base_sha": "8d5564c59f86087dde57b679f50b95340f23be9f",
+    "review_direct": true,
+    "close_reason": {
+     "reason": "empty_diff",
+     "actor": "urn:agent:zeroclaw:host-c:f9b1176a-00ca-484f-85d2-ff412642b89b",
+     "at": 1794432080.0452456
+    }
+   }
+  },
+  {
+   "id": "01a1cc7a-b732-7ae7-b141-a70bf787ff11",
+   "kind": "build:zeroclaw",
+   "repo": "fleet-ops",
+   "project": "fleet-ops",
+   "status": "failed",
+   "parent_job_id": null,
+   "retry_count": 0,
+   "max_retries": 2,
+   "ended_at": 1794432019.429601,
+   "claimed_by": "urn:agent:zeroclaw:host-e:5c811052-5eb1-4439-b4db-7aa4c22023ed",
+   "claimed_model": "muse-spark-1.3-contributor",
+   "head_branch": "hv/fleet-pool-route-single-source-20261111",
+   "base_branch": "main",
+   "result": {
+    "failure_reason": "reviewer_unavailable",
+    "error": "no commits on top of base 1286aab6d010; exit code 20: } | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"left shared zeroclaw daemon pid=2019 running (/proc/<pid>/exe is the zeroclaw binary); it serves every zoder on this host, not just this run\",\"target\":\"zoder::op\",\"ts\":\"2026-11-11T21:20:19.216Z\"} | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"left shared zeroclaw daemon pid=325225 running (th",
+    "exit_code": 20,
+    "finalizer": {
+     "status": "nothing_to_commit",
+     "committed": false,
+     "pushed": false,
+     "skipped": [],
+     "job_id": "01a1cc7a-b732-7ae7-b141-a70bf787ff11",
+     "commits": [],
+     "branch": "hv/fleet-pool-route-single-source-20261111",
+     "kind": "build:zeroclaw"
+    },
+    "commits": [],
+    "files_changed": [],
+    "remote_verified": false,
+    "head_sha": "1286aab6d010a554876e3d8519be8a5ca1ec4f6f",
+    "base_sha": "1286aab6d010a554876e3d8519be8a5ca1ec4f6f",
+    "attribution": {
+     "status": "nothing_delivered",
+     "configured_identity": "Operator <operator@example.invalid>",
+     "stripped": [],
+     "violations": [],
+     "checked_commits": []
+    },
+    "elapsed_s": 26.5,
+    "total_cost": 0.0,
+    "verification_error": "`rev-parse --symbolic-full-name @{upstream}` exited 128: fatal: no upstream configured for branch 'hv/fleet-pool-route-single-source-20261111'",
+    "close_reason": {
+     "reason": "reviewer_unavailable",
+     "actor": "urn:agent:zeroclaw:host-e:5c811052-5eb1-4439-b4db-7aa4c22023ed",
+     "at": 1794432019.429601
+    },
+    "tail": "T21:20:19.219Z\"}\n{\"cancel_outcome\":\"not_needed\",\"command\":\"loop\",\"deadline_hit\":false,\"duration_ms\":26483,\"error\":\"loop ended unresolved after 4 iteration(s); last recorded reason: This request exceeds the selected model's context window. Reduce the request or enabled tools, or choose a model with a larger context window.\",\"exit_code\":20,\"level\":\"INFO\",\"schema\":\"zoder.run/1\",\"sessions_cancelled\":0,\"sessions_seen\":1,\"sessions_settled\":1,\"sessions_unreachable\":0,\"target\":\"zoder::run\",\"ts\":\"2026-11-11T21:20:19.219Z\"}\n",
+    "loop_result": {
+     "teardown": {
+      "cost_usd": 0.0,
+      "deadline_reached": false,
+      "deadline_secs": 1500,
+      "duration_s": 26,
+      "final_verdict": "reviewer_unavailable",
+      "iterations": 4,
+      "last_good_head_sha": "1286aab6d010a554876e3d8519be8a5ca1ec4f6f",
+      "max_iters": 6,
+      "reason": "author_failed",
+      "resolved": false
+     }
+    }
+   }
+  },
+  {
+   "id": "01a1cc33-ea38-7a78-8620-7b975558b42d",
+   "kind": "build:zeroclaw",
+   "repo": "cix-installer",
+   "project": null,
+   "status": "failed",
+   "parent_job_id": "01a1ca00-a8c6-7f98-aa7a-34fbc8d485db",
+   "retry_count": 0,
+   "max_retries": 2,
+   "ended_at": 1794431626.7105126,
+   "claimed_by": "urn:agent:zeroclaw:host-f:914d2caa-0cc7-4172-83ad-4e76cb360060",
+   "claimed_model": "host-b-reviewer",
+   "head_branch": "hv/ncz-lt-kver-stable-guard-20261111",
+   "base_branch": "hv/ncz-lt-kver-stable-guard-20261111",
+   "result": {
+    "failure_reason": "delivery_integrity_check_failed",
+    "error": "exit code 50: \"total_cost_usd\": 0.0 | } | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"left shared zeroclaw daemon pid=127147 running (the pid recorded for the daemon socket); it serves every zoder on this host, not just this run\",\"target\":\"zoder::op\",\"ts\":\"2026-11-11T21:13:46.229Z\"} | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"error: loop ended unresolved after 4 iteration(s); last recorded",
+    "exit_code": 50,
+    "finalizer": {
+     "status": "nothing_to_commit",
+     "committed": false,
+     "pushed": false,
+     "skipped": [],
+     "job_id": "01a1cc33-ea38-7a78-8620-7b975558b42d",
+     "commits": [],
+     "branch": "hv/ncz-lt-kver-stable-guard-20261111",
+     "kind": "build:zeroclaw"
+    },
+    "commits": [
+     "5b8e5a6b96d40c7320bc739d1029fec35e34a907"
+    ],
+    "files_changed": [
+     "assets/refind/ncz-refind-refresh-amd64.sh"
+    ],
+    "pushed": true,
+    "remote_verified": true,
+    "remote_sha": "5b8e5a6b96d40c7320bc739d1029fec35e34a907",
+    "head_sha": "5b8e5a6b96d40c7320bc739d1029fec35e34a907",
+    "base_sha": "8a61711f68e339b7f68f274d1f1514c68a08c0a1",
+    "attribution": {
+     "status": "nothing_delivered",
+     "configured_identity": "Operator <operator@example.invalid>",
+     "stripped": [],
+     "violations": [],
+     "checked_commits": []
+    },
+    "delivery_integrity_errors": [
+     "integrity contradiction: attribution=nothing_delivered; evidence commits=['5b8e5a6b96d40c7320bc739d1029fec35e34a907'], finalizer commits=[]",
+     "integrity contradiction: evidence commits=['5b8e5a6b96d40c7320bc739d1029fec35e34a907']; finalizer recorded no commit SHAs"
+    ],
+    "elapsed_s": 3786.2,
+    "total_cost": 0.0,
+    "close_reason": {
+     "reason": "delivery_integrity_check_failed",
+     "actor": "urn:agent:zeroclaw:host-f:914d2caa-0cc7-4172-83ad-4e76cb360060",
+     "at": 1794431626.7105126
+    },
+    "tail": "rovider.\",\"target\":\"zoder::op\",\"ts\":\"2026-11-11T21:13:46.232Z\"}\n{\"cancel_outcome\":\"not_needed\",\"command\":\"loop\",\"deadline_hit\":false,\"duration_ms\":3786128,\"error\":\"loop ended unresolved after 4 iteration(s); last recorded reason: The selected model provider failed. Review provider configuration or choose another provider.\",\"exit_code\":50,\"level\":\"INFO\",\"schema\":\"zoder.run/1\",\"sessions_cancelled\":0,\"sessions_seen\":1,\"sessions_settled\":1,\"sessions_unreachable\":0,\"target\":\"zoder::run\",\"ts\":\"2026-11-11T21:13:46.232Z\"}\n",
+    "loop_result": {
+     "teardown": {
+      "cost_usd": 0.0,
+      "deadline_reached": false,
+      "deadline_secs": 6480,
+      "duration_s": 3786,
+      "final_verdict": "approve",
+      "iterations": 4,
+      "last_good_head_sha": "5b8e5a6b96d40c7320bc739d1029fec35e34a907",
+      "max_iters": 6,
+      "reason": "exhausted",
+      "resolved": false
+     }
+    }
+   }
+  },
+  {
+   "id": "01a1cc71-8674-7da8-b258-739454369682",
+   "kind": "build:zeroclaw",
+   "repo": "graeae-hive",
+   "project": "graeae-hive",
+   "status": "failed",
+   "parent_job_id": null,
+   "retry_count": 0,
+   "max_retries": 2,
+   "ended_at": 1794431509.5612202,
+   "claimed_by": "urn:agent:zeroclaw:host-e:4b47faa3-036a-4560-9e46-84995eb8b892",
+   "claimed_model": "muse-spark-1.3-contributor",
+   "head_branch": "hv/bk-hcp-10-20261109",
+   "base_branch": "deploy/integrate-20261017",
+   "result": {
+    "failure_reason": "reviewer_unavailable",
+    "error": "no commits on top of base 28e620952180; exit code 20: } | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"left shared zeroclaw daemon pid=2019 running (/proc/<pid>/exe is the zeroclaw binary); it serves every zoder on this host, not just this run\",\"target\":\"zoder::op\",\"ts\":\"2026-11-11T21:11:49.323Z\"} | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"left shared zeroclaw daemon pid=325225 running (th",
+    "exit_code": 20,
+    "finalizer": {
+     "status": "nothing_to_commit",
+     "committed": false,
+     "pushed": false,
+     "skipped": [],
+     "job_id": "01a1cc71-8674-7da8-b258-739454369682",
+     "commits": [],
+     "branch": "hv/bk-hcp-10-20261109",
+     "kind": "build:zeroclaw"
+    },
+    "commits": [],
+    "files_changed": [],
+    "remote_verified": false,
+    "head_sha": "28e620952180c3a85549656465833e3b81fcfb0f",
+    "base_sha": "28e620952180c3a85549656465833e3b81fcfb0f",
+    "attribution": {
+     "status": "nothing_delivered",
+     "configured_identity": "Operator <operator@example.invalid>",
+     "stripped": [],
+     "violations": [],
+     "checked_commits": []
+    },
+    "elapsed_s": 151.2,
+    "total_cost": 0.0,
+    "verification_error": "`rev-parse --symbolic-full-name @{upstream}` exited 128: fatal: no upstream configured for branch 'hv/bk-hcp-10-20261109'",
+    "close_reason": {
+     "reason": "reviewer_unavailable",
+     "actor": "urn:agent:zeroclaw:host-e:4b47faa3-036a-4560-9e46-84995eb8b892",
+     "at": 1794431509.5612202
+    },
+    "tail": "21:11:49.325Z\"}\n{\"cancel_outcome\":\"not_needed\",\"command\":\"loop\",\"deadline_hit\":false,\"duration_ms\":151143,\"error\":\"loop ended unresolved after 4 iteration(s); last recorded reason: This request exceeds the selected model's context window. Reduce the request or enabled tools, or choose a model with a larger context window.\",\"exit_code\":20,\"level\":\"INFO\",\"schema\":\"zoder.run/1\",\"sessions_cancelled\":0,\"sessions_seen\":1,\"sessions_settled\":1,\"sessions_unreachable\":0,\"target\":\"zoder::run\",\"ts\":\"2026-11-11T21:11:49.325Z\"}\n",
+    "loop_result": {
+     "teardown": {
+      "cost_usd": 0.0,
+      "deadline_reached": false,
+      "deadline_secs": 6480,
+      "duration_s": 151,
+      "final_verdict": "reviewer_unavailable",
+      "iterations": 4,
+      "last_good_head_sha": "28e620952180c3a85549656465833e3b81fcfb0f",
+      "max_iters": 6,
+      "reason": "author_failed",
+      "resolved": false
+     }
+    }
+   }
+  },
+  {
+   "id": "01a1cc71-859e-795b-80a2-b3bb0766a461",
+   "kind": "build:zeroclaw",
+   "repo": "mnemos",
+   "project": "mnemos",
+   "status": "failed",
+   "parent_job_id": null,
+   "retry_count": 0,
+   "max_retries": 2,
+   "ended_at": 1794431493.3945763,
+   "claimed_by": "urn:agent:zeroclaw:host-e:3c6750f4-adfa-488d-a199-7d3512d5b880",
+   "claimed_model": "muse-spark-1.3-contributor",
+   "head_branch": "hv/bk-mn-21-20261109",
+   "base_branch": "master",
+   "result": {
+    "failure_reason": "reviewer_unavailable",
+    "error": "no commits on top of base 874a83283c23; exit code 20: } | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"left shared zeroclaw daemon pid=2019 running (/proc/<pid>/exe is the zeroclaw binary); it serves every zoder on this host, not just this run\",\"target\":\"zoder::op\",\"ts\":\"2026-11-11T21:11:33.197Z\"} | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"left shared zeroclaw daemon pid=325225 running (th",
+    "exit_code": 20,
+    "finalizer": {
+     "status": "nothing_to_commit",
+     "committed": false,
+     "pushed": false,
+     "skipped": [],
+     "job_id": "01a1cc71-859e-795b-80a2-b3bb0766a461",
+     "commits": [],
+     "branch": "hv/bk-mn-21-20261109",
+     "kind": "build:zeroclaw"
+    },
+    "commits": [],
+    "files_changed": [],
+    "remote_verified": false,
+    "head_sha": "874a83283c2380d748d3707a082dd1ded6b3528f",
+    "base_sha": "874a83283c2380d748d3707a082dd1ded6b3528f",
+    "attribution": {
+     "status": "nothing_delivered",
+     "configured_identity": "Operator <operator@example.invalid>",
+     "stripped": [],
+     "violations": [],
+     "checked_commits": []
+    },
+    "elapsed_s": 135.2,
+    "total_cost": 0.0,
+    "verification_error": "`rev-parse --symbolic-full-name @{upstream}` exited 128: fatal: no upstream configured for branch 'hv/bk-mn-21-20261109'",
+    "close_reason": {
+     "reason": "reviewer_unavailable",
+     "actor": "urn:agent:zeroclaw:host-e:3c6750f4-adfa-488d-a199-7d3512d5b880",
+     "at": 1794431493.3945763
+    },
+    "tail": "21:11:33.200Z\"}\n{\"cancel_outcome\":\"not_needed\",\"command\":\"loop\",\"deadline_hit\":false,\"duration_ms\":135206,\"error\":\"loop ended unresolved after 4 iteration(s); last recorded reason: This request exceeds the selected model's context window. Reduce the request or enabled tools, or choose a model with a larger context window.\",\"exit_code\":20,\"level\":\"INFO\",\"schema\":\"zoder.run/1\",\"sessions_cancelled\":0,\"sessions_seen\":1,\"sessions_settled\":1,\"sessions_unreachable\":0,\"target\":\"zoder::run\",\"ts\":\"2026-11-11T21:11:33.200Z\"}\n",
+    "loop_result": {
+     "teardown": {
+      "cost_usd": 0.0,
+      "deadline_reached": false,
+      "deadline_secs": 6480,
+      "duration_s": 135,
+      "final_verdict": "reviewer_unavailable",
+      "iterations": 4,
+      "last_good_head_sha": "874a83283c2380d748d3707a082dd1ded6b3528f",
+      "max_iters": 6,
+      "reason": "author_failed",
+      "resolved": false
+     }
+    }
+   }
+  },
+  {
+   "id": "01a1cc71-8454-787b-8c2f-1bf806826c77",
+   "kind": "build:zeroclaw",
+   "repo": "mnemos",
+   "project": "mnemos",
+   "status": "failed",
+   "parent_job_id": null,
+   "retry_count": 0,
+   "max_retries": 2,
+   "ended_at": 1794431463.8993092,
+   "claimed_by": "urn:agent:zeroclaw:host-e:0f67c276-4df0-487f-9a07-2d1afc3355c0",
+   "claimed_model": "muse-spark-1.3-contributor",
+   "head_branch": "hv/bk-mn-24-20261109",
+   "base_branch": "master",
+   "result": {
+    "failure_reason": "reviewer_unavailable",
+    "error": "no commits on top of base 874a83283c23; exit code 20: } | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"left shared zeroclaw daemon pid=2019 running (/proc/<pid>/exe is the zeroclaw binary); it serves every zoder on this host, not just this run\",\"target\":\"zoder::op\",\"ts\":\"2026-11-11T21:11:03.702Z\"} | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"left shared zeroclaw daemon pid=325225 running (th",
+    "exit_code": 20,
+    "finalizer": {
+     "status": "nothing_to_commit",
+     "committed": false,
+     "pushed": false,
+     "skipped": [],
+     "job_id": "01a1cc71-8454-787b-8c2f-1bf806826c77",
+     "commits": [],
+     "branch": "hv/bk-mn-24-20261109",
+     "kind": "build:zeroclaw"
+    },
+    "commits": [],
+    "files_changed": [],
+    "remote_verified": false,
+    "head_sha": "874a83283c2380d748d3707a082dd1ded6b3528f",
+    "base_sha": "874a83283c2380d748d3707a082dd1ded6b3528f",
+    "attribution": {
+     "status": "nothing_delivered",
+     "configured_identity": "Operator <operator@example.invalid>",
+     "stripped": [],
+     "violations": [],
+     "checked_commits": []
+    },
+    "elapsed_s": 106.1,
+    "total_cost": 0.0,
+    "verification_error": "`rev-parse --symbolic-full-name @{upstream}` exited 128: fatal: no upstream configured for branch 'hv/bk-mn-24-20261109'",
+    "close_reason": {
+     "reason": "reviewer_unavailable",
+     "actor": "urn:agent:zeroclaw:host-e:0f67c276-4df0-487f-9a07-2d1afc3355c0",
+     "at": 1794431463.8993092
+    },
+    "tail": "21:11:03.704Z\"}\n{\"cancel_outcome\":\"not_needed\",\"command\":\"loop\",\"deadline_hit\":false,\"duration_ms\":106082,\"error\":\"loop ended unresolved after 4 iteration(s); last recorded reason: This request exceeds the selected model's context window. Reduce the request or enabled tools, or choose a model with a larger context window.\",\"exit_code\":20,\"level\":\"INFO\",\"schema\":\"zoder.run/1\",\"sessions_cancelled\":0,\"sessions_seen\":1,\"sessions_settled\":1,\"sessions_unreachable\":0,\"target\":\"zoder::run\",\"ts\":\"2026-11-11T21:11:03.704Z\"}\n",
+    "loop_result": {
+     "teardown": {
+      "cost_usd": 0.0,
+      "deadline_reached": false,
+      "deadline_secs": 6480,
+      "duration_s": 105,
+      "final_verdict": "reviewer_unavailable",
+      "iterations": 4,
+      "last_good_head_sha": "874a83283c2380d748d3707a082dd1ded6b3528f",
+      "max_iters": 6,
+      "reason": "author_failed",
+      "resolved": false
+     }
+    }
+   }
+  },
+  {
+   "id": "01a1cc61-aa68-7365-9968-058183422051",
+   "kind": "build:zeroclaw",
+   "repo": "graeae-hive",
+   "project": null,
+   "status": "failed",
+   "parent_job_id": "01a1c9c6-dbcb-7396-9fc4-e2ac98e0ebc4",
+   "retry_count": 0,
+   "max_retries": 2,
+   "ended_at": 1794431423.36617,
+   "claimed_by": "urn:agent:zeroclaw:host-j:22427e30-38c2-4272-ab78-7c1420af245e",
+   "claimed_model": "coder-model",
+   "head_branch": "hv/mimo-light-review-20261108",
+   "base_branch": "deploy/integrate-20261017",
+   "result": {
+    "failure_reason": "reviewer_unavailable",
+    "error": "no commits on top of base a5cdbcd59f61, finalizer=finalizer_error: CalledProcessError: Command '['git', '-C', '/home/user/hive-workspaces/01a1cc61-aa68-7365-9968-058183422051', 'add', '--', 'LANDING-NOTE-freebuff-fb77-20261031.md', 'deploy/host-k/ncz-merge-port-shell', 'docs/AUTH_MATRIX.md', 'docs/ENVIRONMENT.md', 'docs/control-plane/DOCTOR-RETIREMENT.md',, worktree still has uncommitted t",
+    "exit_code": 50,
+    "finalizer": {
+     "status": "finalizer_error",
+     "committed": false,
+     "pushed": false,
+     "skipped": [
+      {
+       "path": "hive/workers/doctor.py",
+       "reason": "secret_content"
+      },
+      {
+       "path": "hive/workers/upstream_monitor.py",
+       "reason": "secret_content"
+      }
+     ],
+     "job_id": "01a1cc61-aa68-7365-9968-058183422051",
+     "commits": [],
+     "branch": "hv/mimo-light-review-20261108",
+     "error": "CalledProcessError: Command '['git', '-C', '/home/user/hive-workspaces/01a1cc61-aa68-7365-9968-058183422051', 'add', '--', 'LANDING-NOTE-freebuff-fb77-20261031.md', 'deploy/host-k/ncz-merge-port-shell', 'docs/AUTH_MATRIX.md', 'docs/ENVIRONMENT.md', 'docs/control-plane/DOCTOR-RETIREMENT.md', ",
+     "kind": "build:zeroclaw"
+    },
+    "commits": [],
+    "files_changed": [],
+    "pushed": true,
+    "remote_verified": true,
+    "remote_sha": "a5cdbcd59f6135fccace75068ab68f558fb032f5",
+    "head_sha": "a5cdbcd59f6135fccace75068ab68f558fb032f5",
+    "base_sha": "a5cdbcd59f6135fccace75068ab68f558fb032f5",
+    "attribution": {
+     "status": "nothing_delivered",
+     "configured_identity": "Operator <operator@example.invalid>",
+     "stripped": [],
+     "violations": [],
+     "checked_commits": []
+    },
+    "elapsed_s": 1104.1,
+    "total_cost": 0.0,
+    "close_reason": {
+     "reason": "reviewer_unavailable",
+     "actor": "urn:agent:zeroclaw:host-j:22427e30-38c2-4272-ab78-7c1420af245e",
+     "at": 1794431423.36617
+    },
+    "tail": "mmand\":\"loop\",\"deadline_hit\":false,\"duration_ms\":1104096,\"error\":\"loop ended unresolved after 1 iteration(s); last recorded reason: review incomplete: review diff is 1018637 bytes, above the 400000-byte limit; pass --max-diff-bytes N (or set [review].max_diff_bytes) to raise it, or --exclude <glob> to drop generated files\",\"exit_code\":50,\"level\":\"INFO\",\"schema\":\"zoder.run/1\",\"sessions_cancelled\":0,\"sessions_seen\":1,\"sessions_settled\":1,\"sessions_unreachable\":0,\"target\":\"zoder::run\",\"ts\":\"2026-11-11T21:09:59.007Z\"}\n",
+    "loop_result": {
+     "teardown": {
+      "cost_usd": 0.0,
+      "deadline_reached": false,
+      "deadline_secs": 6480,
+      "duration_s": 1104,
+      "final_verdict": "reviewer_unavailable",
+      "iterations": 1,
+      "last_good_head_sha": "a5cdbcd59f6135fccace75068ab68f558fb032f5",
+      "max_iters": 6,
+      "reason": "reviewer_unavailable",
+      "resolved": false
+     }
+    }
+   }
+  },
+  {
+   "id": "01a1cc68-656e-7e1e-a6ca-320f36884f9e",
+   "kind": "review:build:zeroclaw",
+   "repo": "mnemos",
+   "project": "mnemos",
+   "status": "failed",
+   "parent_job_id": "01a1cb94-a574-7f14-8c33-4fad6a2cad32",
+   "retry_count": 2,
+   "max_retries": 2,
+   "ended_at": 1794431354.469637,
+   "claimed_by": "urn:agent:zeroclaw:host-e:3c6750f4-adfa-488d-a199-7d3512d5b880",
+   "claimed_model": "deepseek-flash",
+   "head_branch": "hv/bk-mn-05-20261109",
+   "base_branch": "master",
+   "result": {
+    "failure_reason": "review_push_failed",
+    "error": "review_direct: verdict push to review/hv/bk-mn-05-20261109-01a1cc68-656e-7e1e-a6ca-320f36884f9e not verified (push exit 1)",
+    "files_changed": [
+     "REVIEW_VERDICT_hv-bk-mn-05-20261109.json"
+    ],
+    "remote_verified": false,
+    "remote_sha": "183d998c0da02c46c75ae7ea2eee3f952a50ffeb",
+    "head_sha": "fb83fd4304bb7a9b7f9ffa248b29a06265baa5ba",
+    "base_sha": "36734a265bbd880c33105679732115018a4d5534",
+    "review_direct": true,
+    "close_reason": {
+     "reason": "review_push_failed",
+     "actor": "urn:agent:zeroclaw:host-e:3c6750f4-adfa-488d-a199-7d3512d5b880",
+     "at": 1794431354.469637
+    }
+   }
+  },
+  {
+   "id": "01a1cc3a-f6d1-7246-a589-5c5de5250623",
+   "kind": "build:zeroclaw",
+   "repo": "mnemos",
+   "project": null,
+   "status": "failed",
+   "parent_job_id": "01a1c409-0e9f-7adb-a43a-b92be0dff87f",
+   "retry_count": 0,
+   "max_retries": 2,
+   "ended_at": 1794431160.7565963,
+   "claimed_by": "urn:agent:zeroclaw:host-a:cb3cfb39-7eac-4f33-9017-af33098f2543",
+   "claimed_model": "host-b-reviewer",
+   "head_branch": "hv/bl-mn-26-20261107",
+   "base_branch": "hv/bl-mn-26-20261107",
+   "result": {
+    "failure_reason": "reviewer_unavailable",
+    "error": "no commits on top of base 57016b8158fa; exit code 20: \"total_cost_usd\": 0.0 | } | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"left shared zeroclaw daemon pid=3864082 running (/proc/<pid>/exe is the zeroclaw binary); it serves every zoder on this host, not just this run\",\"target\":\"zoder::op\",\"ts\":\"2026-11-11T21:06:00.073Z\"} | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"error: loop ended unres",
+    "exit_code": 20,
+    "finalizer": {
+     "status": "nothing_to_commit",
+     "committed": false,
+     "pushed": false,
+     "skipped": [],
+     "job_id": "01a1cc3a-f6d1-7246-a589-5c5de5250623",
+     "commits": [],
+     "branch": "hv/bl-mn-26-20261107",
+     "kind": "build:zeroclaw"
+    },
+    "commits": [],
+    "files_changed": [],
+    "pushed": true,
+    "remote_verified": true,
+    "remote_sha": "57016b8158fa6c84d880552f41ca205e5e568b05",
+    "head_sha": "57016b8158fa6c84d880552f41ca205e5e568b05",
+    "base_sha": "57016b8158fa6c84d880552f41ca205e5e568b05",
+    "attribution": {
+     "status": "nothing_delivered",
+     "configured_identity": "Operator <operator@example.invalid>",
+     "stripped": [],
+     "violations": [],
+     "checked_commits": []
+    },
+    "elapsed_s": 3353.1,
+    "total_cost": 0.0,
+    "close_reason": {
+     "reason": "reviewer_unavailable",
+     "actor": "urn:agent:zeroclaw:host-a:cb3cfb39-7eac-4f33-9017-af33098f2543",
+     "at": 1794431160.7565963
+    },
+    "tail": "r provider.\",\"target\":\"zoder::op\",\"ts\":\"2026-11-11T21:06:00.080Z\"}\n{\"cancel_outcome\":\"not_needed\",\"command\":\"loop\",\"deadline_hit\":false,\"duration_ms\":3353115,\"error\":\"loop ended unresolved after 4 iteration(s); last recorded reason: The selected model provider returned a server error. Try again or choose another provider.\",\"exit_code\":20,\"level\":\"INFO\",\"schema\":\"zoder.run/1\",\"sessions_cancelled\":0,\"sessions_seen\":1,\"sessions_settled\":1,\"sessions_unreachable\":0,\"target\":\"zoder::run\",\"ts\":\"2026-11-11T21:06:00.080Z\"}\n",
+    "loop_result": {
+     "teardown": {
+      "cost_usd": 0.0,
+      "deadline_reached": false,
+      "deadline_secs": 6480,
+      "duration_s": 3352,
+      "final_verdict": "reviewer_unavailable",
+      "iterations": 4,
+      "last_good_head_sha": "57016b8158fa6c84d880552f41ca205e5e568b05",
+      "max_iters": 6,
+      "reason": "author_failed",
+      "resolved": false
+     }
+    }
+   }
+  },
+  {
+   "id": "01a1cc65-3574-7aea-b970-f77bceb9d54a",
+   "kind": "build:zeroclaw",
+   "repo": "graeae-hive",
+   "project": "graeae-hive",
+   "status": "failed",
+   "parent_job_id": null,
+   "retry_count": 0,
+   "max_retries": 2,
+   "ended_at": 1794431159.7274888,
+   "claimed_by": "urn:agent:zeroclaw:host-i:80130638-339d-4542-b18e-93aaa807be4d",
+   "claimed_model": "host-b-reviewer",
+   "head_branch": "hv/cp-port-row05-27-review-20261111",
+   "base_branch": "deploy/integrate-20261017",
+   "result": {
+    "failure_reason": "reviewer_unavailable",
+    "error": "no commits on top of base 28e620952180; exit code 20: \"total_cost_usd\": 0.0 | } | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"left shared zeroclaw daemon pid=2558814 running (the pid recorded for the daemon socket); it serves every zoder on this host, not just this run\",\"target\":\"zoder::op\",\"ts\":\"2026-11-11T21:05:54.299Z\"} | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"error: loop ended unres",
+    "exit_code": 20,
+    "finalizer": {
+     "status": "nothing_to_commit",
+     "committed": false,
+     "pushed": false,
+     "skipped": [],
+     "job_id": "01a1cc65-3574-7aea-b970-f77bceb9d54a",
+     "commits": [],
+     "branch": "hv/cp-port-row05-27-review-20261111",
+     "kind": "build:zeroclaw"
+    },
+    "commits": [],
+    "files_changed": [],
+    "remote_verified": false,
+    "head_sha": "28e620952180c3a85549656465833e3b81fcfb0f",
+    "base_sha": "28e620952180c3a85549656465833e3b81fcfb0f",
+    "attribution": {
+     "status": "nothing_delivered",
+     "configured_identity": "Operator <operator@example.invalid>",
+     "stripped": [],
+     "violations": [],
+     "checked_commits": []
+    },
+    "elapsed_s": 605.5,
+    "total_cost": 0.0,
+    "verification_error": "`rev-parse --symbolic-full-name @{upstream}` exited 128: fatal: no upstream configured for branch 'hv/cp-port-row05-27-review-20261111'",
+    "close_reason": {
+     "reason": "reviewer_unavailable",
+     "actor": "urn:agent:zeroclaw:host-i:80130638-339d-4542-b18e-93aaa807be4d",
+     "at": 1794431159.7274888
+    },
+    "tail": "er provider.\",\"target\":\"zoder::op\",\"ts\":\"2026-11-11T21:05:54.300Z\"}\n{\"cancel_outcome\":\"not_needed\",\"command\":\"loop\",\"deadline_hit\":false,\"duration_ms\":605505,\"error\":\"loop ended unresolved after 1 iteration(s); last recorded reason: The selected model provider returned a server error. Try again or choose another provider.\",\"exit_code\":20,\"level\":\"INFO\",\"schema\":\"zoder.run/1\",\"sessions_cancelled\":0,\"sessions_seen\":1,\"sessions_settled\":1,\"sessions_unreachable\":0,\"target\":\"zoder::run\",\"ts\":\"2026-11-11T21:05:54.300Z\"}\n",
+    "loop_result": {
+     "teardown": {
+      "cost_usd": 0.0,
+      "deadline_reached": false,
+      "deadline_secs": 6480,
+      "duration_s": 605,
+      "final_verdict": "reviewer_unavailable",
+      "iterations": 1,
+      "last_good_head_sha": "28e620952180c3a85549656465833e3b81fcfb0f",
+      "max_iters": 6,
+      "reason": "author_failed",
+      "resolved": false
+     }
+    }
+   }
+  },
+  {
+   "id": "01a1cc65-37db-7516-8efe-929c41cbc0b5",
+   "kind": "build:zeroclaw",
+   "repo": "graeae-hive",
+   "project": "graeae-hive",
+   "status": "failed",
+   "parent_job_id": null,
+   "retry_count": 0,
+   "max_retries": 2,
+   "ended_at": 1794431159.6684685,
+   "claimed_by": "urn:agent:zeroclaw:host-f:badb058d-c07a-4827-8847-054d2786240c",
+   "claimed_model": "host-b-reviewer",
+   "head_branch": "hv/cp-port-row16-closure-20261111",
+   "base_branch": "deploy/integrate-20261017",
+   "result": {
+    "failure_reason": "reviewer_unavailable",
+    "error": "no commits on top of base 28e620952180; exit code 20: \"total_cost_usd\": 0.0 | } | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"left shared zeroclaw daemon pid=127147 running (the pid recorded for the daemon socket); it serves every zoder on this host, not just this run\",\"target\":\"zoder::op\",\"ts\":\"2026-11-11T21:05:59.535Z\"} | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"error: loop ended unreso",
+    "exit_code": 20,
+    "finalizer": {
+     "status": "nothing_to_commit",
+     "committed": false,
+     "pushed": false,
+     "skipped": [],
+     "job_id": "01a1cc65-37db-7516-8efe-929c41cbc0b5",
+     "commits": [],
+     "branch": "hv/cp-port-row16-closure-20261111",
+     "kind": "build:zeroclaw"
+    },
+    "commits": [],
+    "files_changed": [],
+    "remote_verified": false,
+    "head_sha": "28e620952180c3a85549656465833e3b81fcfb0f",
+    "base_sha": "28e620952180c3a85549656465833e3b81fcfb0f",
+    "attribution": {
+     "status": "nothing_delivered",
+     "configured_identity": "Operator <operator@example.invalid>",
+     "stripped": [],
+     "violations": [],
+     "checked_commits": []
+    },
+    "elapsed_s": 605.4,
+    "total_cost": 0.0,
+    "verification_error": "`rev-parse --symbolic-full-name @{upstream}` exited 128: fatal: no upstream configured for branch 'hv/cp-port-row16-closure-20261111'",
+    "close_reason": {
+     "reason": "reviewer_unavailable",
+     "actor": "urn:agent:zeroclaw:host-f:badb058d-c07a-4827-8847-054d2786240c",
+     "at": 1794431159.6684685
+    },
+    "tail": "er provider.\",\"target\":\"zoder::op\",\"ts\":\"2026-11-11T21:05:59.542Z\"}\n{\"cancel_outcome\":\"not_needed\",\"command\":\"loop\",\"deadline_hit\":false,\"duration_ms\":605344,\"error\":\"loop ended unresolved after 1 iteration(s); last recorded reason: The selected model provider returned a server error. Try again or choose another provider.\",\"exit_code\":20,\"level\":\"INFO\",\"schema\":\"zoder.run/1\",\"sessions_cancelled\":0,\"sessions_seen\":1,\"sessions_settled\":1,\"sessions_unreachable\":0,\"target\":\"zoder::run\",\"ts\":\"2026-11-11T21:05:59.542Z\"}\n",
+    "loop_result": {
+     "teardown": {
+      "cost_usd": 0.0,
+      "deadline_reached": false,
+      "deadline_secs": 6480,
+      "duration_s": 605,
+      "final_verdict": "reviewer_unavailable",
+      "iterations": 1,
+      "last_good_head_sha": "28e620952180c3a85549656465833e3b81fcfb0f",
+      "max_iters": 6,
+      "reason": "author_failed",
+      "resolved": false
+     }
+    }
+   }
+  },
+  {
+   "id": "01a1cc3a-fad6-79b1-9c3a-3d2ad1a5ec14",
+   "kind": "build:zeroclaw",
+   "repo": "graeae-hive",
+   "project": null,
+   "status": "failed",
+   "parent_job_id": "01a1c39e-7560-7a72-8c7e-20fe3e0ad0b5",
+   "retry_count": 0,
+   "max_retries": 2,
+   "ended_at": 1794429963.4404385,
+   "claimed_by": "urn:agent:zeroclaw:host-i:69a13924-fc19-4d8d-9672-eb57caba5dfb",
+   "claimed_model": "coder-model",
+   "head_branch": "hv/cp-fabric-aggregate-20261109-d1",
+   "base_branch": "hv/cp-fabric-aggregate-20261109-d1",
+   "result": {
+    "failure_reason": "delivery_integrity_check_failed",
+    "error": "failed with exit 0: loop exited 0 but the run counts as a failure: delivery not verified",
+    "exit_code": 0,
+    "finalizer": {
+     "status": "nothing_to_commit",
+     "committed": false,
+     "pushed": false,
+     "skipped": [],
+     "job_id": "01a1cc3a-fad6-79b1-9c3a-3d2ad1a5ec14",
+     "commits": [],
+     "branch": "hv/cp-fabric-aggregate-20261109-d1",
+     "kind": "build:zeroclaw"
+    },
+    "commits": [
+     "45f3aa07ead11830ab243e40184791e4be915fe4"
+    ],
+    "files_changed": [
+     "REVIEW_VERDICT_hv-cp-fabric-aggregate-20261109-d1.json",
+     "hive/cp/fabric_alloc.py",
+     "tests/cp/test_fabric_alloc_age_20261108.py"
+    ],
+    "pushed": true,
+    "remote_verified": true,
+    "remote_sha": "45f3aa07ead11830ab243e40184791e4be915fe4",
+    "head_sha": "45f3aa07ead11830ab243e40184791e4be915fe4",
+    "base_sha": "84dbe78b9c53d94ef5d32f6183680ae9371405d6",
+    "attribution": {
+     "status": "nothing_delivered",
+     "configured_identity": "Operator <operator@example.invalid>",
+     "stripped": [],
+     "violations": [],
+     "checked_commits": []
+    },
+    "delivery_integrity_errors": [
+     "integrity contradiction: attribution=nothing_delivered; evidence commits=['45f3aa07ead11830ab243e40184791e4be915fe4'], finalizer commits=[]",
+     "integrity contradiction: evidence commits=['45f3aa07ead11830ab243e40184791e4be915fe4']; finalizer recorded no commit SHAs"
+    ],
+    "elapsed_s": 2081.7,
+    "total_cost": 0.0,
+    "close_reason": {
+     "reason": "delivery_integrity_check_failed",
+     "actor": "urn:agent:zeroclaw:host-i:69a13924-fc19-4d8d-9672-eb57caba5dfb",
+     "at": 1794429963.4404385
+    },
+    "tail": "vel\":\"INFO\",\"message\":\"left shared zeroclaw daemon pid=2558814 running (the pid recorded for the daemon socket); it serves every zoder on this host, not just this run\",\"target\":\"zoder::op\",\"ts\":\"2026-11-11T20:45:57.820Z\"}\n{\"cancel_outcome\":\"not_needed\",\"command\":\"loop\",\"deadline_hit\":false,\"duration_ms\":2081737,\"error\":null,\"exit_code\":0,\"level\":\"INFO\",\"schema\":\"zoder.run/1\",\"sessions_cancelled\":0,\"sessions_seen\":1,\"sessions_settled\":1,\"sessions_unreachable\":0,\"target\":\"zoder::run\",\"ts\":\"2026-11-11T20:45:57.823Z\"}\n",
+    "loop_result": {
+     "teardown": {
+      "cost_usd": 0.0,
+      "deadline_reached": false,
+      "deadline_secs": 6480,
+      "duration_s": 2081,
+      "final_verdict": "approve",
+      "iterations": 1,
+      "last_good_head_sha": "45f3aa07ead11830ab243e40184791e4be915fe4",
+      "max_iters": 6,
+      "reason": "approved",
+      "resolved": true
+     }
+    }
+   }
+  },
+  {
+   "id": "01a1cc3a-f9cc-7c9a-a4f1-110b9984bfa9",
+   "kind": "build:zeroclaw",
+   "repo": "mnemos",
+   "project": null,
+   "status": "failed",
+   "parent_job_id": "01a1ca0d-93ec-7372-bcdf-c6693add1d7e",
+   "retry_count": 0,
+   "max_retries": 2,
+   "ended_at": 1794429618.3305433,
+   "claimed_by": "urn:agent:zeroclaw:host-e:9d8929cb-f574-477f-95cb-95a41626038b",
+   "claimed_model": "coder-model",
+   "head_branch": "hv/bk-mn-18-20261109",
+   "base_branch": "hv/bk-mn-18-20261109",
+   "result": {
+    "failure_reason": "delivery_integrity_check_failed",
+    "error": "exit code 20: } | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"left shared zeroclaw daemon pid=2019 running (/proc/<pid>/exe is the zeroclaw binary); it serves every zoder on this host, not just this run\",\"target\":\"zoder::op\",\"ts\":\"2026-11-11T20:40:17.871Z\"} | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"left shared zeroclaw daemon pid=325225 running (the pid recorded for the daemon socket); i",
+    "exit_code": 20,
+    "finalizer": {
+     "status": "nothing_to_commit",
+     "committed": false,
+     "pushed": false,
+     "skipped": [],
+     "job_id": "01a1cc3a-f9cc-7c9a-a4f1-110b9984bfa9",
+     "commits": [],
+     "branch": "hv/bk-mn-18-20261109",
+     "kind": "build:zeroclaw"
+    },
+    "commits": [
+     "a9ce000349d915efa5066c322d9da445bb4267d4",
+     "d3790a50b1dabc25242d37cb0ac4d7e26064574c",
+     "8c9d35dbb3bc3dafe373a2c29eeccd7e5fff3f84",
+     "74b367aa7590fa7613f7c73288233a5963ddbcba",
+     "5084a29c481b325d0b0391281c6091cb9fd33320",
+     "bfc4a0ee0c4cb841ea0be65439fd99aed55c7747"
+    ],
+    "files_changed": [
+     ".baseline_failures.txt",
+     ".scratch/baseline_failures.txt",
+     ".scratch/verification_report_2026-11-05.json",
+     ".scratch/zoder_review_r2.err",
+     ".scratch/zoder_review_r2.json",
+     "API_DOCUMENTATION.md"
+    ],
+    "pushed": true,
+    "remote_verified": true,
+    "remote_sha": "a9ce000349d915efa5066c322d9da445bb4267d4",
+    "head_sha": "a9ce000349d915efa5066c322d9da445bb4267d4",
+    "base_sha": "38f8f08e4d32560f91d1576ae8314c91fe830c01",
+    "attribution": {
+     "status": "nothing_delivered",
+     "configured_identity": "Operator <operator@example.invalid>",
+     "stripped": [],
+     "violations": [],
+     "checked_commits": []
+    },
+    "delivery_integrity_errors": [
+     "integrity contradiction: attribution=nothing_delivered; evidence commits=['a9ce000349d915efa5066c322d9da445bb4267d4', 'd3790a50b1dabc25242d37cb0ac4d7e26064574c', '8c9d35dbb3bc3dafe373a2c29eeccd7e5fff3f84', '74b367aa7590fa7613f7c73288233a5963ddbcba', '5084a29c481b325d0b0391281c6091cb9fd33320', 'bfc4a0ee0c4cb841ea0be65439fd99aed55c7747', 'd44640493f72a7f56d9091569e8aab00dd48386a', 'f041dcfbded34879921073aa30087f5bb0cd9374', '7076644d09487ae0aca40a2ef561c5add306a54b', 'de96da9d367caa4a096288a7ace60417d5fcf0fe', '69c9d48ba83f109eedb1cd8ffa36f24e0dbe7f6a', 'ea8b32b910f949e5d9b56741734df4bf22ca736a', 'f86c3c63e131c52260d12163ace8861b2890d516', '6a4e919d2ac2bf8a7aa32f7ee727c68d77dc3db3', '73803fdbf4b6c41e2860c3fd66748684f0c712d1', 'aff247d4999057add06fa94b0c760d34e53520e3', 'b84533f60a072f5456d020614ea51487ce65352f', '612aea60c8b1828d62215ed1618e4993c18f3f3c', 'a0c866e7aa8c8504e590cb56ede319bcdb26ad7e', '4508dbce9cb21e2767e42d569231217da3567216', '6bfcc8d9918a595dc48acbb68cb11001b1a639dd', '2866f7c6fc0c744b52d7b8b22949e5881c997991', 'd295ce4068e6e5968c0f2a1f51512a992c75df8a', 'ff7c8c54af8db8b6bff233ce391cb2d886dc4e0f', '29c25662566825e94829bc9ae4d87f59110d4dc9', '9e7aaadf11c67efb75c19fff5e65eb372a9f4352', '38c3d5af326377af0124b86d61bdba475ee56b06', 'da04454efd2985342b5591a72f86af2b910c054d', '3f46f405246ca34825124a10a0ad938eeff65106', 'fb1c51b78b10bf6e91b09b4def92a2000e142bc8', 'b9275e4fb435a5b20bc05ee7da900d710ec0c6ea', 'c9662d14d868b71cbcf1e6a955facafabf2b456d', '49ed6525276fc894ed9b5d23d8b8d2841fec45bb', '8b36e1eebf2a1f510d9ba3b4ba63a95f466f768a', 'b2f314111a26a996c15909466120e2d210e96292', 'cf44757d1fc8fc6deb54e884da40c09f9db593b2', '52f716c1b5612cd6e758fcff22f7643f1761abfa', '274c782edf2ef57ccfea84843a06176dd6cf7b44', '93a3a7d3d5d4cc00ea3a9b341347a509cbbe1d23', '888d9bf89d6266d42600bd5d478c2824dad5e848', 'aacf4e3e6f8bddfd55d12f20683547f3c1f8ecda', '3578dd74ba42c318f92d746732976993b13a6df9', '929c725841f027fada34d1327d1e95b257134f3a', '1328824f281ce0c5c97d87200aa824a8e575513e', 'fc162967b6d515fe2ff9308600a1cab67db43735', 'f0683fb092b89445b9c8273fee8a738511609596', '210f699b78c0f0a61a7bc14a8b5d7b0e04402ed2', '894218757cacffd5fe679331be9e8b8562aac25c', 'cc641a863f3961c79eb3ba1ec35df606a08cf07b', '698134738453759102c93bb25da59965cba439fe', 'cebaf12c0a050a174f9e9d7c759a6e6c580af736', '3db25c3260508617b374b50b77e4b7769bd9e7a1', '003b90de8221d6b8953375ff3dfe30da9724a1fd', '0d10815a256a9cfa820028727f0658299f37e5cf', 'fc2faf0d0c5c3aa83c47f90131f53bc4cae20f48', 'a8d055cf5b55ec5c41c298ec3f142f58eba61464', 'a991b892a2f758b8a8130e2ef1ad08c34038a5f6', 'b4839307d60972e70569a135c56a5ed28b46ab96', 'edd239a2b32badb353d4832c258c90ea3df16b01', 'd5fe719c15eb760dfff6b934869485a0e26809c5', '7bbbca4d88e4ece6ca5e5daa05b1db0cc797b043', '85ba0384dd888f835163ff3f3213828b4e4f42b5', '775720cf13044920de689d7306056660b330c8d3', 'c11b32ce1bd6409bbd45697df91cbb82bc5ceaf0', 'ae0d2c8ae4d5889698eac5855450b12f188b0b2f', '2b6e423e74a9491d0fbeab01cf68bfdc125e1d73', 'f51d52d9141d2dafa6645b0381a76bdf7e9a73f0', '865356633be2aa8707ba8844125673a305cf8c8b', '7d20c1d764898ecd061d5e6da519392ddd854e7d', '1c33e4e313aaeca1665218689f6cf6154803fc0e', '7f541d1ee5269b8af8b3c429368430e50731accb', 'b332e3e037add70bbf07d502f475d1c82dc210d1', '5404e6c0d131ae0123db398085a589e7d05a49f9', 'e4202c8cd54d9806570802a7e6a6a5d60b9c59f7', '0b609ea44eeeb0b8a642ebd1fc2c5444656a7f23', '53903397c78775ea5443d0f62884f6bbd59ba61a', 'aa322dacfdfaf81e81ceeafa74e26bb1ce59f5e3', 'ea26fa22d70ee396b6c0092ba0cfcaedc286bb2e', '65d7c1a51112781fc5b932b8d53b602f5b4f8b9b', '49ab9c9da58cd6241303396f895c0a7b31c07d0b', 'a34c331a0ee2874447cd77203076edffdfa07a0c', 'e3db383ccdf78456a048b4e862c49d442a213d30', '285564e44af0940a594829da80b99bcf365b5566', 'ed293693784b62a0a56919dc7d36d1650a17b966', '7fec236bccfc4fb0acc211ad8bf360dc6bac12fe', '9c11030875a8aae7838e30dc754ed6aecb906e63', 'e242ee965f9d8030b67ead6709620921eddd01ae', '77905166b109af2b04daece975ec70095489c76e', '9c1f073be74517a1be115dba879f41fb952eb09d', '13e360d607d3ba56ba5e0f06a24023433fdc1f93', '7e94c10c83c0894e9b09b02d1288ef7183d9d478', 'f6db6db7d4423dc03dd7478a9d1a81ce7dfc5250', 'c6c2d287b22fde088ca1343042c252601e09ea30', 'a2ddfad9b51ff0a227736f7f7ab5c500f242db96', '009d5262c2849fda89044e70be38e7efb870d170'], finalizer commits=[]",
+     "integrity contradiction: evidence commits=['a9ce000349d915efa5066c322d9da445bb4267d4', 'd3790a50b1dabc25242d37cb0ac4d7e26064574c', '8c9d35dbb3bc3dafe373a2c29eeccd7e5fff3f84', '74b367aa7590fa7613f7c73288233a5963ddbcba', '5084a29c481b325d0b0391281c6091cb9fd33320', 'bfc4a0ee0c4cb841ea0be65439fd99aed55c7747', 'd44640493f72a7f56d9091569e8aab00dd48386a', 'f041dcfbded34879921073aa30087f5bb0cd9374', '7076644d09487ae0aca40a2ef561c5add306a54b', 'de96da9d367caa4a096288a7ace60417d5fcf0fe', '69c9d48ba83f109eedb1cd8ffa36f24e0dbe7f6a', 'ea8b32b910f949e5d9b56741734df4bf22ca736a', 'f86c3c63e131c52260d12163ace8861b2890d516', '6a4e919d2ac2bf8a7aa32f7ee727c68d77dc3db3', '73803fdbf4b6c41e2860c3fd66748684f0c712d1', 'aff247d4999057add06fa94b0c760d34e53520e3', 'b84533f60a072f5456d020614ea51487ce65352f', '612aea60c8b1828d62215ed1618e4993c18f3f3c', 'a0c866e7aa8c8504e590cb56ede319bcdb26ad7e', '4508dbce9cb21e2767e42d569231217da3567216', '6bfcc8d9918a595dc48acbb68cb11001b1a639dd', '2866f7c6fc0c744b52d7b8b22949e5881c997991', 'd295ce4068e6e5968c0f2a1f51512a992c75df8a', 'ff7c8c54af8db8b6bff233ce391cb2d886dc4e0f', '29c25662566825e94829bc9ae4d87f59110d4dc9', '9e7aaadf11c67efb75c19fff5e65eb372a9f4352', '38c3d5af326377af0124b86d61bdba475ee56b06', 'da04454efd2985342b5591a72f86af2b910c054d', '3f46f405246ca34825124a10a0ad938eeff65106', 'fb1c51b78b10bf6e91b09b4def92a2000e142bc8', 'b9275e4fb435a5b20bc05ee7da900d710ec0c6ea', 'c9662d14d868b71cbcf1e6a955facafabf2b456d', '49ed6525276fc894ed9b5d23d8b8d2841fec45bb', '8b36e1eebf2a1f510d9ba3b4ba63a95f466f768a', 'b2f314111a26a996c15909466120e2d210e96292', 'cf44757d1fc8fc6deb54e884da40c09f9db593b2', '52f716c1b5612cd6e758fcff22f7643f1761abfa', '274c782edf2ef57ccfea84843a06176dd6cf7b44', '93a3a7d3d5d4cc00ea3a9b341347a509cbbe1d23', '888d9bf89d6266d42600bd5d478c2824dad5e848', 'aacf4e3e6f8bddfd55d12f20683547f3c1f8ecda', '3578dd74ba42c318f92d746732976993b13a6df9', '929c725841f027fada34d1327d1e95b257134f3a', '1328824f281ce0c5c97d87200aa824a8e575513e', 'fc162967b6d515fe2ff9308600a1cab67db43735', 'f0683fb092b89445b9c8273fee8a738511609596', '210f699b78c0f0a61a7bc14a8b5d7b0e04402ed2', '894218757cacffd5fe679331be9e8b8562aac25c', 'cc641a863f3961c79eb3ba1ec35df606a08cf07b', '698134738453759102c93bb25da59965cba439fe', 'cebaf12c0a050a174f9e9d7c759a6e6c580af736', '3db25c3260508617b374b50b77e4b7769bd9e7a1', '003b90de8221d6b8953375ff3dfe30da9724a1fd', '0d10815a256a9cfa820028727f0658299f37e5cf', 'fc2faf0d0c5c3aa83c47f90131f53bc4cae20f48', 'a8d055cf5b55ec5c41c298ec3f142f58eba61464', 'a991b892a2f758b8a8130e2ef1ad08c34038a5f6', 'b4839307d60972e70569a135c56a5ed28b46ab96', 'edd239a2b32badb353d4832c258c90ea3df16b01', 'd5fe719c15eb760dfff6b934869485a0e26809c5', '7bbbca4d88e4ece6ca5e5daa05b1db0cc797b043', '85ba0384dd888f835163ff3f3213828b4e4f42b5', '775720cf13044920de689d7306056660b330c8d3', 'c11b32ce1bd6409bbd45697df91cbb82bc5ceaf0', 'ae0d2c8ae4d5889698eac5855450b12f188b0b2f', '2b6e423e74a9491d0fbeab01cf68bfdc125e1d73', 'f51d52d9141d2dafa6645b0381a76bdf7e9a73f0', '865356633be2aa8707ba8844125673a305cf8c8b', '7d20c1d764898ecd061d5e6da519392ddd854e7d', '1c33e4e313aaeca1665218689f6cf6154803fc0e', '7f541d1ee5269b8af8b3c429368430e50731accb', 'b332e3e037add70bbf07d502f475d1c82dc210d1', '5404e6c0d131ae0123db398085a589e7d05a49f9', 'e4202c8cd54d9806570802a7e6a6a5d60b9c59f7', '0b609ea44eeeb0b8a642ebd1fc2c5444656a7f23', '53903397c78775ea5443d0f62884f6bbd59ba61a', 'aa322dacfdfaf81e81ceeafa74e26bb1ce59f5e3', 'ea26fa22d70ee396b6c0092ba0cfcaedc286bb2e', '65d7c1a51112781fc5b932b8d53b602f5b4f8b9b', '49ab9c9da58cd6241303396f895c0a7b31c07d0b', 'a34c331a0ee2874447cd77203076edffdfa07a0c', 'e3db383ccdf78456a048b4e862c49d442a213d30', '285564e44af0940a594829da80b99bcf365b5566', 'ed293693784b62a0a56919dc7d36d1650a17b966', '7fec236bccfc4fb0acc211ad8bf360dc6bac12fe', '9c11030875a8aae7838e30dc754ed6aecb906e63', 'e242ee965f9d8030b67ead6709620921eddd01ae', '77905166b109af2b04daece975ec70095489c76e', '9c1f073be74517a1be115dba879f41fb952eb09d', '13e360d607d3ba56ba5e0f06a24023433fdc1f93', '7e94c10c83c0894e9b09b02d1288ef7183d9d478', 'f6db6db7d4423dc03dd7478a9d1a81ce7dfc5250', 'c6c2d287b22fde088ca1343042c252601e09ea30', 'a2ddfad9b51ff0a227736f7f7ab5c500f242db96', '009d5262c2849fda89044e70be38e7efb870d170']; finalizer recorded no commit SHAs"
+    ],
+    "elapsed_s": 1726.0,
+    "total_cost": 0.0,
+    "close_reason": {
+     "reason": "delivery_integrity_check_failed",
+     "actor": "urn:agent:zeroclaw:host-e:9d8929cb-f574-477f-95cb-95a41626038b",
+     "at": 1794429618.3305433
+    },
+    "tail": "881Z\"}\n{\"cancel_outcome\":\"not_needed\",\"command\":\"loop\",\"deadline_hit\":false,\"duration_ms\":1725948,\"error\":\"loop ended unresolved after 2 iteration(s); last recorded reason: review incomplete: diff needs more than 48 review chunks at 6430 bytes each; raise --max-hunk-bytes (or --max-diff-bytes) or --exclude generated files\",\"exit_code\":20,\"level\":\"INFO\",\"schema\":\"zoder.run/1\",\"sessions_cancelled\":0,\"sessions_seen\":1,\"sessions_settled\":1,\"sessions_unreachable\":0,\"target\":\"zoder::run\",\"ts\":\"2026-11-11T20:40:17.881Z\"}\n",
+    "loop_result": {
+     "teardown": {
+      "cost_usd": 0.0,
+      "deadline_reached": false,
+      "deadline_secs": 6480,
+      "duration_s": 1725,
+      "final_verdict": "reviewer_unavailable",
+      "iterations": 2,
+      "last_good_head_sha": "a9ce000349d915efa5066c322d9da445bb4267d4",
+      "max_iters": 6,
+      "reason": "reviewer_unavailable",
+      "resolved": false
+     }
+    }
+   }
+  },
+  {
+   "id": "01a1cc2e-cf97-764a-823b-3f666d0a678a",
+   "kind": "build:zeroclaw",
+   "repo": "zeroclaw",
+   "project": "zeroclaw",
+   "status": "failed",
+   "parent_job_id": "01a1b7c4-dee9-7214-b460-d57f6b47cd5a",
+   "retry_count": 0,
+   "max_retries": 2,
+   "ended_at": 1794429363.1119423,
+   "claimed_by": "urn:agent:zeroclaw:host-a:f76ad5f0-2abf-492f-a5e5-fbfe8c02552f",
+   "claimed_model": "host-b-reviewer",
+   "head_branch": "hv/bl-zc-07-20261107",
+   "base_branch": "master",
+   "result": {
+    "failure_reason": "reviewer_unavailable",
+    "error": "no commits on top of base 40b1d772fcca; exit code 20: \"total_cost_usd\": 0.0 | } | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"left shared zeroclaw daemon pid=3864082 running (/proc/<pid>/exe is the zeroclaw binary); it serves every zoder on this host, not just this run\",\"target\":\"zoder::op\",\"ts\":\"2026-11-11T20:36:02.287Z\"} | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"error: loop ended unres",
+    "exit_code": 20,
+    "finalizer": {
+     "status": "nothing_to_commit",
+     "committed": false,
+     "pushed": false,
+     "skipped": [],
+     "job_id": "01a1cc2e-cf97-764a-823b-3f666d0a678a",
+     "commits": [],
+     "branch": "hv/bl-zc-07-20261107",
+     "kind": "build:zeroclaw"
+    },
+    "commits": [],
+    "files_changed": [],
+    "pushed": true,
+    "remote_verified": true,
+    "remote_sha": "40b1d772fcca43ede0e777cae8ee9ffb0e174379",
+    "head_sha": "40b1d772fcca43ede0e777cae8ee9ffb0e174379",
+    "base_sha": "40b1d772fcca43ede0e777cae8ee9ffb0e174379",
+    "attribution": {
+     "status": "nothing_delivered",
+     "configured_identity": "Operator <operator@example.invalid>",
+     "stripped": [],
+     "violations": [],
+     "checked_commits": []
+    },
+    "elapsed_s": 2151.7,
+    "total_cost": 0.0,
+    "close_reason": {
+     "reason": "reviewer_unavailable",
+     "actor": "urn:agent:zeroclaw:host-a:f76ad5f0-2abf-492f-a5e5-fbfe8c02552f",
+     "at": 1794429363.1119423
+    },
+    "tail": "rovider.\",\"target\":\"zoder::op\",\"ts\":\"2026-11-11T20:36:02.294Z\"}\n{\"cancel_outcome\":\"not_needed\",\"command\":\"loop\",\"deadline_hit\":false,\"duration_ms\":2151648,\"error\":\"loop ended unresolved after 4 iteration(s); last recorded reason: The selected model provider failed. Review provider configuration or choose another provider.\",\"exit_code\":20,\"level\":\"INFO\",\"schema\":\"zoder.run/1\",\"sessions_cancelled\":0,\"sessions_seen\":1,\"sessions_settled\":1,\"sessions_unreachable\":0,\"target\":\"zoder::run\",\"ts\":\"2026-11-11T20:36:02.294Z\"}\n",
+    "loop_result": {
+     "teardown": {
+      "cost_usd": 0.0,
+      "deadline_reached": false,
+      "deadline_secs": 6480,
+      "duration_s": 2151,
+      "final_verdict": "reviewer_unavailable",
+      "iterations": 4,
+      "last_good_head_sha": "40b1d772fcca43ede0e777cae8ee9ffb0e174379",
+      "max_iters": 6,
+      "reason": "author_failed",
+      "resolved": false
+     }
+    }
+   }
+  },
+  {
+   "id": "01a1cc15-a2d4-7051-bd03-6b1bec985835",
+   "kind": "build:zeroclaw",
+   "repo": "graeae-hive",
+   "project": null,
+   "status": "failed",
+   "parent_job_id": "01a1ca10-9120-7b50-ba95-faa45f5eb774",
+   "retry_count": 0,
+   "max_retries": 2,
+   "ended_at": 1794427802.381562,
+   "claimed_by": "urn:agent:zeroclaw:host-b:f914ff3e-3b10-4123-bffe-514ab8288e6d",
+   "claimed_model": "host-b-reviewer",
+   "head_branch": "freebuff/FB880-20261107",
+   "base_branch": null,
+   "result": {
+    "failure_reason": "reviewer_unavailable",
+    "error": "push rejected: remote branch not found or not updated; exit code 50: \"total_cost_usd\": 0.0 | } | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"left shared zeroclaw daemon pid=3407129 running (the pid recorded for the daemon socket); it serves every zoder on this host, not just this run\",\"target\":\"zoder::op\",\"ts\":\"2026-11-11T20:10:01.415Z\"} | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"error: l",
+    "exit_code": 50,
+    "finalizer": {
+     "status": "nothing_to_commit",
+     "committed": false,
+     "pushed": false,
+     "skipped": [],
+     "job_id": "01a1cc15-a2d4-7051-bd03-6b1bec985835",
+     "commits": [
+      "b7d2a531c5fcf6cd9cdde64cb2da30be02e69dc2",
+      "f06cd3927ed0a9544ca5603f5b198b80cd4b3599",
+      "8b93838d95c2b5b84c2636262ed3308fd653e346",
+      "c6e991e6a9f62f8ca99d8eb75088cf14e990f6e8",
+      "ec2e0b0ffdfd92417861a567b2a78e9d019e032b",
+      "b9dd8d5a20c57fd584b124669c055923f924f2b7"
+     ],
+     "branch": "freebuff/FB880-20261107",
+     "kind": "build:zeroclaw"
+    },
+    "commits": [
+     "1c81ac7c8dd186e65c00f66b45652bb71b3493ff",
+     "f93752aca16b7c15edd83cfef953e8630dd4cfcf",
+     "baa89a26ed0704c8ce240adb6f653a0121368b09",
+     "89ee03ce0f8c94b2995084a535518333e80ae073",
+     "64621464ebe77658813e8805c3f5e4f76260825f",
+     "c76e2e4a936e28f5cd3618ccee920e41994d09f6"
+    ],
+    "files_changed": [
+     "LANDING-NOTE-freebuff-fb77-20261031.md",
+     "deploy/host-k/ncz-merge-port-shell",
+     "docs/ENVIRONMENT.md",
+     "docs/control-plane/DOCTOR-RETIREMENT.md",
+     "docs/control-plane/MIGRATION.md",
+     "docs/control-plane/RUNNER.md"
+    ],
+    "pushed": false,
+    "remote_verified": false,
+    "remote_sha": "7d0c07e3df36c1e1b48e45ea5cf9f99f9eb3216c",
+    "head_sha": "1c81ac7c8dd186e65c00f66b45652bb71b3493ff",
+    "base_sha": "7d0c07e3df36c1e1b48e45ea5cf9f99f9eb3216c",
+    "attribution": {
+     "status": "clean",
+     "configured_identity": "Operator <operator@example.invalid>",
+     "stripped": [],
+     "violations": [],
+     "checked_commits": [
+      "b7d2a531c5fcf6cd9cdde64cb2da30be02e69dc2",
+      "f06cd3927ed0a9544ca5603f5b198b80cd4b3599",
+      "8b93838d95c2b5b84c2636262ed3308fd653e346",
+      "c6e991e6a9f62f8ca99d8eb75088cf14e990f6e8",
+      "ec2e0b0ffdfd92417861a567b2a78e9d019e032b",
+      "b9dd8d5a20c57fd584b124669c055923f924f2b7"
+     ]
+    },
+    "elapsed_s": 2045.3,
+    "total_cost": 0.0,
+    "close_reason": {
+     "reason": "reviewer_unavailable",
+     "actor": "urn:agent:zeroclaw:host-b:f914ff3e-3b10-4123-bffe-514ab8288e6d",
+     "at": 1794427802.381562
+    },
+    "tail": "ommand\":\"loop\",\"deadline_hit\":false,\"duration_ms\":2045333,\"error\":\"loop ended unresolved after 4 iteration(s); last recorded reason: review incomplete: review diff is 894527 bytes, above the 400000-byte limit; pass --max-diff-bytes N (or set [review].max_diff_bytes) to raise it, or --exclude <glob> to drop generated files\",\"exit_code\":50,\"level\":\"INFO\",\"schema\":\"zoder.run/1\",\"sessions_cancelled\":0,\"sessions_seen\":1,\"sessions_settled\":1,\"sessions_unreachable\":0,\"target\":\"zoder::run\",\"ts\":\"2026-11-11T20:10:01.416Z\"}\n",
+    "loop_result": {
+     "teardown": {
+      "cost_usd": 0.0,
+      "deadline_reached": false,
+      "deadline_secs": 6480,
+      "duration_s": 2045,
+      "final_verdict": "reviewer_unavailable",
+      "iterations": 4,
+      "last_good_head_sha": "1c81ac7c8dd186e65c00f66b45652bb71b3493ff",
+      "max_iters": 6,
+      "reason": "reviewer_unavailable",
+      "resolved": false
+     }
+    }
+   }
+  },
+  {
+   "id": "01a1cbdd-b342-74e3-bdeb-1a8eaf336557",
+   "kind": "build:zeroclaw",
+   "repo": "ncz-screensavers",
+   "project": null,
+   "status": "failed",
+   "parent_job_id": "01a1b939-dc35-7feb-ac57-1811a6a814b7",
+   "retry_count": 0,
+   "max_retries": 2,
+   "ended_at": 1794427802.1229072,
+   "claimed_by": "urn:agent:zeroclaw:host-a:6556f5fa-ea23-400e-99b9-1a197125eed0",
+   "claimed_model": "host-b-reviewer",
+   "head_branch": "hv/bh-physics-ref-20261108",
+   "base_branch": "release/0.8.19-20261029",
+   "result": {
+    "failure_reason": "reviewer_unavailable",
+    "error": "no commits on top of base ef1bc6367a4b; exit code 20: \"total_cost_usd\": 0.0 | } | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"left shared zeroclaw daemon pid=2422740 running (the pid recorded for the daemon socket); it serves every zoder on this host, not just this run\",\"target\":\"zoder::op\",\"ts\":\"2026-11-11T20:10:01.468Z\"} | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"error: loop ended unres",
+    "exit_code": 20,
+    "finalizer": {
+     "status": "nothing_to_commit",
+     "committed": false,
+     "pushed": false,
+     "skipped": [],
+     "job_id": "01a1cbdd-b342-74e3-bdeb-1a8eaf336557",
+     "commits": [],
+     "branch": "hv/bh-physics-ref-20261108",
+     "kind": "build:zeroclaw"
+    },
+    "commits": [],
+    "files_changed": [],
+    "pushed": true,
+    "remote_verified": true,
+    "remote_sha": "ef1bc6367a4b029dc2442ce08eb9b1fd719b9d59",
+    "head_sha": "ef1bc6367a4b029dc2442ce08eb9b1fd719b9d59",
+    "base_sha": "ef1bc6367a4b029dc2442ce08eb9b1fd719b9d59",
+    "attribution": {
+     "status": "nothing_delivered",
+     "configured_identity": "Operator <operator@example.invalid>",
+     "stripped": [],
+     "violations": [],
+     "checked_commits": []
+    },
+    "elapsed_s": 3528.3,
+    "total_cost": 0.0,
+    "close_reason": {
+     "reason": "reviewer_unavailable",
+     "actor": "urn:agent:zeroclaw:host-a:6556f5fa-ea23-400e-99b9-1a197125eed0",
+     "at": 1794427802.1229072
+    },
+    "tail": "rovider.\",\"target\":\"zoder::op\",\"ts\":\"2026-11-11T20:10:01.475Z\"}\n{\"cancel_outcome\":\"not_needed\",\"command\":\"loop\",\"deadline_hit\":false,\"duration_ms\":3528278,\"error\":\"loop ended unresolved after 4 iteration(s); last recorded reason: The selected model provider failed. Review provider configuration or choose another provider.\",\"exit_code\":20,\"level\":\"INFO\",\"schema\":\"zoder.run/1\",\"sessions_cancelled\":0,\"sessions_seen\":1,\"sessions_settled\":1,\"sessions_unreachable\":0,\"target\":\"zoder::run\",\"ts\":\"2026-11-11T20:10:01.475Z\"}\n",
+    "loop_result": {
+     "teardown": {
+      "cost_usd": 0.0,
+      "deadline_reached": false,
+      "deadline_secs": 6480,
+      "duration_s": 3528,
+      "final_verdict": "reviewer_unavailable",
+      "iterations": 4,
+      "last_good_head_sha": "ef1bc6367a4b029dc2442ce08eb9b1fd719b9d59",
+      "max_iters": 6,
+      "reason": "author_failed",
+      "resolved": false
+     }
+    }
+   }
+  },
+  {
+   "id": "01a1cc0e-c78f-79ca-a7a5-124f499dd366",
+   "kind": "build:zeroclaw",
+   "repo": "ncz-screensavers",
+   "project": null,
+   "status": "failed",
+   "parent_job_id": "01a1bc24-df53-74cd-826d-501cacd697e3",
+   "retry_count": 0,
+   "max_retries": 2,
+   "ended_at": 1794427801.5639105,
+   "claimed_by": "urn:agent:zeroclaw:host-f:278de548-209a-44be-af3e-3f414a2174cd",
+   "claimed_model": "host-b-reviewer",
+   "head_branch": "hv/bh-console-rust-20261108",
+   "base_branch": "release/0.8.19-20261029",
+   "result": {
+    "failure_reason": "reviewer_unavailable",
+    "error": "no commits on top of base bded8c33ade2; exit code 20: \"total_cost_usd\": 0.0 | } | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"left shared zeroclaw daemon pid=127147 running (the pid recorded for the daemon socket); it serves every zoder on this host, not just this run\",\"target\":\"zoder::op\",\"ts\":\"2026-11-11T20:10:01.256Z\"} | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"error: loop ended unreso",
+    "exit_code": 20,
+    "finalizer": {
+     "status": "nothing_to_commit",
+     "committed": false,
+     "pushed": false,
+     "skipped": [],
+     "job_id": "01a1cc0e-c78f-79ca-a7a5-124f499dd366",
+     "commits": [],
+     "branch": "hv/bh-console-rust-20261108",
+     "kind": "build:zeroclaw"
+    },
+    "commits": [],
+    "files_changed": [],
+    "pushed": true,
+    "remote_verified": true,
+    "remote_sha": "bded8c33ade20bb6ca9af921c69d26a4094ca849",
+    "head_sha": "bded8c33ade20bb6ca9af921c69d26a4094ca849",
+    "base_sha": "bded8c33ade20bb6ca9af921c69d26a4094ca849",
+    "attribution": {
+     "status": "nothing_delivered",
+     "configured_identity": "Operator <operator@example.invalid>",
+     "stripped": [],
+     "violations": [],
+     "checked_commits": []
+    },
+    "elapsed_s": 2807.9,
+    "total_cost": 0.0,
+    "close_reason": {
+     "reason": "reviewer_unavailable",
+     "actor": "urn:agent:zeroclaw:host-f:278de548-209a-44be-af3e-3f414a2174cd",
+     "at": 1794427801.5639105
+    },
+    "tail": "rovider.\",\"target\":\"zoder::op\",\"ts\":\"2026-11-11T20:10:01.259Z\"}\n{\"cancel_outcome\":\"not_needed\",\"command\":\"loop\",\"deadline_hit\":false,\"duration_ms\":2807848,\"error\":\"loop ended unresolved after 4 iteration(s); last recorded reason: The selected model provider failed. Review provider configuration or choose another provider.\",\"exit_code\":20,\"level\":\"INFO\",\"schema\":\"zoder.run/1\",\"sessions_cancelled\":0,\"sessions_seen\":1,\"sessions_settled\":1,\"sessions_unreachable\":0,\"target\":\"zoder::run\",\"ts\":\"2026-11-11T20:10:01.259Z\"}\n",
+    "loop_result": {
+     "teardown": {
+      "cost_usd": 0.0,
+      "deadline_reached": false,
+      "deadline_secs": 6480,
+      "duration_s": 2807,
+      "final_verdict": "reviewer_unavailable",
+      "iterations": 4,
+      "last_good_head_sha": "bded8c33ade20bb6ca9af921c69d26a4094ca849",
+      "max_iters": 6,
+      "reason": "author_failed",
+      "resolved": false
+     }
+    }
+   }
+  },
+  {
+   "id": "01a1cc22-c870-74e5-a347-0ef594910f36",
+   "kind": "build:zeroclaw",
+   "repo": "graeae-hive",
+   "project": null,
+   "status": "failed",
+   "parent_job_id": "01a1c592-316b-7bb3-89cb-3f0870c9b45f",
+   "retry_count": 0,
+   "max_retries": 2,
+   "ended_at": 1794427544.823618,
+   "claimed_by": "urn:agent:zeroclaw:host-h:8443f590-e4bf-49af-983c-28f7602c588c",
+   "claimed_model": "mimo-v2.6-flash",
+   "head_branch": "hv/bk-hcp-04-20261109",
+   "base_branch": "hv/bk-hcp-04-20261109",
+   "result": {
+    "failure_reason": "delivery_integrity_check_failed",
+    "error": "exit code 20: } | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"left shared zeroclaw daemon pid=2684032 running (the pid recorded for the daemon socket); it serves every zoder on this host, not just this run\",\"target\":\"zoder::op\",\"ts\":\"2026-11-11T20:05:44.278Z\"} | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"left shared zeroclaw daemon pid=3257716 running (/proc/<pid>/exe is the zeroclaw binary",
+    "exit_code": 20,
+    "finalizer": {
+     "status": "nothing_to_commit",
+     "committed": false,
+     "pushed": false,
+     "skipped": [],
+     "job_id": "01a1cc22-c870-74e5-a347-0ef594910f36",
+     "commits": [],
+     "branch": "hv/bk-hcp-04-20261109",
+     "kind": "build:zeroclaw"
+    },
+    "commits": [
+     "678b64f5d8bb6bcdfde0cb3a3c7ac8507d62f247",
+     "f99ce5ca40fb3baff84aab336877649f0f186179",
+     "70909c9f2c2f13fc42c252615bf7f2d414b1f3be",
+     "26cd5bbbe2701faf55d455fa47c2707c44b06b0d",
+     "20c07d3eae2aae10f1f1b8e9cfcc539d42e92216",
+     "88e868962d34f622cbfeb0a39d515a2e661335ae"
+    ],
+    "files_changed": [
+     "docs/AUTH_MATRIX.md",
+     "docs/REVIEW-HCP04-ROUND1-20261111.md",
+     "hive/bus/domain/eligibility.py",
+     "hive/bus/routers/upstream.py",
+     "hive/cp/api_usage.py",
+     "static/dashboard.js"
+    ],
+    "pushed": true,
+    "remote_verified": true,
+    "remote_sha": "678b64f5d8bb6bcdfde0cb3a3c7ac8507d62f247",
+    "head_sha": "678b64f5d8bb6bcdfde0cb3a3c7ac8507d62f247",
+    "base_sha": "0444a23836fc943754cbe34683913bd120a3858f",
+    "attribution": {
+     "status": "nothing_delivered",
+     "configured_identity": "Operator <operator@example.invalid>",
+     "stripped": [],
+     "violations": [],
+     "checked_commits": []
+    },
+    "delivery_integrity_errors": [
+     "integrity contradiction: attribution=nothing_delivered; evidence commits=['678b64f5d8bb6bcdfde0cb3a3c7ac8507d62f247', 'f99ce5ca40fb3baff84aab336877649f0f186179', '70909c9f2c2f13fc42c252615bf7f2d414b1f3be', '26cd5bbbe2701faf55d455fa47c2707c44b06b0d', '20c07d3eae2aae10f1f1b8e9cfcc539d42e92216', '88e868962d34f622cbfeb0a39d515a2e661335ae', 'f93752aca16b7c15edd83cfef953e8630dd4cfcf', 'baa89a26ed0704c8ce240adb6f653a0121368b09', '89ee03ce0f8c94b2995084a535518333e80ae073', '64621464ebe77658813e8805c3f5e4f76260825f', 'c76e2e4a936e28f5cd3618ccee920e41994d09f6'], finalizer commits=[]",
+     "integrity contradiction: evidence commits=['678b64f5d8bb6bcdfde0cb3a3c7ac8507d62f247', 'f99ce5ca40fb3baff84aab336877649f0f186179', '70909c9f2c2f13fc42c252615bf7f2d414b1f3be', '26cd5bbbe2701faf55d455fa47c2707c44b06b0d', '20c07d3eae2aae10f1f1b8e9cfcc539d42e92216', '88e868962d34f622cbfeb0a39d515a2e661335ae', 'f93752aca16b7c15edd83cfef953e8630dd4cfcf', 'baa89a26ed0704c8ce240adb6f653a0121368b09', '89ee03ce0f8c94b2995084a535518333e80ae073', '64621464ebe77658813e8805c3f5e4f76260825f', 'c76e2e4a936e28f5cd3618ccee920e41994d09f6']; finalizer recorded no commit SHAs"
+    ],
+    "elapsed_s": 1346.2,
+    "total_cost": 0.0,
+    "close_reason": {
+     "reason": "delivery_integrity_check_failed",
+     "actor": "urn:agent:zeroclaw:host-h:8443f590-e4bf-49af-983c-28f7602c588c",
+     "at": 1794427544.823618
+    },
+    "tail": "olved after 1 iteration(s); last recorded reason: review incomplete: review chunk 1/1: policy check during reviewer turn: policy violation during reviewer turn: reviewer provenance mismatch: requested coder-model, response model host-a-coder; additionally failed to persist routing health: No such file or directory (os error 2)\",\"exit_code\":20,\"level\":\"INFO\",\"schema\":\"zoder.run/1\",\"sessions_cancelled\":0,\"sessions_seen\":1,\"sessions_settled\":1,\"sessions_unreachable\":0,\"target\":\"zoder::run\",\"ts\":\"2026-11-11T20:05:44.284Z\"}\n",
+    "loop_result": {
+     "teardown": {
+      "cost_usd": 0.0,
+      "deadline_reached": false,
+      "deadline_secs": 6480,
+      "duration_s": 1346,
+      "final_verdict": "reviewer_unavailable",
+      "iterations": 1,
+      "last_good_head_sha": "678b64f5d8bb6bcdfde0cb3a3c7ac8507d62f247",
+      "max_iters": 6,
+      "reason": "reviewer_unavailable",
+      "resolved": false
+     }
+    }
+   }
+  },
+  {
+   "id": "01a1cbb9-e4d4-707f-bc87-7d76a51b1fa4",
+   "kind": "build:zeroclaw",
+   "repo": "cix-installer",
+   "project": null,
+   "status": "failed",
+   "parent_job_id": "01a1ca00-a8c6-7f98-aa7a-34fbc8d485db",
+   "retry_count": 0,
+   "max_retries": 2,
+   "ended_at": 1794427198.5764606,
+   "claimed_by": "urn:agent:zeroclaw:host-b:d395fc81-b976-4deb-9155-6e2470d92593",
+   "claimed_model": "host-b-reviewer",
+   "head_branch": "hv/ncz-lt-kver-stable-guard-20261111",
+   "base_branch": "hv/ncz-lt-kver-stable-guard-20261111",
+   "result": {
+    "failure_reason": "reviewer_unavailable",
+    "error": "no commits on top of base 8a61711f68e3; exit code 20: \"total_cost_usd\": 0.0 | } | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"left shared zeroclaw daemon pid=3407129 running (the pid recorded for the daemon socket); it serves every zoder on this host, not just this run\",\"target\":\"zoder::op\",\"ts\":\"2026-11-11T19:59:58.060Z\"} | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"error: loop ended unres",
+    "exit_code": 20,
+    "finalizer": {
+     "status": "nothing_to_commit",
+     "committed": false,
+     "pushed": false,
+     "skipped": [],
+     "job_id": "01a1cbb9-e4d4-707f-bc87-7d76a51b1fa4",
+     "commits": [],
+     "branch": "hv/ncz-lt-kver-stable-guard-20261111",
+     "kind": "build:zeroclaw"
+    },
+    "commits": [],
+    "files_changed": [],
+    "pushed": true,
+    "remote_verified": true,
+    "remote_sha": "8a61711f68e339b7f68f274d1f1514c68a08c0a1",
+    "head_sha": "8a61711f68e339b7f68f274d1f1514c68a08c0a1",
+    "base_sha": "8a61711f68e339b7f68f274d1f1514c68a08c0a1",
+    "attribution": {
+     "status": "nothing_delivered",
+     "configured_identity": "Operator <operator@example.invalid>",
+     "stripped": [],
+     "violations": [],
+     "checked_commits": []
+    },
+    "elapsed_s": 2577.6,
+    "total_cost": 0.0,
+    "close_reason": {
+     "reason": "reviewer_unavailable",
+     "actor": "urn:agent:zeroclaw:host-b:d395fc81-b976-4deb-9155-6e2470d92593",
+     "at": 1794427198.5764606
+    },
+    "tail": "rovider.\",\"target\":\"zoder::op\",\"ts\":\"2026-11-11T19:59:58.062Z\"}\n{\"cancel_outcome\":\"not_needed\",\"command\":\"loop\",\"deadline_hit\":false,\"duration_ms\":2577545,\"error\":\"loop ended unresolved after 4 iteration(s); last recorded reason: The selected model provider failed. Review provider configuration or choose another provider.\",\"exit_code\":20,\"level\":\"INFO\",\"schema\":\"zoder.run/1\",\"sessions_cancelled\":0,\"sessions_seen\":1,\"sessions_settled\":1,\"sessions_unreachable\":0,\"target\":\"zoder::run\",\"ts\":\"2026-11-11T19:59:58.062Z\"}\n",
+    "loop_result": {
+     "teardown": {
+      "cost_usd": 0.0,
+      "deadline_reached": false,
+      "deadline_secs": 6480,
+      "duration_s": 2577,
+      "final_verdict": "reviewer_unavailable",
+      "iterations": 4,
+      "last_good_head_sha": "8a61711f68e339b7f68f274d1f1514c68a08c0a1",
+      "max_iters": 6,
+      "reason": "author_failed",
+      "resolved": false
+     }
+    }
+   }
+  },
+  {
+   "id": "01a1cb34-77c1-7f48-b0fc-f51755eea6c3",
+   "kind": "build:zeroclaw",
+   "repo": "graeae-hive",
+   "project": null,
+   "status": "failed",
+   "parent_job_id": "01a1ca69-7825-719e-a334-da8e016f3a0e",
+   "retry_count": 0,
+   "max_retries": 2,
+   "ended_at": 1794426363.7852292,
+   "claimed_by": "urn:agent:zeroclaw:host-b:ea934dbc-d248-415c-9acf-685ec7614dd6",
+   "claimed_model": "coder-model",
+   "head_branch": "freebuff/FB859-20261107",
+   "base_branch": "deploy/integrate-20261017",
+   "result": {
+    "failure_reason": "reviewer_unavailable",
+    "error": "no commits on top of base b40f4650c57e, finalizer=finalizer_error: CalledProcessError: Command '['git', '-C', '/home/user/hive-workspaces/01a1cb34-77c1-7f48-b0fc-f51755eea6c3', 'commit', '-m', 'WIP: preserve uncommitted work from an unfinished run', '--only', '--', 'hive/bus/domain/review_dispatch.py', 'hive/bus/routers/admin.py', 'hive/cp/closure_sweep.py',, worktree still has uncommitted ",
+    "exit_code": 20,
+    "finalizer": {
+     "status": "finalizer_error",
+     "committed": false,
+     "pushed": false,
+     "skipped": [],
+     "job_id": "01a1cb34-77c1-7f48-b0fc-f51755eea6c3",
+     "commits": [],
+     "branch": "freebuff/FB859-20261107",
+     "error": "CalledProcessError: Command '['git', '-C', '/home/user/hive-workspaces/01a1cb34-77c1-7f48-b0fc-f51755eea6c3', 'commit', '-m', 'WIP: preserve uncommitted work from an unfinished run', '--only', '--', 'hive/bus/domain/review_dispatch.py', 'hive/bus/routers/admin.py', 'hive/cp/closure_sweep.py',",
+     "kind": "build:zeroclaw"
+    },
+    "commits": [],
+    "files_changed": [],
+    "pushed": true,
+    "remote_verified": true,
+    "remote_sha": "b40f4650c57e7a2b09cdb349d65a40234014840d",
+    "head_sha": "b40f4650c57e7a2b09cdb349d65a40234014840d",
+    "base_sha": "b40f4650c57e7a2b09cdb349d65a40234014840d",
+    "attribution": {
+     "status": "nothing_delivered",
+     "configured_identity": "Operator <operator@example.invalid>",
+     "stripped": [],
+     "violations": [],
+     "checked_commits": []
+    },
+    "elapsed_s": 4836.9,
+    "total_cost": 0.0,
+    "close_reason": {
+     "reason": "reviewer_unavailable",
+     "actor": "urn:agent:zeroclaw:host-b:ea934dbc-d248-415c-9acf-685ec7614dd6",
+     "at": 1794426363.7852292
+    },
+    "tail": "\",\"target\":\"zoder::op\",\"ts\":\"2026-11-11T19:46:03.225Z\"}\n{\"cancel_outcome\":\"not_needed\",\"command\":\"loop\",\"deadline_hit\":false,\"duration_ms\":4836941,\"error\":\"loop ended unresolved after 1 iteration(s); last recorded reason: review incomplete: review chunk 1/5: reviewer host-b-reviewer: request timeout: no response in 120s\",\"exit_code\":20,\"level\":\"INFO\",\"schema\":\"zoder.run/1\",\"sessions_cancelled\":0,\"sessions_seen\":1,\"sessions_settled\":1,\"sessions_unreachable\":0,\"target\":\"zoder::run\",\"ts\":\"2026-11-11T19:46:03.225Z\"}\n",
+    "loop_result": {
+     "teardown": {
+      "cost_usd": 0.0,
+      "deadline_reached": false,
+      "deadline_secs": 6480,
+      "duration_s": 4836,
+      "final_verdict": "reviewer_unavailable",
+      "iterations": 1,
+      "last_good_head_sha": "b40f4650c57e7a2b09cdb349d65a40234014840d",
+      "max_iters": 6,
+      "reason": "reviewer_unavailable",
+      "resolved": false
+     }
+    }
+   }
+  },
+  {
+   "id": "01a1cc1f-3f69-702d-a3a8-282ce22922e0",
+   "kind": "build:zeroclaw",
+   "repo": "graeae-hive",
+   "project": null,
+   "status": "failed",
+   "parent_job_id": "01a1c39e-7560-7a72-8c7e-20fe3e0ad0b5",
+   "retry_count": 0,
+   "max_retries": 2,
+   "ended_at": 1794425993.7918372,
+   "claimed_by": "urn:agent:zeroclaw:host-a:9b22675c-c896-41f5-9753-6614211c8d94",
+   "claimed_model": "coder-model",
+   "head_branch": "hv/cp-fabric-aggregate-20261109-d1",
+   "base_branch": "hv/cp-fabric-aggregate-20261109-d1",
+   "result": {
+    "failure_reason": "reviewer_unavailable",
+    "error": "no commits on top of base 84dbe78b9c53; exit code 20: \"total_cost_usd\": 0.0 | } | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"left shared zeroclaw daemon pid=2422740 running (the pid recorded for the daemon socket); it serves every zoder on this host, not just this run\",\"target\":\"zoder::op\",\"ts\":\"2026-11-11T19:39:53.078Z\"} | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"error: loop ended unres",
+    "exit_code": 20,
+    "finalizer": {
+     "status": "nothing_to_commit",
+     "committed": false,
+     "pushed": false,
+     "skipped": [],
+     "job_id": "01a1cc1f-3f69-702d-a3a8-282ce22922e0",
+     "commits": [],
+     "branch": "hv/cp-fabric-aggregate-20261109-d1",
+     "kind": "build:zeroclaw"
+    },
+    "commits": [],
+    "files_changed": [],
+    "pushed": true,
+    "remote_verified": true,
+    "remote_sha": "84dbe78b9c53d94ef5d32f6183680ae9371405d6",
+    "head_sha": "84dbe78b9c53d94ef5d32f6183680ae9371405d6",
+    "base_sha": "84dbe78b9c53d94ef5d32f6183680ae9371405d6",
+    "attribution": {
+     "status": "nothing_delivered",
+     "configured_identity": "Operator <operator@example.invalid>",
+     "stripped": [],
+     "violations": [],
+     "checked_commits": []
+    },
+    "elapsed_s": 5.0,
+    "total_cost": 0.0,
+    "close_reason": {
+     "reason": "reviewer_unavailable",
+     "actor": "urn:agent:zeroclaw:host-a:9b22675c-c896-41f5-9753-6614211c8d94",
+     "at": 1794425993.7918372
+    },
+    "tail": ":\"2026-11-11T19:39:53.084Z\"}\n{\"cancel_outcome\":\"not_needed\",\"command\":\"loop\",\"deadline_hit\":false,\"duration_ms\":4983,\"error\":\"loop ended unresolved after 1 iteration(s); last recorded reason: Cannot reach the model provider at http://coder.invalid:8006/v1/chat/completions. Check network access or choose another provider.\",\"exit_code\":20,\"level\":\"INFO\",\"schema\":\"zoder.run/1\",\"sessions_cancelled\":0,\"sessions_seen\":1,\"sessions_settled\":1,\"sessions_unreachable\":0,\"target\":\"zoder::run\",\"ts\":\"2026-11-11T19:39:53.084Z\"}\n",
+    "loop_result": {
+     "teardown": {
+      "cost_usd": 0.0,
+      "deadline_reached": false,
+      "deadline_secs": 6480,
+      "duration_s": 4,
+      "final_verdict": "reviewer_unavailable",
+      "iterations": 1,
+      "last_good_head_sha": "84dbe78b9c53d94ef5d32f6183680ae9371405d6",
+      "max_iters": 6,
+      "reason": "author_failed",
+      "resolved": false
+     }
+    }
+   }
+  },
+  {
+   "id": "01a1cc1f-3e3e-720b-b8f6-b270d18a941a",
+   "kind": "build:zeroclaw",
+   "repo": "mnemos",
+   "project": null,
+   "status": "failed",
+   "parent_job_id": "01a1ca0d-93ec-7372-bcdf-c6693add1d7e",
+   "retry_count": 0,
+   "max_retries": 2,
+   "ended_at": 1794425978.7244537,
+   "claimed_by": "urn:agent:zeroclaw:host-b:6097587e-79ab-4516-8f99-1a1d02002794",
+   "claimed_model": "coder-model",
+   "head_branch": "hv/bk-mn-18-20261109",
+   "base_branch": "hv/bk-mn-18-20261109",
+   "result": {
+    "failure_reason": "reviewer_unavailable",
+    "error": "no commits on top of base 38f8f08e4d32; exit code 20: \"total_cost_usd\": 0.0 | } | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"left shared zeroclaw daemon pid=3407129 running (the pid recorded for the daemon socket); it serves every zoder on this host, not just this run\",\"target\":\"zoder::op\",\"ts\":\"2026-11-11T19:39:38.284Z\"} | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"error: loop ended unres",
+    "exit_code": 20,
+    "finalizer": {
+     "status": "nothing_to_commit",
+     "committed": false,
+     "pushed": false,
+     "skipped": [],
+     "job_id": "01a1cc1f-3e3e-720b-b8f6-b270d18a941a",
+     "commits": [],
+     "branch": "hv/bk-mn-18-20261109",
+     "kind": "build:zeroclaw"
+    },
+    "commits": [],
+    "files_changed": [],
+    "pushed": true,
+    "remote_verified": true,
+    "remote_sha": "38f8f08e4d32560f91d1576ae8314c91fe830c01",
+    "head_sha": "38f8f08e4d32560f91d1576ae8314c91fe830c01",
+    "base_sha": "38f8f08e4d32560f91d1576ae8314c91fe830c01",
+    "attribution": {
+     "status": "nothing_delivered",
+     "configured_identity": "Operator <operator@example.invalid>",
+     "stripped": [],
+     "violations": [],
+     "checked_commits": []
+    },
+    "elapsed_s": 4.4,
+    "total_cost": 0.0,
+    "close_reason": {
+     "reason": "reviewer_unavailable",
+     "actor": "urn:agent:zeroclaw:host-b:6097587e-79ab-4516-8f99-1a1d02002794",
+     "at": 1794425978.7244537
+    },
+    "tail": ":\"2026-11-11T19:39:38.286Z\"}\n{\"cancel_outcome\":\"not_needed\",\"command\":\"loop\",\"deadline_hit\":false,\"duration_ms\":4420,\"error\":\"loop ended unresolved after 1 iteration(s); last recorded reason: Cannot reach the model provider at http://coder.invalid:8006/v1/chat/completions. Check network access or choose another provider.\",\"exit_code\":20,\"level\":\"INFO\",\"schema\":\"zoder.run/1\",\"sessions_cancelled\":0,\"sessions_seen\":1,\"sessions_settled\":1,\"sessions_unreachable\":0,\"target\":\"zoder::run\",\"ts\":\"2026-11-11T19:39:38.286Z\"}\n",
+    "loop_result": {
+     "teardown": {
+      "cost_usd": 0.0,
+      "deadline_reached": false,
+      "deadline_secs": 6480,
+      "duration_s": 4,
+      "final_verdict": "reviewer_unavailable",
+      "iterations": 1,
+      "last_good_head_sha": "38f8f08e4d32560f91d1576ae8314c91fe830c01",
+      "max_iters": 6,
+      "reason": "author_failed",
+      "resolved": false
+     }
+    }
+   }
+  },
+  {
+   "id": "01a1cc15-1045-7f44-be60-04aec8f3fc48",
+   "kind": "build:zeroclaw",
+   "repo": "mnemos",
+   "project": "mnemos",
+   "status": "failed",
+   "parent_job_id": "01a1bf17-b991-77a4-9018-7311ab45352d",
+   "retry_count": 0,
+   "max_retries": 2,
+   "ended_at": 1794425976.6308293,
+   "claimed_by": "urn:agent:zeroclaw:host-c:71a3178d-1edd-4f2e-a339-0faafe9f6477",
+   "claimed_model": "coder-model",
+   "head_branch": "hv/bk-mn-08-20261109",
+   "base_branch": null,
+   "result": {
+    "failure_reason": "reviewer_unavailable",
+    "error": "no commits on top of base 7974b17ad9f8; exit code 20: } | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"left shared zeroclaw daemon pid=1049575 running (/proc/<pid>/exe is the zeroclaw binary); it serves every zoder on this host, not just this run\",\"target\":\"zoder::op\",\"ts\":\"2026-11-11T19:39:36.013Z\"} | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"left shared zeroclaw daemon pid=1664158 running",
+    "exit_code": 20,
+    "finalizer": {
+     "status": "nothing_to_commit",
+     "committed": false,
+     "pushed": false,
+     "skipped": [],
+     "job_id": "01a1cc15-1045-7f44-be60-04aec8f3fc48",
+     "commits": [],
+     "branch": "hv/bk-mn-08-20261109",
+     "kind": "build:zeroclaw"
+    },
+    "commits": [],
+    "files_changed": [],
+    "pushed": true,
+    "remote_verified": true,
+    "remote_sha": "7974b17ad9f8358ffe3e5893fa8e69f175d6378d",
+    "head_sha": "7974b17ad9f8358ffe3e5893fa8e69f175d6378d",
+    "base_sha": "7974b17ad9f8358ffe3e5893fa8e69f175d6378d",
+    "attribution": {
+     "status": "nothing_delivered",
+     "configured_identity": "Operator <operator@example.invalid>",
+     "stripped": [],
+     "violations": [],
+     "checked_commits": []
+    },
+    "elapsed_s": 4.7,
+    "total_cost": 0.0,
+    "close_reason": {
+     "reason": "reviewer_unavailable",
+     "actor": "urn:agent:zeroclaw:host-c:71a3178d-1edd-4f2e-a339-0faafe9f6477",
+     "at": 1794425976.6308293
+    },
+    "tail": ":\"2026-11-11T19:39:36.015Z\"}\n{\"cancel_outcome\":\"not_needed\",\"command\":\"loop\",\"deadline_hit\":false,\"duration_ms\":4684,\"error\":\"loop ended unresolved after 1 iteration(s); last recorded reason: Cannot reach the model provider at http://coder.invalid:8006/v1/chat/completions. Check network access or choose another provider.\",\"exit_code\":20,\"level\":\"INFO\",\"schema\":\"zoder.run/1\",\"sessions_cancelled\":0,\"sessions_seen\":1,\"sessions_settled\":1,\"sessions_unreachable\":0,\"target\":\"zoder::run\",\"ts\":\"2026-11-11T19:39:36.015Z\"}\n",
+    "loop_result": {
+     "teardown": {
+      "cost_usd": 0.0,
+      "deadline_reached": false,
+      "deadline_secs": 6480,
+      "duration_s": 4,
+      "final_verdict": "reviewer_unavailable",
+      "iterations": 1,
+      "last_good_head_sha": "7974b17ad9f8358ffe3e5893fa8e69f175d6378d",
+      "max_iters": 6,
+      "reason": "author_failed",
+      "resolved": false
+     }
+    }
+   }
+  },
+  {
+   "id": "01a1cc1f-3b01-730b-868a-bc46c1127e19",
+   "kind": "build:zeroclaw",
+   "repo": "mnemos",
+   "project": null,
+   "status": "failed",
+   "parent_job_id": "01a1c409-0e9f-7adb-a43a-b92be0dff87f",
+   "retry_count": 0,
+   "max_retries": 2,
+   "ended_at": 1794425970.85362,
+   "claimed_by": "urn:agent:zeroclaw:host-h:2f90a0cd-c1b0-46ee-b7f1-43e69ef80cd6",
+   "claimed_model": "coder-model",
+   "head_branch": "hv/bl-mn-26-20261107",
+   "base_branch": "hv/bl-mn-26-20261107",
+   "result": {
+    "failure_reason": "reviewer_unavailable",
+    "error": "no commits on top of base 57016b8158fa; exit code 20: } | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"left shared zeroclaw daemon pid=2684032 running (the pid recorded for the daemon socket); it serves every zoder on this host, not just this run\",\"target\":\"zoder::op\",\"ts\":\"2026-11-11T19:39:30.184Z\"} | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"left shared zeroclaw daemon pid=3257716 running",
+    "exit_code": 20,
+    "finalizer": {
+     "status": "nothing_to_commit",
+     "committed": false,
+     "pushed": false,
+     "skipped": [],
+     "job_id": "01a1cc1f-3b01-730b-868a-bc46c1127e19",
+     "commits": [],
+     "branch": "hv/bl-mn-26-20261107",
+     "kind": "build:zeroclaw"
+    },
+    "commits": [],
+    "files_changed": [],
+    "pushed": true,
+    "remote_verified": true,
+    "remote_sha": "57016b8158fa6c84d880552f41ca205e5e568b05",
+    "head_sha": "57016b8158fa6c84d880552f41ca205e5e568b05",
+    "base_sha": "57016b8158fa6c84d880552f41ca205e5e568b05",
+    "attribution": {
+     "status": "nothing_delivered",
+     "configured_identity": "Operator <operator@example.invalid>",
+     "stripped": [],
+     "violations": [],
+     "checked_commits": []
+    },
+    "elapsed_s": 5.2,
+    "total_cost": 0.0,
+    "close_reason": {
+     "reason": "reviewer_unavailable",
+     "actor": "urn:agent:zeroclaw:host-h:2f90a0cd-c1b0-46ee-b7f1-43e69ef80cd6",
+     "at": 1794425970.85362
+    },
+    "tail": ":\"2026-11-11T19:39:30.192Z\"}\n{\"cancel_outcome\":\"not_needed\",\"command\":\"loop\",\"deadline_hit\":false,\"duration_ms\":5234,\"error\":\"loop ended unresolved after 1 iteration(s); last recorded reason: Cannot reach the model provider at http://coder.invalid:8006/v1/chat/completions. Check network access or choose another provider.\",\"exit_code\":20,\"level\":\"INFO\",\"schema\":\"zoder.run/1\",\"sessions_cancelled\":0,\"sessions_seen\":1,\"sessions_settled\":1,\"sessions_unreachable\":0,\"target\":\"zoder::run\",\"ts\":\"2026-11-11T19:39:30.192Z\"}\n",
+    "loop_result": {
+     "teardown": {
+      "cost_usd": 0.0,
+      "deadline_reached": false,
+      "deadline_secs": 6480,
+      "duration_s": 5,
+      "final_verdict": "reviewer_unavailable",
+      "iterations": 1,
+      "last_good_head_sha": "57016b8158fa6c84d880552f41ca205e5e568b05",
+      "max_iters": 6,
+      "reason": "author_failed",
+      "resolved": false
+     }
+    }
+   }
+  },
+  {
+   "id": "01a1cc1f-3cf3-74ba-af26-ef44572a1ea3",
+   "kind": "build:zeroclaw",
+   "repo": "mnemos",
+   "project": null,
+   "status": "failed",
+   "parent_job_id": "01a1c929-eed8-76fd-bd4d-bd3ce155c613",
+   "retry_count": 0,
+   "max_retries": 2,
+   "ended_at": 1794425970.4690583,
+   "claimed_by": "urn:agent:zeroclaw:host-b:094be1b6-ebb7-42cf-8370-646ae370e66c",
+   "claimed_model": "coder-model",
+   "head_branch": "hv/bl-mn-33-20261107",
+   "base_branch": "hv/bl-mn-33-20261107",
+   "result": {
+    "failure_reason": "reviewer_unavailable",
+    "error": "no commits on top of base 328a81ad193a; exit code 20: \"total_cost_usd\": 0.0 | } | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"left shared zeroclaw daemon pid=3407129 running (the pid recorded for the daemon socket); it serves every zoder on this host, not just this run\",\"target\":\"zoder::op\",\"ts\":\"2026-11-11T19:39:29.998Z\"} | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"error: loop ended unres",
+    "exit_code": 20,
+    "finalizer": {
+     "status": "nothing_to_commit",
+     "committed": false,
+     "pushed": false,
+     "skipped": [],
+     "job_id": "01a1cc1f-3cf3-74ba-af26-ef44572a1ea3",
+     "commits": [],
+     "branch": "hv/bl-mn-33-20261107",
+     "kind": "build:zeroclaw"
+    },
+    "commits": [],
+    "files_changed": [],
+    "pushed": true,
+    "remote_verified": true,
+    "remote_sha": "328a81ad193a30f72b54ea8cd31dcaee0a0c062d",
+    "head_sha": "328a81ad193a30f72b54ea8cd31dcaee0a0c062d",
+    "base_sha": "328a81ad193a30f72b54ea8cd31dcaee0a0c062d",
+    "attribution": {
+     "status": "nothing_delivered",
+     "configured_identity": "Operator <operator@example.invalid>",
+     "stripped": [],
+     "violations": [],
+     "checked_commits": []
+    },
+    "elapsed_s": 4.6,
+    "total_cost": 0.0,
+    "close_reason": {
+     "reason": "reviewer_unavailable",
+     "actor": "urn:agent:zeroclaw:host-b:094be1b6-ebb7-42cf-8370-646ae370e66c",
+     "at": 1794425970.4690583
+    },
+    "tail": ":\"2026-11-11T19:39:30.000Z\"}\n{\"cancel_outcome\":\"not_needed\",\"command\":\"loop\",\"deadline_hit\":false,\"duration_ms\":4615,\"error\":\"loop ended unresolved after 1 iteration(s); last recorded reason: Cannot reach the model provider at http://coder.invalid:8006/v1/chat/completions. Check network access or choose another provider.\",\"exit_code\":20,\"level\":\"INFO\",\"schema\":\"zoder.run/1\",\"sessions_cancelled\":0,\"sessions_seen\":1,\"sessions_settled\":1,\"sessions_unreachable\":0,\"target\":\"zoder::run\",\"ts\":\"2026-11-11T19:39:30.000Z\"}\n",
+    "loop_result": {
+     "teardown": {
+      "cost_usd": 0.0,
+      "deadline_reached": false,
+      "deadline_secs": 6480,
+      "duration_s": 4,
+      "final_verdict": "reviewer_unavailable",
+      "iterations": 1,
+      "last_good_head_sha": "328a81ad193a30f72b54ea8cd31dcaee0a0c062d",
+      "max_iters": 6,
+      "reason": "author_failed",
+      "resolved": false
+     }
+    }
+   }
+  },
+  {
+   "id": "01a1cbd3-eb09-70cc-9354-651886a7e50e",
+   "kind": "build:zeroclaw",
+   "repo": "graeae-hive",
+   "project": null,
+   "status": "failed",
+   "parent_job_id": "01a1c592-316b-7bb3-89cb-3f0870c9b45f",
+   "retry_count": 0,
+   "max_retries": 2,
+   "ended_at": 1794425970.360592,
+   "claimed_by": "urn:agent:zeroclaw:host-i:58782ac5-d93c-4826-b5fb-10594d594076",
+   "claimed_model": "coder-model",
+   "head_branch": "hv/bk-hcp-04-20261109",
+   "base_branch": "hv/bk-hcp-04-20261109",
+   "result": {
+    "failure_reason": "delivery_integrity_check_failed",
+    "error": "exit code 20: \"total_cost_usd\": 0.0 | } | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"left shared zeroclaw daemon pid=2558814 running (the pid recorded for the daemon socket); it serves every zoder on this host, not just this run\",\"target\":\"zoder::op\",\"ts\":\"2026-11-11T19:39:24.775Z\"} | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"error: loop ended unresolved after 1 iteration(s); last recorde",
+    "exit_code": 20,
+    "finalizer": {
+     "status": "nothing_to_commit",
+     "committed": false,
+     "pushed": false,
+     "skipped": [],
+     "job_id": "01a1cbd3-eb09-70cc-9354-651886a7e50e",
+     "commits": [],
+     "branch": "hv/bk-hcp-04-20261109",
+     "kind": "build:zeroclaw"
+    },
+    "commits": [
+     "0444a23836fc943754cbe34683913bd120a3858f",
+     "cc8f97a987aca5d0693e304fbf0b6f3996396331",
+     "8cd1c5f5a2c219e988d8ae073069a4be42771260",
+     "8a031ebea520a7b91131b69ffb01ba600fd26bd7",
+     "46127c24149a2189a89ace11b44e594a934b5e06",
+     "8cdc283692e3113f9b617b07c554176db6ea3073"
+    ],
+    "files_changed": [
+     "docs/REVIEW-HCP04-ROUND1-20261111.md",
+     "hive/bus/domain/jobs.py",
+     "hive/bus/routers/admin.py",
+     "hive/bus/routers/jobs.py",
+     "hive/core/triage_view.py",
+     "hive/cp/gpu_slots.py"
+    ],
+    "pushed": true,
+    "remote_verified": true,
+    "remote_sha": "0444a23836fc943754cbe34683913bd120a3858f",
+    "head_sha": "0444a23836fc943754cbe34683913bd120a3858f",
+    "base_sha": "0b8e2c3fb88185a9918fa0989c11b14685c6cbf2",
+    "attribution": {
+     "status": "nothing_delivered",
+     "configured_identity": "Operator <operator@example.invalid>",
+     "stripped": [],
+     "violations": [],
+     "checked_commits": []
+    },
+    "delivery_integrity_errors": [
+     "integrity contradiction: attribution=nothing_delivered; evidence commits=['0444a23836fc943754cbe34683913bd120a3858f', 'cc8f97a987aca5d0693e304fbf0b6f3996396331', '8cd1c5f5a2c219e988d8ae073069a4be42771260', '8a031ebea520a7b91131b69ffb01ba600fd26bd7', '46127c24149a2189a89ace11b44e594a934b5e06', '8cdc283692e3113f9b617b07c554176db6ea3073', '25c15e8c3978be151e4a9f9a521a3e035396c457', '1f52dd384fe0abff486b4670f50114b2b4e4e1de', 'ca65828d05f494e31cb618b755f52b007e87996c'], finalizer commits=[]",
+     "integrity contradiction: evidence commits=['0444a23836fc943754cbe34683913bd120a3858f', 'cc8f97a987aca5d0693e304fbf0b6f3996396331', '8cd1c5f5a2c219e988d8ae073069a4be42771260', '8a031ebea520a7b91131b69ffb01ba600fd26bd7', '46127c24149a2189a89ace11b44e594a934b5e06', '8cdc283692e3113f9b617b07c554176db6ea3073', '25c15e8c3978be151e4a9f9a521a3e035396c457', '1f52dd384fe0abff486b4670f50114b2b4e4e1de', 'ca65828d05f494e31cb618b755f52b007e87996c']; finalizer recorded no commit SHAs"
+    ],
+    "elapsed_s": 4379.8,
+    "total_cost": 0.0,
+    "close_reason": {
+     "reason": "delivery_integrity_check_failed",
+     "actor": "urn:agent:zeroclaw:host-i:58782ac5-d93c-4826-b5fb-10594d594076",
+     "at": 1794425970.360592
+    },
+    "tail": "\",\"target\":\"zoder::op\",\"ts\":\"2026-11-11T19:39:24.776Z\"}\n{\"cancel_outcome\":\"not_needed\",\"command\":\"loop\",\"deadline_hit\":false,\"duration_ms\":4379754,\"error\":\"loop ended unresolved after 1 iteration(s); last recorded reason: review incomplete: review chunk 1/2: reviewer host-b-reviewer: request timeout: no response in 120s\",\"exit_code\":20,\"level\":\"INFO\",\"schema\":\"zoder.run/1\",\"sessions_cancelled\":0,\"sessions_seen\":1,\"sessions_settled\":1,\"sessions_unreachable\":0,\"target\":\"zoder::run\",\"ts\":\"2026-11-11T19:39:24.776Z\"}\n",
+    "loop_result": {
+     "teardown": {
+      "cost_usd": 0.0,
+      "deadline_reached": false,
+      "deadline_secs": 6480,
+      "duration_s": 4379,
+      "final_verdict": "reviewer_unavailable",
+      "iterations": 1,
+      "last_good_head_sha": "0444a23836fc943754cbe34683913bd120a3858f",
+      "max_iters": 6,
+      "reason": "reviewer_unavailable",
+      "resolved": false
+     }
+    }
+   }
+  },
+  {
+   "id": "01a1cbd7-4fb4-79dc-9069-2080cfb9adc8",
+   "kind": "build:zeroclaw",
+   "repo": "graeae-hive",
+   "project": null,
+   "status": "failed",
+   "parent_job_id": "01a1c96c-f2ff-763f-8997-5079321a56e3",
+   "retry_count": 0,
+   "max_retries": 2,
+   "ended_at": 1794425922.0735822,
+   "claimed_by": "urn:agent:zeroclaw:host-c:e47762c5-6d76-46da-bcfe-11d29b82aa4f",
+   "claimed_model": "coder-model",
+   "head_branch": "freebuff/FB866-20261107",
+   "base_branch": "freebuff/FB866-20261107",
+   "result": {
+    "failure_reason": "reviewer_unavailable",
+    "error": "no commits on top of base 8be19e7b2acd; exit code 20: } | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"left shared zeroclaw daemon pid=1049575 running (/proc/<pid>/exe is the zeroclaw binary); it serves every zoder on this host, not just this run\",\"target\":\"zoder::op\",\"ts\":\"2026-11-11T19:38:41.467Z\"} | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"left shared zeroclaw daemon pid=1664158 running",
+    "exit_code": 20,
+    "finalizer": {
+     "status": "nothing_to_commit",
+     "committed": false,
+     "pushed": false,
+     "skipped": [],
+     "job_id": "01a1cbd7-4fb4-79dc-9069-2080cfb9adc8",
+     "commits": [],
+     "branch": "freebuff/FB866-20261107",
+     "kind": "build:zeroclaw"
+    },
+    "commits": [],
+    "files_changed": [],
+    "pushed": true,
+    "remote_verified": true,
+    "remote_sha": "8be19e7b2acda14de76580ab04002a2a37c67f9e",
+    "head_sha": "8be19e7b2acda14de76580ab04002a2a37c67f9e",
+    "base_sha": "8be19e7b2acda14de76580ab04002a2a37c67f9e",
+    "attribution": {
+     "status": "nothing_delivered",
+     "configured_identity": "Operator <operator@example.invalid>",
+     "stripped": [],
+     "violations": [],
+     "checked_commits": []
+    },
+    "elapsed_s": 4.5,
+    "total_cost": 0.0,
+    "close_reason": {
+     "reason": "reviewer_unavailable",
+     "actor": "urn:agent:zeroclaw:host-c:e47762c5-6d76-46da-bcfe-11d29b82aa4f",
+     "at": 1794425922.0735822
+    },
+    "tail": ":\"2026-11-11T19:38:41.472Z\"}\n{\"cancel_outcome\":\"not_needed\",\"command\":\"loop\",\"deadline_hit\":false,\"duration_ms\":4466,\"error\":\"loop ended unresolved after 1 iteration(s); last recorded reason: Cannot reach the model provider at http://coder.invalid:8006/v1/chat/completions. Check network access or choose another provider.\",\"exit_code\":20,\"level\":\"INFO\",\"schema\":\"zoder.run/1\",\"sessions_cancelled\":0,\"sessions_seen\":1,\"sessions_settled\":1,\"sessions_unreachable\":0,\"target\":\"zoder::run\",\"ts\":\"2026-11-11T19:38:41.472Z\"}\n",
+    "loop_result": {
+     "teardown": {
+      "cost_usd": 0.0,
+      "deadline_reached": false,
+      "deadline_secs": 6480,
+      "duration_s": 4,
+      "final_verdict": "reviewer_unavailable",
+      "iterations": 1,
+      "last_good_head_sha": "8be19e7b2acda14de76580ab04002a2a37c67f9e",
+      "max_iters": 6,
+      "reason": "author_failed",
+      "resolved": false
+     }
+    }
+   }
+  },
+  {
+   "id": "01a1cbe4-e20f-72df-a00c-09338f9f1fb1",
+   "kind": "build:zeroclaw",
+   "repo": "graeae-hive",
+   "project": null,
+   "status": "failed",
+   "parent_job_id": "01a1c458-5bb1-7830-b675-54cc1a14e5d1",
+   "retry_count": 0,
+   "max_retries": 2,
+   "ended_at": 1794425920.707562,
+   "claimed_by": "urn:agent:zeroclaw:host-h:9eb28a6a-d6ee-49ff-9d36-4ee43fba3b5c",
+   "claimed_model": "coder-model",
+   "head_branch": "freebuff/FB914-20261107",
+   "base_branch": "freebuff/FB914-20261107",
+   "result": {
+    "failure_reason": "reviewer_unavailable",
+    "error": "no commits on top of base 7e8f23f9e52b; exit code 20: } | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"left shared zeroclaw daemon pid=2684032 running (the pid recorded for the daemon socket); it serves every zoder on this host, not just this run\",\"target\":\"zoder::op\",\"ts\":\"2026-11-11T19:38:40.044Z\"} | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"left shared zeroclaw daemon pid=3257716 running",
+    "exit_code": 20,
+    "finalizer": {
+     "status": "nothing_to_commit",
+     "committed": false,
+     "pushed": false,
+     "skipped": [],
+     "job_id": "01a1cbe4-e20f-72df-a00c-09338f9f1fb1",
+     "commits": [],
+     "branch": "freebuff/FB914-20261107",
+     "kind": "build:zeroclaw"
+    },
+    "commits": [],
+    "files_changed": [],
+    "pushed": true,
+    "remote_verified": true,
+    "remote_sha": "7e8f23f9e52bf1d9597c4b8d24772fadc97ead86",
+    "head_sha": "7e8f23f9e52bf1d9597c4b8d24772fadc97ead86",
+    "base_sha": "7e8f23f9e52bf1d9597c4b8d24772fadc97ead86",
+    "attribution": {
+     "status": "nothing_delivered",
+     "configured_identity": "Operator <operator@example.invalid>",
+     "stripped": [],
+     "violations": [],
+     "checked_commits": []
+    },
+    "elapsed_s": 5.4,
+    "total_cost": 0.0,
+    "close_reason": {
+     "reason": "reviewer_unavailable",
+     "actor": "urn:agent:zeroclaw:host-h:9eb28a6a-d6ee-49ff-9d36-4ee43fba3b5c",
+     "at": 1794425920.707562
+    },
+    "tail": ":\"2026-11-11T19:38:40.047Z\"}\n{\"cancel_outcome\":\"not_needed\",\"command\":\"loop\",\"deadline_hit\":false,\"duration_ms\":5379,\"error\":\"loop ended unresolved after 1 iteration(s); last recorded reason: Cannot reach the model provider at http://coder.invalid:8006/v1/chat/completions. Check network access or choose another provider.\",\"exit_code\":20,\"level\":\"INFO\",\"schema\":\"zoder.run/1\",\"sessions_cancelled\":0,\"sessions_seen\":1,\"sessions_settled\":1,\"sessions_unreachable\":0,\"target\":\"zoder::run\",\"ts\":\"2026-11-11T19:38:40.047Z\"}\n",
+    "loop_result": {
+     "teardown": {
+      "cost_usd": 0.0,
+      "deadline_reached": false,
+      "deadline_secs": 6480,
+      "duration_s": 5,
+      "final_verdict": "reviewer_unavailable",
+      "iterations": 1,
+      "last_good_head_sha": "7e8f23f9e52bf1d9597c4b8d24772fadc97ead86",
+      "max_iters": 6,
+      "reason": "author_failed",
+      "resolved": false
+     }
+    }
+   }
+  },
+  {
+   "id": "01a1cc00-d8f7-706f-84ad-6236215939e2",
+   "kind": "build:zeroclaw",
+   "repo": "graeae-hive",
+   "project": null,
+   "status": "failed",
+   "parent_job_id": "01a1ca83-09f4-7fd8-89fc-332a97ccdef0",
+   "retry_count": 0,
+   "max_retries": 2,
+   "ended_at": 1794425919.7368388,
+   "claimed_by": "urn:agent:zeroclaw:host-b:6097587e-79ab-4516-8f99-1a1d02002794",
+   "claimed_model": "coder-model",
+   "head_branch": "freebuff/FB966-20261107",
+   "base_branch": "freebuff/FB966-20261107",
+   "result": {
+    "failure_reason": "reviewer_unavailable",
+    "error": "no commits on top of base aec2abb093f9; exit code 20: \"total_cost_usd\": 0.0 | } | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"left shared zeroclaw daemon pid=3407129 running (the pid recorded for the daemon socket); it serves every zoder on this host, not just this run\",\"target\":\"zoder::op\",\"ts\":\"2026-11-11T19:38:39.260Z\"} | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"error: loop ended unres",
+    "exit_code": 20,
+    "finalizer": {
+     "status": "nothing_to_commit",
+     "committed": false,
+     "pushed": false,
+     "skipped": [],
+     "job_id": "01a1cc00-d8f7-706f-84ad-6236215939e2",
+     "commits": [],
+     "branch": "freebuff/FB966-20261107",
+     "kind": "build:zeroclaw"
+    },
+    "commits": [],
+    "files_changed": [],
+    "pushed": true,
+    "remote_verified": true,
+    "remote_sha": "aec2abb093f9d144351c62dadbd0a16f5e810be4",
+    "head_sha": "aec2abb093f9d144351c62dadbd0a16f5e810be4",
+    "base_sha": "aec2abb093f9d144351c62dadbd0a16f5e810be4",
+    "attribution": {
+     "status": "nothing_delivered",
+     "configured_identity": "Operator <operator@example.invalid>",
+     "stripped": [],
+     "violations": [],
+     "checked_commits": []
+    },
+    "elapsed_s": 4.3,
+    "total_cost": 0.0,
+    "close_reason": {
+     "reason": "reviewer_unavailable",
+     "actor": "urn:agent:zeroclaw:host-b:6097587e-79ab-4516-8f99-1a1d02002794",
+     "at": 1794425919.7368388
+    },
+    "tail": ":\"2026-11-11T19:38:39.261Z\"}\n{\"cancel_outcome\":\"not_needed\",\"command\":\"loop\",\"deadline_hit\":false,\"duration_ms\":4285,\"error\":\"loop ended unresolved after 1 iteration(s); last recorded reason: Cannot reach the model provider at http://coder.invalid:8006/v1/chat/completions. Check network access or choose another provider.\",\"exit_code\":20,\"level\":\"INFO\",\"schema\":\"zoder.run/1\",\"sessions_cancelled\":0,\"sessions_seen\":1,\"sessions_settled\":1,\"sessions_unreachable\":0,\"target\":\"zoder::run\",\"ts\":\"2026-11-11T19:38:39.261Z\"}\n",
+    "loop_result": {
+     "teardown": {
+      "cost_usd": 0.0,
+      "deadline_reached": false,
+      "deadline_secs": 6480,
+      "duration_s": 4,
+      "final_verdict": "reviewer_unavailable",
+      "iterations": 1,
+      "last_good_head_sha": "aec2abb093f9d144351c62dadbd0a16f5e810be4",
+      "max_iters": 6,
+      "reason": "author_failed",
+      "resolved": false
+     }
+    }
+   }
+  },
+  {
+   "id": "01a1cbd3-ea0d-7a74-8fa8-fbf29700d274",
+   "kind": "build:zeroclaw",
+   "repo": "mnemos",
+   "project": null,
+   "status": "failed",
+   "parent_job_id": "01a1bf84-16e3-737c-8454-c4bf09346794",
+   "retry_count": 0,
+   "max_retries": 2,
+   "ended_at": 1794425919.4679554,
+   "claimed_by": "urn:agent:zeroclaw:host-c:d1b9897a-fb95-4115-91fa-066543157096",
+   "claimed_model": "coder-model",
+   "head_branch": "hv/bk-mn-02-20261109",
+   "base_branch": "hv/bk-mn-02-20261109",
+   "result": {
+    "failure_reason": "reviewer_unavailable",
+    "error": "no commits on top of base 968d835edd63; exit code 20: } | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"left shared zeroclaw daemon pid=1049575 running (/proc/<pid>/exe is the zeroclaw binary); it serves every zoder on this host, not just this run\",\"target\":\"zoder::op\",\"ts\":\"2026-11-11T19:38:38.814Z\"} | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"left shared zeroclaw daemon pid=1664158 running",
+    "exit_code": 20,
+    "finalizer": {
+     "status": "nothing_to_commit",
+     "committed": false,
+     "pushed": false,
+     "skipped": [],
+     "job_id": "01a1cbd3-ea0d-7a74-8fa8-fbf29700d274",
+     "commits": [],
+     "branch": "hv/bk-mn-02-20261109",
+     "kind": "build:zeroclaw"
+    },
+    "commits": [],
+    "files_changed": [],
+    "pushed": true,
+    "remote_verified": true,
+    "remote_sha": "968d835edd63b32ec22fe4c0bc83fc68cf1c3ff9",
+    "head_sha": "968d835edd63b32ec22fe4c0bc83fc68cf1c3ff9",
+    "base_sha": "968d835edd63b32ec22fe4c0bc83fc68cf1c3ff9",
+    "attribution": {
+     "status": "nothing_delivered",
+     "configured_identity": "Operator <operator@example.invalid>",
+     "stripped": [],
+     "violations": [],
+     "checked_commits": []
+    },
+    "elapsed_s": 4.6,
+    "total_cost": 0.0,
+    "close_reason": {
+     "reason": "reviewer_unavailable",
+     "actor": "urn:agent:zeroclaw:host-c:d1b9897a-fb95-4115-91fa-066543157096",
+     "at": 1794425919.4679554
+    },
+    "tail": ":\"2026-11-11T19:38:38.817Z\"}\n{\"cancel_outcome\":\"not_needed\",\"command\":\"loop\",\"deadline_hit\":false,\"duration_ms\":4594,\"error\":\"loop ended unresolved after 1 iteration(s); last recorded reason: Cannot reach the model provider at http://coder.invalid:8006/v1/chat/completions. Check network access or choose another provider.\",\"exit_code\":20,\"level\":\"INFO\",\"schema\":\"zoder.run/1\",\"sessions_cancelled\":0,\"sessions_seen\":1,\"sessions_settled\":1,\"sessions_unreachable\":0,\"target\":\"zoder::run\",\"ts\":\"2026-11-11T19:38:38.817Z\"}\n",
+    "loop_result": {
+     "teardown": {
+      "cost_usd": 0.0,
+      "deadline_reached": false,
+      "deadline_secs": 6480,
+      "duration_s": 4,
+      "final_verdict": "reviewer_unavailable",
+      "iterations": 1,
+      "last_good_head_sha": "968d835edd63b32ec22fe4c0bc83fc68cf1c3ff9",
+      "max_iters": 6,
+      "reason": "author_failed",
+      "resolved": false
+     }
+    }
+   }
+  },
+  {
+   "id": "01a1cbf4-1ea3-7f05-999d-2b1617910064",
+   "kind": "build:zeroclaw",
+   "repo": "zeroclaw",
+   "project": "zeroclaw",
+   "status": "failed",
+   "parent_job_id": "01a1b7c4-dee9-7214-b460-d57f6b47cd5a",
+   "retry_count": 0,
+   "max_retries": 2,
+   "ended_at": 1794425914.4505267,
+   "claimed_by": "urn:agent:zeroclaw:host-c:71a3178d-1edd-4f2e-a339-0faafe9f6477",
+   "claimed_model": "coder-model",
+   "head_branch": "hv/bl-zc-07-20261107",
+   "base_branch": "master",
+   "result": {
+    "failure_reason": "reviewer_unavailable",
+    "error": "no commits on top of base 40b1d772fcca; exit code 20: } | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"left shared zeroclaw daemon pid=1049575 running (/proc/<pid>/exe is the zeroclaw binary); it serves every zoder on this host, not just this run\",\"target\":\"zoder::op\",\"ts\":\"2026-11-11T19:38:33.895Z\"} | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"left shared zeroclaw daemon pid=1664158 running",
+    "exit_code": 20,
+    "finalizer": {
+     "status": "nothing_to_commit",
+     "committed": false,
+     "pushed": false,
+     "skipped": [],
+     "job_id": "01a1cbf4-1ea3-7f05-999d-2b1617910064",
+     "commits": [],
+     "branch": "hv/bl-zc-07-20261107",
+     "kind": "build:zeroclaw"
+    },
+    "commits": [],
+    "files_changed": [],
+    "pushed": true,
+    "remote_verified": true,
+    "remote_sha": "40b1d772fcca43ede0e777cae8ee9ffb0e174379",
+    "head_sha": "40b1d772fcca43ede0e777cae8ee9ffb0e174379",
+    "base_sha": "40b1d772fcca43ede0e777cae8ee9ffb0e174379",
+    "attribution": {
+     "status": "nothing_delivered",
+     "configured_identity": "Operator <operator@example.invalid>",
+     "stripped": [],
+     "violations": [],
+     "checked_commits": []
+    },
+    "elapsed_s": 5.0,
+    "total_cost": 0.0,
+    "close_reason": {
+     "reason": "reviewer_unavailable",
+     "actor": "urn:agent:zeroclaw:host-c:71a3178d-1edd-4f2e-a339-0faafe9f6477",
+     "at": 1794425914.4505267
+    },
+    "tail": ":\"2026-11-11T19:38:33.897Z\"}\n{\"cancel_outcome\":\"not_needed\",\"command\":\"loop\",\"deadline_hit\":false,\"duration_ms\":4970,\"error\":\"loop ended unresolved after 1 iteration(s); last recorded reason: Cannot reach the model provider at http://coder.invalid:8006/v1/chat/completions. Check network access or choose another provider.\",\"exit_code\":20,\"level\":\"INFO\",\"schema\":\"zoder.run/1\",\"sessions_cancelled\":0,\"sessions_seen\":1,\"sessions_settled\":1,\"sessions_unreachable\":0,\"target\":\"zoder::run\",\"ts\":\"2026-11-11T19:38:33.897Z\"}\n",
+    "loop_result": {
+     "teardown": {
+      "cost_usd": 0.0,
+      "deadline_reached": false,
+      "deadline_secs": 6480,
+      "duration_s": 4,
+      "final_verdict": "reviewer_unavailable",
+      "iterations": 1,
+      "last_good_head_sha": "40b1d772fcca43ede0e777cae8ee9ffb0e174379",
+      "max_iters": 6,
+      "reason": "author_failed",
+      "resolved": false
+     }
+    }
+   }
+  },
+  {
+   "id": "01a1cc15-4f1f-73a7-ab9f-7872e273a7f7",
+   "kind": "build:zeroclaw",
+   "repo": "zeroclaw",
+   "project": "zeroclaw",
+   "status": "failed",
+   "parent_job_id": "01a1b7c4-dee9-7214-b460-d57f6b47cd5a",
+   "retry_count": 0,
+   "max_retries": 2,
+   "ended_at": 1794425905.2841675,
+   "claimed_by": "urn:agent:zeroclaw:host-j:8dcb94b9-c210-4c7b-aaf9-2350de16b460",
+   "claimed_model": "coder-model",
+   "head_branch": "hv/bl-zc-07-20261107",
+   "base_branch": null,
+   "result": {
+    "failure_reason": "reviewer_unavailable",
+    "error": "no commits on top of base 40b1d772fcca; exit code 20: \"total_cost_usd\": 0.0 | } | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"left shared zeroclaw daemon pid=1960844 running (the pid recorded for the daemon socket); it serves every zoder on this host, not just this run\",\"target\":\"zoder::op\",\"ts\":\"2026-11-11T19:38:01.124Z\"} | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"error: loop ended unres",
+    "exit_code": 20,
+    "finalizer": {
+     "status": "nothing_to_commit",
+     "committed": false,
+     "pushed": false,
+     "skipped": [],
+     "job_id": "01a1cc15-4f1f-73a7-ab9f-7872e273a7f7",
+     "commits": [],
+     "branch": "hv/bl-zc-07-20261107",
+     "kind": "build:zeroclaw"
+    },
+    "commits": [],
+    "files_changed": [],
+    "pushed": true,
+    "remote_verified": true,
+    "remote_sha": "40b1d772fcca43ede0e777cae8ee9ffb0e174379",
+    "head_sha": "40b1d772fcca43ede0e777cae8ee9ffb0e174379",
+    "base_sha": "40b1d772fcca43ede0e777cae8ee9ffb0e174379",
+    "attribution": {
+     "status": "nothing_delivered",
+     "configured_identity": "Operator <operator@example.invalid>",
+     "stripped": [],
+     "violations": [],
+     "checked_commits": []
+    },
+    "elapsed_s": 4.4,
+    "total_cost": 0.0,
+    "close_reason": {
+     "reason": "reviewer_unavailable",
+     "actor": "urn:agent:zeroclaw:host-j:8dcb94b9-c210-4c7b-aaf9-2350de16b460",
+     "at": 1794425905.2841675
+    },
+    "tail": ":\"2026-11-11T19:38:01.126Z\"}\n{\"cancel_outcome\":\"not_needed\",\"command\":\"loop\",\"deadline_hit\":false,\"duration_ms\":4362,\"error\":\"loop ended unresolved after 1 iteration(s); last recorded reason: Cannot reach the model provider at http://coder.invalid:8006/v1/chat/completions. Check network access or choose another provider.\",\"exit_code\":20,\"level\":\"INFO\",\"schema\":\"zoder.run/1\",\"sessions_cancelled\":0,\"sessions_seen\":1,\"sessions_settled\":1,\"sessions_unreachable\":0,\"target\":\"zoder::run\",\"ts\":\"2026-11-11T19:38:01.126Z\"}\n",
+    "loop_result": {
+     "teardown": {
+      "cost_usd": 0.0,
+      "deadline_reached": false,
+      "deadline_secs": 6480,
+      "duration_s": 4,
+      "final_verdict": "reviewer_unavailable",
+      "iterations": 1,
+      "last_good_head_sha": "40b1d772fcca43ede0e777cae8ee9ffb0e174379",
+      "max_iters": 6,
+      "reason": "author_failed",
+      "resolved": false
+     }
+    }
+   }
+  },
+  {
+   "id": "01a1cc18-0b4b-7e4a-b025-584c467d77a6",
+   "kind": "build:zeroclaw",
+   "repo": "graeae-hive",
+   "project": null,
+   "status": "failed",
+   "parent_job_id": "01a1b1c6-ad7c-7c36-b6ec-7220ba269f47",
+   "retry_count": 0,
+   "max_retries": 2,
+   "ended_at": 1794425900.4382257,
+   "claimed_by": "urn:agent:zeroclaw:host-c:71a3178d-1edd-4f2e-a339-0faafe9f6477",
+   "claimed_model": "coder-model",
+   "head_branch": "hv/g3-close-with-evidence-20261106",
+   "base_branch": "deploy/integrate-20261017",
+   "result": {
+    "failure_reason": "reviewer_unavailable",
+    "error": "no commits on top of base e97c27b72040; exit code 20: } | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"left shared zeroclaw daemon pid=1049575 running (/proc/<pid>/exe is the zeroclaw binary); it serves every zoder on this host, not just this run\",\"target\":\"zoder::op\",\"ts\":\"2026-11-11T19:38:19.868Z\"} | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"left shared zeroclaw daemon pid=1664158 running",
+    "exit_code": 20,
+    "finalizer": {
+     "status": "nothing_to_commit",
+     "committed": false,
+     "pushed": false,
+     "skipped": [],
+     "job_id": "01a1cc18-0b4b-7e4a-b025-584c467d77a6",
+     "commits": [],
+     "branch": "hv/g3-close-with-evidence-20261106",
+     "kind": "build:zeroclaw"
+    },
+    "commits": [],
+    "files_changed": [],
+    "pushed": true,
+    "remote_verified": true,
+    "remote_sha": "e97c27b72040aecbab46bf361473ab2fd9a0f1fa",
+    "head_sha": "e97c27b72040aecbab46bf361473ab2fd9a0f1fa",
+    "base_sha": "e97c27b72040aecbab46bf361473ab2fd9a0f1fa",
+    "attribution": {
+     "status": "nothing_delivered",
+     "configured_identity": "Operator <operator@example.invalid>",
+     "stripped": [],
+     "violations": [],
+     "checked_commits": []
+    },
+    "elapsed_s": 4.3,
+    "total_cost": 0.0,
+    "close_reason": {
+     "reason": "reviewer_unavailable",
+     "actor": "urn:agent:zeroclaw:host-c:71a3178d-1edd-4f2e-a339-0faafe9f6477",
+     "at": 1794425900.4382257
+    },
+    "tail": ":\"2026-11-11T19:38:19.870Z\"}\n{\"cancel_outcome\":\"not_needed\",\"command\":\"loop\",\"deadline_hit\":false,\"duration_ms\":4269,\"error\":\"loop ended unresolved after 1 iteration(s); last recorded reason: Cannot reach the model provider at http://coder.invalid:8006/v1/chat/completions. Check network access or choose another provider.\",\"exit_code\":20,\"level\":\"INFO\",\"schema\":\"zoder.run/1\",\"sessions_cancelled\":0,\"sessions_seen\":1,\"sessions_settled\":1,\"sessions_unreachable\":0,\"target\":\"zoder::run\",\"ts\":\"2026-11-11T19:38:19.870Z\"}\n",
+    "loop_result": {
+     "teardown": {
+      "cost_usd": 0.0,
+      "deadline_reached": false,
+      "deadline_secs": 6480,
+      "duration_s": 4,
+      "final_verdict": "reviewer_unavailable",
+      "iterations": 1,
+      "last_good_head_sha": "e97c27b72040aecbab46bf361473ab2fd9a0f1fa",
+      "max_iters": 6,
+      "reason": "author_failed",
+      "resolved": false
+     }
+    }
+   }
+  },
+  {
+   "id": "01a1cbd0-746b-72e9-b3b2-53a86347e269",
+   "kind": "build:zeroclaw",
+   "repo": "graeae-hive",
+   "project": null,
+   "status": "failed",
+   "parent_job_id": "01a1c39e-7560-7a72-8c7e-20fe3e0ad0b5",
+   "retry_count": 0,
+   "max_retries": 2,
+   "ended_at": 1794425899.0463643,
+   "claimed_by": "urn:agent:zeroclaw:host-c:e47762c5-6d76-46da-bcfe-11d29b82aa4f",
+   "claimed_model": "coder-model",
+   "head_branch": "hv/cp-fabric-aggregate-20261109-d1",
+   "base_branch": "hv/cp-fabric-aggregate-20261109-d1",
+   "result": {
+    "failure_reason": "reviewer_unavailable",
+    "error": "no commits on top of base 84dbe78b9c53; exit code 20: } | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"left shared zeroclaw daemon pid=1049575 running (/proc/<pid>/exe is the zeroclaw binary); it serves every zoder on this host, not just this run\",\"target\":\"zoder::op\",\"ts\":\"2026-11-11T19:38:18.359Z\"} | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"left shared zeroclaw daemon pid=1664158 running",
+    "exit_code": 20,
+    "finalizer": {
+     "status": "nothing_to_commit",
+     "committed": false,
+     "pushed": false,
+     "skipped": [],
+     "job_id": "01a1cbd0-746b-72e9-b3b2-53a86347e269",
+     "commits": [],
+     "branch": "hv/cp-fabric-aggregate-20261109-d1",
+     "kind": "build:zeroclaw"
+    },
+    "commits": [],
+    "files_changed": [],
+    "pushed": true,
+    "remote_verified": true,
+    "remote_sha": "84dbe78b9c53d94ef5d32f6183680ae9371405d6",
+    "head_sha": "84dbe78b9c53d94ef5d32f6183680ae9371405d6",
+    "base_sha": "84dbe78b9c53d94ef5d32f6183680ae9371405d6",
+    "attribution": {
+     "status": "nothing_delivered",
+     "configured_identity": "Operator <operator@example.invalid>",
+     "stripped": [],
+     "violations": [],
+     "checked_commits": []
+    },
+    "elapsed_s": 4.9,
+    "total_cost": 0.0,
+    "close_reason": {
+     "reason": "reviewer_unavailable",
+     "actor": "urn:agent:zeroclaw:host-c:e47762c5-6d76-46da-bcfe-11d29b82aa4f",
+     "at": 1794425899.0463643
+    },
+    "tail": ":\"2026-11-11T19:38:18.361Z\"}\n{\"cancel_outcome\":\"not_needed\",\"command\":\"loop\",\"deadline_hit\":false,\"duration_ms\":4842,\"error\":\"loop ended unresolved after 1 iteration(s); last recorded reason: Cannot reach the model provider at http://coder.invalid:8006/v1/chat/completions. Check network access or choose another provider.\",\"exit_code\":20,\"level\":\"INFO\",\"schema\":\"zoder.run/1\",\"sessions_cancelled\":0,\"sessions_seen\":1,\"sessions_settled\":1,\"sessions_unreachable\":0,\"target\":\"zoder::run\",\"ts\":\"2026-11-11T19:38:18.361Z\"}\n",
+    "loop_result": {
+     "teardown": {
+      "cost_usd": 0.0,
+      "deadline_reached": false,
+      "deadline_secs": 6480,
+      "duration_s": 4,
+      "final_verdict": "reviewer_unavailable",
+      "iterations": 1,
+      "last_good_head_sha": "84dbe78b9c53d94ef5d32f6183680ae9371405d6",
+      "max_iters": 6,
+      "reason": "author_failed",
+      "resolved": false
+     }
+    }
+   }
+  },
+  {
+   "id": "01a1cbb9-e680-702b-8c6e-5c2d536ce835",
+   "kind": "build:zeroclaw",
+   "repo": "mnemos",
+   "project": null,
+   "status": "failed",
+   "parent_job_id": "01a1ca0d-93ec-7372-bcdf-c6693add1d7e",
+   "retry_count": 0,
+   "max_retries": 2,
+   "ended_at": 1794425898.8393643,
+   "claimed_by": "urn:agent:zeroclaw:host-e:c88682a0-0a90-4a0a-9c14-348f0014bd72",
+   "claimed_model": "coder-model",
+   "head_branch": "hv/bk-mn-18-20261109",
+   "base_branch": "hv/bk-mn-18-20261109",
+   "result": {
+    "failure_reason": "reviewer_unavailable",
+    "error": "no commits on top of base 38f8f08e4d32; exit code 20: } | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"left shared zeroclaw daemon pid=2019 running (/proc/<pid>/exe is the zeroclaw binary); it serves every zoder on this host, not just this run\",\"target\":\"zoder::op\",\"ts\":\"2026-11-11T19:38:18.422Z\"} | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"left shared zeroclaw daemon pid=325225 running (th",
+    "exit_code": 20,
+    "finalizer": {
+     "status": "nothing_to_commit",
+     "committed": false,
+     "pushed": false,
+     "skipped": [],
+     "job_id": "01a1cbb9-e680-702b-8c6e-5c2d536ce835",
+     "commits": [],
+     "branch": "hv/bk-mn-18-20261109",
+     "kind": "build:zeroclaw"
+    },
+    "commits": [],
+    "files_changed": [],
+    "pushed": true,
+    "remote_verified": true,
+    "remote_sha": "38f8f08e4d32560f91d1576ae8314c91fe830c01",
+    "head_sha": "38f8f08e4d32560f91d1576ae8314c91fe830c01",
+    "base_sha": "38f8f08e4d32560f91d1576ae8314c91fe830c01",
+    "attribution": {
+     "status": "nothing_delivered",
+     "configured_identity": "Operator <operator@example.invalid>",
+     "stripped": [],
+     "violations": [],
+     "checked_commits": []
+    },
+    "elapsed_s": 5.0,
+    "total_cost": 0.0,
+    "close_reason": {
+     "reason": "reviewer_unavailable",
+     "actor": "urn:agent:zeroclaw:host-e:c88682a0-0a90-4a0a-9c14-348f0014bd72",
+     "at": 1794425898.8393643
+    },
+    "tail": ":\"2026-11-11T19:38:18.424Z\"}\n{\"cancel_outcome\":\"not_needed\",\"command\":\"loop\",\"deadline_hit\":false,\"duration_ms\":4945,\"error\":\"loop ended unresolved after 1 iteration(s); last recorded reason: Cannot reach the model provider at http://coder.invalid:8006/v1/chat/completions. Check network access or choose another provider.\",\"exit_code\":20,\"level\":\"INFO\",\"schema\":\"zoder.run/1\",\"sessions_cancelled\":0,\"sessions_seen\":1,\"sessions_settled\":1,\"sessions_unreachable\":0,\"target\":\"zoder::run\",\"ts\":\"2026-11-11T19:38:18.424Z\"}\n",
+    "loop_result": {
+     "teardown": {
+      "cost_usd": 0.0,
+      "deadline_reached": false,
+      "deadline_secs": 6480,
+      "duration_s": 4,
+      "final_verdict": "reviewer_unavailable",
+      "iterations": 1,
+      "last_good_head_sha": "38f8f08e4d32560f91d1576ae8314c91fe830c01",
+      "max_iters": 6,
+      "reason": "author_failed",
+      "resolved": false
+     }
+    }
+   }
+  },
+  {
+   "id": "01a1cbb9-e5aa-72f1-88de-8680f4011e4e",
+   "kind": "build:zeroclaw",
+   "repo": "mnemos",
+   "project": null,
+   "status": "failed",
+   "parent_job_id": "01a1c929-eed8-76fd-bd4d-bd3ce155c613",
+   "retry_count": 0,
+   "max_retries": 2,
+   "ended_at": 1794425880.736318,
+   "claimed_by": "urn:agent:zeroclaw:host-a:1832297d-4c61-43b9-9f0b-7616430a5480",
+   "claimed_model": "coder-model",
+   "head_branch": "hv/bl-mn-33-20261107",
+   "base_branch": "hv/bl-mn-33-20261107",
+   "result": {
+    "failure_reason": "reviewer_unavailable",
+    "error": "no commits on top of base 328a81ad193a; exit code 20: \"total_cost_usd\": 0.0 | } | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"left shared zeroclaw daemon pid=2422740 running (the pid recorded for the daemon socket); it serves every zoder on this host, not just this run\",\"target\":\"zoder::op\",\"ts\":\"2026-11-11T19:38:00.098Z\"} | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"error: loop ended unres",
+    "exit_code": 20,
+    "finalizer": {
+     "status": "nothing_to_commit",
+     "committed": false,
+     "pushed": false,
+     "skipped": [],
+     "job_id": "01a1cbb9-e5aa-72f1-88de-8680f4011e4e",
+     "commits": [],
+     "branch": "hv/bl-mn-33-20261107",
+     "kind": "build:zeroclaw"
+    },
+    "commits": [],
+    "files_changed": [],
+    "pushed": true,
+    "remote_verified": true,
+    "remote_sha": "328a81ad193a30f72b54ea8cd31dcaee0a0c062d",
+    "head_sha": "328a81ad193a30f72b54ea8cd31dcaee0a0c062d",
+    "base_sha": "328a81ad193a30f72b54ea8cd31dcaee0a0c062d",
+    "attribution": {
+     "status": "nothing_delivered",
+     "configured_identity": "Operator <operator@example.invalid>",
+     "stripped": [],
+     "violations": [],
+     "checked_commits": []
+    },
+    "elapsed_s": 1289.2,
+    "total_cost": 0.0,
+    "close_reason": {
+     "reason": "reviewer_unavailable",
+     "actor": "urn:agent:zeroclaw:host-a:1832297d-4c61-43b9-9f0b-7616430a5480",
+     "at": 1794425880.736318
+    },
+    "tail": "026-11-11T19:38:00.105Z\"}\n{\"cancel_outcome\":\"not_needed\",\"command\":\"loop\",\"deadline_hit\":false,\"duration_ms\":1289142,\"error\":\"loop ended unresolved after 3 iteration(s); last recorded reason: Cannot reach the model provider at http://coder.invalid:8006/v1/chat/completions. Check network access or choose another provider.\",\"exit_code\":20,\"level\":\"INFO\",\"schema\":\"zoder.run/1\",\"sessions_cancelled\":0,\"sessions_seen\":1,\"sessions_settled\":1,\"sessions_unreachable\":0,\"target\":\"zoder::run\",\"ts\":\"2026-11-11T19:38:00.105Z\"}\n",
+    "loop_result": {
+     "teardown": {
+      "cost_usd": 0.0,
+      "deadline_reached": false,
+      "deadline_secs": 6480,
+      "duration_s": 1289,
+      "final_verdict": "reviewer_unavailable",
+      "iterations": 3,
+      "last_good_head_sha": "328a81ad193a30f72b54ea8cd31dcaee0a0c062d",
+      "max_iters": 6,
+      "reason": "author_failed",
+      "resolved": false
+     }
+    }
+   }
+  },
+  {
+   "id": "01a1cbb9-e3c6-72bc-8e27-6b8c56ff3806",
+   "kind": "build:zeroclaw",
+   "repo": "mnemos",
+   "project": null,
+   "status": "failed",
+   "parent_job_id": "01a1c409-0e9f-7adb-a43a-b92be0dff87f",
+   "retry_count": 0,
+   "max_retries": 2,
+   "ended_at": 1794425878.2164063,
+   "claimed_by": "urn:agent:zeroclaw:host-g:d73369a8-0331-4661-aa55-eed4a52efd7b",
+   "claimed_model": "coder-model",
+   "head_branch": "hv/bl-mn-26-20261107",
+   "base_branch": "hv/bl-mn-26-20261107",
+   "result": {
+    "failure_reason": "reviewer_unavailable",
+    "error": "no commits on top of base 57016b8158fa; exit code 20: \"total_cost_usd\": 0.0 | } | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"left shared zeroclaw daemon pid=3531704 running (the pid recorded for the daemon socket); it serves every zoder on this host, not just this run\",\"target\":\"zoder::op\",\"ts\":\"2026-11-11T19:37:57.935Z\"} | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"error: loop ended unres",
+    "exit_code": 20,
+    "finalizer": {
+     "status": "nothing_to_commit",
+     "committed": false,
+     "pushed": false,
+     "skipped": [],
+     "job_id": "01a1cbb9-e3c6-72bc-8e27-6b8c56ff3806",
+     "commits": [],
+     "branch": "hv/bl-mn-26-20261107",
+     "kind": "build:zeroclaw"
+    },
+    "commits": [],
+    "files_changed": [],
+    "pushed": true,
+    "remote_verified": true,
+    "remote_sha": "57016b8158fa6c84d880552f41ca205e5e568b05",
+    "head_sha": "57016b8158fa6c84d880552f41ca205e5e568b05",
+    "base_sha": "57016b8158fa6c84d880552f41ca205e5e568b05",
+    "attribution": {
+     "status": "nothing_delivered",
+     "configured_identity": "Operator <operator@example.invalid>",
+     "stripped": [],
+     "violations": [],
+     "checked_commits": []
+    },
+    "elapsed_s": 4278.6,
+    "total_cost": 0.0,
+    "close_reason": {
+     "reason": "reviewer_unavailable",
+     "actor": "urn:agent:zeroclaw:host-g:d73369a8-0331-4661-aa55-eed4a52efd7b",
+     "at": 1794425878.2164063
+    },
+    "tail": "026-11-11T19:37:57.937Z\"}\n{\"cancel_outcome\":\"not_needed\",\"command\":\"loop\",\"deadline_hit\":false,\"duration_ms\":4278604,\"error\":\"loop ended unresolved after 2 iteration(s); last recorded reason: Cannot reach the model provider at http://coder.invalid:8006/v1/chat/completions. Check network access or choose another provider.\",\"exit_code\":20,\"level\":\"INFO\",\"schema\":\"zoder.run/1\",\"sessions_cancelled\":0,\"sessions_seen\":1,\"sessions_settled\":1,\"sessions_unreachable\":0,\"target\":\"zoder::run\",\"ts\":\"2026-11-11T19:37:57.937Z\"}\n",
+    "loop_result": {
+     "teardown": {
+      "cost_usd": 0.0,
+      "deadline_reached": false,
+      "deadline_secs": 6480,
+      "duration_s": 4278,
+      "final_verdict": "reviewer_unavailable",
+      "iterations": 2,
+      "last_good_head_sha": "57016b8158fa6c84d880552f41ca205e5e568b05",
+      "max_iters": 6,
+      "reason": "author_failed",
+      "resolved": false
+     }
+    }
+   }
+  },
+  {
+   "id": "01a1cbda-eeca-7b29-a1ac-b3a502654f89",
+   "kind": "build:zeroclaw",
+   "repo": "graeae-hive",
+   "project": null,
+   "status": "failed",
+   "parent_job_id": "01a1b1c6-ad7c-7c36-b6ec-7220ba269f47",
+   "retry_count": 0,
+   "max_retries": 2,
+   "ended_at": 1794425876.2981303,
+   "claimed_by": "urn:agent:zeroclaw:host-h:ef5dcc9a-5fab-46b0-91a8-2df6bee5d568",
+   "claimed_model": "coder-model",
+   "head_branch": "hv/g3-close-with-evidence-20261106",
+   "base_branch": "deploy/integrate-20261017",
+   "result": {
+    "failure_reason": "reviewer_unavailable",
+    "error": "no commits on top of base e97c27b72040, finalizer=too_many_files, worktree still has uncommitted tracked changes; exit code 50: } | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"left shared zeroclaw daemon pid=2684032 running (the pid recorded for the daemon socket); it serves every zoder on this host, not just this run\",\"target\":\"zoder::op\",\"ts\":\"2026-11-11T19:37:55.478Z\"} | {\"component\":\"zoder\"",
+    "exit_code": 50,
+    "finalizer": {
+     "status": "too_many_files",
+     "committed": false,
+     "pushed": false,
+     "skipped": [
+      {
+       "path": "deploy/hive_strip_msg.py",
+       "reason": "ignorable"
+      },
+      {
+       "path": "hive/bus/deps.py",
+       "reason": "secret_content"
+      },
+      {
+       "path": "hive/bus/routers/agents.py",
+       "reason": "secret_content"
+      },
+      {
+       "path": "hive/core/fleet_zoder.py",
+       "reason": "secret_content"
+      },
+      {
+       "path": "hive/mcp/bridge.py",
+       "reason": "secret_content"
+      },
+      {
+       "path": "hive/persistence/sqlite.py",
+       "reason": "secret_content"
+      }
+     ],
+     "job_id": "01a1cbda-eeca-7b29-a1ac-b3a502654f89",
+     "commits": [],
+     "branch": "hv/g3-close-with-evidence-20261106",
+     "count": 579,
+     "paths": [
+      ".collect_now.txt",
+      ".failed_before.txt",
+      ".gitignore",
+      "LANDING-NOTE-freebuff-fb77-20261031.md",
+      "PLAN-FB899.md",
+      "PLAN-FB906.md"
+     ],
+     "kind": "build:zeroclaw"
+    },
+    "commits": [],
+    "files_changed": [],
+    "pushed": true,
+    "remote_verified": true,
+    "remote_sha": "e97c27b72040aecbab46bf361473ab2fd9a0f1fa",
+    "head_sha": "e97c27b72040aecbab46bf361473ab2fd9a0f1fa",
+    "base_sha": "e97c27b72040aecbab46bf361473ab2fd9a0f1fa",
+    "attribution": {
+     "status": "nothing_delivered",
+     "configured_identity": "Operator <operator@example.invalid>",
+     "stripped": [],
+     "violations": [],
+     "checked_commits": []
+    },
+    "elapsed_s": 4337.5,
+    "total_cost": 0.0,
+    "close_reason": {
+     "reason": "reviewer_unavailable",
+     "actor": "urn:agent:zeroclaw:host-h:ef5dcc9a-5fab-46b0-91a8-2df6bee5d568",
+     "at": 1794425876.2981303
+    },
+    "tail": "ed reason: review incomplete: the review diff was truncated during acquisition at 1048576 bytes, so the tail of the change was never captured; refusing to review (or approve) a partial diff. Narrow the scope (--scope working-tree, a nearer --base), exclude generated files (--exclude <glob>), or review the change in pieces\",\"exit_code\":50,\"level\":\"INFO\",\"schema\":\"zoder.run/1\",\"sessions_cancelled\":0,\"sessions_seen\":1,\"sessions_settled\":1,\"sessions_unreachable\":0,\"target\":\"zoder::run\",\"ts\":\"2026-11-11T19:37:55.481Z\"}\n",
+    "loop_result": {
+     "teardown": {
+      "cost_usd": 0.0,
+      "deadline_reached": false,
+      "deadline_secs": 6480,
+      "duration_s": 4337,
+      "final_verdict": "reviewer_unavailable",
+      "iterations": 1,
+      "last_good_head_sha": "e97c27b72040aecbab46bf361473ab2fd9a0f1fa",
+      "max_iters": 6,
+      "reason": "reviewer_unavailable",
+      "resolved": false
+     }
+    }
+   }
+  },
+  {
+   "id": "01a1cbf9-78f1-7b8d-81d6-e816ca0e72e4",
+   "kind": "build:zeroclaw",
+   "repo": "graeae-hive",
+   "project": null,
+   "status": "failed",
+   "parent_job_id": "01a1b1c6-ad7c-7c36-b6ec-7220ba269f47",
+   "retry_count": 0,
+   "max_retries": 2,
+   "ended_at": 1794425876.2955894,
+   "claimed_by": "urn:agent:zeroclaw:host-h:bcc5f1bb-5000-4532-badd-866d8f0a6dea",
+   "claimed_model": "coder-model",
+   "head_branch": "hv/g3-close-with-evidence-20261106",
+   "base_branch": "deploy/integrate-20261017",
+   "result": {
+    "failure_reason": "reviewer_unavailable",
+    "error": "no commits on top of base e97c27b72040, finalizer=too_many_files, worktree still has uncommitted tracked changes; exit code 50: } | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"left shared zeroclaw daemon pid=2684032 running (the pid recorded for the daemon socket); it serves every zoder on this host, not just this run\",\"target\":\"zoder::op\",\"ts\":\"2026-11-11T19:37:55.455Z\"} | {\"component\":\"zoder\"",
+    "exit_code": 50,
+    "finalizer": {
+     "status": "too_many_files",
+     "committed": false,
+     "pushed": false,
+     "skipped": [
+      {
+       "path": "deploy/hive_strip_msg.py",
+       "reason": "ignorable"
+      },
+      {
+       "path": "hive/bus/deps.py",
+       "reason": "secret_content"
+      },
+      {
+       "path": "hive/bus/routers/agents.py",
+       "reason": "secret_content"
+      },
+      {
+       "path": "hive/core/fleet_zoder.py",
+       "reason": "secret_content"
+      },
+      {
+       "path": "hive/mcp/bridge.py",
+       "reason": "secret_content"
+      },
+      {
+       "path": "hive/persistence/sqlite.py",
+       "reason": "secret_content"
+      }
+     ],
+     "job_id": "01a1cbf9-78f1-7b8d-81d6-e816ca0e72e4",
+     "commits": [],
+     "branch": "hv/g3-close-with-evidence-20261106",
+     "count": 579,
+     "paths": [
+      ".collect_now.txt",
+      ".failed_before.txt",
+      ".gitignore",
+      "LANDING-NOTE-freebuff-fb77-20261031.md",
+      "PLAN-FB899.md",
+      "PLAN-FB906.md"
+     ],
+     "kind": "build:zeroclaw"
+    },
+    "commits": [],
+    "files_changed": [],
+    "pushed": true,
+    "remote_verified": true,
+    "remote_sha": "e97c27b72040aecbab46bf361473ab2fd9a0f1fa",
+    "head_sha": "e97c27b72040aecbab46bf361473ab2fd9a0f1fa",
+    "base_sha": "e97c27b72040aecbab46bf361473ab2fd9a0f1fa",
+    "attribution": {
+     "status": "nothing_delivered",
+     "configured_identity": "Operator <operator@example.invalid>",
+     "stripped": [],
+     "violations": [],
+     "checked_commits": []
+    },
+    "elapsed_s": 1547.6,
+    "total_cost": 0.0,
+    "close_reason": {
+     "reason": "reviewer_unavailable",
+     "actor": "urn:agent:zeroclaw:host-h:bcc5f1bb-5000-4532-badd-866d8f0a6dea",
+     "at": 1794425876.2955894
+    },
+    "tail": "ed reason: review incomplete: the review diff was truncated during acquisition at 1048576 bytes, so the tail of the change was never captured; refusing to review (or approve) a partial diff. Narrow the scope (--scope working-tree, a nearer --base), exclude generated files (--exclude <glob>), or review the change in pieces\",\"exit_code\":50,\"level\":\"INFO\",\"schema\":\"zoder.run/1\",\"sessions_cancelled\":0,\"sessions_seen\":1,\"sessions_settled\":1,\"sessions_unreachable\":0,\"target\":\"zoder::run\",\"ts\":\"2026-11-11T19:37:55.458Z\"}\n",
+    "loop_result": {
+     "teardown": {
+      "cost_usd": 0.0,
+      "deadline_reached": false,
+      "deadline_secs": 6480,
+      "duration_s": 1547,
+      "final_verdict": "reviewer_unavailable",
+      "iterations": 1,
+      "last_good_head_sha": "e97c27b72040aecbab46bf361473ab2fd9a0f1fa",
+      "max_iters": 6,
+      "reason": "reviewer_unavailable",
+      "resolved": false
+     }
+    }
+   }
+  },
+  {
+   "id": "01a1ca38-740c-775b-9ffa-fc0bfda5c92e",
+   "kind": "build:zeroclaw",
+   "repo": "mnemos",
+   "project": "mnemos",
+   "status": "failed",
+   "parent_job_id": "01a1c61d-cbfd-7a72-bccd-b8f1cc81a561",
+   "retry_count": 0,
+   "max_retries": 2,
+   "ended_at": 1794425865.1329887,
+   "claimed_by": "urn:agent:zeroclaw:host-i:4c4bb79d-a1f5-4fad-86e3-f39cec62aeae",
+   "claimed_model": "coder-model",
+   "head_branch": "hv/bk-mn-07-20261109",
+   "base_branch": "master",
+   "result": {
+    "failure_reason": "reviewer_unavailable",
+    "error": "no commits on top of base c435732364de; exit code 20: \"total_cost_usd\": 0.0 | } | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"left shared zeroclaw daemon pid=2558814 running (the pid recorded for the daemon socket); it serves every zoder on this host, not just this run\",\"target\":\"zoder::op\",\"ts\":\"2026-11-11T19:37:39.527Z\"} | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"error: loop ended unres",
+    "exit_code": 20,
+    "finalizer": {
+     "status": "nothing_to_commit",
+     "committed": false,
+     "pushed": false,
+     "skipped": [],
+     "job_id": "01a1ca38-740c-775b-9ffa-fc0bfda5c92e",
+     "commits": [],
+     "branch": "hv/bk-mn-07-20261109",
+     "kind": "build:zeroclaw"
+    },
+    "commits": [],
+    "files_changed": [],
+    "pushed": true,
+    "remote_verified": true,
+    "remote_sha": "c435732364de9c751473f9ecb23fcf7edc766cf7",
+    "head_sha": "c435732364de9c751473f9ecb23fcf7edc766cf7",
+    "base_sha": "c435732364de9c751473f9ecb23fcf7edc766cf7",
+    "attribution": {
+     "status": "nothing_delivered",
+     "configured_identity": "Operator <operator@example.invalid>",
+     "stripped": [],
+     "violations": [],
+     "checked_commits": []
+    },
+    "elapsed_s": 4231.0,
+    "total_cost": 0.0,
+    "close_reason": {
+     "reason": "reviewer_unavailable",
+     "actor": "urn:agent:zeroclaw:host-i:4c4bb79d-a1f5-4fad-86e3-f39cec62aeae",
+     "at": 1794425865.1329887
+    },
+    "tail": "026-11-11T19:37:39.528Z\"}\n{\"cancel_outcome\":\"not_needed\",\"command\":\"loop\",\"deadline_hit\":false,\"duration_ms\":4231039,\"error\":\"loop ended unresolved after 3 iteration(s); last recorded reason: Cannot reach the model provider at http://coder.invalid:8006/v1/chat/completions. Check network access or choose another provider.\",\"exit_code\":20,\"level\":\"INFO\",\"schema\":\"zoder.run/1\",\"sessions_cancelled\":0,\"sessions_seen\":1,\"sessions_settled\":1,\"sessions_unreachable\":0,\"target\":\"zoder::run\",\"ts\":\"2026-11-11T19:37:39.528Z\"}\n",
+    "loop_result": {
+     "teardown": {
+      "cost_usd": 0.0,
+      "deadline_reached": false,
+      "deadline_secs": 6480,
+      "duration_s": 4230,
+      "final_verdict": "reviewer_unavailable",
+      "iterations": 3,
+      "last_good_head_sha": "c435732364de9c751473f9ecb23fcf7edc766cf7",
+      "max_iters": 6,
+      "reason": "author_failed",
+      "resolved": false
+     }
+    }
+   }
+  },
+  {
+   "id": "01a1cb51-10c5-786f-8541-ddf0571acbd8",
+   "kind": "build:zeroclaw",
+   "repo": "graeae-hive",
+   "project": null,
+   "status": "failed",
+   "parent_job_id": "01a1b284-c512-7fda-8200-07d6edfa31be",
+   "retry_count": 0,
+   "max_retries": 2,
+   "ended_at": 1794424988.8942645,
+   "claimed_by": "urn:agent:zeroclaw:host-f:278de548-209a-44be-af3e-3f414a2174cd",
+   "claimed_model": "host-b-reviewer",
+   "head_branch": "hv/mcp-full-surface-20261106",
+   "base_branch": "deploy/integrate-20261017",
+   "result": {
+    "failure_reason": "reviewer_unavailable",
+    "error": "no commits on top of base 6a4284fb5f4d, finalizer=too_many_files, worktree still has uncommitted tracked changes; exit code 50: \"total_cost_usd\": 0.0 | } | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"left shared zeroclaw daemon pid=127147 running (the pid recorded for the daemon socket); it serves every zoder on this host, not just this run\",\"target\":\"zoder::op\",\"ts\":\"2026-11-11T19:23:08.395Z\"}",
+    "exit_code": 50,
+    "finalizer": {
+     "status": "too_many_files",
+     "committed": false,
+     "pushed": false,
+     "skipped": [
+      {
+       "path": "deploy/hive_strip_msg.py",
+       "reason": "ignorable"
+      },
+      {
+       "path": "hive/bus/deps.py",
+       "reason": "secret_content"
+      },
+      {
+       "path": "hive/bus/routers/agents.py",
+       "reason": "secret_content"
+      },
+      {
+       "path": "hive/core/fleet_zoder.py",
+       "reason": "secret_content"
+      },
+      {
+       "path": "hive/mcp/bridge.py",
+       "reason": "secret_content"
+      },
+      {
+       "path": "hive/persistence/sqlite.py",
+       "reason": "secret_content"
+      }
+     ],
+     "job_id": "01a1cb51-10c5-786f-8541-ddf0571acbd8",
+     "commits": [],
+     "branch": "hv/mcp-full-surface-20261106",
+     "count": 572,
+     "paths": [
+      ".collect_now.txt",
+      ".failed_before.txt",
+      ".gitignore",
+      "LANDING-NOTE-freebuff-fb77-20261031.md",
+      "PLAN-FB899.md",
+      "PLAN-FB906.md"
+     ],
+     "kind": "build:zeroclaw"
+    },
+    "commits": [],
+    "files_changed": [],
+    "pushed": true,
+    "remote_verified": true,
+    "remote_sha": "6a4284fb5f4d8d882f6888b24632efe43f4b4c83",
+    "head_sha": "6a4284fb5f4d8d882f6888b24632efe43f4b4c83",
+    "base_sha": "6a4284fb5f4d8d882f6888b24632efe43f4b4c83",
+    "attribution": {
+     "status": "nothing_delivered",
+     "configured_identity": "Operator <operator@example.invalid>",
+     "stripped": [],
+     "violations": [],
+     "checked_commits": []
+    },
+    "elapsed_s": 912.0,
+    "total_cost": 0.0,
+    "close_reason": {
+     "reason": "reviewer_unavailable",
+     "actor": "urn:agent:zeroclaw:host-f:278de548-209a-44be-af3e-3f414a2174cd",
+     "at": 1794424988.8942645
+    },
+    "tail": "ed reason: review incomplete: the review diff was truncated during acquisition at 1048576 bytes, so the tail of the change was never captured; refusing to review (or approve) a partial diff. Narrow the scope (--scope working-tree, a nearer --base), exclude generated files (--exclude <glob>), or review the change in pieces\",\"exit_code\":50,\"level\":\"INFO\",\"schema\":\"zoder.run/1\",\"sessions_cancelled\":0,\"sessions_seen\":1,\"sessions_settled\":1,\"sessions_unreachable\":0,\"target\":\"zoder::run\",\"ts\":\"2026-11-11T19:23:08.398Z\"}\n",
+    "loop_result": {
+     "teardown": {
+      "cost_usd": 0.0,
+      "deadline_reached": false,
+      "deadline_secs": 6480,
+      "duration_s": 911,
+      "final_verdict": "reviewer_unavailable",
+      "iterations": 1,
+      "last_good_head_sha": "6a4284fb5f4d8d882f6888b24632efe43f4b4c83",
+      "max_iters": 6,
+      "reason": "reviewer_unavailable",
+      "resolved": false
+     }
+    }
+   }
+  },
+  {
+   "id": "01a1cba5-ddd7-7271-90b1-f083901b6cb2",
+   "kind": "build:zeroclaw",
+   "repo": "graeae-hive",
+   "project": "graeae-hive",
+   "status": "failed",
+   "parent_job_id": "01a1abd0-c644-713a-8d9f-b8a06191f602",
+   "retry_count": 0,
+   "max_retries": 2,
+   "ended_at": 1794424979.4476876,
+   "claimed_by": "urn:agent:zeroclaw:host-b:0740c261-fdb7-41d0-91c0-8cf3c42d832b",
+   "claimed_model": "coder-model",
+   "head_branch": "hv/ty-hive-persistence-base-20261105-r1",
+   "base_branch": "deploy/integrate-20261017",
+   "result": {
+    "failure_reason": "reviewer_unavailable",
+    "error": "no commits on top of base 3a12130100b8, finalizer=skipped_only; exit code 50: \"total_cost_usd\": 0.0 | } | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"left shared zeroclaw daemon pid=3407129 running (the pid recorded for the daemon socket); it serves every zoder on this host, not just this run\",\"target\":\"zoder::op\",\"ts\":\"2026-11-11T19:22:58.944Z\"} | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":",
+    "exit_code": 50,
+    "finalizer": {
+     "status": "skipped_only",
+     "committed": false,
+     "pushed": false,
+     "skipped": [
+      {
+       "path": "verify_results/base_run.xml",
+       "reason": "too_large"
+      },
+      {
+       "path": "verify_results/head_final.xml",
+       "reason": "too_large"
+      }
+     ],
+     "job_id": "01a1cba5-ddd7-7271-90b1-f083901b6cb2",
+     "commits": [],
+     "branch": "hv/ty-hive-persistence-base-20261105-r1",
+     "kind": "build:zeroclaw"
+    },
+    "commits": [],
+    "files_changed": [],
+    "pushed": true,
+    "remote_verified": true,
+    "remote_sha": "3a12130100b872079a33f3bd1e9b69d667876504",
+    "head_sha": "3a12130100b872079a33f3bd1e9b69d667876504",
+    "base_sha": "3a12130100b872079a33f3bd1e9b69d667876504",
+    "attribution": {
+     "status": "nothing_delivered",
+     "configured_identity": "Operator <operator@example.invalid>",
+     "stripped": [],
+     "violations": [],
+     "checked_commits": []
+    },
+    "elapsed_s": 3377.9,
+    "total_cost": 0.0,
+    "close_reason": {
+     "reason": "reviewer_unavailable",
+     "actor": "urn:agent:zeroclaw:host-b:0740c261-fdb7-41d0-91c0-8cf3c42d832b",
+     "at": 1794424979.4476876
+    },
+    "tail": "ed reason: review incomplete: the review diff was truncated during acquisition at 1048576 bytes, so the tail of the change was never captured; refusing to review (or approve) a partial diff. Narrow the scope (--scope working-tree, a nearer --base), exclude generated files (--exclude <glob>), or review the change in pieces\",\"exit_code\":50,\"level\":\"INFO\",\"schema\":\"zoder.run/1\",\"sessions_cancelled\":0,\"sessions_seen\":1,\"sessions_settled\":1,\"sessions_unreachable\":0,\"target\":\"zoder::run\",\"ts\":\"2026-11-11T19:22:58.950Z\"}\n",
+    "loop_result": {
+     "teardown": {
+      "cost_usd": 0.0,
+      "deadline_reached": false,
+      "deadline_secs": 6480,
+      "duration_s": 3377,
+      "final_verdict": "reviewer_unavailable",
+      "iterations": 2,
+      "last_good_head_sha": "3a12130100b872079a33f3bd1e9b69d667876504",
+      "max_iters": 6,
+      "reason": "reviewer_unavailable",
+      "resolved": false
+     }
+    }
+   }
+  },
+  {
+   "id": "01a1cb84-c926-7acc-bcde-2b279bbf3f11",
+   "kind": "build:zeroclaw",
+   "repo": "graeae-hive",
+   "project": null,
+   "status": "failed",
+   "parent_job_id": "01a1baaf-c312-7af6-a1c0-867984eaae8f",
+   "retry_count": 0,
+   "max_retries": 2,
+   "ended_at": 1794424833.9594274,
+   "claimed_by": "urn:agent:zeroclaw:host-c:7c13f321-ba24-4ed5-a490-0ffe11aaa79b",
+   "claimed_model": "coder-model",
+   "head_branch": "hv/bl-ct-postgres-20261107",
+   "base_branch": "hv/bl-ct-postgres-20261107",
+   "result": {
+    "failure_reason": "loop_unresolved",
+    "error": "killed by signal SIGHUP (-1) (no output captured), no commits on top of base 34f4b91d174c; TIMEOUT: killed after the job timeout; last output: {\"component\":\"loop\",\"level\":\"INFO\",\"message\":\"iter 1/6: author\u2026\",\"target\":\"zoder::op\",\"ts\":\"2026-11-11T17:20:33.431Z\"} | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"every MiniMax provider serving 'MiniMax-M3' is M Plan quota-exhausted (see `zoder quota m",
+    "exit_code": -1,
+    "finalizer": {
+     "status": "nothing_to_commit",
+     "committed": false,
+     "pushed": false,
+     "skipped": [],
+     "job_id": "01a1cb84-c926-7acc-bcde-2b279bbf3f11",
+     "commits": [],
+     "branch": "hv/bl-ct-postgres-20261107",
+     "kind": "build:zeroclaw"
+    },
+    "commits": [],
+    "files_changed": [],
+    "pushed": true,
+    "remote_verified": true,
+    "remote_sha": "34f4b91d174ceb118440d58bc4928f1a9dd25c2c",
+    "head_sha": "34f4b91d174ceb118440d58bc4928f1a9dd25c2c",
+    "base_sha": "34f4b91d174ceb118440d58bc4928f1a9dd25c2c",
+    "attribution": {
+     "status": "nothing_delivered",
+     "configured_identity": "Operator <operator@example.invalid>",
+     "stripped": [],
+     "violations": [],
+     "checked_commits": []
+    },
+    "elapsed_s": 7200.1,
+    "close_reason": {
+     "reason": "loop_unresolved",
+     "actor": "urn:agent:zeroclaw:host-c:7c13f321-ba24-4ed5-a490-0ffe11aaa79b",
+     "at": 1794424833.9594274
+    },
+    "tail": "Z\"}\n{\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"every MiniMax provider serving 'MiniMax-M3' is M Plan quota-exhausted (see `zoder quota minimax`); attempting the call anyway to surface the reset time\",\"target\":\"zoder::op\",\"ts\":\"2026-11-11T17:20:33.460Z\"}\n{\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"every MiniMax provider serving 'MiniMax-M3.1-Flash' is M Plan quota-exhausted (see `zoder quota minimax`); attempting the call anyway to surface the reset time\",\"target\":\"zoder::op\",\"ts\":\"2026-11-11T17:20:33.460Z\"}\n"
+   }
+  },
+  {
+   "id": "01a1cbb0-0bc5-7f81-a9e3-1e9d4abb043f",
+   "kind": "review:build:zeroclaw",
+   "repo": "graeae-hive",
+   "project": "graeae-hive",
+   "status": "failed",
+   "parent_job_id": "01a1c458-5bb1-7830-b675-54cc1a14e5d1",
+   "retry_count": 2,
+   "max_retries": 2,
+   "ended_at": 1794421915.385455,
+   "claimed_by": "urn:agent:zeroclaw:host-e:af6aaf95-3fb3-4b4e-a6ae-b5c3236e9c13",
+   "claimed_model": "coder-model",
+   "head_branch": "freebuff/FB914-20261107",
+   "base_branch": "deploy/integrate-20261017",
+   "result": {
+    "failure_reason": "review_push_failed",
+    "error": "review_direct: verdict push to review/freebuff/FB914-20261107-01a1cbb0-0bc5-7f81-a9e3-1e9d4abb043f not verified (push exit 1)",
+    "files_changed": [
+     "REVIEW_VERDICT_freebuff-FB914-20261107.json"
+    ],
+    "remote_verified": false,
+    "remote_sha": "49fe790f98474c4ca72dc529576530a180dd1453",
+    "head_sha": "ff61c89a1d2968177705bd812ee779f1584097e6",
+    "base_sha": "7e8f23f9e52bf1d9597c4b8d24772fadc97ead86",
+    "review_direct": true,
+    "close_reason": {
+     "reason": "review_push_failed",
+     "actor": "urn:agent:zeroclaw:host-e:af6aaf95-3fb3-4b4e-a6ae-b5c3236e9c13",
+     "at": 1794421915.385455
+    }
+   }
+  },
+  {
+   "id": "01a1cb75-510a-70fd-a8e4-27df3b279006",
+   "kind": "build:zeroclaw",
+   "repo": "ncz-screensavers",
+   "project": null,
+   "status": "failed",
+   "parent_job_id": "01a1bc91-1801-7a39-af21-1c39ba0bb209",
+   "retry_count": 0,
+   "max_retries": 2,
+   "ended_at": 1794418097.3919032,
+   "claimed_by": "urn:agent:zeroclaw:host-a:a76a0671-9ada-4ff3-a5d0-a82115ddd4a3",
+   "claimed_model": "coder-model",
+   "head_branch": "hv/bh-console-rust-20261108",
+   "base_branch": "release/0.8.19-20261029",
+   "result": {
+    "failure_reason": "ai_attribution_trailer",
+    "error": "ai_attribution_trailer: f98313e570fb still attributes authorship to a model; only the configured git identity may author a hive commit",
+    "exit_code": 50,
+    "finalizer": {
+     "status": "nothing_to_commit",
+     "committed": false,
+     "pushed": false,
+     "skipped": [],
+     "job_id": "01a1cb75-510a-70fd-a8e4-27df3b279006",
+     "commits": [
+      "f98313e570fb26dcc54d1610b8d37c34cbc68357"
+     ],
+     "branch": "hv/refresh-bh-console-rust-release-20261111",
+     "kind": "build:zeroclaw"
+    },
+    "commits": [
+     "f98313e570fb26dcc54d1610b8d37c34cbc68357",
+     "3ef12512692f8460502470c53d22c38733da3fa6",
+     "a27f8256819bac301d3f9ac3e66dc8c3ddd31180",
+     "f08d47a91210638f2a78909cf65158e32a02a4ce",
+     "b010aeba32b0926548a36280989a0b4bf461d2d8",
+     "5ee801ffd88fb7d12aaf7c590a6e7ebef69992f7"
+    ],
+    "files_changed": [
+     ".bh-1-jets.txt",
+     ".fb29-work/FB29-REWORK.md",
+     ".fb29-work/review-full-07c80990..HEAD.md",
+     ".gitignore",
+     ".zoder-in/.bh-1-jets.txt",
+     "CHANGELOG.md"
+    ],
+    "pushed": true,
+    "remote_verified": true,
+    "remote_sha": "f98313e570fb26dcc54d1610b8d37c34cbc68357",
+    "head_sha": "f98313e570fb26dcc54d1610b8d37c34cbc68357",
+    "base_sha": "3b609cf769d029538c81cd890fa05869019b0631",
+    "attribution": {
+     "status": "violation",
+     "configured_identity": "Operator <operator@example.invalid>",
+     "stripped": [],
+     "violations": [
+      {
+       "commit": "f98313e570fb",
+       "trailer": false,
+       "author_mismatch": true
+      }
+     ],
+     "checked_commits": [
+      "f98313e570fb26dcc54d1610b8d37c34cbc68357"
+     ],
+     "reason": "ai_attribution_trailer: f98313e570fb still attributes authorship to a model; only the configured git identity may author a hive commit"
+    },
+    "elapsed_s": 2737.3,
+    "total_cost": 0.0,
+    "close_reason": {
+     "reason": "ai_attribution_trailer",
+     "actor": "urn:agent:zeroclaw:host-a:a76a0671-9ada-4ff3-a5d0-a82115ddd4a3",
+     "at": 1794418097.3919032
+    },
+    "tail": "ed reason: review incomplete: the review diff was truncated during acquisition at 1048576 bytes, so the tail of the change was never captured; refusing to review (or approve) a partial diff. Narrow the scope (--scope working-tree, a nearer --base), exclude generated files (--exclude <glob>), or review the change in pieces\",\"exit_code\":50,\"level\":\"INFO\",\"schema\":\"zoder.run/1\",\"sessions_cancelled\":0,\"sessions_seen\":1,\"sessions_settled\":1,\"sessions_unreachable\":0,\"target\":\"zoder::run\",\"ts\":\"2026-11-11T17:28:16.550Z\"}\n",
+    "loop_result": {
+     "teardown": {
+      "cost_usd": 0.0,
+      "deadline_reached": false,
+      "deadline_secs": 6480,
+      "duration_s": 2737,
+      "final_verdict": "reviewer_unavailable",
+      "iterations": 1,
+      "last_good_head_sha": "f98313e570fb26dcc54d1610b8d37c34cbc68357",
+      "max_iters": 6,
+      "reason": "reviewer_unavailable",
+      "resolved": false
+     }
+    }
+   }
+  },
+  {
+   "id": "01a1ca9c-7b8b-7e1e-8f61-f8a62b3e029e",
+   "kind": "review:build:zeroclaw",
+   "repo": "graeae-hive",
+   "project": null,
+   "status": "failed",
+   "parent_job_id": "01a1c9d1-fa86-7728-87ca-efef26d197d6",
+   "retry_count": 2,
+   "max_retries": 2,
+   "ended_at": 1794403734.1729512,
+   "claimed_by": "urn:agent:zeroclaw:host-c:4075f798-2969-443c-ae51-6fb12a6b8083",
+   "claimed_model": "deepseek-flash",
+   "head_branch": "freebuff/FB964-20261107",
+   "base_branch": "deploy/integrate-20261017",
+   "result": {
+    "failure_reason": "review_push_failed",
+    "error": "review_direct: verdict push to review/freebuff/FB964-20261107-01a1ca9c-7b8b-7e1e-8f61-f8a62b3e029e not verified (push exit 1)",
+    "files_changed": [
+     "REVIEW_VERDICT_freebuff-FB964-20261107.json"
+    ],
+    "remote_verified": false,
+    "remote_sha": "06c60b61296418c4d538b57f59a46c02751f7990",
+    "head_sha": "e7a6d59a05ab20ef1f486949b5c194af08650f67",
+    "base_sha": "1d782e8f431271dfa5016ec86b2a7da31945a63b",
+    "review_direct": true,
+    "close_reason": {
+     "reason": "review_push_failed",
+     "actor": "urn:agent:zeroclaw:host-c:4075f798-2969-443c-ae51-6fb12a6b8083",
+     "at": 1794403734.1729512
+    }
+   }
+  },
+  {
+   "id": "01a1c8fc-7f47-75df-870d-90b9e1881819",
+   "kind": "build:zeroclaw",
+   "repo": "mnemos",
+   "project": null,
+   "status": "failed",
+   "parent_job_id": "01a1c4d6-2211-75f2-92fa-aa40e5e6e218",
+   "retry_count": 0,
+   "max_retries": 2,
+   "ended_at": 1794373423.459166,
+   "claimed_by": "urn:agent:zeroclaw:host-e:bcf7d0e5-76bd-47f8-a166-72eba94cfe1c",
+   "claimed_model": "coder-model",
+   "head_branch": "freebuff/FB115-20261102",
+   "base_branch": "master",
+   "result": {
+    "failure_reason": "clone_transport_error",
+    "error": "clone_transport_error: probe of refs/heads/<branch> on 'ssh://jasonperlow@host.invalid/mnt/datapool/git/mnemos.git' failed before reaching origin (auth, known_hosts or network): 650d22de455daa29de7887057713ce5ac46783f9\trefs/heads/freebuff/FB115-20261102",
+    "close_reason": {
+     "reason": "clone_transport_error",
+     "actor": "urn:agent:zeroclaw:host-e:bcf7d0e5-76bd-47f8-a166-72eba94cfe1c",
+     "at": 1794373423.459166
+    }
+   }
+  },
+  {
+   "id": "01a1c8d8-9cda-7dc6-b96d-ede36973b033",
+   "kind": "build:zeroclaw",
+   "repo": "graeae-hive",
+   "project": null,
+   "status": "failed",
+   "parent_job_id": "01a1c5f9-14d0-7a42-b835-daca08bdd08f",
+   "retry_count": 0,
+   "max_retries": 2,
+   "ended_at": 1794373423.2703078,
+   "claimed_by": "urn:agent:zeroclaw:host-c:286bef04-86a7-43cf-8c78-0342604fdbac",
+   "claimed_model": "coder-model",
+   "head_branch": "hv/bl-ct-workspace-20261107",
+   "base_branch": "deploy/integrate-20261017",
+   "result": {
+    "failure_reason": "clone_failed",
+    "error": "clone_failed: b'kex_exchange_identification: read: Connection reset by peer\\r\\nfatal: Could not read from remote repository.\\n\\nPlease make sure you have the correct access rights\\nand the repository exists.\\n'",
+    "close_reason": {
+     "reason": "clone_failed",
+     "actor": "urn:agent:zeroclaw:host-c:286bef04-86a7-43cf-8c78-0342604fdbac",
+     "at": 1794373423.2703078
+    }
+   }
+  },
+  {
+   "id": "01a1c855-a00f-7a17-ab4b-7355ca5209b8",
+   "kind": "build:zeroclaw",
+   "repo": "zeroclaw",
+   "project": "zeroclaw",
+   "status": "failed",
+   "parent_job_id": null,
+   "retry_count": 0,
+   "max_retries": 2,
+   "ended_at": 1794369726.3382113,
+   "claimed_by": "urn:agent:zeroclaw:host-g:07c4b04c-4481-41f9-86a8-5deab08ac425",
+   "claimed_model": "coder-model",
+   "head_branch": "hv/bk-zc-07-20261109",
+   "base_branch": "master",
+   "result": {
+    "failure_reason": "ai_attribution_trailer",
+    "error": "ai_attribution_trailer: d3cc87168ca2 still attributes authorship to a model; only the configured git identity may author a hive commit",
+    "exit_code": -1,
+    "finalizer": {
+     "status": "committed_pushed",
+     "committed": true,
+     "pushed": true,
+     "skipped": [
+      {
+       "path": ".reviewer.log",
+       "reason": "ignorable"
+      },
+      {
+       "path": ".runtime-test.log",
+       "reason": "ignorable"
+      },
+      {
+       "path": ".tools-test.log",
+       "reason": "ignorable"
+      }
+     ],
+     "job_id": "01a1c855-a00f-7a17-ab4b-7355ca5209b8",
+     "commits": [
+      "d3cc87168ca2c5a77695c629f05652684a24a99b"
+     ],
+     "branch": "hv/bk-zc-07-20261109",
+     "commit": "d3cc87168ca2c5a77695c629f05652684a24a99b",
+     "kind": "build:zeroclaw"
+    },
+    "commits": [
+     "d3cc87168ca2c5a77695c629f05652684a24a99b"
+    ],
+    "files_changed": [
+     ".review.diff",
+     ".review.out",
+     ".review.py",
+     "Cargo.lock",
+     "crates/zeroclaw-runtime/src/tools/coding_cli_executor.rs",
+     "crates/zeroclaw-runtime/src/tools/shell.rs"
+    ],
+    "pushed": true,
+    "remote_verified": true,
+    "remote_sha": "d3cc87168ca2c5a77695c629f05652684a24a99b",
+    "head_sha": "d3cc87168ca2c5a77695c629f05652684a24a99b",
+    "base_sha": "87d6c208cd2b8bf96d980db644fcc2c95c06c948",
+    "attribution": {
+     "status": "violation",
+     "configured_identity": "Operator <operator@example.invalid>",
+     "stripped": [],
+     "violations": [
+      {
+       "commit": "d3cc87168ca2",
+       "trailer": false,
+       "author_mismatch": true
+      }
+     ],
+     "checked_commits": [
+      "d3cc87168ca2c5a77695c629f05652684a24a99b"
+     ],
+     "reason": "ai_attribution_trailer: d3cc87168ca2 still attributes authorship to a model; only the configured git identity may author a hive commit"
+    },
+    "elapsed_s": 7200.2,
+    "close_reason": {
+     "reason": "ai_attribution_trailer",
+     "actor": "urn:agent:zeroclaw:host-g:07c4b04c-4481-41f9-86a8-5deab08ac425",
+     "at": 1794369726.3382113
+    },
+    "tail": "Z\"}\n{\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"every MiniMax provider serving 'MiniMax-M3' is M Plan quota-exhausted (see `zoder quota minimax`); attempting the call anyway to surface the reset time\",\"target\":\"zoder::op\",\"ts\":\"2026-11-11T02:53:33.800Z\"}\n{\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"every MiniMax provider serving 'MiniMax-M3.1-Flash' is M Plan quota-exhausted (see `zoder quota minimax`); attempting the call anyway to surface the reset time\",\"target\":\"zoder::op\",\"ts\":\"2026-11-11T02:53:33.801Z\"}\n"
+   }
+  },
+  {
+   "id": "01a1c349-37a8-7713-b709-4fbd0dde35b9",
+   "kind": "build:zeroclaw",
+   "repo": "mnemos",
+   "project": "mnemos",
+   "status": "failed",
+   "parent_job_id": null,
+   "retry_count": 0,
+   "max_retries": 2,
+   "ended_at": 1794280723.0387313,
+   "claimed_by": "urn:agent:zeroclaw:pool-host-m:85434137-b825-45de-8fd4-967e8cdd6fbc",
+   "claimed_model": "coder-model",
+   "head_branch": "hv/bk-mn-27-20261109",
+   "base_branch": "master",
+   "result": {
+    "failure_reason": "review_deadline",
+    "error": "review_deadline: read-only review exceeded its 1500s deadline (exit 20) without delivering a verdict",
+    "exit_code": 20,
+    "finalizer": {
+     "status": "committed_local_read_only",
+     "committed": true,
+     "pushed": false,
+     "skipped": [
+      {
+       "path": ".hive/core_diff.txt",
+       "reason": "secret_content"
+      }
+     ],
+     "job_id": "01a1c349-37a8-7713-b709-4fbd0dde35b9",
+     "commits": [
+      "fae363b6e782ae212ad7bf70371c13776ed21ee7"
+     ],
+     "branch": "hv/bk-mn-27-20261109",
+     "commit": "fae363b6e782ae212ad7bf70371c13776ed21ee7",
+     "kind": "build:zeroclaw"
+    },
+    "commits": [
+     "fae363b6e782ae212ad7bf70371c13776ed21ee7"
+    ],
+    "files_changed": [
+     ".hive/b_side.txt",
+     ".hive/m_side.txt",
+     "tests/test_read_only_mode.py"
+    ],
+    "remote_verified": false,
+    "head_sha": "fae363b6e782ae212ad7bf70371c13776ed21ee7",
+    "base_sha": "1dfca0dd9c23b27e17d2d803af61baec54a4b8e1",
+    "attribution": {
+     "status": "clean",
+     "configured_identity": "Operator <operator@example.invalid>",
+     "stripped": [],
+     "violations": [],
+     "checked_commits": [
+      "fae363b6e782ae212ad7bf70371c13776ed21ee7"
+     ]
+    },
+    "elapsed_s": 3001.1,
+    "total_cost": 0.0,
+    "verification_error": "`rev-parse --symbolic-full-name @{upstream}` exited 128: fatal: no upstream configured for branch 'hv/bk-mn-27-20261109'",
+    "close_reason": {
+     "reason": "review_deadline",
+     "actor": "urn:agent:zeroclaw:pool-host-m:85434137-b825-45de-8fd4-967e8cdd6fbc",
+     "at": 1794280723.0387313
+    },
+    "tail": "ct entries); do not reply with prose; create the file even if you find nothing. head_sha must be exactly 1dfca0dd9c23b27e17d2d803af61baec54a4b8e1. Commit and push it exactly as the delivery policy above says.\",\n  \"total_cost_usd\": 0.0\n}\n[zoder] left shared zeroclaw daemon pid=2264016 running (the pid recorded for the daemon socket); it serves every zoder on this host, not just this run\nzoder: error: loop ended unresolved after 1 iteration(s); last recorded reason: review skipped: the whole-run deadline was reached\n",
+    "loop_result": {
+     "teardown": {
+      "cost_usd": 0.0,
+      "deadline_reached": true,
+      "deadline_secs": 1500,
+      "duration_s": 1500,
+      "final_verdict": "reviewer_unavailable",
+      "iterations": 1,
+      "last_good_head_sha": "1dfca0dd9c23b27e17d2d803af61baec54a4b8e1",
+      "max_iters": 6,
+      "reason": "deadline",
+      "resolved": false
+     }
+    }
+   }
+  },
+  {
+   "id": "01a1c216-99df-7fc7-932f-e81ddafb876d",
+   "kind": "review:zeroclaw",
+   "repo": "mnemos",
+   "project": null,
+   "status": "failed",
+   "parent_job_id": "01a1ba6c-05c3-7e33-acb1-9ceabbf25e52",
+   "retry_count": 2,
+   "max_retries": 2,
+   "ended_at": 1794271857.3011253,
+   "claimed_by": "urn:agent:zeroclaw:pool-host-n:86340086-892d-4e2b-b658-129ed6216236",
+   "claimed_model": "host-b-reviewer",
+   "head_branch": "hv/cf-mn-redos-env-secret-20261106",
+   "base_branch": "master",
+   "result": {
+    "failure_reason": "loop_unresolved",
+    "error": "finalizer=committed_local_read_only, push rejected: Warning: Permanently added 'host.invalid' (ED25519) to the list of known hosts.; exit code 50: \"task\": \"READ-ONLY cross-family re-review (2026-11-09 audit: the earlier approval came from the author's own model family -- author deepseek-flash, reviewed by deepseek-flash). Do not modify any file, branch, or commit. Review the branch hv/cf-mn-red",
+    "exit_code": 50,
+    "finalizer": {
+     "status": "committed_local_read_only",
+     "committed": true,
+     "pushed": false,
+     "skipped": [],
+     "job_id": "01a1c216-99df-7fc7-932f-e81ddafb876d",
+     "commits": [
+      "83ca6ebd527998318543e11df97b98841a865369",
+      "dbfbe77c807d01a7a0344f9b54b1b755279e1547"
+     ],
+     "branch": "hv/cf-mn-redos-env-secret-20261106",
+     "commit": "dbfbe77c807d01a7a0344f9b54b1b755279e1547",
+     "kind": "review:zeroclaw"
+    },
+    "commits": [
+     "dbfbe77c807d01a7a0344f9b54b1b755279e1547",
+     "83ca6ebd527998318543e11df97b98841a865369"
+    ],
+    "files_changed": [
+     "REVIEW_VERDICT_hv-cf-mn-redos-env-secret-20261106.json"
+    ],
+    "pushed": false,
+    "remote_verified": false,
+    "remote_sha": "92418c5b80e6689e88bbe09d17834a41eb1fcfae",
+    "head_sha": "dbfbe77c807d01a7a0344f9b54b1b755279e1547",
+    "base_sha": "92418c5b80e6689e88bbe09d17834a41eb1fcfae",
+    "attribution": {
+     "status": "clean",
+     "configured_identity": "Operator <operator@example.invalid>",
+     "stripped": [],
+     "violations": [],
+     "checked_commits": [
+      "83ca6ebd527998318543e11df97b98841a865369",
+      "dbfbe77c807d01a7a0344f9b54b1b755279e1547"
+     ]
+    },
+    "elapsed_s": 110.5,
+    "total_cost": 0.0,
+    "tail": " reason, head_sha and findings (plus the reviewers list of model and verdict entries); do not reply with prose; create the file even if you find nothing. head_sha must be exactly 92418c5b80e6689e88bbe09d17834a41eb1fcfae. Commit and push it exactly as the delivery policy above says.\",\n  \"total_cost_usd\": 0.0\n}\n[zoder] left shared zeroclaw daemon pid=1975638 running (the pid recorded for the daemon socket); it serves every zoder on this host, not just this run\nzoder: error: loop ended unresolved after 6 iteration(s)\n",
+    "loop_result": {
+     "teardown": {
+      "cost_usd": 0.0,
+      "deadline_reached": false,
+      "deadline_secs": 1500,
+      "duration_s": 97,
+      "final_verdict": "approve",
+      "iterations": 6,
+      "last_good_head_sha": "83ca6ebd527998318543e11df97b98841a865369",
+      "max_iters": 6,
+      "reason": "exhausted",
+      "resolved": false
+     }
+    }
+   }
+  },
+  {
+   "id": "01a1c2aa-beef-7f82-89e0-662bb2c02e13",
+   "kind": "review:build:zeroclaw",
+   "repo": "zeroclaw",
+   "project": "zeroclaw",
+   "status": "failed",
+   "parent_job_id": "01a1b84d-9776-7d7c-85ab-90388fa97bf3",
+   "retry_count": 2,
+   "max_retries": 2,
+   "ended_at": 1794268874.5155396,
+   "claimed_by": "urn:agent:zeroclaw:host-i:52d307a7-cb80-4641-a472-a35530b1811b",
+   "claimed_model": "deepseek-flash",
+   "head_branch": "hv/bl-zc-02-20261107",
+   "base_branch": "master",
+   "result": {
+    "failure_reason": "ai_attribution_trailer",
+    "error": "ai_attribution_trailer: abe5f2021b6e, 64ae10a67ce0 still attributes authorship to a model; only the configured git identity may author a hive commit",
+    "exit_code": 0,
+    "finalizer": {
+     "status": "nothing_to_commit",
+     "committed": false,
+     "pushed": false,
+     "skipped": [],
+     "job_id": "01a1c2aa-beef-7f82-89e0-662bb2c02e13",
+     "commits": [
+      "abe5f2021b6e816850b11724c08263c5225f95f9",
+      "64ae10a67ce0962f6f56eb5888ce8fdb9ab57622"
+     ],
+     "branch": "verdict-delivery-01a1c2aa",
+     "kind": "review:build:zeroclaw"
+    },
+    "commits": [
+     "64ae10a67ce0962f6f56eb5888ce8fdb9ab57622",
+     "abe5f2021b6e816850b11724c08263c5225f95f9"
+    ],
+    "files_changed": [
+     "REVIEW_VERDICT_hv-bl-zc-02-20261107.json"
+    ],
+    "pushed": true,
+    "remote_verified": true,
+    "remote_sha": "64ae10a67ce0962f6f56eb5888ce8fdb9ab57622",
+    "head_sha": "64ae10a67ce0962f6f56eb5888ce8fdb9ab57622",
+    "base_sha": "2e8cb45d56c2cfad1053a36b8af68533583b63cd",
+    "attribution": {
+     "status": "violation",
+     "configured_identity": "Operator <operator@example.invalid>",
+     "stripped": [],
+     "violations": [
+      {
+       "commit": "abe5f2021b6e",
+       "trailer": false,
+       "author_mismatch": true
+      },
+      {
+       "commit": "64ae10a67ce0",
+       "trailer": false,
+       "author_mismatch": true
+      }
+     ],
+     "checked_commits": [
+      "abe5f2021b6e816850b11724c08263c5225f95f9",
+      "64ae10a67ce0962f6f56eb5888ce8fdb9ab57622"
+     ],
+     "reason": "ai_attribution_trailer: abe5f2021b6e, 64ae10a67ce0 still attributes authorship to a model; only the configured git identity may author a hive commit"
+    },
+    "elapsed_s": 1304.3,
+    "total_cost": 0.0,
+    "tail": "fort cleanup: the worktree is preserved, not discarded, and whatever the agent left running in the workspace is still reaped\n[zoder] cancelled agent session 278dfba5-a6f5-407b-a4ec-94adfa9c47ba (blocking, best effort)\n[zoder] left shared zeroclaw daemon pid=35697 running (/proc/<pid>/exe is the zeroclaw binary); it serves every zoder on this host, not just this run\n[zoder] left shared zeroclaw daemon pid=1878417 running (the pid recorded for the daemon socket); it serves every zoder on this host, not just this run\n",
+    "loop_result": {
+     "teardown": {
+      "cost_usd": 0.0,
+      "deadline_reached": false,
+      "deadline_secs": 1500,
+      "duration_s": 391,
+      "final_verdict": "approve",
+      "iterations": 3,
+      "last_good_head_sha": "64ae10a67ce0962f6f56eb5888ce8fdb9ab57622",
+      "max_iters": 6,
+      "reason": "approved",
+      "resolved": true
+     }
+    }
+   }
+  },
+  {
+   "id": "01a1bb0d-465e-79d1-ad90-22a47319d86a",
+   "kind": "build:zeroclaw",
+   "repo": "riskyeats",
+   "project": "riskyeats",
+   "status": "failed",
+   "parent_job_id": null,
+   "retry_count": 0,
+   "max_retries": 2,
+   "ended_at": 1794145646.6042714,
+   "claimed_by": "urn:agent:zeroclaw:host-e:20b66bc2-cbe5-418a-bbba-ada4d0ba4b59",
+   "claimed_model": "coder-model",
+   "head_branch": "hv/review-caution-leak-20261108",
+   "base_branch": "main",
+   "result": {
+    "failure_reason": "delivery_integrity_check_failed",
+    "error": "failed with exit 0: loop exited 0 but the run counts as a failure: delivery not verified",
+    "exit_code": 0,
+    "finalizer": {
+     "status": "nothing_to_commit",
+     "committed": false,
+     "pushed": false,
+     "skipped": [],
+     "job_id": "01a1bb0d-465e-79d1-ad90-22a47319d86a",
+     "commits": [
+      "1cdaa3d8c0c6cab2823ab4550cb428ec52b2a017"
+     ],
+     "branch": "hv/review-caution-leak-20261108",
+     "kind": "build:zeroclaw"
+    },
+    "commits": [
+     "1cdaa3d8c0c6cab2823ab4550cb428ec52b2a017"
+    ],
+    "files_changed": [
+     "REVIEW_VERDICT_caution-leak-review-20261108.json"
+    ],
+    "pushed": true,
+    "remote_verified": true,
+    "remote_sha": "1cdaa3d8c0c6cab2823ab4550cb428ec52b2a017",
+    "head_sha": "1cdaa3d8c0c6cab2823ab4550cb428ec52b2a017",
+    "base_sha": "f43884260c6321fb7243b36a452cdc3d031a8cfd",
+    "attribution": {
+     "status": "clean",
+     "configured_identity": "Operator <operator@example.invalid>",
+     "stripped": [],
+     "violations": [],
+     "checked_commits": [
+      "1cdaa3d8c0c6cab2823ab4550cb428ec52b2a017"
+     ]
+    },
+    "delivery_integrity_errors": [
+     "invalid commit subject for 1cdaa3d8c0c6cab2823ab4550cb428ec52b2a017: 'review: independent verdict for hv/caution-order-link-window-clean-20261108 (head 24502390, reviewer coder-model + gemma-4-26b-a4b)'"
+    ],
+    "elapsed_s": 1575.3,
+    "total_cost": 0,
+    "tail": "t recalled notes as context, verify their current Git state, and use zoder mnemos --record for factual progress checkpoints. Never store credentials, private environment values, or raw secrets.\",\n  \"total_cost_usd\": 0.0\n}\n[zoder] left shared zeroclaw daemon pid=2019 running (/proc/<pid>/exe is the zeroclaw binary); it serves every zoder on this host, not just this run\n[zoder] left shared zeroclaw daemon pid=2524 running (the pid recorded for the daemon socket); it serves every zoder on this host, not just this run\n",
+    "loop_result": {
+     "teardown": {
+      "final_verdict": "approve",
+      "resolved": true,
+      "reason": "approved",
+      "cost_usd": 0,
+      "iterations": 1,
+      "deadline_reached": false,
+      "last_good_head_sha": "1cdaa3d8c0c6cab2823ab4550cb428ec52b2a017",
+      "deadline_secs": 6480,
+      "max_iters": 6,
+      "duration_s": 1572
+     }
+    }
+   }
+  }
+ ]
+}

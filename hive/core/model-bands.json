@@ -1,0 +1,4304 @@
+{
+  "alias_resolution": "exact case-sensitive first; reject ambiguous casefold matches, never merge Freebuff and TokenLab harness IDs",
+  "as_of": "2026-11-20",
+  "band_edges": {
+    "S1": {
+      "max_inclusive": 1,
+      "min_inclusive": 0.8
+    },
+    "S2": {
+      "max_exclusive": 0.8,
+      "min_inclusive": 0.7
+    },
+    "S3": {
+      "max_exclusive": 0.7,
+      "min_inclusive": 0.6
+    },
+    "S4": {
+      "max_exclusive": 0.6,
+      "min_inclusive": 0
+    }
+  },
+  "conflicts": [
+    {
+      "field": "Muse strength",
+      "old": 0.339,
+      "reason": "Operator 2026-11-17 overrides 2026-11-07 fixture",
+      "selected": 0.744
+    },
+    {
+      "field": "CERBERUS identity",
+      "old": "gpt-oss-20b",
+      "reason": "Current roster and directive override stale local config and fixture aliases",
+      "selected": "muse-glimmer-30b"
+    },
+    {
+      "field": "DeepSeek direct Flash USD/MTok",
+      "old": [
+        0.14,
+        0.28
+      ],
+      "reason": "Public price retrieved 2026-11-17 overrides registry; registry not modified",
+      "selected": [
+        0.15,
+        0.6
+      ]
+    },
+    {
+      "field": "DeepSeek V4.1 harness",
+      "old": null,
+      "reason": "Case-sensitive exact IDs preserve TokenLab versus Freebuff distinction in docs/REVIEW_QUEUE.md",
+      "selected": {
+        "DeepSeek-V4.1-Flash": 0.864,
+        "deepseek-v4.1-flash": 0.71
+      }
+    },
+    {
+      "field": "Arena coding scale",
+      "old": "2026-11-07 fixture Elo",
+      "reason": "Calibration formula and harness mapping unavailable; no replacement or normalization invented",
+      "selected": "Preserve snapshot and current effort-specific score separately"
+    }
+  ],
+  "coverage": {
+    "date": "2026-11-17",
+    "limitations": [
+      "No live PYTHIA strength file or current account balances accessed.",
+      "Provider catalogs are not account entitlements. OpenRouter and EIH GLM exact model catalog unavailable; no invented models.",
+      "Freebuff frontier catalog unavailable; only the named Flash seat is inventoried.",
+      "Historical repo model-family entries included; arbitrary strings in synthetic test fixtures are not asserted to be fleet-callable."
+    ],
+    "sources": [
+      "hive/core/model-registry.toml",
+      "hive/core/reviewer-roster.json",
+      "hive/core/model-families.json",
+      "tests/fixtures/model-strength.json",
+      "~/.zoder/config.fleet.toml",
+      "~/.zoder/config.toml",
+      "operator-directive:2026-11-17"
+    ]
+  },
+  "models": [
+    {
+      "aliases": [
+        "amd-tokenlab/DeepSeek-V4-Flash"
+      ],
+      "band": null,
+      "equivalence_group_id": null,
+      "equivalence_groups": [],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "~/.zoder/config.fleet.toml",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "family": "deepseek",
+      "flags": [
+        "metered",
+        "provider-specific-pricing"
+      ],
+      "id": "DeepSeek-V4-Flash",
+      "providers": [
+        "amd-tokenlab",
+        "amd-tokenlab-deepseek-v4-flash"
+      ],
+      "reference_workload_prices": [],
+      "registry_keys": [
+        "amd-tokenlab/DeepSeek-V4-Flash"
+      ],
+      "roles_allowed": [],
+      "score": null,
+      "unclassified_reason": "No calibrated fleet strength score for this exact model and harness; raw benchmarks are not the fleet scale."
+    },
+    {
+      "aliases": [
+        "amd-tokenlab/DeepSeek-V4.1-Flash",
+        "tokenlab-deepseek-v41"
+      ],
+      "band": "S1",
+      "equivalence_group_id": "fleet-strength:S1",
+      "equivalence_groups": [
+        {
+          "cost_basis": "Use provider model price and measured tokens/cache; flat-plan credits and local cost are not cash-equivalent.",
+          "id": "reviewer-light:S1",
+          "lane": "reviewer-light",
+          "relative_cost_factor": null,
+          "status": "provisional score-band equivalence; task capability gates still apply"
+        },
+        {
+          "cost_basis": "Use provider model price and measured tokens/cache; flat-plan credits and local cost are not cash-equivalent.",
+          "id": "reviewer-standard:S1",
+          "lane": "reviewer-standard",
+          "relative_cost_factor": null,
+          "status": "provisional score-band equivalence; task capability gates still apply"
+        },
+        {
+          "cost_basis": "Use provider model price and measured tokens/cache; flat-plan credits and local cost are not cash-equivalent.",
+          "id": "reviewer-strong:S1",
+          "lane": "reviewer-strong",
+          "relative_cost_factor": null,
+          "status": "provisional score-band equivalence; task capability gates still apply"
+        }
+      ],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/reviewer-roster.json",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "~/.zoder/config.fleet.toml",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "operator-directive:2026-11-17",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-12",
+          "metric": "strength",
+          "source": "docs/REVIEW_QUEUE.md",
+          "status": "repository-reported",
+          "value": 0.864
+        }
+      ],
+      "family": "deepseek",
+      "flags": [
+        "metered",
+        "provider-specific-pricing"
+      ],
+      "id": "DeepSeek-V4.1-Flash",
+      "providers": [
+        "amd-tokenlab",
+        "amd-tokenlab-deepseek-v4-1-flash"
+      ],
+      "reference_workload_prices": [],
+      "registry_keys": [
+        "amd-tokenlab/DeepSeek-V4.1-Flash"
+      ],
+      "roles_allowed": [
+        "reviewer-light",
+        "reviewer-standard",
+        "reviewer-strong"
+      ],
+      "score": 0.864,
+      "unclassified_reason": null
+    },
+    {
+      "aliases": [
+        "amd-tokenlab/Gemma-4-31B-IT",
+        "tokenlab-gemma-4-31b"
+      ],
+      "band": "S4",
+      "equivalence_group_id": "fleet-strength:S4",
+      "equivalence_groups": [
+        {
+          "cost_basis": "Use provider model price and measured tokens/cache; flat-plan credits and local cost are not cash-equivalent.",
+          "id": "reviewer-light:S4",
+          "lane": "reviewer-light",
+          "relative_cost_factor": null,
+          "status": "provisional score-band equivalence; task capability gates still apply"
+        }
+      ],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/reviewer-roster.json",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "~/.zoder/config.fleet.toml",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "operator-directive:2026-11-17",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-12",
+          "metric": "strength",
+          "source": "docs/REVIEW_QUEUE.md",
+          "status": "repository-reported",
+          "value": 0.449
+        }
+      ],
+      "family": "google",
+      "flags": [
+        "metered"
+      ],
+      "id": "Gemma-4-31B-IT",
+      "providers": [
+        "amd-tokenlab",
+        "amd-tokenlab-gemma-4-31b"
+      ],
+      "reference_workload_prices": [],
+      "registry_keys": [
+        "amd-tokenlab/Gemma-4-31B-IT"
+      ],
+      "roles_allowed": [
+        "reviewer-light"
+      ],
+      "score": 0.449,
+      "unclassified_reason": null
+    },
+    {
+      "aliases": [
+        "hive_minimax_1",
+        "minimax",
+        "minimax-m3",
+        "minimax/minimax-m3"
+      ],
+      "band": "S3",
+      "equivalence_group_id": "fleet-strength:S3",
+      "equivalence_groups": [
+        {
+          "cost_basis": "Use provider model price and measured tokens/cache; flat-plan credits and local cost are not cash-equivalent.",
+          "id": "author-coding:S3",
+          "lane": "author-coding",
+          "relative_cost_factor": null,
+          "status": "provisional score-band equivalence; task capability gates still apply"
+        },
+        {
+          "cost_basis": "Use provider model price and measured tokens/cache; flat-plan credits and local cost are not cash-equivalent.",
+          "id": "bulk:S3",
+          "lane": "bulk",
+          "relative_cost_factor": null,
+          "status": "provisional score-band equivalence; task capability gates still apply"
+        },
+        {
+          "cost_basis": "Use provider model price and measured tokens/cache; flat-plan credits and local cost are not cash-equivalent.",
+          "id": "reviewer-light:S3",
+          "lane": "reviewer-light",
+          "relative_cost_factor": null,
+          "status": "provisional score-band equivalence; task capability gates still apply"
+        },
+        {
+          "cost_basis": "Use provider model price and measured tokens/cache; flat-plan credits and local cost are not cash-equivalent.",
+          "id": "reviewer-standard:S3",
+          "lane": "reviewer-standard",
+          "relative_cost_factor": null,
+          "status": "provisional score-band equivalence; task capability gates still apply"
+        }
+      ],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/reviewer-roster.json",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "~/.zoder/config.fleet.toml",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "tests/fixtures/model-strength.json",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "operator-directive:2026-11-17",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-07",
+          "metric": "strength",
+          "source": "tests/fixtures/model-strength.json",
+          "status": "repository-reported",
+          "value": 0.648
+        },
+        {
+          "date": "2026-11-07",
+          "metric": "SWE-bench Verified",
+          "source": "tests/fixtures/model-strength.json",
+          "status": "snapshot-only; not independently verified for current weights",
+          "value": 75.0
+        },
+        {
+          "date": "2026-11-07",
+          "metric": "arena coding Elo",
+          "source": "tests/fixtures/model-strength.json",
+          "status": "snapshot-only; not independently verified for current weights",
+          "value": 1484.1
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "strength",
+          "source": "operator-directive:2026-11-17",
+          "status": "operator-declared",
+          "value": 0.648
+        },
+        {
+          "date": "2026-09-01",
+          "metric": "SWE-bench Verified percent; Mini-SWE-agent",
+          "source": "https://www.vals.ai/benchmarks/swebench",
+          "status": "public-verified; retrieved 2026-11-17",
+          "value": 75
+        }
+      ],
+      "family": "minimax",
+      "flags": [
+        "plan"
+      ],
+      "id": "MiniMax-M3",
+      "providers": [
+        "minimax",
+        "minimax-m3"
+      ],
+      "reference_workload_prices": [],
+      "registry_keys": [
+        "minimax/minimax-m3"
+      ],
+      "roles_allowed": [
+        "author-coding",
+        "bulk",
+        "reviewer-light",
+        "reviewer-standard"
+      ],
+      "score": 0.648,
+      "unclassified_reason": null
+    },
+    {
+      "aliases": [
+        "MiniMax-M3.1-Flash-Preview",
+        "minimax-m3-1-flash",
+        "minimax-m3.1-flash",
+        "minimax-m3.1-flash-preview",
+        "minimax/minimax-m3.1-flash",
+        "minimax_flash"
+      ],
+      "band": "S4",
+      "equivalence_group_id": "fleet-strength:S4",
+      "equivalence_groups": [
+        {
+          "cost_basis": "Use provider model price and measured tokens/cache; flat-plan credits and local cost are not cash-equivalent.",
+          "id": "bulk:S4",
+          "lane": "bulk",
+          "relative_cost_factor": null,
+          "status": "provisional score-band equivalence; task capability gates still apply"
+        },
+        {
+          "cost_basis": "Use provider model price and measured tokens/cache; flat-plan credits and local cost are not cash-equivalent.",
+          "id": "reviewer-light:S4",
+          "lane": "reviewer-light",
+          "relative_cost_factor": null,
+          "status": "provisional score-band equivalence; task capability gates still apply"
+        }
+      ],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/reviewer-roster.json",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "~/.zoder/config.fleet.toml",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "tests/fixtures/model-strength.json",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "operator-directive:2026-11-17",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-07",
+          "metric": "strength",
+          "source": "tests/fixtures/model-strength.json",
+          "status": "repository-reported",
+          "value": 0.574
+        },
+        {
+          "date": "2026-11-07",
+          "metric": "SWE-bench Verified",
+          "source": "tests/fixtures/model-strength.json",
+          "status": "snapshot-only; not independently verified for current weights",
+          "value": 61.0
+        },
+        {
+          "date": "2026-11-07",
+          "metric": "arena coding Elo",
+          "source": "tests/fixtures/model-strength.json",
+          "status": "snapshot-only; not independently verified for current weights",
+          "value": 1582.0
+        }
+      ],
+      "family": "minimax",
+      "flags": [
+        "plan"
+      ],
+      "id": "MiniMax-M3.1-Flash",
+      "providers": [
+        "minimax",
+        "minimax-flash"
+      ],
+      "reference_workload_prices": [],
+      "registry_keys": [
+        "minimax/minimax-m3.1-flash"
+      ],
+      "roles_allowed": [
+        "bulk",
+        "reviewer-light"
+      ],
+      "score": 0.574,
+      "unclassified_reason": null
+    },
+    {
+      "aliases": [
+        "amd-tokenlab/Qwen3.8-27B",
+        "tokenlab-qwen3.8-27b"
+      ],
+      "band": "S2",
+      "equivalence_group_id": "fleet-strength:S2",
+      "equivalence_groups": [
+        {
+          "cost_basis": "Use provider model price and measured tokens/cache; flat-plan credits and local cost are not cash-equivalent.",
+          "id": "reviewer-light:S2",
+          "lane": "reviewer-light",
+          "relative_cost_factor": null,
+          "status": "provisional score-band equivalence; task capability gates still apply"
+        },
+        {
+          "cost_basis": "Use provider model price and measured tokens/cache; flat-plan credits and local cost are not cash-equivalent.",
+          "id": "reviewer-standard:S2",
+          "lane": "reviewer-standard",
+          "relative_cost_factor": null,
+          "status": "provisional score-band equivalence; task capability gates still apply"
+        }
+      ],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/reviewer-roster.json",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "~/.zoder/config.fleet.toml",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "operator-directive:2026-11-17",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-12",
+          "metric": "strength",
+          "source": "docs/REVIEW_QUEUE.md",
+          "status": "repository-reported",
+          "value": 0.763
+        }
+      ],
+      "family": "alibaba",
+      "flags": [
+        "metered"
+      ],
+      "id": "Qwen3.8-27B",
+      "providers": [
+        "amd-tokenlab",
+        "amd-tokenlab-qwen3-8-27b"
+      ],
+      "reference_workload_prices": [],
+      "registry_keys": [
+        "amd-tokenlab/Qwen3.8-27B"
+      ],
+      "roles_allowed": [
+        "reviewer-light",
+        "reviewer-standard"
+      ],
+      "score": 0.763,
+      "unclassified_reason": null
+    },
+    {
+      "aliases": [
+        "bedrock/amazon.nova-lite-v1:0",
+        "hive_nova_1"
+      ],
+      "band": null,
+      "equivalence_group_id": null,
+      "equivalence_groups": [],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "family": "amazon",
+      "flags": [
+        "metered"
+      ],
+      "id": "amazon.nova-lite-v1:0",
+      "providers": [
+        "bedrock"
+      ],
+      "reference_workload_prices": [],
+      "registry_keys": [
+        "bedrock/amazon.nova-lite-v1:0"
+      ],
+      "roles_allowed": [],
+      "score": null,
+      "unclassified_reason": "No calibrated fleet strength score for this exact model and harness; raw benchmarks are not the fleet scale."
+    },
+    {
+      "aliases": [
+        "bedrock/amazon.nova-micro-v1:0",
+        "hive_nova_2"
+      ],
+      "band": null,
+      "equivalence_group_id": null,
+      "equivalence_groups": [],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "family": "amazon",
+      "flags": [
+        "metered"
+      ],
+      "id": "amazon.nova-micro-v1:0",
+      "providers": [
+        "bedrock"
+      ],
+      "reference_workload_prices": [],
+      "registry_keys": [
+        "bedrock/amazon.nova-micro-v1:0"
+      ],
+      "roles_allowed": [],
+      "score": null,
+      "unclassified_reason": "No calibrated fleet strength score for this exact model and harness; raw benchmarks are not the fleet scale."
+    },
+    {
+      "aliases": [
+        "bedrock/amazon.nova-pro-v1:0"
+      ],
+      "band": null,
+      "equivalence_group_id": null,
+      "equivalence_groups": [],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "family": "amazon",
+      "flags": [
+        "metered"
+      ],
+      "id": "amazon.nova-pro-v1:0",
+      "providers": [
+        "bedrock"
+      ],
+      "reference_workload_prices": [],
+      "registry_keys": [
+        "bedrock/amazon.nova-pro-v1:0"
+      ],
+      "roles_allowed": [],
+      "score": null,
+      "unclassified_reason": "No calibrated fleet strength score for this exact model and harness; raw benchmarks are not the fleet scale."
+    },
+    {
+      "aliases": [
+        "radium/clarke-1.0"
+      ],
+      "band": null,
+      "equivalence_group_id": null,
+      "equivalence_groups": [],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "family": "radium",
+      "flags": [
+        "metered"
+      ],
+      "id": "clarke-1.0",
+      "providers": [
+        "radium"
+      ],
+      "reference_workload_prices": [],
+      "registry_keys": [
+        "radium/clarke-1.0"
+      ],
+      "roles_allowed": [],
+      "score": null,
+      "unclassified_reason": "No calibrated fleet strength score for this exact model and harness; raw benchmarks are not the fleet scale."
+    },
+    {
+      "aliases": [
+        "anthropic/claude-haiku-4-5"
+      ],
+      "band": null,
+      "equivalence_group_id": null,
+      "equivalence_groups": [],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "family": "anthropic",
+      "flags": [
+        "metered"
+      ],
+      "id": "claude-haiku-4-5",
+      "providers": [
+        "anthropic"
+      ],
+      "reference_workload_prices": [],
+      "registry_keys": [
+        "anthropic/claude-haiku-4-5"
+      ],
+      "roles_allowed": [],
+      "score": null,
+      "unclassified_reason": "No calibrated fleet strength score for this exact model and harness; raw benchmarks are not the fleet scale."
+    },
+    {
+      "aliases": [
+        "anthropic/claude-haiku-5-5"
+      ],
+      "band": null,
+      "equivalence_group_id": null,
+      "equivalence_groups": [],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "family": "anthropic",
+      "flags": [
+        "metered"
+      ],
+      "id": "claude-haiku-5-5",
+      "providers": [
+        "anthropic"
+      ],
+      "reference_workload_prices": [],
+      "registry_keys": [
+        "anthropic/claude-haiku-5-5"
+      ],
+      "roles_allowed": [],
+      "score": null,
+      "unclassified_reason": "No calibrated fleet strength score for this exact model and harness; raw benchmarks are not the fleet scale."
+    },
+    {
+      "aliases": [
+        "anthropic/claude-opus-4-6"
+      ],
+      "band": null,
+      "equivalence_group_id": null,
+      "equivalence_groups": [],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "family": "anthropic",
+      "flags": [
+        "metered"
+      ],
+      "id": "claude-opus-4-6",
+      "providers": [
+        "anthropic"
+      ],
+      "reference_workload_prices": [],
+      "registry_keys": [
+        "anthropic/claude-opus-4-6"
+      ],
+      "roles_allowed": [],
+      "score": null,
+      "unclassified_reason": "No calibrated fleet strength score for this exact model and harness; raw benchmarks are not the fleet scale."
+    },
+    {
+      "aliases": [
+        "anthropic/claude-opus-4-7"
+      ],
+      "band": null,
+      "equivalence_group_id": null,
+      "equivalence_groups": [],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "operator-directive:2026-11-17",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-09-01",
+          "metric": "SWE-bench Verified percent; Mini-SWE-agent",
+          "source": "https://www.vals.ai/benchmarks/swebench",
+          "status": "public-verified; retrieved 2026-11-17",
+          "value": 82
+        }
+      ],
+      "family": "anthropic",
+      "flags": [
+        "metered"
+      ],
+      "id": "claude-opus-4-7",
+      "providers": [
+        "anthropic"
+      ],
+      "reference_workload_prices": [],
+      "registry_keys": [
+        "anthropic/claude-opus-4-7"
+      ],
+      "roles_allowed": [],
+      "score": null,
+      "unclassified_reason": "No calibrated fleet strength score for this exact model and harness; raw benchmarks are not the fleet scale."
+    },
+    {
+      "aliases": [
+        "anthropic/claude-opus-5-5"
+      ],
+      "band": null,
+      "equivalence_group_id": null,
+      "equivalence_groups": [],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "operator-directive:2026-11-17",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-11",
+          "metric": "arena coding score; effort-specific, not interchangeable with snapshot Elo",
+          "source": "https://arena.ai/leaderboard/chat/text/coding",
+          "status": "public-verified; retrieved 2026-11-17",
+          "value": 1547
+        }
+      ],
+      "family": "anthropic",
+      "flags": [
+        "metered"
+      ],
+      "id": "claude-opus-5-5",
+      "providers": [
+        "anthropic"
+      ],
+      "reference_workload_prices": [],
+      "registry_keys": [
+        "anthropic/claude-opus-5-5"
+      ],
+      "roles_allowed": [],
+      "score": null,
+      "unclassified_reason": "No calibrated fleet strength score for this exact model and harness; raw benchmarks are not the fleet scale."
+    },
+    {
+      "aliases": [
+        "anthropic/claude-sonnet-4-6"
+      ],
+      "band": null,
+      "equivalence_group_id": null,
+      "equivalence_groups": [],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "operator-directive:2026-11-17",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-09-01",
+          "metric": "SWE-bench Verified percent; Mini-SWE-agent",
+          "source": "https://www.vals.ai/benchmarks/swebench",
+          "status": "public-verified; retrieved 2026-11-17",
+          "value": 77.4
+        }
+      ],
+      "family": "anthropic",
+      "flags": [
+        "metered"
+      ],
+      "id": "claude-sonnet-4-6",
+      "providers": [
+        "anthropic"
+      ],
+      "reference_workload_prices": [],
+      "registry_keys": [
+        "anthropic/claude-sonnet-4-6"
+      ],
+      "roles_allowed": [],
+      "score": null,
+      "unclassified_reason": "No calibrated fleet strength score for this exact model and harness; raw benchmarks are not the fleet scale."
+    },
+    {
+      "aliases": [
+        "anthropic/claude-sonnet-4-7"
+      ],
+      "band": null,
+      "equivalence_group_id": null,
+      "equivalence_groups": [],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "family": "anthropic",
+      "flags": [
+        "metered"
+      ],
+      "id": "claude-sonnet-4-7",
+      "providers": [
+        "anthropic"
+      ],
+      "reference_workload_prices": [],
+      "registry_keys": [
+        "anthropic/claude-sonnet-4-7"
+      ],
+      "roles_allowed": [],
+      "score": null,
+      "unclassified_reason": "No calibrated fleet strength score for this exact model and harness; raw benchmarks are not the fleet scale."
+    },
+    {
+      "aliases": [
+        "anthropic/claude-sonnet-5-5",
+        "studio-claude-reviewer"
+      ],
+      "band": "S1",
+      "equivalence_group_id": "fleet-strength:S1",
+      "equivalence_groups": [
+        {
+          "cost_basis": "Use provider model price and measured tokens/cache; flat-plan credits and local cost are not cash-equivalent.",
+          "id": "author-coding:S1",
+          "lane": "author-coding",
+          "relative_cost_factor": null,
+          "status": "provisional score-band equivalence; task capability gates still apply"
+        },
+        {
+          "cost_basis": "Use provider model price and measured tokens/cache; flat-plan credits and local cost are not cash-equivalent.",
+          "id": "author-hard:S1",
+          "lane": "author-hard",
+          "relative_cost_factor": null,
+          "status": "provisional score-band equivalence; task capability gates still apply"
+        },
+        {
+          "cost_basis": "Use provider model price and measured tokens/cache; flat-plan credits and local cost are not cash-equivalent.",
+          "id": "bulk:S1",
+          "lane": "bulk",
+          "relative_cost_factor": null,
+          "status": "provisional score-band equivalence; task capability gates still apply"
+        },
+        {
+          "cost_basis": "Use provider model price and measured tokens/cache; flat-plan credits and local cost are not cash-equivalent.",
+          "id": "reviewer-light:S1",
+          "lane": "reviewer-light",
+          "relative_cost_factor": null,
+          "status": "provisional score-band equivalence; task capability gates still apply"
+        },
+        {
+          "cost_basis": "Use provider model price and measured tokens/cache; flat-plan credits and local cost are not cash-equivalent.",
+          "id": "reviewer-standard:S1",
+          "lane": "reviewer-standard",
+          "relative_cost_factor": null,
+          "status": "provisional score-band equivalence; task capability gates still apply"
+        },
+        {
+          "cost_basis": "Use provider model price and measured tokens/cache; flat-plan credits and local cost are not cash-equivalent.",
+          "id": "reviewer-strong:S1",
+          "lane": "reviewer-strong",
+          "relative_cost_factor": null,
+          "status": "provisional score-band equivalence; task capability gates still apply"
+        }
+      ],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/reviewer-roster.json",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "operator-directive:2026-11-17",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "strength",
+          "source": "operator-directive:2026-11-17",
+          "status": "operator-declared",
+          "value": 0.86
+        }
+      ],
+      "family": "anthropic",
+      "flags": [
+        "metered",
+        "operator-authorization-only",
+        "plan"
+      ],
+      "id": "claude-sonnet-5-5",
+      "providers": [
+        "anthropic",
+        "claude"
+      ],
+      "reference_workload_prices": [],
+      "registry_keys": [
+        "anthropic/claude-sonnet-5-5"
+      ],
+      "roles_allowed": [
+        "author-coding",
+        "author-hard",
+        "bulk",
+        "reviewer-light",
+        "reviewer-standard",
+        "reviewer-strong"
+      ],
+      "score": 0.86,
+      "unclassified_reason": null
+    },
+    {
+      "aliases": [
+        "deepseek",
+        "deepseek-direct",
+        "deepseek-direct/deepseek-flash"
+      ],
+      "band": "S1",
+      "equivalence_group_id": "fleet-strength:S1",
+      "equivalence_groups": [
+        {
+          "cost_basis": "Minimum verified metered price for 1M uncached input + 1M output, divided by minimum same lane/band reference price; excludes local and plans; off-peak; not task-cost equivalence.",
+          "id": "author-coding:S1",
+          "lane": "author-coding",
+          "model_reference_usd": 0.75,
+          "reference_usd": 0.75,
+          "relative_cost_factor": 1.0,
+          "status": "provisional score-band equivalence; task capability gates still apply"
+        },
+        {
+          "cost_basis": "Minimum verified metered price for 1M uncached input + 1M output, divided by minimum same lane/band reference price; excludes local and plans; off-peak; not task-cost equivalence.",
+          "id": "author-hard:S1",
+          "lane": "author-hard",
+          "model_reference_usd": 0.75,
+          "reference_usd": 0.75,
+          "relative_cost_factor": 1.0,
+          "status": "provisional score-band equivalence; task capability gates still apply"
+        },
+        {
+          "cost_basis": "Minimum verified metered price for 1M uncached input + 1M output, divided by minimum same lane/band reference price; excludes local and plans; off-peak; not task-cost equivalence.",
+          "id": "bulk:S1",
+          "lane": "bulk",
+          "model_reference_usd": 0.75,
+          "reference_usd": 0.75,
+          "relative_cost_factor": 1.0,
+          "status": "provisional score-band equivalence; task capability gates still apply"
+        },
+        {
+          "cost_basis": "Minimum verified metered price for 1M uncached input + 1M output, divided by minimum same lane/band reference price; excludes local and plans; off-peak; not task-cost equivalence.",
+          "id": "reviewer-light:S1",
+          "lane": "reviewer-light",
+          "model_reference_usd": 0.75,
+          "reference_usd": 0.75,
+          "relative_cost_factor": 1.0,
+          "status": "provisional score-band equivalence; task capability gates still apply"
+        },
+        {
+          "cost_basis": "Minimum verified metered price for 1M uncached input + 1M output, divided by minimum same lane/band reference price; excludes local and plans; off-peak; not task-cost equivalence.",
+          "id": "reviewer-standard:S1",
+          "lane": "reviewer-standard",
+          "model_reference_usd": 0.75,
+          "reference_usd": 0.75,
+          "relative_cost_factor": 1.0,
+          "status": "provisional score-band equivalence; task capability gates still apply"
+        },
+        {
+          "cost_basis": "Minimum verified metered price for 1M uncached input + 1M output, divided by minimum same lane/band reference price; excludes local and plans; off-peak; not task-cost equivalence.",
+          "id": "reviewer-strong:S1",
+          "lane": "reviewer-strong",
+          "model_reference_usd": 0.75,
+          "reference_usd": 0.75,
+          "relative_cost_factor": 1.0,
+          "status": "provisional score-band equivalence; task capability gates still apply"
+        }
+      ],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/reviewer-roster.json",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "~/.zoder/config.fleet.toml",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "tests/fixtures/model-strength.json",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "operator-directive:2026-11-17",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-07",
+          "metric": "strength",
+          "source": "tests/fixtures/model-strength.json",
+          "status": "repository-reported",
+          "value": 0.864
+        },
+        {
+          "date": "2026-11-07",
+          "metric": "SWE-bench Verified",
+          "source": "tests/fixtures/model-strength.json",
+          "status": "snapshot-only; not independently verified for current weights",
+          "value": 88.8
+        },
+        {
+          "date": "2026-11-07",
+          "metric": "arena coding Elo",
+          "source": "tests/fixtures/model-strength.json",
+          "status": "snapshot-only; not independently verified for current weights",
+          "value": 1581.7
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "strength",
+          "source": "operator-directive:2026-11-17",
+          "status": "operator-declared",
+          "value": 0.864
+        }
+      ],
+      "family": "deepseek",
+      "flags": [
+        "metered",
+        "peak-priced"
+      ],
+      "id": "deepseek-flash",
+      "providers": [
+        "deepseek",
+        "deepseek-direct"
+      ],
+      "reference_workload_prices": [
+        {
+          "date": "2026-11-17",
+          "provider": "deepseek-direct",
+          "source": "https://api-docs.deepseek.com/quick_start/pricing/",
+          "usd": 0.75
+        }
+      ],
+      "registry_keys": [
+        "deepseek-direct/deepseek-flash"
+      ],
+      "roles_allowed": [
+        "author-coding",
+        "author-hard",
+        "bulk",
+        "reviewer-light",
+        "reviewer-standard",
+        "reviewer-strong"
+      ],
+      "score": 0.864,
+      "unclassified_reason": null
+    },
+    {
+      "aliases": [
+        "deepseek-direct/deepseek-v4-flash"
+      ],
+      "band": "S1",
+      "canonical_model_id": "deepseek-flash",
+      "equivalence_group_id": "fleet-strength:S1",
+      "equivalence_groups": [
+        {
+          "cost_basis": "Minimum verified metered price for 1M uncached input + 1M output, divided by minimum same lane/band reference price; excludes local and plans; off-peak; not task-cost equivalence.",
+          "id": "author-coding:S1",
+          "lane": "author-coding",
+          "model_reference_usd": 0.75,
+          "reference_usd": 0.75,
+          "relative_cost_factor": 1.0,
+          "status": "provisional score-band equivalence; task capability gates still apply"
+        },
+        {
+          "cost_basis": "Minimum verified metered price for 1M uncached input + 1M output, divided by minimum same lane/band reference price; excludes local and plans; off-peak; not task-cost equivalence.",
+          "id": "author-hard:S1",
+          "lane": "author-hard",
+          "model_reference_usd": 0.75,
+          "reference_usd": 0.75,
+          "relative_cost_factor": 1.0,
+          "status": "provisional score-band equivalence; task capability gates still apply"
+        },
+        {
+          "cost_basis": "Minimum verified metered price for 1M uncached input + 1M output, divided by minimum same lane/band reference price; excludes local and plans; off-peak; not task-cost equivalence.",
+          "id": "bulk:S1",
+          "lane": "bulk",
+          "model_reference_usd": 0.75,
+          "reference_usd": 0.75,
+          "relative_cost_factor": 1.0,
+          "status": "provisional score-band equivalence; task capability gates still apply"
+        },
+        {
+          "cost_basis": "Minimum verified metered price for 1M uncached input + 1M output, divided by minimum same lane/band reference price; excludes local and plans; off-peak; not task-cost equivalence.",
+          "id": "reviewer-light:S1",
+          "lane": "reviewer-light",
+          "model_reference_usd": 0.75,
+          "reference_usd": 0.75,
+          "relative_cost_factor": 1.0,
+          "status": "provisional score-band equivalence; task capability gates still apply"
+        },
+        {
+          "cost_basis": "Minimum verified metered price for 1M uncached input + 1M output, divided by minimum same lane/band reference price; excludes local and plans; off-peak; not task-cost equivalence.",
+          "id": "reviewer-standard:S1",
+          "lane": "reviewer-standard",
+          "model_reference_usd": 0.75,
+          "reference_usd": 0.75,
+          "relative_cost_factor": 1.0,
+          "status": "provisional score-band equivalence; task capability gates still apply"
+        },
+        {
+          "cost_basis": "Minimum verified metered price for 1M uncached input + 1M output, divided by minimum same lane/band reference price; excludes local and plans; off-peak; not task-cost equivalence.",
+          "id": "reviewer-strong:S1",
+          "lane": "reviewer-strong",
+          "model_reference_usd": 0.75,
+          "reference_usd": 0.75,
+          "relative_cost_factor": 1.0,
+          "status": "provisional score-band equivalence; task capability gates still apply"
+        }
+      ],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "strength",
+          "source": "https://api-docs.deepseek.com/quick_start/pricing/",
+          "status": "inherited operator score from deepseek-flash; public documentation verifies legacy ID serves the same current weights",
+          "value": 0.864
+        }
+      ],
+      "family": "deepseek",
+      "flags": [
+        "legacy-served-id",
+        "metered",
+        "peak-priced"
+      ],
+      "id": "deepseek-v4-flash",
+      "providers": [
+        "deepseek-direct"
+      ],
+      "reference_workload_prices": [
+        {
+          "date": "2026-11-17",
+          "provider": "deepseek-direct",
+          "source": "https://api-docs.deepseek.com/quick_start/pricing/",
+          "usd": 0.75
+        }
+      ],
+      "registry_keys": [
+        "deepseek-direct/deepseek-v4-flash"
+      ],
+      "roles_allowed": [
+        "author-coding",
+        "author-hard",
+        "bulk",
+        "reviewer-light",
+        "reviewer-standard",
+        "reviewer-strong"
+      ],
+      "score": 0.864,
+      "unclassified_reason": null
+    },
+    {
+      "aliases": [
+        "deepseek-direct/deepseek-v4-pro",
+        "together/deepseek-v4-pro"
+      ],
+      "band": null,
+      "equivalence_group_id": null,
+      "equivalence_groups": [],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "operator-directive:2026-11-17",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-09-01",
+          "metric": "SWE-bench Verified percent; Mini-SWE-agent",
+          "source": "https://www.vals.ai/benchmarks/swebench",
+          "status": "public-verified; retrieved 2026-11-17",
+          "value": 96.4
+        }
+      ],
+      "family": "deepseek",
+      "flags": [
+        "metered",
+        "peak-priced"
+      ],
+      "id": "deepseek-v4-pro",
+      "providers": [
+        "deepseek-direct",
+        "together"
+      ],
+      "reference_workload_prices": [
+        {
+          "date": "2026-11-17",
+          "provider": "deepseek-direct",
+          "source": "https://api-docs.deepseek.com/quick_start/pricing/",
+          "usd": 2.64
+        }
+      ],
+      "registry_keys": [
+        "deepseek-direct/deepseek-v4-pro",
+        "together/deepseek-v4-pro"
+      ],
+      "roles_allowed": [],
+      "score": null,
+      "unclassified_reason": "No calibrated fleet strength score for this exact model and harness; raw benchmarks are not the fleet scale."
+    },
+    {
+      "aliases": [
+        "studio-freebuff-reviewer"
+      ],
+      "band": "S2",
+      "equivalence_group_id": "fleet-strength:S2",
+      "equivalence_groups": [
+        {
+          "cost_basis": "Use provider model price and measured tokens/cache; flat-plan credits and local cost are not cash-equivalent.",
+          "id": "reviewer-light:S2",
+          "lane": "reviewer-light",
+          "relative_cost_factor": null,
+          "status": "provisional score-band equivalence; task capability gates still apply"
+        },
+        {
+          "cost_basis": "Use provider model price and measured tokens/cache; flat-plan credits and local cost are not cash-equivalent.",
+          "id": "reviewer-standard:S2",
+          "lane": "reviewer-standard",
+          "relative_cost_factor": null,
+          "status": "provisional score-band equivalence; task capability gates still apply"
+        }
+      ],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/reviewer-roster.json",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "operator-directive:2026-11-17",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-12",
+          "metric": "strength",
+          "source": "docs/REVIEW_QUEUE.md",
+          "status": "repository-reported",
+          "value": 0.71
+        }
+      ],
+      "family": "deepseek",
+      "flags": [
+        "free",
+        "opt-in",
+        "provider-specific-pricing"
+      ],
+      "id": "deepseek-v4.1-flash",
+      "providers": [
+        "freebuff"
+      ],
+      "reference_workload_prices": [],
+      "registry_keys": [],
+      "roles_allowed": [
+        "reviewer-light",
+        "reviewer-standard"
+      ],
+      "score": 0.71,
+      "unclassified_reason": null
+    },
+    {
+      "aliases": [],
+      "band": null,
+      "equivalence_group_id": null,
+      "equivalence_groups": [],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "operator-directive:2026-11-17",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "family": "mistral",
+      "flags": [],
+      "id": "devstral-small-2",
+      "providers": [],
+      "reference_workload_prices": [],
+      "registry_keys": [],
+      "roles_allowed": [],
+      "score": null,
+      "unclassified_reason": "No calibrated fleet strength score for this exact model and harness; raw benchmarks are not the fleet scale."
+    },
+    {
+      "aliases": [
+        "gemini/gemini-2.5-flash"
+      ],
+      "band": null,
+      "equivalence_group_id": null,
+      "equivalence_groups": [],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "family": "google",
+      "flags": [
+        "metered"
+      ],
+      "id": "gemini-2.5-flash",
+      "providers": [
+        "gemini"
+      ],
+      "reference_workload_prices": [],
+      "registry_keys": [
+        "gemini/gemini-2.5-flash"
+      ],
+      "roles_allowed": [],
+      "score": null,
+      "unclassified_reason": "No calibrated fleet strength score for this exact model and harness; raw benchmarks are not the fleet scale."
+    },
+    {
+      "aliases": [
+        "gemini/gemini-2.5-flash-lite",
+        "hive_gemini_1"
+      ],
+      "band": null,
+      "equivalence_group_id": null,
+      "equivalence_groups": [],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "family": "google",
+      "flags": [
+        "metered"
+      ],
+      "id": "gemini-2.5-flash-lite",
+      "providers": [
+        "gemini"
+      ],
+      "reference_workload_prices": [],
+      "registry_keys": [
+        "gemini/gemini-2.5-flash-lite"
+      ],
+      "roles_allowed": [],
+      "score": null,
+      "unclassified_reason": "No calibrated fleet strength score for this exact model and harness; raw benchmarks are not the fleet scale."
+    },
+    {
+      "aliases": [
+        "gemini/gemini-3.1-pro"
+      ],
+      "band": null,
+      "equivalence_group_id": null,
+      "equivalence_groups": [],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "family": "google",
+      "flags": [
+        "metered"
+      ],
+      "id": "gemini-3.1-pro",
+      "providers": [
+        "gemini"
+      ],
+      "reference_workload_prices": [],
+      "registry_keys": [
+        "gemini/gemini-3.1-pro"
+      ],
+      "roles_allowed": [],
+      "score": null,
+      "unclassified_reason": "No calibrated fleet strength score for this exact model and harness; raw benchmarks are not the fleet scale."
+    },
+    {
+      "aliases": [],
+      "band": "S2",
+      "equivalence_group_id": "fleet-strength:S2",
+      "equivalence_groups": [
+        {
+          "cost_basis": "Use provider model price and measured tokens/cache; flat-plan credits and local cost are not cash-equivalent.",
+          "id": "author-coding:S2",
+          "lane": "author-coding",
+          "relative_cost_factor": null,
+          "status": "provisional score-band equivalence; task capability gates still apply"
+        },
+        {
+          "cost_basis": "Use provider model price and measured tokens/cache; flat-plan credits and local cost are not cash-equivalent.",
+          "id": "bulk:S2",
+          "lane": "bulk",
+          "relative_cost_factor": null,
+          "status": "provisional score-band equivalence; task capability gates still apply"
+        },
+        {
+          "cost_basis": "Use provider model price and measured tokens/cache; flat-plan credits and local cost are not cash-equivalent.",
+          "id": "reviewer-light:S2",
+          "lane": "reviewer-light",
+          "relative_cost_factor": null,
+          "status": "provisional score-band equivalence; task capability gates still apply"
+        },
+        {
+          "cost_basis": "Use provider model price and measured tokens/cache; flat-plan credits and local cost are not cash-equivalent.",
+          "id": "reviewer-standard:S2",
+          "lane": "reviewer-standard",
+          "relative_cost_factor": null,
+          "status": "provisional score-band equivalence; task capability gates still apply"
+        }
+      ],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "~/.zoder/config.fleet.toml",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "tests/fixtures/model-strength.json",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "operator-directive:2026-11-17",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-07",
+          "metric": "strength",
+          "source": "tests/fixtures/model-strength.json",
+          "status": "repository-reported",
+          "value": 0.777
+        },
+        {
+          "date": "2026-11-07",
+          "metric": "SWE-bench Verified",
+          "source": "tests/fixtures/model-strength.json",
+          "status": "snapshot-only; not independently verified for current weights",
+          "value": 79.6
+        },
+        {
+          "date": "2026-11-07",
+          "metric": "arena coding Elo",
+          "source": "tests/fixtures/model-strength.json",
+          "status": "snapshot-only; not independently verified for current weights",
+          "value": 1537.0
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "strength",
+          "source": "operator-directive:2026-11-17",
+          "status": "operator-declared",
+          "value": 0.777
+        },
+        {
+          "date": "2026-09-01",
+          "metric": "SWE-bench Verified percent; Mini-SWE-agent",
+          "source": "https://www.vals.ai/benchmarks/swebench",
+          "status": "public-verified; retrieved 2026-11-17",
+          "value": 79.6
+        }
+      ],
+      "family": "google",
+      "flags": [
+        "metered"
+      ],
+      "id": "gemini-3.6-flash",
+      "providers": [
+        "google-gemini-flash"
+      ],
+      "reference_workload_prices": [],
+      "registry_keys": [],
+      "roles_allowed": [
+        "author-coding",
+        "bulk",
+        "reviewer-light",
+        "reviewer-standard"
+      ],
+      "score": 0.777,
+      "unclassified_reason": null
+    },
+    {
+      "aliases": [
+        "studio-agy-reviewer"
+      ],
+      "band": null,
+      "equivalence_group_id": null,
+      "equivalence_groups": [],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/reviewer-roster.json",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "operator-directive:2026-11-17",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-09-01",
+          "metric": "SWE-bench Verified percent; Mini-SWE-agent",
+          "source": "https://www.vals.ai/benchmarks/swebench",
+          "status": "public-verified; retrieved 2026-11-17",
+          "value": 80
+        }
+      ],
+      "family": "google",
+      "flags": [
+        "free",
+        "opt-in"
+      ],
+      "id": "gemini-3.8-flash",
+      "providers": [
+        "agy"
+      ],
+      "reference_workload_prices": [],
+      "registry_keys": [],
+      "roles_allowed": [],
+      "score": null,
+      "unclassified_reason": "No calibrated fleet strength score for this exact model and harness; raw benchmarks are not the fleet scale."
+    },
+    {
+      "aliases": [],
+      "band": null,
+      "equivalence_group_id": null,
+      "equivalence_groups": [],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/reviewer-roster.json",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "family": "google",
+      "flags": [
+        "free"
+      ],
+      "id": "gemini-3.8-flash-high",
+      "providers": [
+        "agy"
+      ],
+      "reference_workload_prices": [],
+      "registry_keys": [],
+      "roles_allowed": [],
+      "score": null,
+      "unclassified_reason": "No calibrated fleet strength score for this exact model and harness; raw benchmarks are not the fleet scale."
+    },
+    {
+      "aliases": [],
+      "band": null,
+      "equivalence_group_id": null,
+      "equivalence_groups": [],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/reviewer-roster.json",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "family": "google",
+      "flags": [
+        "free"
+      ],
+      "id": "gemini-3.8-flash-low",
+      "providers": [
+        "agy"
+      ],
+      "reference_workload_prices": [],
+      "registry_keys": [],
+      "roles_allowed": [],
+      "score": null,
+      "unclassified_reason": "No calibrated fleet strength score for this exact model and harness; raw benchmarks are not the fleet scale."
+    },
+    {
+      "aliases": [],
+      "band": null,
+      "equivalence_group_id": null,
+      "equivalence_groups": [],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/reviewer-roster.json",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "family": "google",
+      "flags": [
+        "free"
+      ],
+      "id": "gemini-3.8-flash-medium",
+      "providers": [
+        "agy"
+      ],
+      "reference_workload_prices": [],
+      "registry_keys": [],
+      "roles_allowed": [],
+      "score": null,
+      "unclassified_reason": "No calibrated fleet strength score for this exact model and harness; raw benchmarks are not the fleet scale."
+    },
+    {
+      "aliases": [
+        "gemini/gemini-4-argon"
+      ],
+      "band": "S1",
+      "equivalence_group_id": "fleet-strength:S1",
+      "equivalence_groups": [
+        {
+          "cost_basis": "Use provider model price and measured tokens/cache; flat-plan credits and local cost are not cash-equivalent.",
+          "id": "author-coding:S1",
+          "lane": "author-coding",
+          "relative_cost_factor": null,
+          "status": "provisional score-band equivalence; task capability gates still apply"
+        },
+        {
+          "cost_basis": "Use provider model price and measured tokens/cache; flat-plan credits and local cost are not cash-equivalent.",
+          "id": "author-hard:S1",
+          "lane": "author-hard",
+          "relative_cost_factor": null,
+          "status": "provisional score-band equivalence; task capability gates still apply"
+        },
+        {
+          "cost_basis": "Use provider model price and measured tokens/cache; flat-plan credits and local cost are not cash-equivalent.",
+          "id": "bulk:S1",
+          "lane": "bulk",
+          "relative_cost_factor": null,
+          "status": "provisional score-band equivalence; task capability gates still apply"
+        },
+        {
+          "cost_basis": "Use provider model price and measured tokens/cache; flat-plan credits and local cost are not cash-equivalent.",
+          "id": "reviewer-light:S1",
+          "lane": "reviewer-light",
+          "relative_cost_factor": null,
+          "status": "provisional score-band equivalence; task capability gates still apply"
+        },
+        {
+          "cost_basis": "Use provider model price and measured tokens/cache; flat-plan credits and local cost are not cash-equivalent.",
+          "id": "reviewer-standard:S1",
+          "lane": "reviewer-standard",
+          "relative_cost_factor": null,
+          "status": "provisional score-band equivalence; task capability gates still apply"
+        },
+        {
+          "cost_basis": "Use provider model price and measured tokens/cache; flat-plan credits and local cost are not cash-equivalent.",
+          "id": "reviewer-strong:S1",
+          "lane": "reviewer-strong",
+          "relative_cost_factor": null,
+          "status": "provisional score-band equivalence; task capability gates still apply"
+        }
+      ],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/reviewer-roster.json",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "~/.zoder/config.fleet.toml",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "tests/fixtures/model-strength.json",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "operator-directive:2026-11-17",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-07",
+          "metric": "strength",
+          "source": "tests/fixtures/model-strength.json",
+          "status": "repository-reported",
+          "value": 0.861
+        },
+        {
+          "date": "2026-11-07",
+          "metric": "SWE-bench Verified",
+          "source": "tests/fixtures/model-strength.json",
+          "status": "snapshot-only; not independently verified for current weights",
+          "value": null
+        },
+        {
+          "date": "2026-11-07",
+          "metric": "arena coding Elo",
+          "source": "tests/fixtures/model-strength.json",
+          "status": "snapshot-only; not independently verified for current weights",
+          "value": 1682.7
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "strength",
+          "source": "operator-directive:2026-11-17",
+          "status": "operator-declared",
+          "value": 0.861
+        },
+        {
+          "date": "2026-11-11",
+          "metric": "arena coding score; effort-specific, not interchangeable with snapshot Elo",
+          "source": "https://arena.ai/leaderboard/chat/text/coding",
+          "status": "public-verified; retrieved 2026-11-17",
+          "value": 1553
+        }
+      ],
+      "family": "google",
+      "flags": [
+        "metered"
+      ],
+      "id": "gemini-4-argon",
+      "providers": [
+        "gemini",
+        "google-gemini-argon"
+      ],
+      "reference_workload_prices": [],
+      "registry_keys": [
+        "gemini/gemini-4-argon"
+      ],
+      "roles_allowed": [
+        "author-coding",
+        "author-hard",
+        "bulk",
+        "reviewer-light",
+        "reviewer-standard",
+        "reviewer-strong"
+      ],
+      "score": 0.861,
+      "unclassified_reason": null
+    },
+    {
+      "aliases": [],
+      "band": null,
+      "equivalence_group_id": null,
+      "equivalence_groups": [],
+      "evidence": [
+        {
+          "date": "2026-11-22",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml [providers.models.custom.gemini_neon]",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "family": "google",
+      "flags": [
+        "metered",
+        "opt-in"
+      ],
+      "id": "gemini-4-neon",
+      "providers": [
+        "google-gemini-argon"
+      ],
+      "reference_workload_prices": [],
+      "registry_keys": [],
+      "roles_allowed": [],
+      "score": null,
+      "unclassified_reason": "No calibrated fleet strength score for this exact model and harness; raw benchmarks are not the fleet scale."
+    },
+    {
+      "aliases": [
+        "cerberus-gemma",
+        "local/gemma4-31b"
+      ],
+      "band": "S4",
+      "equivalence_group_id": "fleet-strength:S4",
+      "equivalence_groups": [
+        {
+          "cost_basis": "Use provider model price and measured tokens/cache; flat-plan credits and local cost are not cash-equivalent.",
+          "id": "reviewer-light:S4",
+          "lane": "reviewer-light",
+          "relative_cost_factor": null,
+          "status": "provisional score-band equivalence; task capability gates still apply"
+        }
+      ],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "tests/fixtures/model-strength.json",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "operator-directive:2026-11-17",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-07",
+          "metric": "strength",
+          "source": "tests/fixtures/model-strength.json",
+          "status": "repository-reported",
+          "value": 0.449
+        },
+        {
+          "date": "2026-11-07",
+          "metric": "SWE-bench Verified",
+          "source": "tests/fixtures/model-strength.json",
+          "status": "snapshot-only; not independently verified for current weights",
+          "value": null
+        },
+        {
+          "date": "2026-11-07",
+          "metric": "arena coding Elo",
+          "source": "tests/fixtures/model-strength.json",
+          "status": "snapshot-only; not independently verified for current weights",
+          "value": 1369.5
+        },
+        {
+          "date": "2026-11-20",
+          "metric": "lifecycle",
+          "source": "operator-directive:2026-11-20",
+          "status": "retired; not served on any fleet host",
+          "value": null
+        }
+      ],
+      "family": "google",
+      "flags": [
+        "local",
+        "retired",
+        "not-live"
+      ],
+      "id": "gemma4-31b",
+      "providers": [
+        "local"
+      ],
+      "reference_workload_prices": [],
+      "registry_keys": [
+        "local/gemma4-31b"
+      ],
+      "roles_allowed": [],
+      "score": 0.449,
+      "unclassified_reason": "Retired 2026-11-20: the CERBERUS engine now serves cerberus-reviewer (Muse Glimmer) and gemma4-31b is served nowhere. The row stays for the scored strength band that historical job rows still resolve; it is not selectable as a role."
+    },
+    {
+      "aliases": [
+        "together/glm-3.5-90"
+      ],
+      "band": null,
+      "equivalence_group_id": null,
+      "equivalence_groups": [],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "family": "zhipu",
+      "flags": [
+        "metered"
+      ],
+      "id": "glm-3.5-90",
+      "providers": [
+        "together"
+      ],
+      "reference_workload_prices": [],
+      "registry_keys": [
+        "together/glm-3.5-90"
+      ],
+      "roles_allowed": [],
+      "score": null,
+      "unclassified_reason": "No calibrated fleet strength score for this exact model and harness; raw benchmarks are not the fleet scale."
+    },
+    {
+      "aliases": [
+        "openai/gpt-5.4-nano"
+      ],
+      "band": null,
+      "equivalence_group_id": null,
+      "equivalence_groups": [],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "family": "openai",
+      "flags": [
+        "metered"
+      ],
+      "id": "gpt-5.4-nano",
+      "providers": [
+        "openai"
+      ],
+      "reference_workload_prices": [],
+      "registry_keys": [
+        "openai/gpt-5.4-nano"
+      ],
+      "roles_allowed": [],
+      "score": null,
+      "unclassified_reason": "No calibrated fleet strength score for this exact model and harness; raw benchmarks are not the fleet scale."
+    },
+    {
+      "aliases": [
+        "openai/gpt-5.5"
+      ],
+      "band": null,
+      "equivalence_group_id": null,
+      "equivalence_groups": [],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "operator-directive:2026-11-17",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-09-01",
+          "metric": "SWE-bench Verified percent; Mini-SWE-agent",
+          "source": "https://www.vals.ai/benchmarks/swebench",
+          "status": "public-verified; retrieved 2026-11-17",
+          "value": 82.6
+        }
+      ],
+      "family": "openai",
+      "flags": [
+        "metered"
+      ],
+      "id": "gpt-5.5",
+      "providers": [
+        "openai"
+      ],
+      "reference_workload_prices": [],
+      "registry_keys": [
+        "openai/gpt-5.5"
+      ],
+      "roles_allowed": [],
+      "score": null,
+      "unclassified_reason": "No calibrated fleet strength score for this exact model and harness; raw benchmarks are not the fleet scale."
+    },
+    {
+      "aliases": [
+        "openai/gpt-5.5-pro"
+      ],
+      "band": null,
+      "equivalence_group_id": null,
+      "equivalence_groups": [],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "family": "openai",
+      "flags": [
+        "metered"
+      ],
+      "id": "gpt-5.5-pro",
+      "providers": [
+        "openai"
+      ],
+      "reference_workload_prices": [],
+      "registry_keys": [
+        "openai/gpt-5.5-pro"
+      ],
+      "roles_allowed": [],
+      "score": null,
+      "unclassified_reason": "No calibrated fleet strength score for this exact model and harness; raw benchmarks are not the fleet scale."
+    },
+    {
+      "aliases": [],
+      "band": null,
+      "equivalence_group_id": null,
+      "equivalence_groups": [],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "operator-directive:2026-11-17",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-11",
+          "metric": "arena coding score; effort-specific, not interchangeable with snapshot Elo",
+          "source": "https://arena.ai/leaderboard/chat/text/coding",
+          "status": "public-verified; retrieved 2026-11-17",
+          "value": 1548
+        }
+      ],
+      "family": "openai",
+      "flags": [
+        "operator-authorization-only",
+        "plan"
+      ],
+      "id": "gpt-6-astra",
+      "providers": [
+        "codex"
+      ],
+      "reference_workload_prices": [],
+      "registry_keys": [],
+      "roles_allowed": [],
+      "score": null,
+      "unclassified_reason": "No calibrated fleet strength score for this exact model and harness; raw benchmarks are not the fleet scale."
+    },
+    {
+      "aliases": [
+        "codex-worker"
+      ],
+      "band": null,
+      "equivalence_group_id": null,
+      "equivalence_groups": [],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/reviewer-roster.json",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "~/.zoder/config.fleet.toml",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "family": "openai",
+      "flags": [
+        "operator-authorization-only",
+        "plan"
+      ],
+      "id": "gpt-6-luna",
+      "providers": [
+        "codex",
+        "codex-worker"
+      ],
+      "reference_workload_prices": [],
+      "registry_keys": [],
+      "roles_allowed": [],
+      "score": null,
+      "unclassified_reason": "No calibrated fleet strength score for this exact model and harness; raw benchmarks are not the fleet scale."
+    },
+    {
+      "aliases": [],
+      "band": null,
+      "equivalence_group_id": null,
+      "equivalence_groups": [],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "operator-directive:2026-11-17",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "family": "openai",
+      "flags": [
+        "operator-authorization-only",
+        "plan"
+      ],
+      "id": "gpt-6-sol",
+      "providers": [
+        "codex"
+      ],
+      "reference_workload_prices": [],
+      "registry_keys": [],
+      "roles_allowed": [],
+      "score": null,
+      "unclassified_reason": "No calibrated fleet strength score for this exact model and harness; raw benchmarks are not the fleet scale."
+    },
+    {
+      "aliases": [],
+      "band": null,
+      "equivalence_group_id": null,
+      "equivalence_groups": [],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "operator-directive:2026-11-17",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "family": "openai",
+      "flags": [
+        "operator-authorization-only",
+        "plan"
+      ],
+      "id": "gpt-6.1-terra",
+      "providers": [
+        "codex"
+      ],
+      "reference_workload_prices": [],
+      "registry_keys": [],
+      "roles_allowed": [],
+      "score": null,
+      "unclassified_reason": "No calibrated fleet strength score for this exact model and harness; raw benchmarks are not the fleet scale."
+    },
+    {
+      "aliases": [
+        "groq/gpt-oss-120b",
+        "openai/gpt-oss-120b"
+      ],
+      "band": null,
+      "equivalence_group_id": null,
+      "equivalence_groups": [],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "~/.zoder/config.fleet.toml",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "family": "openai",
+      "flags": [
+        "metered"
+      ],
+      "id": "gpt-oss-120b",
+      "providers": [
+        "groq",
+        "groq-gpt-oss-120b"
+      ],
+      "reference_workload_prices": [],
+      "registry_keys": [
+        "groq/gpt-oss-120b"
+      ],
+      "roles_allowed": [],
+      "score": null,
+      "unclassified_reason": "No calibrated fleet strength score for this exact model and harness; raw benchmarks are not the fleet scale."
+    },
+    {
+      "aliases": [
+        "groq/gpt-oss-20b",
+        "hive_groq_1"
+      ],
+      "band": "S4",
+      "equivalence_group_id": "fleet-strength:S4",
+      "equivalence_groups": [
+        {
+          "cost_basis": "Use provider model price and measured tokens/cache; flat-plan credits and local cost are not cash-equivalent.",
+          "id": "bulk:S4",
+          "lane": "bulk",
+          "relative_cost_factor": null,
+          "status": "provisional score-band equivalence; task capability gates still apply"
+        },
+        {
+          "cost_basis": "Use provider model price and measured tokens/cache; flat-plan credits and local cost are not cash-equivalent.",
+          "id": "reviewer-light:S4",
+          "lane": "reviewer-light",
+          "relative_cost_factor": null,
+          "status": "provisional score-band equivalence; task capability gates still apply"
+        }
+      ],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "tests/fixtures/model-strength.json",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "operator-directive:2026-11-17",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-07",
+          "metric": "strength",
+          "source": "tests/fixtures/model-strength.json",
+          "status": "repository-reported",
+          "value": 0.5
+        },
+        {
+          "date": "2026-11-07",
+          "metric": "SWE-bench Verified",
+          "source": "tests/fixtures/model-strength.json",
+          "status": "snapshot-only; not independently verified for current weights",
+          "value": 50.0
+        },
+        {
+          "date": "2026-11-07",
+          "metric": "arena coding Elo",
+          "source": "tests/fixtures/model-strength.json",
+          "status": "snapshot-only; not independently verified for current weights",
+          "value": null
+        }
+      ],
+      "family": "openai",
+      "flags": [
+        "metered"
+      ],
+      "id": "gpt-oss-20b",
+      "providers": [
+        "groq"
+      ],
+      "reference_workload_prices": [],
+      "registry_keys": [
+        "groq/gpt-oss-20b",
+        "local/gpt-oss-20b"
+      ],
+      "roles_allowed": [
+        "bulk",
+        "reviewer-light"
+      ],
+      "score": 0.5,
+      "unclassified_reason": null
+    },
+    {
+      "aliases": [
+        "hive_xai_1",
+        "xai/grok-4.1-fast"
+      ],
+      "band": null,
+      "equivalence_group_id": null,
+      "equivalence_groups": [],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "family": "xai",
+      "flags": [
+        "metered"
+      ],
+      "id": "grok-4.1-fast",
+      "providers": [
+        "xai"
+      ],
+      "reference_workload_prices": [],
+      "registry_keys": [
+        "xai/grok-4.1-fast"
+      ],
+      "roles_allowed": [],
+      "score": null,
+      "unclassified_reason": "No calibrated fleet strength score for this exact model and harness; raw benchmarks are not the fleet scale."
+    },
+    {
+      "aliases": [
+        "xai/grok-4.20"
+      ],
+      "band": null,
+      "equivalence_group_id": null,
+      "equivalence_groups": [],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "family": "xai",
+      "flags": [
+        "metered"
+      ],
+      "id": "grok-4.20",
+      "providers": [
+        "xai"
+      ],
+      "reference_workload_prices": [],
+      "registry_keys": [
+        "xai/grok-4.20"
+      ],
+      "roles_allowed": [],
+      "score": null,
+      "unclassified_reason": "No calibrated fleet strength score for this exact model and harness; raw benchmarks are not the fleet scale."
+    },
+    {
+      "aliases": [
+        "xai/grok-4.3"
+      ],
+      "band": null,
+      "equivalence_group_id": null,
+      "equivalence_groups": [],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "family": "xai",
+      "flags": [
+        "metered"
+      ],
+      "id": "grok-4.3",
+      "providers": [
+        "xai"
+      ],
+      "reference_workload_prices": [],
+      "registry_keys": [
+        "xai/grok-4.3"
+      ],
+      "roles_allowed": [],
+      "score": null,
+      "unclassified_reason": "No calibrated fleet strength score for this exact model and harness; raw benchmarks are not the fleet scale."
+    },
+    {
+      "aliases": [],
+      "band": null,
+      "equivalence_group_id": null,
+      "equivalence_groups": [],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "operator-directive:2026-11-17",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "family": "xai",
+      "flags": [],
+      "id": "grok-4.7",
+      "providers": [],
+      "reference_workload_prices": [],
+      "registry_keys": [],
+      "roles_allowed": [],
+      "score": null,
+      "unclassified_reason": "No calibrated fleet strength score for this exact model and harness; raw benchmarks are not the fleet scale."
+    },
+    {
+      "aliases": [
+        "radium/hal-1.0"
+      ],
+      "band": null,
+      "equivalence_group_id": null,
+      "equivalence_groups": [],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "family": "radium",
+      "flags": [
+        "metered"
+      ],
+      "id": "hal-1.0",
+      "providers": [
+        "radium"
+      ],
+      "reference_workload_prices": [],
+      "registry_keys": [
+        "radium/hal-1.0"
+      ],
+      "roles_allowed": [],
+      "score": null,
+      "unclassified_reason": "No calibrated fleet strength score for this exact model and harness; raw benchmarks are not the fleet scale."
+    },
+    {
+      "aliases": [
+        "together/kimi-k2.6"
+      ],
+      "band": null,
+      "equivalence_group_id": null,
+      "equivalence_groups": [],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "operator-directive:2026-11-17",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-09-01",
+          "metric": "SWE-bench Verified percent; Mini-SWE-agent",
+          "source": "https://www.vals.ai/benchmarks/swebench",
+          "status": "public-verified; retrieved 2026-11-17",
+          "value": 76.2
+        }
+      ],
+      "family": "moonshot",
+      "flags": [
+        "metered"
+      ],
+      "id": "kimi-k2.6",
+      "providers": [
+        "together"
+      ],
+      "reference_workload_prices": [],
+      "registry_keys": [
+        "together/kimi-k2.6"
+      ],
+      "roles_allowed": [],
+      "score": null,
+      "unclassified_reason": "No calibrated fleet strength score for this exact model and harness; raw benchmarks are not the fleet scale."
+    },
+    {
+      "aliases": [
+        "groq/llama-3.1-8b-instant"
+      ],
+      "band": null,
+      "equivalence_group_id": null,
+      "equivalence_groups": [],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "family": "meta",
+      "flags": [
+        "metered"
+      ],
+      "id": "llama-3.1-8b-instant",
+      "providers": [
+        "groq"
+      ],
+      "reference_workload_prices": [],
+      "registry_keys": [
+        "groq/llama-3.1-8b-instant"
+      ],
+      "roles_allowed": [],
+      "score": null,
+      "unclassified_reason": "No calibrated fleet strength score for this exact model and harness; raw benchmarks are not the fleet scale."
+    },
+    {
+      "aliases": [
+        "groq/llama-3.3-70b-versatile"
+      ],
+      "band": null,
+      "equivalence_group_id": null,
+      "equivalence_groups": [],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "family": "meta",
+      "flags": [
+        "metered"
+      ],
+      "id": "llama-3.3-70b-versatile",
+      "providers": [
+        "groq"
+      ],
+      "reference_workload_prices": [],
+      "registry_keys": [
+        "groq/llama-3.3-70b-versatile"
+      ],
+      "roles_allowed": [],
+      "score": null,
+      "unclassified_reason": "No calibrated fleet strength score for this exact model and harness; raw benchmarks are not the fleet scale."
+    },
+    {
+      "aliases": [
+        "groq/llama-4-scout-17b"
+      ],
+      "band": null,
+      "equivalence_group_id": null,
+      "equivalence_groups": [],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "family": "meta",
+      "flags": [
+        "metered"
+      ],
+      "id": "llama-4-scout-17b",
+      "providers": [
+        "groq"
+      ],
+      "reference_workload_prices": [],
+      "registry_keys": [
+        "groq/llama-4-scout-17b"
+      ],
+      "roles_allowed": [],
+      "score": null,
+      "unclassified_reason": "No calibrated fleet strength score for this exact model and harness; raw benchmarks are not the fleet scale."
+    },
+    {
+      "aliases": [
+        "mimo_flash",
+        "xiaomi/mimo-v2.6-flash"
+      ],
+      "band": "S3",
+      "equivalence_group_id": "fleet-strength:S3",
+      "equivalence_groups": [
+        {
+          "cost_basis": "Use provider model price and measured tokens/cache; flat-plan credits and local cost are not cash-equivalent.",
+          "id": "author-coding:S3",
+          "lane": "author-coding",
+          "relative_cost_factor": null,
+          "status": "provisional score-band equivalence; task capability gates still apply"
+        },
+        {
+          "cost_basis": "Use provider model price and measured tokens/cache; flat-plan credits and local cost are not cash-equivalent.",
+          "id": "bulk:S3",
+          "lane": "bulk",
+          "relative_cost_factor": null,
+          "status": "provisional score-band equivalence; task capability gates still apply"
+        }
+      ],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "tests/fixtures/model-strength.json",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "operator-directive:2026-11-17",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-07",
+          "metric": "strength",
+          "source": "tests/fixtures/model-strength.json",
+          "status": "repository-reported",
+          "value": 0.642
+        },
+        {
+          "date": "2026-11-07",
+          "metric": "SWE-bench Verified",
+          "source": "tests/fixtures/model-strength.json",
+          "status": "snapshot-only; not independently verified for current weights",
+          "value": null
+        },
+        {
+          "date": "2026-11-07",
+          "metric": "arena coding Elo",
+          "source": "tests/fixtures/model-strength.json",
+          "status": "snapshot-only; not independently verified for current weights",
+          "value": 1636.3
+        }
+      ],
+      "family": "xiaomi",
+      "flags": [
+        "never-reviewer",
+        "plan"
+      ],
+      "id": "mimo-v2.6-flash",
+      "providers": [
+        "mimo",
+        "xiaomi"
+      ],
+      "reference_workload_prices": [],
+      "registry_keys": [
+        "xiaomi/mimo-v2.6-flash"
+      ],
+      "roles_allowed": [
+        "author-coding",
+        "bulk"
+      ],
+      "score": 0.642,
+      "unclassified_reason": null
+    },
+    {
+      "aliases": [
+        "mimo_pro"
+      ],
+      "band": "S3",
+      "equivalence_group_id": "fleet-strength:S3",
+      "equivalence_groups": [
+        {
+          "cost_basis": "Use provider model price and measured tokens/cache; flat-plan credits and local cost are not cash-equivalent.",
+          "id": "author-coding:S3",
+          "lane": "author-coding",
+          "relative_cost_factor": null,
+          "status": "provisional score-band equivalence; task capability gates still apply"
+        },
+        {
+          "cost_basis": "Use provider model price and measured tokens/cache; flat-plan credits and local cost are not cash-equivalent.",
+          "id": "bulk:S3",
+          "lane": "bulk",
+          "relative_cost_factor": null,
+          "status": "provisional score-band equivalence; task capability gates still apply"
+        }
+      ],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "tests/fixtures/model-strength.json",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "operator-directive:2026-11-17",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-07",
+          "metric": "strength",
+          "source": "tests/fixtures/model-strength.json",
+          "status": "repository-reported",
+          "value": 0.666
+        },
+        {
+          "date": "2026-11-07",
+          "metric": "SWE-bench Verified",
+          "source": "tests/fixtures/model-strength.json",
+          "status": "snapshot-only; not independently verified for current weights",
+          "value": null
+        },
+        {
+          "date": "2026-11-07",
+          "metric": "arena coding Elo",
+          "source": "tests/fixtures/model-strength.json",
+          "status": "snapshot-only; not independently verified for current weights",
+          "value": 1623.5
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "strength",
+          "source": "operator-directive:2026-11-17",
+          "status": "operator-declared",
+          "value": 0.666
+        },
+        {
+          "date": "2026-11-11",
+          "metric": "arena coding score; effort-specific, not interchangeable with snapshot Elo",
+          "source": "https://arena.ai/leaderboard/chat/text/coding",
+          "status": "public-verified; retrieved 2026-11-17",
+          "value": 1538
+        }
+      ],
+      "family": "xiaomi",
+      "flags": [
+        "never-reviewer",
+        "plan"
+      ],
+      "id": "mimo-v2.6-pro",
+      "providers": [
+        "mimo"
+      ],
+      "reference_workload_prices": [],
+      "registry_keys": [],
+      "roles_allowed": [
+        "author-coding",
+        "bulk"
+      ],
+      "score": 0.666,
+      "unclassified_reason": null
+    },
+    {
+      "aliases": [],
+      "band": null,
+      "equivalence_group_id": null,
+      "equivalence_groups": [],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "~/.zoder/config.fleet.toml",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "operator-directive:2026-11-17",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "family": "meta",
+      "flags": [
+        "metered"
+      ],
+      "id": "muse-ember-1.0",
+      "providers": [
+        "meta-muse-ember"
+      ],
+      "reference_workload_prices": [
+        {
+          "date": "2026-11-17",
+          "provider": "meta-muse-ember",
+          "source": "https://dev.meta.ai/docs/pricing-rate-limits",
+          "usd": 0.6
+        }
+      ],
+      "registry_keys": [],
+      "roles_allowed": [],
+      "score": null,
+      "unclassified_reason": "No calibrated fleet strength score for this exact model and harness; raw benchmarks are not the fleet scale."
+    },
+    {
+      "aliases": [
+        "cerberus-narrator",
+        "cerberus-reviewer"
+      ],
+      "band": null,
+      "equivalence_group_id": null,
+      "equivalence_groups": [],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/reviewer-roster.json",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "~/.zoder/config.fleet.toml",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-20",
+          "metric": "lifecycle",
+          "source": "hive/core/model-registry.toml",
+          "status": "live; the only model served on CERBERUS (route id cerberus-reviewer)",
+          "value": null
+        }
+      ],
+      "family": "meta",
+      "flags": [
+        "local"
+      ],
+      "id": "muse-glimmer-30b",
+      "providers": [
+        "cerberus-reviewer",
+        "local"
+      ],
+      "reference_workload_prices": [],
+      "registry_keys": [
+        "local/muse-glimmer-30b"
+      ],
+      "roles_allowed": [],
+      "score": null,
+      "unclassified_reason": "No calibrated fleet strength score for this exact model and harness; raw benchmarks are not the fleet scale."
+    },
+    {
+      "aliases": [
+        "meta/muse-spark-1.3-contributor",
+        "muse",
+        "muse_contrib"
+      ],
+      "band": "S2",
+      "equivalence_group_id": "fleet-strength:S2",
+      "equivalence_groups": [
+        {
+          "cost_basis": "Minimum verified metered price for 1M uncached input + 1M output, divided by minimum same lane/band reference price; excludes local and plans; off-peak; not task-cost equivalence.",
+          "id": "author-coding:S2",
+          "lane": "author-coding",
+          "model_reference_usd": 0.30000000000000004,
+          "reference_usd": 0.30000000000000004,
+          "relative_cost_factor": 1.0,
+          "status": "provisional score-band equivalence; task capability gates still apply"
+        },
+        {
+          "cost_basis": "Minimum verified metered price for 1M uncached input + 1M output, divided by minimum same lane/band reference price; excludes local and plans; off-peak; not task-cost equivalence.",
+          "id": "bulk:S2",
+          "lane": "bulk",
+          "model_reference_usd": 0.30000000000000004,
+          "reference_usd": 0.30000000000000004,
+          "relative_cost_factor": 1.0,
+          "status": "provisional score-band equivalence; task capability gates still apply"
+        },
+        {
+          "cost_basis": "Minimum verified metered price for 1M uncached input + 1M output, divided by minimum same lane/band reference price; excludes local and plans; off-peak; not task-cost equivalence.",
+          "id": "reviewer-light:S2",
+          "lane": "reviewer-light",
+          "model_reference_usd": 0.30000000000000004,
+          "reference_usd": 0.30000000000000004,
+          "relative_cost_factor": 1.0,
+          "status": "provisional score-band equivalence; task capability gates still apply"
+        },
+        {
+          "cost_basis": "Minimum verified metered price for 1M uncached input + 1M output, divided by minimum same lane/band reference price; excludes local and plans; off-peak; not task-cost equivalence.",
+          "id": "reviewer-standard:S2",
+          "lane": "reviewer-standard",
+          "model_reference_usd": 0.30000000000000004,
+          "reference_usd": 0.30000000000000004,
+          "relative_cost_factor": 1.0,
+          "status": "provisional score-band equivalence; task capability gates still apply"
+        }
+      ],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/reviewer-roster.json",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "~/.zoder/config.fleet.toml",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "tests/fixtures/model-strength.json",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "operator-directive:2026-11-17",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-07",
+          "metric": "strength",
+          "source": "tests/fixtures/model-strength.json",
+          "status": "repository-reported",
+          "value": 0.339
+        },
+        {
+          "date": "2026-11-07",
+          "metric": "SWE-bench Verified",
+          "source": "tests/fixtures/model-strength.json",
+          "status": "snapshot-only; not independently verified for current weights",
+          "value": null
+        },
+        {
+          "date": "2026-11-07",
+          "metric": "arena coding Elo",
+          "source": "tests/fixtures/model-strength.json",
+          "status": "snapshot-only; not independently verified for current weights",
+          "value": 1653.6
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "strength",
+          "source": "operator-directive:2026-11-17",
+          "status": "operator-declared",
+          "value": 0.744
+        },
+        {
+          "date": "2026-11-11",
+          "metric": "arena coding score; effort-specific, not interchangeable with snapshot Elo",
+          "source": "https://arena.ai/leaderboard/chat/text/coding",
+          "status": "public-verified; retrieved 2026-11-17",
+          "value": 1534
+        }
+      ],
+      "family": "meta",
+      "flags": [
+        "metered"
+      ],
+      "id": "muse-spark-1.3-contributor",
+      "providers": [
+        "meta",
+        "meta-muse-contrib",
+        "muse-contributor"
+      ],
+      "reference_workload_prices": [
+        {
+          "date": "2026-11-17",
+          "provider": "meta",
+          "source": "https://dev.meta.ai/docs/pricing-rate-limits",
+          "usd": 0.30000000000000004
+        },
+        {
+          "date": "2026-11-17",
+          "provider": "meta-muse-contrib",
+          "source": "https://dev.meta.ai/docs/pricing-rate-limits",
+          "usd": 0.30000000000000004
+        }
+      ],
+      "registry_keys": [
+        "meta/muse-spark-1.3-contributor"
+      ],
+      "roles_allowed": [
+        "author-coding",
+        "bulk",
+        "reviewer-light",
+        "reviewer-standard"
+      ],
+      "score": 0.744,
+      "unclassified_reason": null
+    },
+    {
+      "aliases": [
+        "meta/muse-wonder-1.0"
+      ],
+      "band": "S1",
+      "equivalence_group_id": "fleet-strength:S1",
+      "equivalence_groups": [
+        {
+          "cost_basis": "Minimum verified metered price for 1M uncached input + 1M output, divided by minimum same lane/band reference price; excludes local and plans; off-peak; not task-cost equivalence.",
+          "id": "author-coding:S1",
+          "lane": "author-coding",
+          "model_reference_usd": 24,
+          "reference_usd": 0.75,
+          "relative_cost_factor": 32.0,
+          "status": "provisional score-band equivalence; task capability gates still apply"
+        },
+        {
+          "cost_basis": "Minimum verified metered price for 1M uncached input + 1M output, divided by minimum same lane/band reference price; excludes local and plans; off-peak; not task-cost equivalence.",
+          "id": "author-hard:S1",
+          "lane": "author-hard",
+          "model_reference_usd": 24,
+          "reference_usd": 0.75,
+          "relative_cost_factor": 32.0,
+          "status": "provisional score-band equivalence; task capability gates still apply"
+        },
+        {
+          "cost_basis": "Minimum verified metered price for 1M uncached input + 1M output, divided by minimum same lane/band reference price; excludes local and plans; off-peak; not task-cost equivalence.",
+          "id": "bulk:S1",
+          "lane": "bulk",
+          "model_reference_usd": 24,
+          "reference_usd": 0.75,
+          "relative_cost_factor": 32.0,
+          "status": "provisional score-band equivalence; task capability gates still apply"
+        },
+        {
+          "cost_basis": "Minimum verified metered price for 1M uncached input + 1M output, divided by minimum same lane/band reference price; excludes local and plans; off-peak; not task-cost equivalence.",
+          "id": "reviewer-light:S1",
+          "lane": "reviewer-light",
+          "model_reference_usd": 24,
+          "reference_usd": 0.75,
+          "relative_cost_factor": 32.0,
+          "status": "provisional score-band equivalence; task capability gates still apply"
+        },
+        {
+          "cost_basis": "Minimum verified metered price for 1M uncached input + 1M output, divided by minimum same lane/band reference price; excludes local and plans; off-peak; not task-cost equivalence.",
+          "id": "reviewer-standard:S1",
+          "lane": "reviewer-standard",
+          "model_reference_usd": 24,
+          "reference_usd": 0.75,
+          "relative_cost_factor": 32.0,
+          "status": "provisional score-band equivalence; task capability gates still apply"
+        },
+        {
+          "cost_basis": "Minimum verified metered price for 1M uncached input + 1M output, divided by minimum same lane/band reference price; excludes local and plans; off-peak; not task-cost equivalence.",
+          "id": "reviewer-strong:S1",
+          "lane": "reviewer-strong",
+          "model_reference_usd": 24,
+          "reference_usd": 0.75,
+          "relative_cost_factor": 32.0,
+          "status": "provisional score-band equivalence; task capability gates still apply"
+        }
+      ],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/reviewer-roster.json",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "~/.zoder/config.fleet.toml",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "operator-directive:2026-11-17",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "strength",
+          "source": "operator-directive:2026-11-17",
+          "status": "operator-declared",
+          "value": 0.86
+        },
+        {
+          "date": "2026-11-11",
+          "metric": "arena coding score; effort-specific, not interchangeable with snapshot Elo",
+          "source": "https://arena.ai/leaderboard/chat/text/coding",
+          "status": "public-verified; retrieved 2026-11-17",
+          "value": 1542
+        }
+      ],
+      "family": "meta",
+      "flags": [
+        "metered"
+      ],
+      "id": "muse-wonder-1.0",
+      "providers": [
+        "meta",
+        "meta-muse-wonder"
+      ],
+      "reference_workload_prices": [
+        {
+          "date": "2026-11-17",
+          "provider": "meta",
+          "source": "https://dev.meta.ai/docs/pricing-rate-limits",
+          "usd": 24
+        },
+        {
+          "date": "2026-11-17",
+          "provider": "meta-muse-wonder",
+          "source": "https://dev.meta.ai/docs/pricing-rate-limits",
+          "usd": 24
+        }
+      ],
+      "registry_keys": [
+        "meta/muse-wonder-1.0"
+      ],
+      "roles_allowed": [
+        "author-coding",
+        "author-hard",
+        "bulk",
+        "reviewer-light",
+        "reviewer-standard",
+        "reviewer-strong"
+      ],
+      "score": 0.86,
+      "unclassified_reason": null
+    },
+    {
+      "aliases": [
+        "eih-nemotron",
+        "nemotron-3-ultra",
+        "nemotron-3-ultra-550b-a55b"
+      ],
+      "band": "S3",
+      "equivalence_group_id": "fleet-strength:S3",
+      "equivalence_groups": [
+        {
+          "cost_basis": "Use provider model price and measured tokens/cache; flat-plan credits and local cost are not cash-equivalent.",
+          "id": "reviewer-light:S3",
+          "lane": "reviewer-light",
+          "relative_cost_factor": null,
+          "status": "provisional score-band equivalence; task capability gates still apply"
+        },
+        {
+          "cost_basis": "Use provider model price and measured tokens/cache; flat-plan credits and local cost are not cash-equivalent.",
+          "id": "reviewer-standard:S3",
+          "lane": "reviewer-standard",
+          "relative_cost_factor": null,
+          "status": "provisional score-band equivalence; task capability gates still apply"
+        }
+      ],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/reviewer-roster.json",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "~/.zoder/config.fleet.toml",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "tests/fixtures/model-strength.json",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "operator-directive:2026-11-17",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-07",
+          "metric": "strength",
+          "source": "tests/fixtures/model-strength.json",
+          "status": "repository-reported",
+          "value": 0.69
+        },
+        {
+          "date": "2026-11-07",
+          "metric": "SWE-bench Verified",
+          "source": "tests/fixtures/model-strength.json",
+          "status": "snapshot-only; not independently verified for current weights",
+          "value": 69.0
+        },
+        {
+          "date": "2026-11-07",
+          "metric": "arena coding Elo",
+          "source": "tests/fixtures/model-strength.json",
+          "status": "snapshot-only; not independently verified for current weights",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "strength",
+          "source": "operator-directive:2026-11-17",
+          "status": "operator-declared",
+          "value": 0.69
+        }
+      ],
+      "family": "nvidia",
+      "flags": [
+        "backup-reviewer-only",
+        "free"
+      ],
+      "id": "nvidia/nemotron-3-ultra-550b-a55b",
+      "providers": [
+        "nvidia",
+        "nvidia-eih"
+      ],
+      "reference_workload_prices": [],
+      "registry_keys": [
+        "nvidia/nemotron-3-ultra-550b-a55b"
+      ],
+      "roles_allowed": [
+        "reviewer-light",
+        "reviewer-standard"
+      ],
+      "score": 0.69,
+      "unclassified_reason": null
+    },
+    {
+      "aliases": [
+        "nemotron-35"
+      ],
+      "band": null,
+      "equivalence_group_id": null,
+      "equivalence_groups": [],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "family": "nvidia",
+      "flags": [
+        "backup-reviewer-only",
+        "local"
+      ],
+      "id": "nvidia/nemotron-35",
+      "providers": [
+        "nvidia"
+      ],
+      "reference_workload_prices": [],
+      "registry_keys": [
+        "nvidia/nemotron-35"
+      ],
+      "roles_allowed": [],
+      "score": null,
+      "unclassified_reason": "No calibrated fleet strength score for this exact model and harness; raw benchmarks are not the fleet scale."
+    },
+    {
+      "aliases": [
+        "openai/o3"
+      ],
+      "band": null,
+      "equivalence_group_id": null,
+      "equivalence_groups": [],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "family": "openai",
+      "flags": [
+        "metered"
+      ],
+      "id": "o3",
+      "providers": [
+        "openai"
+      ],
+      "reference_workload_prices": [],
+      "registry_keys": [
+        "openai/o3"
+      ],
+      "roles_allowed": [],
+      "score": null,
+      "unclassified_reason": "No calibrated fleet strength score for this exact model and harness; raw benchmarks are not the fleet scale."
+    },
+    {
+      "aliases": [
+        "openai/o4-mini"
+      ],
+      "band": null,
+      "equivalence_group_id": null,
+      "equivalence_groups": [],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "family": "openai",
+      "flags": [
+        "metered"
+      ],
+      "id": "o4-mini",
+      "providers": [
+        "openai"
+      ],
+      "reference_workload_prices": [],
+      "registry_keys": [
+        "openai/o4-mini"
+      ],
+      "roles_allowed": [],
+      "score": null,
+      "unclassified_reason": "No calibrated fleet strength score for this exact model and harness; raw benchmarks are not the fleet scale."
+    },
+    {
+      "aliases": [
+        "together/qwen2.5-coder-32b"
+      ],
+      "band": null,
+      "equivalence_group_id": null,
+      "equivalence_groups": [],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "family": "alibaba",
+      "flags": [
+        "metered"
+      ],
+      "id": "qwen2.5-coder-32b",
+      "providers": [
+        "together"
+      ],
+      "reference_workload_prices": [],
+      "registry_keys": [
+        "together/qwen2.5-coder-32b"
+      ],
+      "roles_allowed": [],
+      "score": null,
+      "unclassified_reason": "No calibrated fleet strength score for this exact model and harness; raw benchmarks are not the fleet scale."
+    },
+    {
+      "aliases": [
+        "groq/qwen3-32b"
+      ],
+      "band": null,
+      "equivalence_group_id": null,
+      "equivalence_groups": [],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "family": "alibaba",
+      "flags": [
+        "metered"
+      ],
+      "id": "qwen3-32b",
+      "providers": [
+        "groq"
+      ],
+      "reference_workload_prices": [],
+      "registry_keys": [
+        "groq/qwen3-32b"
+      ],
+      "roles_allowed": [],
+      "score": null,
+      "unclassified_reason": "No calibrated fleet strength score for this exact model and harness; raw benchmarks are not the fleet scale."
+    },
+    {
+      "aliases": [],
+      "band": null,
+      "equivalence_group_id": null,
+      "equivalence_groups": [],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "~/.zoder/config.fleet.toml",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "operator-directive:2026-11-17",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "family": "alibaba",
+      "flags": [
+        "metered",
+        "plan"
+      ],
+      "id": "qwen3.8-flash",
+      "providers": [
+        "alibaba-plan-qwen3-8-flash"
+      ],
+      "reference_workload_prices": [],
+      "registry_keys": [],
+      "roles_allowed": [],
+      "score": null,
+      "unclassified_reason": "No calibrated fleet strength score for this exact model and harness; raw benchmarks are not the fleet scale."
+    },
+    {
+      "aliases": [
+        "alibaba-plan-qwen3.8-max",
+        "alibaba-plan/qwen3.8-max"
+      ],
+      "band": null,
+      "equivalence_group_id": null,
+      "equivalence_groups": [],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/reviewer-roster.json",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "~/.zoder/config.fleet.toml",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "operator-directive:2026-11-17",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-09-01",
+          "metric": "SWE-bench Verified percent; Mini-SWE-agent",
+          "source": "https://www.vals.ai/benchmarks/swebench",
+          "status": "public-verified; retrieved 2026-11-17",
+          "value": 85.6
+        }
+      ],
+      "family": "alibaba",
+      "flags": [
+        "metered",
+        "plan"
+      ],
+      "id": "qwen3.8-max",
+      "providers": [
+        "alibaba-plan",
+        "alibaba-plan-qwen3-8-max"
+      ],
+      "reference_workload_prices": [],
+      "registry_keys": [
+        "alibaba-plan/qwen3.8-max"
+      ],
+      "roles_allowed": [],
+      "score": null,
+      "unclassified_reason": "No calibrated fleet strength score for this exact model and harness; raw benchmarks are not the fleet scale."
+    },
+    {
+      "aliases": [
+        "arete-27b",
+        "coder",
+        "local/qwen38",
+        "qwen3.8-27b",
+        "tydeus-coder",
+        "tydeus-qwen38"
+      ],
+      "band": "S2",
+      "equivalence_group_id": "fleet-strength:S2",
+      "equivalence_groups": [
+        {
+          "cost_basis": "Use provider model price and measured tokens/cache; flat-plan credits and local cost are not cash-equivalent.",
+          "id": "author-coding:S2",
+          "lane": "author-coding",
+          "relative_cost_factor": null,
+          "status": "provisional score-band equivalence; task capability gates still apply"
+        },
+        {
+          "cost_basis": "Use provider model price and measured tokens/cache; flat-plan credits and local cost are not cash-equivalent.",
+          "id": "bulk:S2",
+          "lane": "bulk",
+          "relative_cost_factor": null,
+          "status": "provisional score-band equivalence; task capability gates still apply"
+        },
+        {
+          "cost_basis": "Use provider model price and measured tokens/cache; flat-plan credits and local cost are not cash-equivalent.",
+          "id": "reviewer-light:S2",
+          "lane": "reviewer-light",
+          "relative_cost_factor": null,
+          "status": "provisional score-band equivalence; task capability gates still apply"
+        },
+        {
+          "cost_basis": "Use provider model price and measured tokens/cache; flat-plan credits and local cost are not cash-equivalent.",
+          "id": "reviewer-standard:S2",
+          "lane": "reviewer-standard",
+          "relative_cost_factor": null,
+          "status": "provisional score-band equivalence; task capability gates still apply"
+        }
+      ],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/reviewer-roster.json",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "~/.zoder/config.fleet.toml",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "tests/fixtures/model-strength.json",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "operator-directive:2026-11-17",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-07",
+          "metric": "strength",
+          "source": "tests/fixtures/model-strength.json",
+          "status": "repository-reported",
+          "value": 0.763
+        },
+        {
+          "date": "2026-11-07",
+          "metric": "SWE-bench Verified",
+          "source": "tests/fixtures/model-strength.json",
+          "status": "snapshot-only; not independently verified for current weights",
+          "value": 86.0
+        },
+        {
+          "date": "2026-11-07",
+          "metric": "arena coding Elo",
+          "source": "tests/fixtures/model-strength.json",
+          "status": "snapshot-only; not independently verified for current weights",
+          "value": 1590.5
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "strength",
+          "source": "operator-directive:2026-11-17",
+          "status": "operator-declared",
+          "value": 0.763
+        },
+        {
+          "date": "2026-09-01",
+          "metric": "SWE-bench Verified percent; Mini-SWE-agent",
+          "source": "https://www.vals.ai/benchmarks/swebench",
+          "status": "public-verified; retrieved 2026-11-17",
+          "value": 86
+        }
+      ],
+      "family": "alibaba",
+      "flags": [
+        "local"
+      ],
+      "id": "qwen38",
+      "providers": [
+        "local",
+        "tydeus-coder"
+      ],
+      "reference_workload_prices": [],
+      "registry_keys": [
+        "local/qwen38"
+      ],
+      "roles_allowed": [
+        "author-coding",
+        "bulk",
+        "reviewer-light",
+        "reviewer-standard"
+      ],
+      "score": 0.763,
+      "unclassified_reason": null
+    },
+    {
+      "aliases": [
+        "alibaba-plan-qwen4-max",
+        "alibaba-plan/qwen4-max"
+      ],
+      "band": null,
+      "equivalence_group_id": null,
+      "equivalence_groups": [],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/reviewer-roster.json",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "~/.zoder/config.fleet.toml",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "family": "alibaba",
+      "flags": [
+        "metered",
+        "plan"
+      ],
+      "id": "qwen4-max",
+      "providers": [
+        "alibaba-plan",
+        "alibaba-plan-qwen4-max"
+      ],
+      "reference_workload_prices": [],
+      "registry_keys": [
+        "alibaba-plan/qwen4-max"
+      ],
+      "roles_allowed": [],
+      "score": null,
+      "unclassified_reason": "No calibrated fleet strength score for this exact model and harness; raw benchmarks are not the fleet scale."
+    },
+    {
+      "aliases": [
+        "perplexity/sonar"
+      ],
+      "band": null,
+      "equivalence_group_id": null,
+      "equivalence_groups": [],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "family": "perplexity",
+      "flags": [
+        "metered"
+      ],
+      "id": "sonar",
+      "providers": [
+        "perplexity"
+      ],
+      "reference_workload_prices": [],
+      "registry_keys": [
+        "perplexity/sonar"
+      ],
+      "roles_allowed": [],
+      "score": null,
+      "unclassified_reason": "No calibrated fleet strength score for this exact model and harness; raw benchmarks are not the fleet scale."
+    },
+    {
+      "aliases": [
+        "perplexity/sonar-pro"
+      ],
+      "band": null,
+      "equivalence_group_id": null,
+      "equivalence_groups": [],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "family": "perplexity",
+      "flags": [
+        "metered"
+      ],
+      "id": "sonar-pro",
+      "providers": [
+        "perplexity"
+      ],
+      "reference_workload_prices": [],
+      "registry_keys": [
+        "perplexity/sonar-pro"
+      ],
+      "roles_allowed": [],
+      "score": null,
+      "unclassified_reason": "No calibrated fleet strength score for this exact model and harness; raw benchmarks are not the fleet scale."
+    },
+    {
+      "aliases": [],
+      "band": null,
+      "equivalence_group_id": null,
+      "equivalence_groups": [],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/reviewer-roster.json",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "family": "stepfun",
+      "flags": [
+        "metered",
+        "opt-in"
+      ],
+      "id": "stepfun-3.5",
+      "providers": [
+        "stepfun"
+      ],
+      "reference_workload_prices": [],
+      "registry_keys": [],
+      "roles_allowed": [],
+      "score": null,
+      "unclassified_reason": "No calibrated fleet strength score for this exact model and harness; raw benchmarks are not the fleet scale."
+    },
+    {
+      "aliases": [
+        "radium/tycho-1.0"
+      ],
+      "band": null,
+      "equivalence_group_id": null,
+      "equivalence_groups": [],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        }
+      ],
+      "family": "radium",
+      "flags": [
+        "metered"
+      ],
+      "id": "tycho-1.0",
+      "providers": [
+        "radium"
+      ],
+      "reference_workload_prices": [],
+      "registry_keys": [
+        "radium/tycho-1.0"
+      ],
+      "roles_allowed": [],
+      "score": null,
+      "unclassified_reason": "No calibrated fleet strength score for this exact model and harness; raw benchmarks are not the fleet scale."
+    },
+    {
+      "aliases": [
+        "tydeus-gemma26"
+      ],
+      "band": "S4",
+      "equivalence_group_id": "fleet-strength:S4",
+      "equivalence_groups": [
+        {
+          "cost_basis": "Use provider model price and measured tokens/cache; flat-plan credits and local cost are not cash-equivalent.",
+          "id": "reviewer-light:S4",
+          "lane": "reviewer-light",
+          "relative_cost_factor": null,
+          "status": "provisional score-band equivalence; task capability gates still apply"
+        }
+      ],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/reviewer-roster.json",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "~/.zoder/config.fleet.toml",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "tests/fixtures/model-strength.json",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "operator-directive:2026-11-17",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-07",
+          "metric": "strength",
+          "source": "tests/fixtures/model-strength.json",
+          "status": "repository-reported",
+          "value": 0.431
+        },
+        {
+          "date": "2026-11-07",
+          "metric": "SWE-bench Verified",
+          "source": "tests/fixtures/model-strength.json",
+          "status": "snapshot-only; not independently verified for current weights",
+          "value": null
+        },
+        {
+          "date": "2026-11-07",
+          "metric": "arena coding Elo",
+          "source": "tests/fixtures/model-strength.json",
+          "status": "snapshot-only; not independently verified for current weights",
+          "value": 1358.8
+        }
+      ],
+      "family": "google",
+      "flags": [
+        "local"
+      ],
+      "id": "tydeus-reviewer",
+      "providers": [
+        "local",
+        "tydeus-reviewer"
+      ],
+      "reference_workload_prices": [],
+      "registry_keys": [
+        "local/tydeus-reviewer"
+      ],
+      "roles_allowed": [
+        "reviewer-light"
+      ],
+      "score": 0.431,
+      "unclassified_reason": null
+    },
+    {
+      "aliases": [
+        "alibaba-plan-glm-5.3",
+        "alibaba-plan/glm-5.3",
+        "arcee",
+        "arcee-direct",
+        "arcee-glm-5.3",
+        "arcee/zai-org/glm-5.3",
+        "glm-5.3",
+        "z-ai/glm-5.3"
+      ],
+      "band": "S3",
+      "equivalence_group_id": "fleet-strength:S3",
+      "equivalence_groups": [
+        {
+          "cost_basis": "Use provider model price and measured tokens/cache; flat-plan credits and local cost are not cash-equivalent.",
+          "id": "author-coding:S3",
+          "lane": "author-coding",
+          "relative_cost_factor": null,
+          "status": "provisional score-band equivalence; task capability gates still apply"
+        },
+        {
+          "cost_basis": "Use provider model price and measured tokens/cache; flat-plan credits and local cost are not cash-equivalent.",
+          "id": "bulk:S3",
+          "lane": "bulk",
+          "relative_cost_factor": null,
+          "status": "provisional score-band equivalence; task capability gates still apply"
+        },
+        {
+          "cost_basis": "Use provider model price and measured tokens/cache; flat-plan credits and local cost are not cash-equivalent.",
+          "id": "reviewer-light:S3",
+          "lane": "reviewer-light",
+          "relative_cost_factor": null,
+          "status": "provisional score-band equivalence; task capability gates still apply"
+        },
+        {
+          "cost_basis": "Use provider model price and measured tokens/cache; flat-plan credits and local cost are not cash-equivalent.",
+          "id": "reviewer-standard:S3",
+          "lane": "reviewer-standard",
+          "relative_cost_factor": null,
+          "status": "provisional score-band equivalence; task capability gates still apply"
+        }
+      ],
+      "evidence": [
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/model-registry.toml",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "hive/core/reviewer-roster.json",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "~/.zoder/config.fleet.toml",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "tests/fixtures/model-strength.json",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "inventory",
+          "source": "operator-directive:2026-11-17",
+          "status": "repository-reported",
+          "value": null
+        },
+        {
+          "date": "2026-11-07",
+          "metric": "strength",
+          "source": "tests/fixtures/model-strength.json",
+          "status": "repository-reported",
+          "value": 0.669
+        },
+        {
+          "date": "2026-11-07",
+          "metric": "SWE-bench Verified",
+          "source": "tests/fixtures/model-strength.json",
+          "status": "snapshot-only; not independently verified for current weights",
+          "value": 95.4
+        },
+        {
+          "date": "2026-11-07",
+          "metric": "arena coding Elo",
+          "source": "tests/fixtures/model-strength.json",
+          "status": "snapshot-only; not independently verified for current weights",
+          "value": 1620.7
+        },
+        {
+          "date": "2026-11-17",
+          "metric": "strength",
+          "source": "operator-directive:2026-11-17",
+          "status": "operator-declared",
+          "value": 0.669
+        },
+        {
+          "date": "2026-09-01",
+          "metric": "SWE-bench Verified percent; Mini-SWE-agent",
+          "source": "https://www.vals.ai/benchmarks/swebench",
+          "status": "public-verified; retrieved 2026-11-17",
+          "value": 95.4
+        }
+      ],
+      "family": "zhipu",
+      "flags": [
+        "metered",
+        "plan"
+      ],
+      "id": "zai-org/glm-5.3",
+      "providers": [
+        "alibaba-plan",
+        "alibaba-plan-glm-5-3",
+        "arcee",
+        "arcee-direct"
+      ],
+      "reference_workload_prices": [],
+      "registry_keys": [
+        "alibaba-plan/glm-5.3",
+        "arcee/zai-org/glm-5.3"
+      ],
+      "roles_allowed": [
+        "author-coding",
+        "bulk",
+        "reviewer-light",
+        "reviewer-standard"
+      ],
+      "score": 0.669,
+      "unclassified_reason": null
+    }
+  ],
+  "registry_exclusions": {
+    "anthropic/*": "Pricing fallback wildcard, not an executable model identity.",
+    "bedrock/*": "Pricing fallback wildcard, not an executable model identity.",
+    "deepseek-direct/*": "Pricing fallback wildcard, not an executable model identity.",
+    "deepseek/*": "Pricing fallback wildcard, not an executable model identity.",
+    "gemini/*": "Pricing fallback wildcard, not an executable model identity.",
+    "groq/*": "Pricing fallback wildcard, not an executable model identity.",
+    "minimax/*": "Pricing fallback wildcard, not an executable model identity.",
+    "openai/*": "Pricing fallback wildcard, not an executable model identity.",
+    "perplexity/*": "Pricing fallback wildcard, not an executable model identity.",
+    "together/*": "Pricing fallback wildcard, not an executable model identity.",
+    "xai/*": "Pricing fallback wildcard, not an executable model identity."
+  },
+  "schema_version": 1,
+  "score_scale": "fleet composite strength; not SWE percent divided by 100"
+}

@@ -1,0 +1,103 @@
+### zpool list
+boot-pool	126701535232	8030965760	118670569472	-	-	23	6	1.00	ONLINE	-
+datapool	11974368821248	3391429214208	8582939607040	-	-	4	28	1.00	ONLINE	/mnt
+### zpool status
+  pool: boot-pool
+ state: ONLINE
+  scan: scrub repaired 0B in 00:00:15 with 0 errors on Wed Nov 11 03:45:17 2026
+config:
+
+	NAME         STATE     READ WRITE CKSUM
+	boot-pool    ONLINE       0     0     0
+	  nvme1n1p3  ONLINE       0     0     0
+
+errors: No known data errors
+
+  pool: datapool
+ state: ONLINE
+  scan: scrub repaired 0B in 00:16:29 with 0 errors on Sun Oct 25 00:16:30 2026
+config:
+
+	NAME                                      STATE     READ WRITE CKSUM
+	datapool                                  ONLINE       0     0     0
+	  raidz1-0                                ONLINE       0     0     0
+	    5bbe8a4a-80da-4f70-931b-1662a192382b  ONLINE       0     0     0
+	    97c4c595-c826-4db1-b727-51dd53c0e060  ONLINE       0     0     0
+	    1be51f65-771c-4d16-b7ef-d7d1642a222a  ONLINE       0     0     0
+	    7b44231f-4037-4a86-a997-01243e8a64ab  ONLINE       0     0     0
+	    828090d8-6490-4002-933c-f562ad1d5d45  ONLINE       0     0     0
+	    1f63b619-4b6a-4508-98ee-6422a2bb4652  ONLINE       0     0     0
+	cache
+	  60ad9b80-84d7-4a1e-bec7-5966ceeba95f    ONLINE       0     0     0
+
+errors: No known data errors
+### zfs list d1
+boot-pool	8023900160	114751807488	98304	none	2.66
+boot-pool/ROOT	7948537856	114751807488	98304	none	2.67
+boot-pool/grub	9461760	114751807488	9461760	legacy	1.77
+datapool	2727026052240	6718856968736	100930880112	/mnt/datapool	1.20
+datapool/.system	2836038720	6718856968736	2000376464	legacy	1.08
+datapool/archives	396236098144	6718856968736	396235469920	/mnt/datapool/archives	1.01
+datapool/backups	47048389024	6718856968736	47048375936	/mnt/datapool/backups	1.00
+datapool/claude_shared	261760	6718856968736	157056	/mnt/datapool/claude_shared	1.00
+datapool/dist	157056	6718856968736	157056	/mnt/datapool/dist	1.00
+datapool/git	164396234656	6718856968736	115822445776	/mnt/datapool/git	1.00
+datapool/home	11243580144	6718856968736	11235380512	/mnt/datapool/home	1.23
+datapool/ix-apps	669398848	6718856968736	202864	/mnt/.ix-apps	1.83
+datapool/projects	1795735578224	6718856968736	1372271617152	/mnt/datapool/projects	1.29
+datapool/public	157056	6718856968736	157056	/mnt/datapool/public	1.00
+datapool/tydeus-backup	261760	6718856968736	261760	/mnt/datapool/tydeus-backup	1.17
+datapool/yocto-shared	207087615392	6718856968736	203112200832	/mnt/datapool/yocto-shared	1.01
+### snapshots
+226
+### df
+Filesystem                                                Type     1024-blocks       Used  Available Capacity Mounted on
+udev                                                      devtmpfs    32562844          0   32562844       0% /dev
+tmpfs                                                     tmpfs        6557380       6496    6550884       1% /run
+boot-pool/ROOT/25.10.7                                    zfs        112173056     110848  112062208       1% /
+boot-pool/ROOT/25.10.7/audit                              zfs        112335232     273024  112062208       1% /audit
+boot-pool/ROOT/25.10.7/conf                               zfs        112070784       8576  112062208       1% /conf
+boot-pool/ROOT/25.10.7/data                               zfs        112062592        384  112062208       1% /data
+boot-pool/ROOT/25.10.7/etc                                zfs        112068864       6656  112062208       1% /etc
+boot-pool/ROOT/25.10.7/home                               zfs        112062464        256  112062208       1% /home
+boot-pool/ROOT/25.10.7/mnt                                zfs        112062336        128  112062208       1% /mnt
+boot-pool/ROOT/25.10.7/opt                                zfs        112067072       4864  112062208       1% /opt
+boot-pool/ROOT/25.10.7/root                               zfs        112063872       1664  112062208       1% /root
+boot-pool/ROOT/25.10.7/usr                                zfs        115398016    3335808  112062208       3% /usr
+boot-pool/ROOT/25.10.7/var                                zfs        112067712       5504  112062208       1% /var
+boot-pool/ROOT/25.10.7/var/ca-certificates                zfs        112062336        128  112062208       1% /var/local/ca-certificates
+boot-pool/ROOT/25.10.7/var/lib                            zfs        112091520      29312  112062208       1% /var/lib
+boot-pool/ROOT/25.10.7/var/lib/incus                      zfs        112062336        128  112062208       1% /var/lib/incus
+boot-pool/ROOT/25.10.7/var/log                            zfs        112129664      67456  112062208       1% /var/log
+boot-pool/ROOT/25.10.7/var/log/journal                    zfs        112113536      51328  112062208       1% /var/log/journal
+tmpfs                                                     tmpfs       32786884        300   32786584       1% /dev/shm
+### nfs
+19
+### smb
+1
+### uptime
+861913.10 9351220.75
+1.28 1.34 1.50 1/740 2393366
+### arcstats
+22 1 0x01 148 40256 3982543875 861908011755672
+name                            type data
+hits                            4    4126654266
+iohits                          4    11064605
+misses                          4    88683229
+hits                            4    4126654266
+misses                          4    88683229
+c_max                           4    42949672960
+size                            4    33009937528
+### disks
+sda       1.8T    0 disk WD Blue SA510 2.5 2TB
+sdb       1.8T    0 disk WD Blue SA510 2.5 2TB
+sdc       1.8T    0 disk Samsung SSD 870 EVO 2TB
+sdd       1.8T    0 disk Samsung SSD 870 EVO 2TB
+sde       1.8T    0 disk Samsung SSD 870 EVO 2TB
+sdf       1.8T    0 disk Samsung SSD 870 EVO 2TB
+nvme1n1 119.2G    0 disk YSO128GTLCW-E3C-2
+nvme0n1 119.2G    0 disk SPCC M.2 PCIe SSD
+### temps
+hwmon0
+hwmon1
+hwmon10

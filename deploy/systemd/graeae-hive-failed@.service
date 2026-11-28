@@ -1,0 +1,10 @@
+# graeae-hive-failed@.service — the OnFailure= notifier of graeae-hive@.service.
+# Fired by systemd when a bus instance fails or hits its start limit; it writes
+# one error-level journal line an alerting rule can match (unit tag
+# graeae-hive-failed). Copy with the rest of deploy/systemd/.
+[Unit]
+Description=GRAEAE Hive bus (%i) failed: notify
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c 'printf "graeae-hive@%%s failed or hit its start limit; see: journalctl -u graeae-hive@%%s -n 200\n" "%i" "%i" | systemd-cat -t graeae-hive-failed -p err'

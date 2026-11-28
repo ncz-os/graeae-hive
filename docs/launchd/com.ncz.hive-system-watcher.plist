@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>Label</key><string>com.ncz.hive-system-watcher</string>
+  <key>ProgramArguments</key><array>
+    <string>/opt/homebrew/bin/python3</string>
+    <string>/Users/jasonperlow/hive-watcher/system_watcher.py</string>
+  </array>
+  <key>EnvironmentVariables</key><dict>
+    <key>HIVE_URL</key><string>http://BUS_HOST:PORT</string>
+    <key>CLAIM_JOBS</key><string>0</string>
+    <key>AGENT_HOST</key><string>studio</string>
+    <key>HIVE_WATCHER_PLUGINS</key><string>/Users/jasonperlow/hive-watcher/process_probe.py</string>
+    <key>HIVE_PROBE_PROCESSES</key><string>/Users/jasonperlow/hive-watcher/studio-processes.json</string>
+    <key>PATH</key><string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+  </dict>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>ThrottleInterval</key><integer>15</integer>
+  <key>StandardOutPath</key><string>/Users/jasonperlow/hive-watcher/watcher.log</string>
+  <key>StandardErrorPath</key><string>/Users/jasonperlow/hive-watcher/watcher.log</string>
+</dict></plist>

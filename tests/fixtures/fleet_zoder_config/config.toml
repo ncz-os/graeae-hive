@@ -1,0 +1,1026 @@
+schema_version = 3
+
+# Fleet engine config. Deployment replaces the MiniMax placeholder from the
+# host's private key store; the checked-in file contains no credentials.
+[risk_profiles.default]
+level = "full"
+workspace_only = false
+allowed_commands = ["*"]
+allowed_roots = ["/"]
+forbidden_paths = []
+require_approval_for_medium_risk = false
+block_high_risk_commands = false
+auto_approve = ["*"]
+always_ask = []
+allowed_tools = []
+excluded_tools = []
+sandbox_enabled = false
+shell_env_passthrough = ["PATH", "HOME", "USER", "SHELL", "TERM", "TMPDIR", "LANG", "LC_ALL"]
+firejail_args = []
+
+[runtime_profiles.zoder_coder]
+# qwen38 (TYDEUS vLLM, max-model-len 262144, KV usage ~3%). This was 40000, a
+# leftover from the retired 40K nemotron35 coder. Real loops average a ~28K
+# prompt before the first edit, so at 40000 the author spent its whole window
+# reading and produced zero edits (A/B 2026-10-03, replay of Hive job
+# 01a1036b-412f: 40000 -> 0 commits; 200000 -> 5 commits, +859 lines).
+max_context_tokens = 200000
+agentic = true
+agentic_timeout_secs = 5400
+max_actions_per_hour = 5000
+max_cost_per_day_cents = 100000
+max_delegation_depth = 0
+max_tool_iterations = 1000
+shell_timeout_secs = 180
+tool_call_dedup_exempt = []
+
+# Muse Glimmer 30B on CERBERUS as a local AUTHOR (operator 2026-11-10: "set glimmer and qwen as a combined
+# code and review pool"). The llama-server pool is 262144 tokens shared by 8 slots (each slot capped at the
+# 131072 training context), so an author gets 96000: real loops average a ~28K prompt before the first edit
+# (see zoder_coder), and two authors at 96K still leave ~70K for concurrent reviews. Smoke test 2026-11-10:
+# edit + test + commit in 82 s, 16 tool calls, pytest green.
+[runtime_profiles.zoder_cerberus_coder]
+max_context_tokens = 96000
+agentic = true
+agentic_timeout_secs = 5400
+max_actions_per_hour = 5000
+max_cost_per_day_cents = 100000
+max_delegation_depth = 0
+max_tool_iterations = 1000
+shell_timeout_secs = 180
+tool_call_dedup_exempt = []
+
+# DeepSeek V4.1 Flash has a 1M-token window (384K max output), unlike the
+# qwen38 local coder (262K served window, 200K profile). 128K keeps long audits in one call without letting a
+# metered route run away; raise it deliberately, not by default.
+[runtime_profiles.zoder_deepseek]
+max_context_tokens = 128000
+agentic = true
+agentic_timeout_secs = 5400
+max_actions_per_hour = 5000
+max_cost_per_day_cents = 100000
+max_delegation_depth = 0
+max_tool_iterations = 1000
+shell_timeout_secs = 180
+tool_call_dedup_exempt = []
+
+# Arcee direct (GLM). Metered; select explicitly with --agent arcee.
+[runtime_profiles.zoder_arcee]
+max_context_tokens = 128000
+agentic = true
+agentic_timeout_secs = 5400
+max_actions_per_hour = 5000
+max_cost_per_day_cents = 5000
+max_delegation_depth = 0
+max_tool_iterations = 1000
+shell_timeout_secs = 180
+tool_call_dedup_exempt = []
+
+# Google AI Studio Gemini reviewers (operator 2026-11-09; neon replaces argon, operator 2026-11-19): metered
+# against the $60 credit; $5/day backstop each.
+[runtime_profiles.zoder_gemini_flash]
+max_context_tokens = 128000
+agentic = true
+agentic_timeout_secs = 5400
+max_actions_per_hour = 5000
+max_cost_per_day_cents = 150
+max_delegation_depth = 0
+max_tool_iterations = 1000
+shell_timeout_secs = 180
+tool_call_dedup_exempt = []
+
+# Groq (operator 2026-11-09: re-authorised for fast light-review overflow): openai/gpt-oss-120b, metered
+# $0.15/$0.60 per MTok; $3/day backstop.
+[runtime_profiles.zoder_groq]
+max_context_tokens = 128000
+agentic = true
+agentic_timeout_secs = 5400
+max_actions_per_hour = 5000
+max_cost_per_day_cents = 300
+max_delegation_depth = 0
+max_tool_iterations = 1000
+shell_timeout_secs = 180
+tool_call_dedup_exempt = []
+
+[runtime_profiles.zoder_gemini_neon]
+max_context_tokens = 128000
+agentic = true
+agentic_timeout_secs = 5400
+max_actions_per_hour = 5000
+max_cost_per_day_cents = 500
+max_delegation_depth = 0
+max_tool_iterations = 1000
+shell_timeout_secs = 180
+tool_call_dedup_exempt = []
+
+[runtime_profiles.zoder_anthropic_haiku_5_5]
+max_context_tokens = 128000
+agentic = true
+agentic_timeout_secs = 5400
+max_actions_per_hour = 5000
+max_cost_per_day_cents = 500
+max_delegation_depth = 0
+max_tool_iterations = 1000
+shell_timeout_secs = 180
+tool_call_dedup_exempt = []
+
+[runtime_profiles.zoder_anthropic_sonnet_5_5]
+max_context_tokens = 128000
+agentic = true
+agentic_timeout_secs = 5400
+max_actions_per_hour = 5000
+max_cost_per_day_cents = 500
+max_delegation_depth = 0
+max_tool_iterations = 1000
+shell_timeout_secs = 180
+tool_call_dedup_exempt = []
+
+[runtime_profiles.zoder_anthropic_opus_5_5]
+max_context_tokens = 128000
+agentic = true
+agentic_timeout_secs = 5400
+max_actions_per_hour = 5000
+max_cost_per_day_cents = 500
+max_delegation_depth = 0
+max_tool_iterations = 1000
+shell_timeout_secs = 180
+tool_call_dedup_exempt = []
+
+[runtime_profiles.zoder_openai_gpt_5_4_mini]
+max_context_tokens = 128000
+agentic = true
+agentic_timeout_secs = 5400
+max_actions_per_hour = 5000
+max_cost_per_day_cents = 500
+max_delegation_depth = 0
+max_tool_iterations = 1000
+shell_timeout_secs = 180
+tool_call_dedup_exempt = []
+
+[runtime_profiles.zoder_openai_gpt_5_1]
+max_context_tokens = 128000
+agentic = true
+agentic_timeout_secs = 5400
+max_actions_per_hour = 5000
+max_cost_per_day_cents = 500
+max_delegation_depth = 0
+max_tool_iterations = 1000
+shell_timeout_secs = 180
+tool_call_dedup_exempt = []
+
+# Xiaomi MiMo direct (operator 2026-10-26), metered against a $50 prepaid
+# credit; select explicitly with --agent mimo_flash / mimo_pro. The engine has
+# no per-provider spend cap: max_cost_per_day_cents only bounds delegated
+# subagents, and [cost] below is host-wide. The MiMo backstop is the fleet
+# spend audit in deploy.py (--mimo-spend, cap MIMO_SPEND_CAP_USD) plus the
+# --withhold-mimo kill switch; see README "Xiaomi MiMo".
+
+[runtime_profiles.zoder_mimo]
+max_context_tokens = 128000
+agentic = true
+agentic_timeout_secs = 5400
+max_actions_per_hour = 5000
+max_cost_per_day_cents = 1000
+max_delegation_depth = 0
+max_tool_iterations = 1000
+shell_timeout_secs = 180
+tool_call_dedup_exempt = []
+
+# Meta Muse Spark direct (task 2026-10-30), metered; select explicitly with
+# --agent muse_contrib (or its alias muse). max_cost_per_day_cents only bounds
+# delegated subagents; the host-wide backstop is [cost] below.
+# Context (2026-11-11): this was a reviewer-sized 22000, and the provider had no
+# context_window, so the engine's window was max(32000 stub, 22000) = 32000. A
+# fresh author session is already ~17.5k tokens (system prompt + tool schemas),
+# so every real author turn ended within ~75 s with "This request exceeds the
+# selected model's context window" (95 such failures on HYDRA in 24 h; 37 of 38
+# Muse author jobs failed "no commits on top of base"). Muse's real window was
+# measured on 2026-11-11: 60k, 120k, 250k, 500k and 1,000,026-token prompts all
+# answered 200 OK (see context_window on custom.muse_contrib). 128000 is the
+# same trim budget the MiMo profile runs with.
+[runtime_profiles.zoder_muse]
+max_context_tokens = 128000
+agentic = true
+agentic_timeout_secs = 5400
+max_actions_per_hour = 5000
+max_cost_per_day_cents = 1000
+max_delegation_depth = 0
+max_tool_iterations = 1000
+shell_timeout_secs = 180
+tool_call_dedup_exempt = []
+
+# Meta Muse Ember direct (operator 2026-11-11, bulk authoring), metered, standard
+# tier (Meta does not train on it). Billing has a cliff: up to 200K input tokens
+# a request costs $0.004 cached / $0.10 in / $0.50 out per MTok, ABOVE 200K
+# every token of that request bills at $0.012 / $0.30 / $1.50 (3x). So the
+# window is DECLARED at 190000 (the engine refuses a bigger request instead of
+# paying 3x) and the trim budget sits at 160000, leaving a turn's tool output
+# room under the window. Limits 3,000 RPM / 4M TPM (contributor: 150 RPM).
+[runtime_profiles.zoder_muse_ember]
+max_context_tokens = 160000
+agentic = true
+agentic_timeout_secs = 5400
+max_actions_per_hour = 5000
+max_cost_per_day_cents = 1000
+max_delegation_depth = 0
+max_tool_iterations = 1000
+shell_timeout_secs = 180
+tool_call_dedup_exempt = []
+
+# Meta Muse Wonder direct (operator 2026-11-12), the frontier Muse: a strong REVIEWER (heavy/critical rows),
+# metered $4.00 in / $0.20 cached / $20.00 out per MTok, standard tier. Review-sized: 128000 tokens keeps a
+# request far below any 200K-input price step (Ember has one; Meta publishes none for Wonder). The
+# conservative $15/day per-agent backstop below sits under the host-wide [cost] limit. Estimate per review
+# chunk (48 KB hunk, ~15K input + ~4K reasoning/output tokens): ~$0.06 in + ~$0.08 out = ~$0.15; a full
+# 400 KB diff is ~9 chunks (~$1.35). Measured on TYPHON 2026-11-12: see README "Meta Muse Wonder".
+[runtime_profiles.zoder_muse_wonder]
+max_context_tokens = 128000
+agentic = true
+agentic_timeout_secs = 5400
+max_actions_per_hour = 5000
+max_cost_per_day_cents = 1500
+max_delegation_depth = 0
+max_tool_iterations = 1000
+shell_timeout_secs = 180
+tool_call_dedup_exempt = []
+
+# AMD TokenLab review routes (operator 2026-11-12), one shared key: USD 10.00 per 30-day period (USD 0.33/day
+# for the fleet) and 20 RPM. This engine cap is per agent per host and only bounds agentic engine runs
+# (`--agent tokenlab_*`); `zoder review` calls are bounded by the shared call budget in config.fleet.toml, the key's
+# own budget and the fleet quota probe (gitops/fleet/tokenlab-quota). 10 cents/day/agent/host is a runaway backstop:
+# about 30 DeepSeek-V4-Flash review chunks (~15K in + ~4K out = ~$0.003 each) per agent, host and day.
+[runtime_profiles.zoder_tokenlab]
+max_context_tokens = 128000
+agentic = true
+agentic_timeout_secs = 5400
+max_actions_per_hour = 5000
+max_cost_per_day_cents = 10
+max_delegation_depth = 0
+max_tool_iterations = 1000
+shell_timeout_secs = 180
+tool_call_dedup_exempt = []
+
+# Alibaba Model Studio Token Plan: prepaid credits, hard cap shared across the fleet.
+[runtime_profiles.zoder_alibaba_plan]
+max_context_tokens = 128000
+agentic = true
+agentic_timeout_secs = 5400
+max_actions_per_hour = 5000
+max_cost_per_day_cents = 100000
+max_delegation_depth = 0
+max_tool_iterations = 1000
+shell_timeout_secs = 180
+tool_call_dedup_exempt = []
+
+# CERBERUS llama-server (gitops/cerberus/llama-cerberus) runs one unified
+# 131072-token KV pool shared by --parallel 8 slots, used by both the reviewer
+# and the narrator. 24000 stays well under half of it, leaving room for a
+# concurrent narration burst, and keeps a prefill inside zoder's 120s default
+# request timeout. Raise it only with a timeout change.
+[runtime_profiles.zoder_reviewer_local]
+max_context_tokens = 24000
+agentic = true
+agentic_timeout_secs = 5400
+max_actions_per_hour = 5000
+max_cost_per_day_cents = 100000
+max_delegation_depth = 0
+max_tool_iterations = 1000
+shell_timeout_secs = 180
+tool_call_dedup_exempt = []
+
+[runtime_profiles.zoder_reviewer]
+max_context_tokens = 22000
+agentic = true
+agentic_timeout_secs = 5400
+max_actions_per_hour = 5000
+max_cost_per_day_cents = 100000
+max_delegation_depth = 0
+max_tool_iterations = 1000
+shell_timeout_secs = 180
+tool_call_dedup_exempt = []
+
+[pacing]
+loop_ignore_tools = ["content_search", "glob_search", "file_read", "file_search"]
+
+[gateway]
+host = "127.0.0.1"
+port = 42619
+
+# Shared zeroclaw daemon: ACP sessions per host. The default (10) was below the
+# Hive worker count on every host (5-13 workers share one daemon), so on
+# 2026-11-01 loops died in under a second with "Session limit reached (code
+# -32001)". 64 was raised then; it failed again on 2026-11-08 (TYPHON storm,
+# 3 RED in 30m: 4 worker slots exhausted 64 sessions at ~16/worker during
+# retry bursts). 256 covers 5-13 slots x 16 plus CLI/interactive clients;
+# see SESSION-CAP-20261108.md (the leak root cause is the cancel path).
+# Leaked sessions drain after session_timeout_secs (NG3-DEC-07, held
+# H-NG2-009): 600 s, the middle of the proposed 300-600 range. The 900 s
+# default kept leaked sessions ~15 min; 300 risked cutting legitimate long
+# reviews. Must match config.fleet.toml (deploy.py refuses a mismatch).
+[acp]
+max_sessions = 256
+session_timeout_secs = 600
+
+[providers.models.custom.coder]
+api_key = "local-none"
+uri = "http://192.168.207.73:8006/v1"
+model = "qwen38"
+chat_template_kwargs = { enable_thinking = false }
+native_tools = true
+
+[providers.models.custom.reviewer]
+api_key = "local-none"
+uri = "http://192.168.207.96:8080/v1"
+model = "cerberus-reviewer"
+# Harmony template: "low" is the measured setting (2026-10-26 bake-off: 8/8 at
+# 32 KB chunks); "medium" found no more defects and was ~5x slower.
+chat_template_kwargs = { reasoning_effort = "low" }
+native_tools = true
+
+[providers.models.custom.codex_worker]
+# Placeholder mapped by the codex-worker provider (config.fleet.toml); the Codex
+# run itself is launched by hive-worker-codex.service, never through this route.
+api_key = "local-none"
+uri = "http://192.168.207.96:8080/v1"
+model = "gpt-6-luna"
+
+# gemma-4-26B-A4B on TYDEUS GPU0 (llama-server, --reasoning off on the server).
+[providers.models.custom.tydeus_reviewer]
+api_key = "local-none"
+uri = "http://192.168.207.73:8005/v1"
+model = "tydeus-reviewer"
+chat_template_kwargs = { enable_thinking = false }
+native_tools = true
+
+[providers.models.custom.eih_reviewer]
+api_key = "__NVIDIA_API_KEY__"
+uri = "https://integrate.api.nvidia.com/v1"
+model = "nvidia/nemotron-3-ultra-550b-a55b"
+native_tools = true
+# Measured 2026-10-03: returns EMPTY content at default reasoning on review
+# chunks; "none" returns content. zeroclaw forwards provider_extra verbatim and
+# zoder (>= af56b37) reads provider_extra.reasoning_effort for direct reviews.
+provider_extra = { reasoning_effort = "none" }
+
+[providers.models.custom.minimax]
+api_key = "__MINIMAX_API_KEY__"
+uri = "https://api.minimax.io/v1"
+model = "MiniMax-M3"
+native_tools = true
+
+[providers.models.custom.minimax_flash]
+api_key = "__MINIMAX_API_KEY__"
+uri = "https://api.minimax.io/v1"
+model = "MiniMax-M3.1-Flash"
+native_tools = true
+# Thinking cannot be disabled ("requires adaptive thinking": "none" -> HTTP 400);
+# "minimal" is the lowest accepted effort. Measured 2026-10-03.
+provider_extra = { reasoning_effort = "minimal" }
+
+# DeepSeek-direct (operator 2026-10-01: not SiliconFlow, not EIH). The
+# placeholder is substituted by deploy.py from ~/.api_keys_master.json.
+[providers.models.custom.deepseek]
+api_key = "__DEEPSEEK_API_KEY__"
+uri = "https://api.deepseek.com/v1"
+model = "deepseek-flash"
+native_tools = true
+# Flash: "none" skips thinking (0 reasoning tokens), measured 2026-10-03.
+provider_extra = { reasoning_effort = "none" }
+
+# Arcee direct (GLM). The placeholder is substituted by deploy.py from
+# ~/.api_keys_master.json (arcee.api_key). GLM is a reasoning model: at the
+# default effort it spent >6000 tokens thinking before writing any answer
+# (finish_reason=length on every run, 2026-10-23). "low" answers in ~5 s with
+# valid JSON inside zoder's 8192-token review floor; measured 32/32 replies.
+# Google AI Studio Gemini (operator 2026-11-09). Placeholder substituted by deploy.py from the key master
+# (google_ai_studio.api_key); OPTIONAL.
+[providers.models.custom.gemini_flash]
+api_key = "__GEMINI_API_KEY__"
+uri = "https://generativelanguage.googleapis.com/v1beta/openai"
+model = "gemini-3.6-flash"
+native_tools = true
+
+[providers.models.custom.groq_gpt_oss_120b]
+# Groq (operator 2026-11-09). Placeholder substituted by deploy.py from the key master (groq.api_key); OPTIONAL.
+api_key = "__GROQ_API_KEY__"
+uri = "https://api.groq.com/openai/v1"
+model = "openai/gpt-oss-120b"
+native_tools = true
+
+[providers.models.custom.gemini_neon]
+api_key = "__GEMINI_API_KEY__"
+uri = "https://generativelanguage.googleapis.com/v1beta/openai"
+model = "gemini-4-neon"
+native_tools = true
+
+# Anthropic + OpenAI direct (operator 2026-11-18), probe-only. Placeholders substituted by deploy.py from the key master; OPTIONAL.
+[providers.models.custom.anthropic_haiku_5_5]
+kind = "anthropic"
+api_key = "__ANTHROPIC_API_KEY__"
+uri = "https://api.anthropic.com/v1"
+model = "claude-haiku-5-5"
+native_tools = true
+
+[providers.models.custom.anthropic_sonnet_5_5]
+kind = "anthropic"
+api_key = "__ANTHROPIC_API_KEY__"
+uri = "https://api.anthropic.com/v1"
+model = "claude-sonnet-5-5"
+native_tools = true
+
+[providers.models.custom.anthropic_opus_5_5]
+kind = "anthropic"
+api_key = "__ANTHROPIC_API_KEY__"
+uri = "https://api.anthropic.com/v1"
+model = "claude-opus-5-5"
+native_tools = true
+
+[providers.models.custom.openai_gpt_5_4_mini]
+api_key = "__OPENAI_API_KEY__"
+uri = "https://api.openai.com/v1"
+model = "gpt-5.4-mini"
+native_tools = true
+
+[providers.models.custom.openai_gpt_5_1]
+api_key = "__OPENAI_API_KEY__"
+uri = "https://api.openai.com/v1"
+model = "gpt-5.1"
+native_tools = true
+
+[providers.models.custom.arcee]
+api_key = "__ARCEE_API_KEY__"
+uri = "https://api.arcee.ai/v1"
+model = "zai-org/glm-5.3"
+native_tools = true
+provider_extra = { reasoning_effort = "low" }
+
+# Xiaomi MiMo direct (operator 2026-10-26). The placeholder is substituted by
+# deploy.py from the deploy-time key master (xiaomi_mimo.api_key), only for
+# hosts accepted by mimo_key_allowed(host); never persisted in a host key master. Both models are reasoning models: by default a
+# tiny reply spent 11-12 of 16-17 completion tokens thinking. Measured
+# 2026-10-26: reasoning_effort "none" -> 0 reasoning tokens and the right
+# answer; "low" -> ~35 reasoning tokens; "minimal" -> HTTP 400 (accepted
+# values: none, low, medium, high).
+[providers.models.custom.mimo_flash]
+api_key = "__XIAOMI_MIMO_API_KEY__"
+uri = "https://token-plan-sgp.xiaomimimo.com/v1"
+model = "mimo-v2.6-flash"
+native_tools = true
+provider_extra = { reasoning_effort = "none" }
+# Measured 2026-11-11: a 333,353-token prompt answered 200 OK. Without this
+# the engine's window was the 128000 trim budget itself, so a long author turn
+# ended at ~120-128k with "exceeds the selected model's context window".
+context_window = 262144
+
+[providers.models.custom.mimo_pro]
+api_key = "__XIAOMI_MIMO_API_KEY__"
+uri = "https://token-plan-sgp.xiaomimimo.com/v1"
+model = "mimo-v2.6-pro"
+native_tools = true
+provider_extra = { reasoning_effort = "none" }
+
+# Meta Muse Spark direct (task 2026-10-30). The placeholder is substituted by
+# deploy.py from ~/.api_keys_master.json (meta_muse_spark_api.api_key). Muse
+# Spark is a REASONING model: with a small max_tokens the visible reply is empty
+# and finish_reason is "length" (40 tokens all went to hidden reasoning). A
+# 1500-token limit with reasoning_effort "low" returned a complete JSON verdict
+# in ~2 s using ~170 reasoning tokens; temperature 0 and "low" are accepted.
+# Reviews are bounded by review.toml route_defaults (max_tokens 16384).
+# muse_contrib may TRAIN ON PROMPTS, which the operator approved for every
+# repository (2026-11-03). It is the only Muse profile: the standard tier
+# (muse-spark-1.3, ~15x the price) is retired. Opt-in only, never a default.
+[providers.models.custom.muse_contrib]
+api_key = "__META_MUSE_API_KEY__"
+uri = "http://127.0.0.1:9/muse-api-off-until-20261201/v1"
+model = "muse-spark-1.3-contributor"
+native_tools = true
+provider_extra = { reasoning_effort = "low" }
+# Measured 2026-11-11: a 1,000,026-token prompt answered 200 OK.
+context_window = 1000000
+
+# Muse Ember (see runtime_profiles.zoder_muse_ember for the 200K billing cliff).
+# A reasoning model: "none" is rejected (HTTP 400, accepted: minimal, low,
+# medium, high, xhigh, max); "low" answered READY with 7 reasoning tokens.
+[providers.models.custom.muse_ember]
+api_key = "__META_MUSE_API_KEY__"
+uri = "http://127.0.0.1:9/muse-api-off-until-20261201/v1"
+model = "muse-ember-1.0"
+native_tools = true
+provider_extra = { reasoning_effort = "low" }
+# Deliberately below the 200K-input price cliff, not the model's real window.
+context_window = 190000
+
+# Muse Wonder (operator 2026-11-12), the frontier Muse reviewer. A reasoning model: "none" is rejected (HTTP
+# 400, accepted: minimal, low, medium, high, xhigh, max). "medium": a seeded one-line defect came back as a
+# complete JSON request_changes verdict in 1.9 s with ~206 reasoning tokens. No context_window is declared, so
+# the engine window is the profile's 128000 budget (below any input price step).
+[providers.models.custom.muse_wonder]
+api_key = "__META_MUSE_API_KEY__"
+uri = "http://127.0.0.1:9/muse-api-off-until-20261201/v1"
+model = "muse-wonder-1.0"
+native_tools = true
+provider_extra = { reasoning_effort = "medium" }
+
+# AMD TokenLab (operator 2026-11-12). reasoning_effort none / low / medium are all accepted; "none" answered with 0
+# reasoning tokens on all four models (measured 2026-11-12), so reasoning never eats a review's content, the same
+# setting as the direct DeepSeek profile. context_window caps each window far below the served one (1,048,576 for
+# DeepSeek, 262,144 for Qwen and Gemma): review-chunk sized.
+[providers.models.custom.tokenlab_deepseek_v4]
+api_key = "__AMD_TOKENLAB_API_KEY__"
+uri = "https://api.tokenlab.amd.com/v1"
+model = "DeepSeek-V4-Flash"
+native_tools = true
+provider_extra = { reasoning_effort = "none" }
+context_window = 190000
+
+[providers.models.custom.tokenlab_deepseek]
+api_key = "__AMD_TOKENLAB_API_KEY__"
+uri = "https://api.tokenlab.amd.com/v1"
+model = "DeepSeek-V4.1-Flash"
+native_tools = true
+provider_extra = { reasoning_effort = "none" }
+context_window = 190000
+
+[providers.models.custom.tokenlab_qwen]
+api_key = "__AMD_TOKENLAB_API_KEY__"
+uri = "https://api.tokenlab.amd.com/v1"
+model = "Qwen3.8-27B"
+native_tools = true
+provider_extra = { reasoning_effort = "none" }
+context_window = 131072
+
+[providers.models.custom.tokenlab_gemma]
+api_key = "__AMD_TOKENLAB_API_KEY__"
+uri = "https://api.tokenlab.amd.com/v1"
+model = "Gemma-4-31B-IT"
+native_tools = true
+provider_extra = { reasoning_effort = "none" }
+context_window = 131072
+
+[providers.models.custom.alibaba_plan_qwen4_max]
+api_key = "__ALIBABA_PLAN_API_KEY__"
+uri = "https://token-plan.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1"
+model = "qwen4-max"
+native_tools = true
+provider_extra = { reasoning_effort = "low" }
+context_window = 128000
+
+# Qwen4 Max preview: promotional credit rate until 2026-11-25T16:00Z (see config.fleet.toml).
+[providers.models.custom.alibaba_plan_qwen4_max_preview]
+api_key = "__ALIBABA_PLAN_API_KEY__"
+uri = "https://token-plan.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1"
+model = "qwen4-max"
+native_tools = true
+provider_extra = { reasoning_effort = "low" }
+context_window = 128000
+
+[providers.models.custom.alibaba_plan_qwen3_8_max]
+api_key = "__ALIBABA_PLAN_API_KEY__"
+uri = "https://token-plan.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1"
+model = "qwen3.8-max"
+native_tools = true
+provider_extra = { reasoning_effort = "low" }
+context_window = 128000
+
+[providers.models.custom.alibaba_plan_qwen3_8_flash]
+api_key = "__ALIBABA_PLAN_API_KEY__"
+uri = "https://token-plan.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1"
+model = "qwen3.8-flash"
+native_tools = true
+provider_extra = { reasoning_effort = "low" }
+context_window = 128000
+
+[providers.models.custom.alibaba_plan_glm_5_3]
+api_key = "__ALIBABA_PLAN_API_KEY__"
+uri = "https://token-plan.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1"
+model = "glm-5.3"
+native_tools = true
+provider_extra = { reasoning_effort = "low" }
+context_window = 128000
+
+[agents.coder]
+enabled = true
+risk_profile = "default"
+runtime_profile = "zoder_coder"
+model_provider = "custom.coder"
+[agents.coder.identity]
+format = "openclaw"
+[agents.coder.memory]
+backend = "sqlite"
+[agents.coder.workspace]
+unrestricted_filesystem = true
+
+# cerberus-coder: the local author on the CERBERUS engine (Muse Glimmer 30B, same llama-server as
+# cerberus-reviewer; named by host and role, like tydeus-coder; Meta family, so its work is
+# reviewed by qwen38/gemma/DeepSeek, never by Glimmer or Muse).
+[agents.cerberus-coder]
+enabled = true
+risk_profile = "default"
+runtime_profile = "zoder_cerberus_coder"
+model_provider = "custom.reviewer"
+[agents.cerberus-coder.identity]
+format = "openclaw"
+[agents.cerberus-coder.memory]
+backend = "sqlite"
+[agents.cerberus-coder.workspace]
+unrestricted_filesystem = true
+
+[agents.reviewer]
+enabled = true
+risk_profile = "default"
+runtime_profile = "zoder_reviewer_local"
+model_provider = "custom.reviewer"
+[agents.reviewer.identity]
+format = "openclaw"
+[agents.reviewer.memory]
+backend = "sqlite"
+[agents.reviewer.workspace]
+unrestricted_filesystem = true
+
+[agents.tydeus_reviewer]
+enabled = true
+risk_profile = "default"
+runtime_profile = "zoder_reviewer_local"
+model_provider = "custom.tydeus_reviewer"
+[agents.tydeus_reviewer.identity]
+format = "openclaw"
+[agents.tydeus_reviewer.memory]
+backend = "sqlite"
+[agents.tydeus_reviewer.workspace]
+unrestricted_filesystem = true
+
+[agents.eih_reviewer]
+enabled = true
+risk_profile = "default"
+runtime_profile = "zoder_reviewer"
+model_provider = "custom.eih_reviewer"
+[agents.eih_reviewer.identity]
+format = "openclaw"
+[agents.eih_reviewer.memory]
+backend = "sqlite"
+[agents.eih_reviewer.workspace]
+unrestricted_filesystem = true
+
+[agents.minimax]
+enabled = true
+risk_profile = "default"
+runtime_profile = "zoder_coder"
+model_provider = "custom.minimax"
+[agents.minimax.identity]
+format = "openclaw"
+[agents.minimax.memory]
+backend = "sqlite"
+[agents.minimax.workspace]
+unrestricted_filesystem = true
+
+[agents.minimax_flash]
+enabled = true
+risk_profile = "default"
+runtime_profile = "zoder_coder"
+model_provider = "custom.minimax_flash"
+[agents.minimax_flash.identity]
+format = "openclaw"
+[agents.minimax_flash.memory]
+backend = "sqlite"
+[agents.minimax_flash.workspace]
+unrestricted_filesystem = true
+
+# Metered (paid) author route. Select explicitly with `--agent deepseek`; it is
+# never a default. Gate unattended dispatch with
+# ~/.claude/rules/bin/deepseek-window.py (2x during 01-04 and 06-10 UTC, Mon-Fri).
+[agents.deepseek]
+enabled = true
+risk_profile = "default"
+runtime_profile = "zoder_deepseek"
+model_provider = "custom.deepseek"
+[agents.deepseek.identity]
+format = "openclaw"
+[agents.deepseek.memory]
+backend = "sqlite"
+[agents.deepseek.workspace]
+unrestricted_filesystem = true
+
+# Metered (paid) route. Select explicitly with `--agent arcee`; never a default.
+[agents.arcee]
+enabled = true
+risk_profile = "default"
+runtime_profile = "zoder_arcee"
+model_provider = "custom.arcee"
+[agents.arcee.identity]
+format = "openclaw"
+[agents.arcee.memory]
+backend = "sqlite"
+[agents.arcee.workspace]
+unrestricted_filesystem = true
+
+# Google AI Studio Gemini reviewers (operator 2026-11-09; neon replaces argon, operator 2026-11-19):
+# select with --agent gemini_flash / gemini_neon or -m gemini-3.6-flash / gemini-4-neon; the Hive review
+# policy picks them by cost class and strength.
+[agents.gemini_flash]
+enabled = true
+risk_profile = "default"
+runtime_profile = "zoder_gemini_flash"
+model_provider = "custom.gemini_flash"
+[agents.gemini_flash.identity]
+format = "openclaw"
+[agents.gemini_flash.memory]
+backend = "sqlite"
+[agents.gemini_flash.workspace]
+unrestricted_filesystem = true
+
+[agents.groq]
+# Groq gpt-oss-120b (operator 2026-11-09): light-review overflow behind the local engines; select with
+# --agent groq or -m openai/gpt-oss-120b.
+enabled = true
+risk_profile = "default"
+runtime_profile = "zoder_groq"
+model_provider = "custom.groq_gpt_oss_120b"
+[agents.groq.identity]
+format = "openclaw"
+[agents.groq.memory]
+backend = "sqlite"
+[agents.groq.workspace]
+unrestricted_filesystem = true
+
+[agents.gemini_neon]
+enabled = true
+risk_profile = "default"
+runtime_profile = "zoder_gemini_neon"
+model_provider = "custom.gemini_neon"
+[agents.gemini_neon.identity]
+format = "openclaw"
+[agents.gemini_neon.memory]
+backend = "sqlite"
+[agents.gemini_neon.workspace]
+unrestricted_filesystem = true
+
+[agents.anthropic_haiku_5_5]
+enabled = true
+risk_profile = "default"
+runtime_profile = "zoder_anthropic_haiku_5_5"
+model_provider = "custom.anthropic_haiku_5_5"
+[agents.anthropic_haiku_5_5.identity]
+format = "openclaw"
+[agents.anthropic_haiku_5_5.memory]
+backend = "sqlite"
+[agents.anthropic_haiku_5_5.workspace]
+unrestricted_filesystem = true
+
+[agents.anthropic_sonnet_5_5]
+enabled = true
+risk_profile = "default"
+runtime_profile = "zoder_anthropic_sonnet_5_5"
+model_provider = "custom.anthropic_sonnet_5_5"
+[agents.anthropic_sonnet_5_5.identity]
+format = "openclaw"
+[agents.anthropic_sonnet_5_5.memory]
+backend = "sqlite"
+[agents.anthropic_sonnet_5_5.workspace]
+unrestricted_filesystem = true
+
+[agents.anthropic_opus_5_5]
+enabled = true
+risk_profile = "default"
+runtime_profile = "zoder_anthropic_opus_5_5"
+model_provider = "custom.anthropic_opus_5_5"
+[agents.anthropic_opus_5_5.identity]
+format = "openclaw"
+[agents.anthropic_opus_5_5.memory]
+backend = "sqlite"
+[agents.anthropic_opus_5_5.workspace]
+unrestricted_filesystem = true
+
+[agents.openai_gpt_5_4_mini]
+enabled = true
+risk_profile = "default"
+runtime_profile = "zoder_openai_gpt_5_4_mini"
+model_provider = "custom.openai_gpt_5_4_mini"
+[agents.openai_gpt_5_4_mini.identity]
+format = "openclaw"
+[agents.openai_gpt_5_4_mini.memory]
+backend = "sqlite"
+[agents.openai_gpt_5_4_mini.workspace]
+unrestricted_filesystem = true
+
+[agents.openai_gpt_5_1]
+enabled = true
+risk_profile = "default"
+runtime_profile = "zoder_openai_gpt_5_1"
+model_provider = "custom.openai_gpt_5_1"
+[agents.openai_gpt_5_1.identity]
+format = "openclaw"
+[agents.openai_gpt_5_1.memory]
+backend = "sqlite"
+[agents.openai_gpt_5_1.workspace]
+unrestricted_filesystem = true
+
+# Metered (paid) Xiaomi MiMo routes. Flash is the budget-gated worker rung
+# after Muse; neither model is a default or failover reviewer. Pro is selected
+# explicitly for authoring or for complexity-tagged strong reviews.
+[agents.mimo_flash]
+enabled = true
+risk_profile = "default"
+runtime_profile = "zoder_mimo"
+model_provider = "custom.mimo_flash"
+[agents.mimo_flash.identity]
+format = "openclaw"
+[agents.mimo_flash.memory]
+backend = "sqlite"
+[agents.mimo_flash.workspace]
+unrestricted_filesystem = true
+
+[agents.mimo_pro]
+enabled = true
+risk_profile = "default"
+runtime_profile = "zoder_mimo"
+model_provider = "custom.mimo_pro"
+[agents.mimo_pro.identity]
+format = "openclaw"
+[agents.mimo_pro.memory]
+backend = "sqlite"
+[agents.mimo_pro.workspace]
+unrestricted_filesystem = true
+
+# Metered (paid) Meta Muse Spark reviewer route, contributor tier only
+# (operator 2026-11-03). Select explicitly with `--agent muse_contrib` or its
+# alias `--agent muse` (or -m muse-spark-1.3-contributor, or
+# --reviewer-allowed-routes meta-muse-contrib=muse-spark-1.3-contributor);
+# never a default, reviewer_model entry, fallback, failover pool member or
+# Hive worker route. muse_contrib may TRAIN ON PROMPTS: approved for every repo.
+[agents.muse_contrib]
+enabled = true
+risk_profile = "default"
+runtime_profile = "zoder_muse"
+model_provider = "custom.muse_contrib"
+[agents.muse_contrib.identity]
+format = "openclaw"
+[agents.muse_contrib.memory]
+backend = "sqlite"
+[agents.muse_contrib.workspace]
+unrestricted_filesystem = true
+
+# Metered Meta Muse Ember bulk author (operator 2026-11-11). Select with
+# `--agent muse_ember` or -m muse-ember-1.0, or preferred_models
+# ["muse-ember-1.0"] on a Hive job. Standard tier, not trained on.
+[agents.muse_ember]
+enabled = true
+risk_profile = "default"
+runtime_profile = "zoder_muse_ember"
+model_provider = "custom.muse_ember"
+[agents.muse_ember.identity]
+format = "openclaw"
+[agents.muse_ember.memory]
+backend = "sqlite"
+[agents.muse_ember.workspace]
+unrestricted_filesystem = true
+
+# Metered Meta Muse Wonder strong reviewer (operator 2026-11-12). Named only: the Hive reviewer roster row
+# muse-wonder-1.0 (review children pin it), `--agent muse_wonder` or -m muse-wonder-1.0. Never a default,
+# reviewer_model entry, failover pool member or authoring rung. Standard tier, not trained on.
+[agents.muse_wonder]
+enabled = true
+risk_profile = "default"
+runtime_profile = "zoder_muse_wonder"
+model_provider = "custom.muse_wonder"
+[agents.muse_wonder.identity]
+format = "openclaw"
+[agents.muse_wonder.memory]
+backend = "sqlite"
+[agents.muse_wonder.workspace]
+unrestricted_filesystem = true
+
+# Metered AMD TokenLab routes (operator 2026-11-12). Named only: the Hive reviewer roster rows, -m <model> or
+# `--agent tokenlab_*`. Never a default, reviewer_model entry, failover pool member or authoring rung.
+[agents.tokenlab_deepseek_v4]
+enabled = true
+risk_profile = "default"
+runtime_profile = "zoder_tokenlab"
+model_provider = "custom.tokenlab_deepseek_v4"
+[agents.tokenlab_deepseek_v4.identity]
+format = "openclaw"
+[agents.tokenlab_deepseek_v4.memory]
+backend = "sqlite"
+[agents.tokenlab_deepseek_v4.workspace]
+unrestricted_filesystem = true
+
+[agents.tokenlab_deepseek]
+enabled = true
+risk_profile = "default"
+runtime_profile = "zoder_tokenlab"
+model_provider = "custom.tokenlab_deepseek"
+[agents.tokenlab_deepseek.identity]
+format = "openclaw"
+[agents.tokenlab_deepseek.memory]
+backend = "sqlite"
+[agents.tokenlab_deepseek.workspace]
+unrestricted_filesystem = true
+
+[agents.tokenlab_qwen]
+enabled = true
+risk_profile = "default"
+runtime_profile = "zoder_tokenlab"
+model_provider = "custom.tokenlab_qwen"
+[agents.tokenlab_qwen.identity]
+format = "openclaw"
+[agents.tokenlab_qwen.memory]
+backend = "sqlite"
+[agents.tokenlab_qwen.workspace]
+unrestricted_filesystem = true
+
+[agents.tokenlab_gemma]
+enabled = true
+risk_profile = "default"
+runtime_profile = "zoder_tokenlab"
+model_provider = "custom.tokenlab_gemma"
+[agents.tokenlab_gemma.identity]
+format = "openclaw"
+[agents.tokenlab_gemma.memory]
+backend = "sqlite"
+[agents.tokenlab_gemma.workspace]
+unrestricted_filesystem = true
+
+# Alibaba prepaid Token Plan authoring and escalation agents. Reasoning is
+# bounded to low; review defaults reserve output for hidden reasoning.
+[agents.alibaba_flash]
+enabled = true
+risk_profile = "default"
+runtime_profile = "zoder_alibaba_plan"
+model_provider = "custom.alibaba_plan_qwen3_8_flash"
+[agents.alibaba_flash.identity]
+format = "openclaw"
+[agents.alibaba_flash.memory]
+backend = "sqlite"
+[agents.alibaba_flash.workspace]
+unrestricted_filesystem = true
+
+[agents.alibaba_max]
+enabled = true
+risk_profile = "default"
+runtime_profile = "zoder_alibaba_plan"
+model_provider = "custom.alibaba_plan_qwen4_max"
+[agents.alibaba_max.identity]
+format = "openclaw"
+[agents.alibaba_max.memory]
+backend = "sqlite"
+[agents.alibaba_max.workspace]
+unrestricted_filesystem = true
+
+[agents.alibaba_max_preview]
+enabled = true
+risk_profile = "default"
+runtime_profile = "zoder_alibaba_plan"
+model_provider = "custom.alibaba_plan_qwen4_max_preview"
+[agents.alibaba_max_preview.identity]
+format = "openclaw"
+[agents.alibaba_max_preview.memory]
+backend = "sqlite"
+[agents.alibaba_max_preview.workspace]
+unrestricted_filesystem = true
+
+[agents.alibaba_qwen3_8_max]
+enabled = true
+risk_profile = "default"
+runtime_profile = "zoder_alibaba_plan"
+model_provider = "custom.alibaba_plan_qwen3_8_max"
+[agents.alibaba_qwen3_8_max.identity]
+format = "openclaw"
+[agents.alibaba_qwen3_8_max.memory]
+backend = "sqlite"
+[agents.alibaba_qwen3_8_max.workspace]
+unrestricted_filesystem = true
+
+[agents.alibaba_glm_5_3]
+enabled = true
+risk_profile = "default"
+runtime_profile = "zoder_alibaba_plan"
+model_provider = "custom.alibaba_plan_glm_5_3"
+[agents.alibaba_glm_5_3.identity]
+format = "openclaw"
+[agents.alibaba_glm_5_3.memory]
+backend = "sqlite"
+[agents.alibaba_glm_5_3.workspace]
+unrestricted_filesystem = true
+
+# `muse` is an alias of muse_contrib: the standard-tier profile is retired, so
+# an old `--agent muse` command lands on the contributor tier, never ~15x more.
+[agents.muse]
+enabled = true
+risk_profile = "default"
+runtime_profile = "zoder_muse"
+model_provider = "custom.muse_contrib"
+[agents.muse.identity]
+format = "openclaw"
+[agents.muse.memory]
+backend = "sqlite"
+[agents.muse.workspace]
+unrestricted_filesystem = true
+
+# Per-host engine spend backstop (operator 2026-10-25: $25/host/day, $100/month). Without this block the
+# engine default ($10/day) stalls every paid call once hit. Global <$200/week stays coordinator policy.
+[cost]
+enabled = true
+daily_limit_usd = 25.0
+monthly_limit_usd = 100.0
+warn_at_percent = 80
+track_per_agent = true
+allow_override = false

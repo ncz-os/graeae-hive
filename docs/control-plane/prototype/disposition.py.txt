@@ -1,0 +1,325 @@
+"""Disposition engine: every stuck row ends in an automatic action or a
+named human question with an owner, a deadline and a reason.
+
+This replaces "classification that does not drive action" (logjam 10) and
+the needs-review rows that sit forever after reruns are exhausted (logjam 4).
+
+The engine is a *total* function over :class:`RowFacts`: tests enumerate the
+whole fact space and assert there is no input for which it returns nothing,
+and that every row older than its state's timeout either gets an automatic
+action or a question addressed to a named owner.
+
+Design rules encoded here:
+
+* Each lifecycle state has exactly one owning loop and a timeout. A row that
+  exceeds the timeout escalates (owner question) unless an automatic remedy
+  exists. ``Disposition.escalate_at`` is always populated.
+* Automatic remedies are tiered (``Tier``): AUTO runs unattended; APPROVAL
+  requires an operator click; NEVER is never automatic (kernel/image repos
+  to apply mode, reimage/reboot, key placement, force-push to the primary
+  forge, spending past caps, LLM supervisor live).
+* Empty deliveries: rerun once on a *different* model family, then a
+  different host; after that close with evidence or re-plan by splitting.
+* Fix exhausted: re-plan with a different family once; then split the task
+  when the diff is large; then a precise human question naming the row, the
+  attempts and the last failure.
+* Stale approval / verdict-only descendant: re-prove descent; if the delta is
+  non-code, carry the verdict; otherwise ask for a delta review (not a full
+  re-review).
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from enum import Enum
+
+
+class State(str, Enum):
+    """Lifecycle states of a job/branch. One owner loop and timeout each."""
+
+    QUEUED = "queued"
+    PLACING = "placing"
+    AUTHORING = "authoring"
+    VERIFYING = "verifying"
+    AWAITING_REVIEW = "awaiting_review"
+    REVIEW_CHANGES = "review_changes_requested"
+    MERGE_READY = "merge_ready"
+    MERGING = "merging"
+    MERGED = "merged"
+    DEPLOYING = "deploying"
+    DEPLOYED = "deployed"
+    NEEDS_HUMAN = "needs_human"
+    CLOSED = "closed"
+
+
+class Loop(str, Enum):
+    PLACER = "placer"
+    WORKER = "worker"
+    VERIFIER = "verifier"
+    REVIEWER = "reviewer"
+    MERGE_TRAIN = "merge_train"
+    DEPLOYER = "deployer"
+    DISPOSITION = "disposition"
+    HUMAN = "human"
+
+
+# state -> (owner loop, timeout minutes before the disposition engine acts)
+OWNERSHIP: dict[State, tuple[Loop, float]] = {
+    State.QUEUED: (Loop.PLACER, 30),
+    State.PLACING: (Loop.PLACER, 15),
+    State.AUTHORING: (Loop.WORKER, 120),
+    State.VERIFYING: (Loop.VERIFIER, 90),
+    State.AWAITING_REVIEW: (Loop.REVIEWER, 180),
+    State.REVIEW_CHANGES: (Loop.WORKER, 120),
+    State.MERGE_READY: (Loop.MERGE_TRAIN, 60),
+    State.MERGING: (Loop.MERGE_TRAIN, 90),
+    State.MERGED: (Loop.DEPLOYER, 240),
+    State.DEPLOYING: (Loop.DEPLOYER, 30),
+    State.DEPLOYED: (Loop.DISPOSITION, 0),
+    State.NEEDS_HUMAN: (Loop.HUMAN, 24 * 60),
+    State.CLOSED: (Loop.DISPOSITION, 0),
+}
+
+
+class Tier(str, Enum):
+    AUTO = "automatic"
+    APPROVAL = "needs_approval"
+    NEVER = "never_automatic"
+
+
+class Action(str, Enum):
+    WAIT = "wait"
+    PLACE_ELSEWHERE = "place_on_other_host"
+    RELAX_PIN = "convert_pin_to_requirement"
+    RERUN_OTHER_FAMILY = "rerun_with_other_model_family"
+    RERUN_OTHER_HOST = "rerun_on_other_host"
+    SPLIT_TASK = "split_task"
+    CLOSE_WITH_EVIDENCE = "close_with_evidence"
+    SUBMIT_REVIEW = "submit_review"
+    DELTA_REVIEW = "submit_delta_review"
+    CARRY_VERDICT = "carry_verdict_to_descendant"
+    ACCEPT_LOW_FINDINGS = "merge_with_follow_up_issue"
+    REBASE = "rebase_onto_target"
+    RETARGET = "retarget_to_configured_branch"
+    MERGE = "merge"
+    DEPLOY = "deploy"
+    ROLLBACK = "rollback"
+    MARK_SUPERSEDED = "mark_superseded"
+    ASK_HUMAN = "ask_human"
+
+
+# the 28 triage classes the production triage view emits (brief, logjam 10)
+class Triage(str, Enum):
+    ACTIONABLE = "actionable"
+    SUPERSEDED = "superseded"
+    STALE = "stale"
+    EMPTY_DELIVERY = "empty_delivery"
+    FIX_EXHAUSTED = "fix_exhausted"
+    STALE_BASE = "stale_base"
+    REVIEWER_UNAVAILABLE = "reviewer_unavailable"
+    AWAITING_REVIEW = "awaiting_review"
+    APPROVED_UNMERGED = "approved_unmerged"
+    APPROVAL_NOT_PROVEN = "approval_not_proven"
+    STALE_APPROVAL = "stale_approval"
+    HEAD_MISMATCH = "review_head_mismatch"
+    WEAK_APPROVAL = "weak_approval_no_quorum"
+    TARGET_MISMATCH = "target_mismatch"
+    REPO_NOT_CONFIGURED = "repo_not_configured"
+    PROTECTED = "protected"
+    DLQ_PROTECTED = "dlq_protected"
+    BUDGET_SPENT = "budget_spent"
+    CLONE_FAILED = "clone_failed"
+    BRANCH_NOT_FOUND = "branch_not_found"
+    DELIVERY_INTEGRITY = "delivery_integrity_check_failed"
+    EVIDENCE_MISSING = "completion_evidence_missing"
+    ATTRIBUTION_VIOLATION = "attribution_violation"
+    NO_REPO_MAPPING = "no_repo_mapping"
+    PIN_UNSATISFIABLE = "host_pin_unsatisfiable"
+    LOOP_TIMEOUT = "loop_timeout"
+    LOOP_CRASH = "loop_crash"
+    UNKNOWN = "unknown"
+
+
+@dataclass
+class RowFacts:
+    job_id: str
+    state: State
+    triage: Triage
+    age_min: float  # time in the current state
+    attempts: int = 0  # author runs so far
+    families_tried: frozenset[str] = frozenset()
+    hosts_tried: frozenset[str] = frozenset()
+    has_commits: bool = False
+    diff_lines: int = 0
+    review_rounds: int = 0
+    worst_open_severity: str | None = None  # low|medium|high|None
+    rebase_clean: bool | None = None
+    delta_is_code: bool = True
+    repo_class: str = "normal"  # normal|kernel|image
+    budget_left: bool = True
+    other_family_available: bool = True
+    other_host_available: bool = True
+    submitter: str = "operator"
+    repo_owner: str = "operator"
+
+
+@dataclass
+class Disposition:
+    job_id: str
+    owner: Loop
+    action: Action
+    tier: Tier
+    waiting_for: str
+    escalate_at_min: float  # minutes from the row entering its state
+    reason: str
+    question: str | None = None  # present iff action == ASK_HUMAN
+    human: str | None = None
+    evidence: dict = field(default_factory=dict)
+
+
+MAX_ATTEMPTS = 3
+MAX_REVIEW_ROUNDS = 2
+SPLIT_DIFF_LINES = 400
+
+
+def _ask(f: RowFacts, who: str, q: str, waiting: str = "human decision") -> Disposition:
+    owner, timeout = OWNERSHIP[f.state]
+    return Disposition(
+        f.job_id, Loop.HUMAN, Action.ASK_HUMAN, Tier.APPROVAL, waiting,
+        escalate_at_min=timeout, reason=f.triage.value, question=q, human=who,
+        evidence={"attempts": f.attempts, "families": sorted(f.families_tried), "hosts": sorted(f.hosts_tried)},
+    )
+
+
+def _auto(f: RowFacts, owner: Loop, action: Action, waiting: str, reason: str, tier: Tier = Tier.AUTO) -> Disposition:
+    _, timeout = OWNERSHIP[f.state]
+    return Disposition(f.job_id, owner, action, tier, waiting, escalate_at_min=timeout, reason=reason)
+
+
+def decide(f: RowFacts) -> Disposition:
+    """Total function: always returns a Disposition."""
+    owner, timeout = OWNERSHIP[f.state]
+    t = f.triage
+
+    # ---- terminal-ish states --------------------------------------------
+    if f.state in (State.DEPLOYED, State.CLOSED):
+        return _auto(f, Loop.DISPOSITION, Action.WAIT, "nothing", "terminal")
+    if t is Triage.SUPERSEDED:
+        return _auto(f, Loop.DISPOSITION, Action.MARK_SUPERSEDED, "nothing", "a later row of the same kind is done")
+
+    # ---- hard limits: never automatic -------------------------------------
+    if t is Triage.PROTECTED or t is Triage.DLQ_PROTECTED:
+        return _ask(f, f.repo_owner, f"{f.job_id}: protected row ({t.value}); release, close, or keep protected?")
+    if t is Triage.ATTRIBUTION_VIOLATION:
+        return _ask(f, f.repo_owner, f"{f.job_id}: commits carry AI attribution that the scrub hook could not strip; rewrite branch or close?")
+    if t is Triage.BUDGET_SPENT:
+        return _ask(f, "operator", f"{f.job_id}: spend cap reached ({sorted(f.families_tried)}); raise cap for this row or close?")
+
+    # ---- placement class ----------------------------------------------
+    if t is Triage.PIN_UNSATISFIABLE:
+        return _auto(f, Loop.PLACER, Action.RELAX_PIN, "a host matching the derived requirement",
+                     "legacy eligible_hosts pin names no live host; derive requirement from kind and re-offer")
+    if t is Triage.NO_REPO_MAPPING:
+        return _ask(f, f.submitter, f"{f.job_id}: repo is not in the registry; add mapping or close?")
+    if f.state in (State.QUEUED, State.PLACING):
+        if f.age_min > timeout:
+            if f.other_host_available:
+                return _auto(f, Loop.PLACER, Action.PLACE_ELSEWHERE, "free slot on a capable host", "queued past timeout")
+            return _ask(f, "operator", f"{f.job_id}: no host satisfies its requirement after {int(f.age_min)} min; add capacity or relax requirement?")
+        return _auto(f, Loop.PLACER, Action.WAIT, "capable host with headroom", "within placement timeout")
+
+    # ---- authoring failures -------------------------------------------
+    if t in (Triage.CLONE_FAILED, Triage.BRANCH_NOT_FOUND):
+        if f.attempts < 2 and f.other_host_available:
+            return _auto(f, Loop.WORKER, Action.RERUN_OTHER_HOST, "worker slot", "transport-class clone failure, retry elsewhere once")
+        return _ask(f, f.submitter, f"{f.job_id}: branch/clone target unavailable after {f.attempts} attempts; fix the brief or close?")
+    if t in (Triage.LOOP_TIMEOUT, Triage.LOOP_CRASH):
+        if f.attempts < MAX_ATTEMPTS and f.other_host_available:
+            return _auto(f, Loop.WORKER, Action.RERUN_OTHER_HOST, "worker slot", f"{t.value}; attempt {f.attempts + 1} on another host")
+        return _ask(f, "operator", f"{f.job_id}: {t.value} on {len(f.hosts_tried)} hosts; split task or close?")
+    if t is Triage.EMPTY_DELIVERY:
+        if f.attempts < 2 and f.other_family_available:
+            return _auto(f, Loop.WORKER, Action.RERUN_OTHER_FAMILY, "worker slot on a different model family", "empty delivery; author produced no commits")
+        if f.attempts < MAX_ATTEMPTS and f.other_host_available:
+            return _auto(f, Loop.WORKER, Action.RERUN_OTHER_HOST, "worker slot", "empty delivery twice; try another host")
+        return _auto(f, Loop.DISPOSITION, Action.CLOSE_WITH_EVIDENCE, "nothing",
+                     f"empty delivery after {f.attempts} attempts across {len(f.families_tried)} families; no work lost")
+    if t is Triage.FIX_EXHAUSTED:
+        if f.other_family_available and len(f.families_tried) < 2:
+            return _auto(f, Loop.WORKER, Action.RERUN_OTHER_FAMILY, "worker slot on a different model family", "author ladder exhausted; re-plan with another family")
+        if f.diff_lines > SPLIT_DIFF_LINES:
+            return _auto(f, Loop.WORKER, Action.SPLIT_TASK, "planner", f"diff {f.diff_lines} lines > {SPLIT_DIFF_LINES}; split into smaller jobs")
+        return _ask(f, f.submitter, f"{f.job_id}: {f.attempts} author attempts in {len(f.families_tried)} families failed; last failure attached. Re-plan, split by hand, or close?")
+    if t in (Triage.DELIVERY_INTEGRITY, Triage.EVIDENCE_MISSING):
+        if f.has_commits:
+            return _auto(f, Loop.VERIFIER, Action.SUBMIT_REVIEW, "reviewer", "commits exist; verify delivery and review instead of trusting the worker's evidence")
+        return _auto(f, Loop.DISPOSITION, Action.CLOSE_WITH_EVIDENCE, "nothing", "no commits and no evidence; nothing to keep")
+
+    # ---- review class ---------------------------------------------------
+    if t is Triage.REVIEWER_UNAVAILABLE:
+        if f.age_min > timeout:
+            return _ask(f, "operator", f"{f.job_id}: no non-author reviewer family available for {int(f.age_min)} min (credits/quota); enable a route or accept local-only review for this repo?")
+        return _auto(f, Loop.REVIEWER, Action.WAIT, "a non-author reviewer route with capacity", "reviewer routes saturated or out of credit")
+    if t is Triage.AWAITING_REVIEW:
+        if f.age_min > timeout:
+            return _auto(f, Loop.REVIEWER, Action.SUBMIT_REVIEW, "reviewer", "review overdue; resubmit on the next eligible route")
+        return _auto(f, Loop.REVIEWER, Action.WAIT, "review verdict", "within review timeout")
+    if t is Triage.WEAK_APPROVAL:
+        if f.age_min > timeout:
+            return _auto(f, Loop.REVIEWER, Action.SUBMIT_REVIEW, "strong reviewer", "weak approval only; strong reviewer overdue")
+        return _auto(f, Loop.REVIEWER, Action.WAIT, "strong reviewer verdict for quorum", "one local approval, quorum not met")
+    if f.state is State.AUTHORING and f.age_min > timeout:
+        if f.attempts < MAX_ATTEMPTS and f.other_host_available:
+            return _auto(f, Loop.WORKER, Action.RERUN_OTHER_HOST, "worker slot", "author run exceeded its timeout; lease reclaimed, re-offer elsewhere")
+        return _ask(f, "operator", f"{f.job_id}: author run exceeded {int(timeout)} min {f.attempts} times; split or close?")
+    if f.state is State.VERIFYING and f.age_min > timeout:
+        return _ask(f, "operator", f"{f.job_id}: verification exceeded {int(timeout)} min; build host hung?")
+    if t in (Triage.HEAD_MISMATCH, Triage.STALE_APPROVAL, Triage.APPROVAL_NOT_PROVEN):
+        if not f.delta_is_code:
+            return _auto(f, Loop.REVIEWER, Action.CARRY_VERDICT, "descent proof", "verdict-only descendant; delta is non-code")
+        return _auto(f, Loop.REVIEWER, Action.DELTA_REVIEW, "reviewer", "head moved after verdict; review only the delta")
+    if f.state is State.REVIEW_CHANGES:
+        if f.review_rounds >= MAX_REVIEW_ROUNDS:
+            if f.worst_open_severity in (None, "low", "medium"):
+                return _auto(f, Loop.MERGE_TRAIN, Action.ACCEPT_LOW_FINDINGS, "merge lane", "review cap reached; remaining findings <= medium")
+            return _ask(f, f.repo_owner, f"{f.job_id}: {f.review_rounds} rounds, {f.worst_open_severity} finding still open; merge anyway, split, or close?")
+        if f.age_min > timeout:
+            if f.other_family_available:
+                return _auto(f, Loop.WORKER, Action.RERUN_OTHER_FAMILY, "worker slot on a different model family", "fix round overdue; re-author with another family")
+            return _auto(f, Loop.WORKER, Action.RERUN_OTHER_HOST, "worker slot", "fix round overdue; re-author elsewhere")
+        return _auto(f, Loop.WORKER, Action.WAIT, "fix round on the same branch", f"round {f.review_rounds + 1} of {MAX_REVIEW_ROUNDS}")
+
+    # ---- merge class ----------------------------------------------------
+    if t is Triage.STALE_BASE:
+        if f.rebase_clean is not False:
+            return _auto(f, Loop.MERGE_TRAIN, Action.REBASE, "merge lane", "target moved; rebase existing commits, keep verdict if clean")
+        return _ask(f, f.submitter, f"{f.job_id}: rebase onto the new target conflicts; resolve by hand or redo?")
+    if t is Triage.TARGET_MISMATCH:
+        return _auto(f, Loop.MERGE_TRAIN, Action.RETARGET, "merge lane", "base branch is not the configured target; retarget")
+    if t is Triage.REPO_NOT_CONFIGURED:
+        return _ask(f, f.repo_owner, f"{f.job_id}: repo has no merge target in merge-pass.toml; configure or close?")
+    if t is Triage.APPROVED_UNMERGED or f.state is State.MERGE_READY:
+        if f.repo_class in ("kernel", "image"):
+            return _auto(f, Loop.MERGE_TRAIN, Action.MERGE, "operator approval", "kernel/image repo: merge needs an approval click", tier=Tier.APPROVAL)
+        return _auto(f, Loop.MERGE_TRAIN, Action.MERGE, "merge lane", "approved and green")
+    if f.state is State.MERGING:
+        if f.age_min > timeout:
+            return _ask(f, "operator", f"{f.job_id}: verification batch running {int(f.age_min)} min (> {int(timeout)}); build host hung? kill batch or wait?")
+        return _auto(f, Loop.MERGE_TRAIN, Action.WAIT, "verification batch", "in a merge batch")
+    if f.state is State.MERGED:
+        return _auto(f, Loop.DEPLOYER, Action.DEPLOY, "deploy window", "merged on primary; deploy pending")
+    if f.state is State.DEPLOYING:
+        if f.age_min > timeout:
+            return _auto(f, Loop.DEPLOYER, Action.ROLLBACK, "health check", "deploy exceeded its window; roll back")
+        return _auto(f, Loop.DEPLOYER, Action.WAIT, "health check", "deploying")
+
+    # ---- generic / unknown ------------------------------------------------
+    if t is Triage.STALE:
+        return _auto(f, Loop.DISPOSITION, Action.CLOSE_WITH_EVIDENCE, "nothing", "old row, no branch, nothing to keep")
+    if f.state is State.NEEDS_HUMAN:
+        return _ask(f, "operator", f"{f.job_id}: awaiting your decision for {int(f.age_min)} min")
+    if t is Triage.UNKNOWN or t is Triage.ACTIONABLE:
+        if f.age_min <= timeout:
+            return _auto(f, owner, Action.WAIT, "owning loop", "within timeout")
+        return _ask(f, "operator", f"{f.job_id}: state {f.state.value} for {int(f.age_min)} min with no matching rule ({t.value}); evidence attached")
+    # any (state, triage) pair not handled above
+    return _ask(f, "operator", f"{f.job_id}: unhandled combination state={f.state.value} triage={t.value}")

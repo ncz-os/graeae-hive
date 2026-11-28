@@ -1,0 +1,20 @@
+[Unit]
+Description=Hive upstream PR monitor (read-only)
+Documentation=file:///opt/graeae-hive/docs/control-plane/RUNNER.md
+After=network-online.target graeae-hive@5005.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=graeae-hive
+Group=graeae-hive
+EnvironmentFile=/etc/hive/upstream-monitor.env
+WorkingDirectory=/opt/graeae-hive
+ExecStart=/opt/graeae-hive/.venv/bin/python -m hive.workers.upstream_monitor --once
+StandardOutput=journal
+StandardError=journal
+ReadWritePaths=/var/lib/hive
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=read-only

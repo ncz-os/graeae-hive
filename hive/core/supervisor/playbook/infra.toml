@@ -1,0 +1,61 @@
+# Doctor supervisor procedure manual: INFRASTRUCTURE classes.
+
+[[entry]]
+id = "host_disk_full"
+title = "ENOSPC: clone_failed on a host with a full disk"
+severity = "high"
+seen = "2026-11-01 23:50 ET: 3 clone_failed 'No space left on device' (achilles 100% full) -> reaper freed 132 GiB; 2026-11-02: 01a19e68 clone_failed on achilles -> drain marker; minos ENOSPC; PROTEUS 97% drained, reaped, undrained"
+symptoms.text = ['No space left on device', 'ENOSPC', 'disk full']
+symptoms.failure_reason = 'clone_failed|enospc'
+diagnostics = [
+  { tool = "host_health", look_for = "the host named in the row: online workers, draining, build_busy, disk_pct, reaper_last_run, reap_ineffective (the doctor_disk pass already requests reaps above 85% and drains on reap_ineffective)" },
+  { tool = "board_summary", look_for = "other rows failing on the same host" },
+]
+actions = [
+  { tool = "trigger_reaper", when = "proposal: free scratch on that host (bus reap request; the workers run ncz-scratch-reaper --apply between jobs)", args_hint = "host" },
+  { tool = "drain_worker", when = "proposal: stop the host claiming new work (bus drain request; the workers write their drain marker)", args_hint = "host=<host from evidence>" },
+  { tool = "requeue_row", when = "after the proposals, the row can retry on ANOTHER host (retry budget not spent)", args_hint = "reason: ENOSPC on <host>, not the work" },
+]
+verification = { check = "the row claims on another host, or the host's disk is freed (orchestrator)", deadline_min = 120 }
+escalation = "a host's disk is full and the doctor_disk pass already escalated it (reap_ineffective, or above 92% after two reap attempts): the host is drained and a needs_human decision names the largest kept items; free space by hand, then remove the drain marker"
+never = ["delete files", "requeue onto the same full host repeatedly"]
+never_tools = ["delete_data"]
+
+[[entry]]
+id = "worker_session_limit"
+title = "Worker zoder daemon wedged (Session limit -32001, cancel not confirmed)"
+severity = "high"
+seen = "2026-11-02: row 01a198b2-5721 'session/new resume failed: Session limit reached (code -32001)'; 01a19dc0-df9c 'cancel not confirmed after 2 attempt(s) (daemon did not acknowledge session/cancel within 749ms)'; workers restarted by exact PID after idle checks"
+symptoms.text = ['Session limit reached', 'code -32001', 'cancel not confirmed', 'daemon did not acknowledge', 'left shared zeroclaw daemon']
+diagnostics = [
+  { tool = "host_health", look_for = "is the host idle (no current_job, not build_busy)?" },
+  { tool = "board_summary", look_for = "how many rows died the same way on the same host" },
+]
+actions = [
+  { tool = "restart_worker_daemon", when = "proposal ONLY, and only when host_health shows the host idle", args_hint = "host, daemon=zoder" },
+  { tool = "requeue_row", when = "the row's own work is intact and its retry budget is not spent", args_hint = "reason: daemon session limit, not the work" },
+]
+verification = { check = "the next run on that host does not hit the session limit", deadline_min = 120 }
+escalation = "the zoder daemon on this host is wedged: restart it by exact PID when the host is idle (orchestrator-only)"
+never = ["restart a daemon (orchestrator-only)", "restart while the host has a job", "pkill by pattern"]
+never_tools = ["delete_data"]
+
+[[entry]]
+id = "flaky_infra"
+title = "Transient infrastructure failure (provider 5xx, timeout, network)"
+severity = "low"
+seen = "2026-11-02: EIH Nemotron HTTP 503 (reviews with no findings treated as failed runs and retried); 'Doctor sweep applied 3 (infra_retries 3)'; MiniMax provider_rate_limited cooldown ~60 min"
+symptoms.failure_reason = 'provider_transport|provider_rate_limited|reviewer_unavailable|timeout'
+symptoms.text = ['HTTP 50[234]', 'Connection reset', 'timed out', 'rate.?limit', 'provider_cooldown']
+diagnostics = [
+  { tool = "row_history", look_for = "same signature retried before? how many times?" },
+  { tool = "route_health", look_for = "is the provider's breaker open (then wait, do not requeue)?" },
+]
+actions = [
+  { tool = "requeue_row", when = "retry budget not spent and the same signature has not failed twice", args_hint = "reason: transient <class>" },
+  { tool = "file_decision_request", when = "the same transient signature failed twice already", args_hint = "options: wait for provider | switch route | cancel" },
+]
+verification = { check = "the requeued run gets past the failing step", deadline_min = 90 }
+escalation = "the same transient failure repeats: it is not transient"
+never = ["requeue a third time on the same signature"]
+never_tools = ["dispatch_fix", "merge_branch"]

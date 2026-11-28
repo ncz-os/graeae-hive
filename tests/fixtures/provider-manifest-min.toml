@@ -1,0 +1,57 @@
+# Generated offline from zoder corpus + fleet equivalence inventory.
+version = 1
+
+[provider."mimo-plan"]
+endpoint = ""
+billing = "subscription"
+concurrency_cap = 1
+plan = true
+plan_lane = true
+quota_guard = "mimo_budget"
+data_policy = "unspecified"
+selector_provider = "mimo-plan"
+family = "unspecified"
+key_ref = "mimo"
+
+[model."mimo-v2.6-flash"]
+family = "xiaomi"
+band = "S4"
+lanes = ["code", "bulk"]
+review_eligible = false
+launch = "mimo_flash"
+serves = ["mimo-v2.6-flash", "mimo_flash", "xiaomi/mimo-v2.6-flash"]
+corpus_leaf = ["kyma/mimo-v2.6-flash", "opencode_go/mimo-v2.6-flash", "streamlake/mimo-v2.6-flash", "xiaomi/mimo-v2.6-flash", "xiaomi_mimo/mimo-v2.6-flash"]
+source = "zoder/corpus/model_corpus.json + pricing/catalog.json + bench/overlay.json"
+source_generated_at = "2026-11-17"
+score = 0.329
+price_in = 0.14
+price_out = 0.28
+provider = "mimo-plan"
+
+[grant."cerberus"]
+providers = ["mimo-plan"]
+models = ["mimo-v2.6-flash"]
+
+[complexity."light"]
+author_band = "S3"
+reviewer_band = "S3"
+min_reviewers = 1
+distinct_reviewer_family = true
+
+[complexity."standard"]
+author_band = "S2"
+reviewer_band = "S2"
+min_reviewers = 1
+distinct_reviewer_family = true
+
+[complexity."heavy"]
+author_band = "S2"
+reviewer_band = "S2"
+min_reviewers = 1
+distinct_reviewer_family = true
+
+[complexity."critical"]
+author_band = "S1"
+reviewer_band = "S1"
+min_reviewers = 2
+distinct_reviewer_family = true

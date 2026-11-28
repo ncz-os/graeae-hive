@@ -1,0 +1,240 @@
+{
+  "version": "2026-11-03.2",
+  "base_prompt": "system-prompt.txt",
+  "repair_instruction": "Return ONLY the JSON verdict object for your review above: no prose, no markdown fences, exactly the shape you were given, with reviewed_head set to the head sha from the request.",
+  "end_instruction": "Answer with ONLY the JSON verdict object. reviewed_head must be exactly: {head}",
+  "defaults": {
+    "json_mode": "json_object",
+    "prefill": false,
+    "end_instruction": true,
+    "temperature": 0.0,
+    "max_tokens": 4096,
+    "strip": ["think", "fences", "leading_prose"],
+    "addendum": "",
+    "timeout_sec": 300,
+    "max_response_bytes": 262144,
+    "price_in_per_mtok": 0.0,
+    "price_out_per_mtok": 0.0
+  },
+  "_comment_length": "length_retry_max_tokens (> max_tokens) or length_retry_reasoning_effort: a finish_reason=length reply is asked ONCE more with that budget instead of a repair under the same cap; still truncated, the doctor reviews the head again in smaller groups (HIVE_DOCTOR_REVIEW_TRUNC_CHUNK). max_concurrent raises (never lowers) the fleet route's concurrency for doctor reviews, capped by HIVE_DOCTOR_REVIEW_ROUTE_MAX_CONCURRENT and the global slots. reasoning_effort is sent only when a profile sets it.",
+  "_comment": "First matching profile wins; a profile's keys override defaults. Match keys: route_id, family, kind (llama|vllm|openai), model_prefix. json_mode: json_schema | json_object | guided_json | none. Prices are the per-MTok ceiling used for the doctor's daily spend line (peak price for metered keys).",
+  "high_risk_globs": [
+    "deploy/*", "*/deploy/*", "migrations/*", "*/migrations/*",
+    "*security*", "*secret*", "*credential*", "*/auth*", "*persist*", "*_state.py", "*/doctor_state*",
+    "hive/workers/doctor*", "hive/workers/route_breaker.py", "hive/core/review/*",
+    "*merge_pass*", "*merge-pass*"
+  ],
+  "_routes_comment": "Doctor-only review routes (not in the fleet zoder config, never used by the triage/fix chain). A route exists only while its enable_env switch is 1 (an unset switch reads enable_default) AND its api_key_env holds a value. Key NAMES only; values come from the doctor's environment (/etc/nclawzero/doctor-env). daily_cap_usd (env cap_env overrides) is the route's own cap; adds_to_daily_cap raises the doctor's overall cap by that amount while the route is enabled. models.small is used for a diff under small_diff_bytes, models.high_risk only when a changed file matches high_risk_globs (and the route then goes first).",
+  "routes": [
+    {
+      "id": "anthropic",
+      "kind": "anthropic",
+      "family": "anthropic",
+      "base_url": "https://api.anthropic.com/v1",
+      "api_key_env": "ANTHROPIC_REVIEW_API_KEY",
+      "anthropic_version": "2023-06-01",
+      "enable_env": "HIVE_DOCTOR_ANTHROPIC_REVIEW",
+      "enable_default": "0",
+      "model": "claude-sonnet-5-5",
+      "models": {"small": "claude-haiku-5-5", "high_risk": "claude-opus-5-5"},
+      "small_diff_bytes": 20000,
+      "high_risk_first": true,
+      "max_concurrent": 2,
+      "daily_cap_usd": 6.0,
+      "cap_env": "HIVE_DOCTOR_ANTHROPIC_DAILY_USD",
+      "adds_to_daily_cap": true,
+      "paid": true
+    },
+    {
+      "id": "xai-direct",
+      "kind": "openai",
+      "family": "xai",
+      "base_url": "https://api.x.ai/v1",
+      "api_key_env": "XAI_API_KEY",
+      "enable_env": "HIVE_DOCTOR_XAI_REVIEW",
+      "enable_default": "1",
+      "model": "grok-4.7",
+      "max_concurrent": 1,
+      "daily_cap_usd": 2.0,
+      "cap_env": "HIVE_DOCTOR_XAI_DAILY_USD",
+      "paid": true
+    }
+  ],
+  "codex": {
+    "_why": "Codex is the operator's ChatGPT Pro plan: the doctor never calls OpenAI and holds no OpenAI key. It submits a Hive review job that only the confined codex worker claims (the delegated rung), last resort only.",
+    "enable_env": "HIVE_DOCTOR_CODEX_REVIEW",
+    "enable_default": "0",
+    "model": "gpt-6-luna",
+    "operator_marker": "codex_review_model",
+    "operator_models": ["gpt-6.2-sol"],
+    "never_models": ["gpt-6.2-astra", "gpt-6-astra"],
+    "daily_max": 4,
+    "max_in_flight": 1
+  },
+  "supervisor": {
+    "_why": "Doctor supervisor (hive/workers/doctor_supervisor.py, docs/DOCTOR_SUPERVISOR.md): one JSON plan per stuck row or cluster, on Muse first (operator 2026-11-02: 'Let's try it on Muse'). The route's review profile (prices, strip rules, timeout) is the base; these keys override it. json_object, not json_schema: the review profile's schema is the VERDICT schema. reasoning_effort low: measured 2026-11-03 on the review route, low answered in 3072 tokens / 32 s where the default reasoning used 8190 tokens and returned EMPTY content. Kill switch HIVE_DOCTOR_SUPERVISOR=0|shadow|live (default shadow).",
+    "route": "meta-muse",
+    "family": "meta",
+    "daily_cap_usd": 1.50,
+    "calls_per_hour": 4,
+    "max_steps": 3,
+    "profile": {
+      "json_mode": "json_object",
+      "max_tokens": 8192,
+      "length_retry_max_tokens": 16384,
+      "reasoning_effort": "low",
+      "temperature": 0.0,
+      "timeout_sec": 180
+    },
+    "_profile_by_family": "Merged over profile for the second-family comparison route (the replay's --route deepseek-direct / xai-direct); reasoning_effort is sent only to Muse.",
+    "profile_by_family": {
+      "deepseek": {"reasoning_effort": "", "max_tokens": 12288, "length_retry_max_tokens": 24576},
+      "xai": {"reasoning_effort": "", "max_tokens": 8192}
+    },
+    "repair_instruction": "Return ONLY the JSON plan object for your answer above: no prose, no markdown fences, exactly the shape in your instructions."
+  },
+  "profiles": [
+    {
+      "name": "deepseek",
+      "match": {"family": "deepseek"},
+      "_why_tokens": "Live replay 2026-11-03 (row 01a19eba, 22 KB diff): max_tokens 8192 ended finish_reason=length with 8192 reasoning tokens and EMPTY content; the same request at 32768 answered with 26969 completion tokens (26215 reasoning), 127 s. Concurrency 2: the route was busy 1/1 for 20 of 172 sweeps in 2 h.",
+      "json_mode": "json_object",
+      "max_tokens": 16384,
+      "length_retry_max_tokens": 32768,
+      "max_concurrent": 2,
+      "timeout_sec": 420,
+      "price_in_per_mtok": 0.30,
+      "price_out_per_mtok": 1.20
+    },
+    {
+      "name": "muse",
+      "match": {"family": "meta"},
+      "_why_tokens": "Live replay 2026-11-03 (row 01a1988a, 102 KB diff): max_tokens 8192 ended finish_reason=length with 8190 reasoning tokens and EMPTY content (5 of 5 Muse truncations on the board); 24576 answered with 12562 completion tokens (12146 reasoning), 122 s; reasoning_effort=low answered in 3072 tokens, 32 s. Concurrency 2: 'meta-muse: busy 1/1' held a review back in 128 of 172 sweeps in 2 h while the global slots were never full.",
+      "_why_effort": "Root cause of the truncations (replay 2026-11-03, row 01a1988f head d860447, 171 KB diff in 2 groups, 23.8k prompt tokens each): with NO reasoning_effort sent, Muse reasons until the cap -- group 1 ended finish_reason=length at max_tokens 16384 with 16382 reasoning tokens and EMPTY content (group 2 stopped at 8913). The same group 1 request with reasoning_effort=medium stopped at 11982 completion tokens (11571 reasoning, 105 s) with a structured verdict; with low at 4450 (4246 reasoning, 42 s). So the effort is set explicitly (medium) with headroom, and the one length retry drops to low.",
+      "json_mode": "json_schema",
+      "max_tokens": 24576,
+      "reasoning_effort": "medium",
+      "length_retry_max_tokens": 32768,
+      "length_retry_reasoning_effort": "low",
+      "max_concurrent": 2,
+      "addendum": "Observed failure on this route: prose-only replies. Respond with a single JSON object, no markdown, no commentary, no text before the opening brace or after the closing brace.",
+      "_why_price": "Operator 2026-11-03: the fleet uses ONLY the contributor tier, muse-spark-1.3-contributor: $0.10 in / $0.002 cached in / $0.20 out per MTok. The master model registry (hive/core/model-registry.toml) is the source; these are its fallback.",
+      "price_in_per_mtok": 0.10,
+      "price_cached_in_per_mtok": 0.002,
+      "price_out_per_mtok": 0.20
+    },
+    {
+      "name": "minimax",
+      "match": {"family": "minimax"},
+      "_why": "Plan-billed ($0 marginal, quota guarded). The Flash tier is what the doctor sends: classic MiniMax-M3 burns the Token Plan faster and is an explicit escalation only.",
+      "review_model": "MiniMax-M3.1-Flash",
+      "json_mode": "json_object",
+      "max_tokens": 8192
+    },
+    {
+      "name": "eih",
+      "match": {"route_id": "nvidia-eih"},
+      "_why": "EIH is not reliable at all hours (measured): short timeout, rolling health tracked; the breaker handles flapping and a 429 is a short cooldown. Operator 2026-11-03 rotation: Muse, DeepSeek (off-peak), Nemotron-ultra, MiniMax, Arcee GLM, Anthropic, Codex -- so Nemotron is tier 0 (ordered by family), no longer the last resort.",
+      "json_mode": "guided_json",
+      "timeout_sec": 90,
+      "track_health": true
+    },
+    {
+      "name": "eih-glm",
+      "match": {"route_id": "nvidia-eih-glm"},
+      "_why": "Operator 2026-11-03: EIH is a reviewer ONLY for nvidia/nemotron-3-ultra-550b-a55b; its GLM (z-ai/glm-5.3 now 410 Gone, the -flash id 176 s for one token), Super, Llama and the rest are slow or poor and never review. GLM reviews go through Arcee (zai-org/glm-5.3, paid, capped).",
+      "never_review": true
+    },
+    {
+      "name": "reseller-glm-flash",
+      "match": {"model_prefix": "zai-org/glm-5.3-flash"},
+      "_why": "Arcee-hosted open-weight GLM (2026-11-02, metered): live conformance passed both cases, 15-18 s, ~1500 output tokens. Paid and lowest priority; the route id comes from the fleet config, so the reseller is replaceable.",
+      "json_mode": "json_object",
+      "max_tokens": 4096,
+      "timeout_sec": 60,
+      "tier": 3,
+      "daily_cap_usd": 1.50,
+      "price_in_per_mtok": 0.15,
+      "price_cached_in_per_mtok": 0.03,
+      "price_out_per_mtok": 0.50
+    },
+    {
+      "name": "reseller-glm",
+      "match": {"model_prefix": "zai-org/glm-5.3"},
+      "_why_route": "Operator 2026-11-03: the ONLY GLM review route (arcee-direct, ARCEE_API_KEY, ~$8 prepaid): a paid fallback after MiniMax, before Anthropic, within its daily cap.",
+      "_why": "Cannot disable thinking: at max_tokens 4000 the clean case ran out of tokens (finish_reason=length, a truncated failure, never a verdict). ~$0.10 per review.",
+      "json_mode": "json_object",
+      "max_tokens": 12000,
+      "timeout_sec": 120,
+      "tier": 3,
+      "daily_cap_usd": 1.50,
+      "price_in_per_mtok": 1.40,
+      "price_cached_in_per_mtok": 0.26,
+      "price_out_per_mtok": 4.40
+    },
+    {
+      "name": "xai-grok",
+      "match": {"family": "xai"},
+      "_why": "xAI direct (OpenAI-compatible, metered prepaid credits). Prices: https://docs.x.ai/docs/models read 2026-11-02, grok-4.7 under 200k prompt tokens (one review call carries at most HIVE_DOCTOR_REVIEW_DIFF_CAP_BYTES of diff, far under 200k tokens; at or over 200k the page lists $4.00 / $1.00 cached / $12.00). A 402 or 'insufficient credits' is a spent balance (credit breaker).",
+      "json_mode": "json_object",
+      "max_tokens": 8192,
+      "timeout_sec": 300,
+      "quota_is_credit": true,
+      "price_in_per_mtok": 2.00,
+      "price_cached_in_per_mtok": 0.50,
+      "price_out_per_mtok": 6.00
+    },
+    {
+      "name": "anthropic-opus",
+      "match": {"kind": "anthropic", "model_prefix": "claude-opus-"},
+      "_why": "Messages API. Prices: https://platform.claude.com/docs/en/about-claude/pricing read 2026-11-02 (Claude Opus 5.5: $4 input, $5 5m cache write, $0.20 cache hit, $20 output per MTok). High-risk paths only.",
+      "json_mode": "json_schema",
+      "temperature": -1,
+      "max_tokens": 16000,
+      "timeout_sec": 420,
+      "tier": 4,
+      "price_in_per_mtok": 4.00,
+      "price_cached_in_per_mtok": 0.20,
+      "price_cache_write_per_mtok": 5.00,
+      "price_out_per_mtok": 20.00
+    },
+    {
+      "name": "anthropic-sonnet",
+      "match": {"kind": "anthropic", "model_prefix": "claude-sonnet-"},
+      "_why": "Messages API, the routine Anthropic reviewer. Prices: https://platform.claude.com/docs/en/about-claude/pricing read 2026-11-02 (Claude Sonnet 5.5: $2 input, $2.50 5m cache write, $0.10 cache hit, $10 output per MTok).",
+      "json_mode": "json_schema",
+      "temperature": -1,
+      "max_tokens": 16000,
+      "timeout_sec": 420,
+      "tier": 4,
+      "price_in_per_mtok": 2.00,
+      "price_cached_in_per_mtok": 0.10,
+      "price_cache_write_per_mtok": 2.50,
+      "price_out_per_mtok": 10.00
+    },
+    {
+      "name": "anthropic-haiku",
+      "match": {"kind": "anthropic", "model_prefix": "claude-haiku-"},
+      "_why": "Messages API, small diffs only. Prices: https://platform.claude.com/docs/en/about-claude/pricing read 2026-11-02 (Claude Haiku 5.5, prompts up to 100,000 tokens: $0.10 input, $0.125 5m cache write, $0.01 cache hit, $0.50 output per MTok; over 100,000 tokens $0.50 / $2.50, unreachable under the small-diff threshold).",
+      "json_mode": "json_schema",
+      "temperature": -1,
+      "max_tokens": 16000,
+      "timeout_sec": 300,
+      "tier": 4,
+      "price_in_per_mtok": 0.10,
+      "price_cached_in_per_mtok": 0.01,
+      "price_cache_write_per_mtok": 0.125,
+      "price_out_per_mtok": 0.50
+    },
+    {
+      "name": "vllm-local",
+      "match": {"kind": "vllm"},
+      "json_mode": "guided_json"
+    },
+    {
+      "name": "llama-local",
+      "match": {"kind": "llama"},
+      "json_mode": "json_schema"
+    }
+  ]
+}

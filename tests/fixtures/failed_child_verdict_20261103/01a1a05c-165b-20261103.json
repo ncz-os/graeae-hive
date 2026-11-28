@@ -1,0 +1,210 @@
+{
+ "id": "01a1a05c-165b-7585-bcb0-0d600ffb3c50",
+ "submitter_urn": "urn:agent:doctor:pythia:39a23859-2fd2-45db-aaa0-ad2335ebdc58",
+ "parent_job_id": "01a19ea7-b046-7678-9fec-f372a7d3a925",
+ "kind": "review:build:zeroclaw-20261103",
+ "description": "READ-ONLY review. Do not modify any file, branch, or commit. Review the branch hv/ty-system-20261102 at HEAD 818fd1070fa75a21cb221e88bb8c157815929bfa against base deploy/integrate-20261017 with a reviewer from a DIFFERENT model family than the author (author qwen38, family alibaba; review with muse-spark-1.3, MiniMax-M3, cerberus-reviewer). Return a structured verdict JSON with a 'reviewers' list of {model, verdict} entries (verdict: approve | request-changes | blocked), a 'head_sha' field containing the exact reviewed commit, and a 'reason' field. Prose is not a verdict. Reviewed job id: 01a19ea7-b046-7678-9fec-f372a7d3a925. The ONLY write a review job makes is its verdict artifact REVIEW_VERDICT_hv-ty-system-20261102.json; push it to the SEPARATE ref review/hv/ty-system-20261102-(this review job's own id), exactly as spelled in this job's delivery policy below (never the author branch). Never commit, push or amend anything on the author branch hv/ty-system-20261102: any other file changed there is review overreach and the review is refused. No commits expected.",
+ "priority": 100,
+ "status": "failed",
+ "claimed_by": "urn:agent:zeroclaw:cerberus:98eba4f8-a970-4a9a-8466-8fe945fea8c2",
+ "started_at": 1793691752.0279822,
+ "ended_at": 1793695968.1916735,
+ "result": {
+  "untracked_files": [],
+  "worktree_clean": true,
+  "via": "hive_worker",
+  "attribution": {
+   "status": "clean",
+   "configured_identity": "Jason Perlow <jperlow@gmail.com>",
+   "stripped": [],
+   "violations": [],
+   "checked_commits": [
+    "bd5c4dcb4743ab6cbffc4f143009e24d234f6998",
+    "ef446a421c19e1c91e9202c68bb6643589ebf125",
+    "590ff21f1f5b3d9b92dc1107e2337e7120aed54e",
+    "48c0d3992e54caf723d8b94f4e1536a7562a5ca8",
+    "629d4c1fde49ccaf0ca3fdd073cbd56bad1fea42",
+    "8f821aae5a3615d6df2087fca754049aa4ac2ef6",
+    "37572bf5389fc6bea051395193185c3296672b08",
+    "5deeca9f0635daca80110e45d18dbfe241943037",
+    "aa0d2f248039a475140e850ae106b97eed382e36",
+    "f6b85f7c37807ff9c5609c74d8001780d53036d0"
+   ]
+  },
+  "reviewer": {
+   "model": "cerberus-reviewer",
+   "models": [
+    "cerberus-reviewer"
+   ],
+   "verdict": "approve",
+   "source": "zoder_verdict"
+  },
+  "review_evidence": {
+   "reviewer_source": "zoder_verdict",
+   "first": {
+    "model": "cerberus-reviewer",
+    "role": "",
+    "display": "GPT-OSS-20B (cerberus-reviewer)",
+    "family": "openai",
+    "verdict": "approve",
+    "ok": true,
+    "findings": {
+     "total": 0
+    },
+    "escalation_reason": null,
+    "forced_family_conflict": false
+   },
+   "provenance": [],
+   "reviewers": [
+    {
+     "model": "cerberus-reviewer",
+     "role": "",
+     "display": "GPT-OSS-20B (cerberus-reviewer)",
+     "family": "openai",
+     "verdict": "approve",
+     "ok": true,
+     "findings": {
+      "total": 0
+     },
+     "escalation_reason": null,
+     "forced_family_conflict": false
+    }
+   ],
+   "substituted": false,
+   "tokens": {
+    "prompt": null,
+    "completion": null
+   },
+   "reviewer_model": "cerberus-reviewer",
+   "chunking": {
+    "mode": null,
+    "diff_bytes": null
+   },
+   "cost_usd": null,
+   "warnings": [],
+   "skipped": [],
+   "requested": "",
+   "secondaries": []
+  },
+  "commits": [
+   "f6b85f7c37807ff9c5609c74d8001780d53036d0",
+   "aa0d2f248039a475140e850ae106b97eed382e36",
+   "5deeca9f0635daca80110e45d18dbfe241943037",
+   "37572bf5389fc6bea051395193185c3296672b08",
+   "8f821aae5a3615d6df2087fca754049aa4ac2ef6",
+   "629d4c1fde49ccaf0ca3fdd073cbd56bad1fea42",
+   "48c0d3992e54caf723d8b94f4e1536a7562a5ca8",
+   "590ff21f1f5b3d9b92dc1107e2337e7120aed54e",
+   "ef446a421c19e1c91e9202c68bb6643589ebf125",
+   "bd5c4dcb4743ab6cbffc4f143009e24d234f6998"
+  ],
+  "pushed": true,
+  "exit_code": 0,
+  "tracked_worktree_clean": true,
+  "kind": "review:build:zeroclaw-20261103",
+  "branch": "review/hv/ty-system-20261102-01a1a05c-165b-7585-bcb0-0d600ffb3c50",
+  "error": "failed with exit 0: loop exited 0 but the run counts as a failure: delivery not verified",
+  "delivery_integrity_errors": [
+   "invalid commit subject for bd5c4dcb4743ab6cbffc4f143009e24d234f6998: 'review(hv/ty-system-20261102): verdict at claimed head 818fd107 / actual tip ed979c6 (job 01a1a05c): request-changes \u2014 review-overreach arti'",
+   "invalid commit subject for ef446a421c19e1c91e9202c68bb6643589ebf125: 'review(hv/ty-system-20261102): record verify-delivery gate outcome and review-ref remote sha in the verdict artifact (job 01a1a05c)'",
+   "invalid commit subject for 48c0d3992e54caf723d8b94f4e1536a7562a5ca8: 'review(hv/ty-system-20261102): record the final verify-delivery run (commit_count 3) in the verdict artifact (job 01a1a05c)'",
+   "invalid commit subject for 8f821aae5a3615d6df2087fca754049aa4ac2ef6: 'review(hv/ty-system-20261102): make the verify-delivery evidence self-stable (no commit_count re-record loop) (job 01a1a05c)'"
+  ],
+  "reaped_processes": 0,
+  "tail": "knowledge session/cancel within 4.99999996s); the daemon never acknowledged it, but it is still running and this session could not establish that it was the only user of it, so it was left running and this session was abandoned. Treated as best-effort cleanup: the worktree is preserved, not discarded, and whatever the agent left running in the workspace is still reaped\n[zoder] session ae185608-9b2e-4e64-8651-f2a6124d8c25 cancel not confirmed after 2 attempt(s) (daemon did not acknowledge session/cancel within 4.999999929s); the daemon never acknowledged it, but it is still running and this session could not establish that it was the only user of it, so it was left running and this session was abandoned. Treated as best-effort cleanup: the worktree is preserved, not discarded, and whatever the agent left running in the workspace is still reaped\n[zoder] session ae185608-9b2e-4e64-8651-f2a6124d8c25 cancel not confirmed after 2 attempt(s) (daemon did not acknowledge session/cancel within 4.99999992s); the daemon never acknowledged it, but it is still running and this session could not establish that it was the only user of it, so it was left running and this session was abandoned. Treated as best-effort cleanup: the worktree is preserved, not discarded, and whatever the agent left running in the workspace is still reaped\n[zoder] session ae185608-9b2e-4e64-8651-f2a6124d8c25 cancel not confirmed after 2 attempt(s) (daemon did not acknowledge session/cancel within 4.99999993s); the daemon never acknowledged it, but it is still running and this session could not establish that it was the only user of it, so it was left running and this session was abandoned. Treated as best-effort cleanup: the worktree is preserved, not discarded, and whatever the agent left running in the workspace is still reaped\n[zoder] session ae185608-9b2e-4e64-8651-f2a6124d8c25 cancel not confirmed after 2 attempt(s) (daemon did not acknowledge session/cancel within 4.99999992s); the daemon never acknowledged it, but it is still running and this session could not establish that it was the only user of it, so it was left running and this session was abandoned. Treated as best-effort cleanup: the worktree is preserved, not discarded, and whatever the agent left running in the workspace is still reaped\n[zoder] session ae185608-9b2e-4e64-8651-f2a6124d8c25 cancel not confirmed after 2 attempt(s) (daemon did not acknowledge session/cancel within 4.999999969s); the daemon never acknowledged it, but it is still running and this session could not establish that it was the only user of it, so it was left running and this session was abandoned. Treated as best-effort cleanup: the worktree is preserved, not discarded, and whatever the agent left running in the workspace is still reaped\n[zoder] session ae185608-9b2e-4e64-8651-f2a6124d8c25 cancel not confirmed after 2 attempt(s) (daemon did not acknowledge session/cancel within 4.99999992s); the daemon never acknowledged it, but it is still running and this session could not establish that it was the only user of it, so it was left running and this session was abandoned. Treated as best-effort cleanup: the worktree is preserved, not discarded, and whatever the agent left running in the workspace is still reaped\n[zoder] session ae185608-9b2e-4e64-8651-f2a6124d8c25 cancel not confirmed after 2 attempt(s) (daemon did not acknowledge session/cancel within 4.99999992s); the daemon never acknowledged it, but it is still running and this session could not establish that it was the only user of it, so it was left running and this session was abandoned. Treated as best-effort cleanup: the worktree is preserved, not discarded, and whatever the agent left running in the workspace is still reaped\n[zoder] cancelled agent session ae185608-9b2e-4e64-8651-f2a6124d8c25 (blocking, best effort)\n[zoder] left shared zeroclaw daemon pid=3561292 running (the pid recorded for the daemon socket); it serves every zoder on this host, not just this run\n",
+  "elapsed_s": 1453.7,
+  "hive_reviews": [
+   {
+    "stage": "delivery",
+    "model": "cerberus-reviewer",
+    "verdict": "approve",
+    "source": "zoder_verdict"
+   }
+  ],
+  "workspace_preserved": "/home/jasonperlow/hive-workspaces/01a1a05c-165b-7585-bcb0-0d600ffb3c50",
+  "failure_reason": "delivery_integrity_check_failed",
+  "models": {
+   "author": "mimo-v2.6-flash",
+   "reviewers": [
+    "cerberus-reviewer"
+   ],
+   "source": "ledger",
+   "reviewers_source": "zoder_verdict"
+  },
+  "remote_ref": "refs/heads/review/hv/ty-system-20261102-01a1a05c-165b-7585-bcb0-0d600ffb3c50",
+  "loop_result": {
+   "teardown": {
+    "final_verdict": "approve",
+    "resolved": true,
+    "reason": "approved",
+    "reviewer_model": "cerberus-reviewer",
+    "cost_usd": 0,
+    "iterations": 2,
+    "deadline_reached": false,
+    "last_good_head_sha": "f6b85f7c37807ff9c5609c74d8001780d53036d0",
+    "deadline_secs": 6480,
+    "max_iters": 6,
+    "duration_s": 1413
+   },
+   "verdicts": [
+    "approve",
+    "approve"
+   ]
+  },
+  "driver": "zeroclaw",
+  "remote_verified": true,
+  "head_sha": "f6b85f7c37807ff9c5609c74d8001780d53036d0",
+  "files_changed": [
+   "REVIEW_VERDICT_hv-ty-system-20261102.json"
+  ],
+  "base_sha": "ed979c6387226b2ff7298923a27f6274eda16356",
+  "remote_sha": "f6b85f7c37807ff9c5609c74d8001780d53036d0",
+  "finalizer": {
+   "status": "nothing_to_commit",
+   "committed": false,
+   "pushed": false,
+   "skipped": [],
+   "job_id": "01a1a05c-165b-7585-bcb0-0d600ffb3c50",
+   "commits": [
+    "bd5c4dcb4743ab6cbffc4f143009e24d234f6998",
+    "ef446a421c19e1c91e9202c68bb6643589ebf125",
+    "590ff21f1f5b3d9b92dc1107e2337e7120aed54e",
+    "48c0d3992e54caf723d8b94f4e1536a7562a5ca8",
+    "629d4c1fde49ccaf0ca3fdd073cbd56bad1fea42",
+    "8f821aae5a3615d6df2087fca754049aa4ac2ef6",
+    "37572bf5389fc6bea051395193185c3296672b08",
+    "5deeca9f0635daca80110e45d18dbfe241943037",
+    "aa0d2f248039a475140e850ae106b97eed382e36",
+    "f6b85f7c37807ff9c5609c74d8001780d53036d0"
+   ],
+   "branch": "review/hv/ty-system-20261102-01a1a05c-165b-7585-bcb0-0d600ffb3c50",
+   "kind": "review:build:zeroclaw-20261103"
+  }
+ },
+ "estimated_cost_usd": null,
+ "required_capabilities": null,
+ "eligible_kinds": null,
+ "eligible_hosts": null,
+ "site": null,
+ "repo": "graeae-hive",
+ "head_branch": "hv/ty-system-20261102",
+ "base_branch": "deploy/integrate-20261017",
+ "pr_number": null,
+ "max_retries": 2,
+ "retry_count": 2,
+ "claimed_at": 1793694511.3146245,
+ "claim_lease_expires_at": null,
+ "last_update_at": 1793695968.1916735,
+ "claimed_model": "mimo-v2.6-flash",
+ "claimed_provider": "custom.mimo_flash",
+ "claimed_runtime": "zoder:mimo_flash",
+ "claimed_cost_tier": "B",
+ "preferred_providers": null,
+ "preferred_models": [
+  "muse-spark-1.3"
+ ],
+ "depends_on": null,
+ "project": "graeae-hive",
+ "max_cost_tier": "C",
+ "mnemos_refs": null
+}

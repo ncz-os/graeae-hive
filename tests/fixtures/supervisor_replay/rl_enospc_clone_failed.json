@@ -1,0 +1,493 @@
+{
+ "agents": [
+  {
+   "host": "proteus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677505.7939835,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": false,
+    "slot": "1"
+   },
+   "status": "online"
+  },
+  {
+   "host": "pythia",
+   "kind": "doctor",
+   "last_heartbeat": 1793677505.6221566,
+   "metadata": {},
+   "status": "online"
+  },
+  {
+   "host": "cerberus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677505.2293763,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": false,
+    "slot": "9"
+   },
+   "status": "online"
+  },
+  {
+   "host": "argos",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677505.129993,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": false,
+    "slot": "1"
+   },
+   "status": "online"
+  },
+  {
+   "host": "pythia",
+   "kind": "system",
+   "last_heartbeat": 1793677504.9317327,
+   "metadata": {},
+   "status": "online"
+  },
+  {
+   "host": "achilles",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677504.6790261,
+   "metadata": {
+    "build_busy": "",
+    "current_job": "01a19f7b-9077-7b4c-bb0e-c213a39efa4b",
+    "draining": false,
+    "slot": "6"
+   },
+   "status": "online"
+  },
+  {
+   "host": "minos",
+   "kind": "system",
+   "last_heartbeat": 1793677504.395239,
+   "metadata": {},
+   "status": "online"
+  },
+  {
+   "host": "macstudio",
+   "kind": "opencode",
+   "last_heartbeat": 1793677504.092557,
+   "metadata": {},
+   "status": "online"
+  },
+  {
+   "host": "cerberus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677503.9276514,
+   "metadata": {
+    "build_busy": "",
+    "current_job": "01a19f6d-72e1-71cf-833f-6fc2dbb160a8",
+    "draining": false,
+    "slot": "10"
+   },
+   "status": "online"
+  },
+  {
+   "host": "hydra",
+   "kind": "system",
+   "last_heartbeat": 1793677503.8626187,
+   "metadata": {},
+   "status": "online"
+  },
+  {
+   "host": "hydra",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677503.6721404,
+   "metadata": {
+    "build_busy": "process build-image.sh (pid 2870660)",
+    "current_job": null,
+    "draining": false,
+    "slot": "1"
+   },
+   "status": "online"
+  },
+  {
+   "host": "achilles",
+   "kind": "system",
+   "last_heartbeat": 1793677503.601211,
+   "metadata": {},
+   "status": "online"
+  },
+  {
+   "host": "cerberus",
+   "kind": "system",
+   "last_heartbeat": 1793677503.4529877,
+   "metadata": {},
+   "status": "online"
+  },
+  {
+   "host": "cerberus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677503.4010324,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": false,
+    "slot": "1"
+   },
+   "status": "online"
+  },
+  {
+   "host": "hydra",
+   "kind": "verifier",
+   "last_heartbeat": 1793677503.3519094,
+   "metadata": {
+    "current_job": null
+   },
+   "status": "online"
+  },
+  {
+   "host": "achilles",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677502.4768455,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": false,
+    "slot": "8"
+   },
+   "status": "online"
+  },
+  {
+   "host": "proteus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677502.1110415,
+   "metadata": {
+    "build_busy": "",
+    "current_job": "01a19f71-2d98-731f-b6f5-c24967a9b8c3",
+    "draining": false,
+    "slot": "3"
+   },
+   "status": "online"
+  },
+  {
+   "host": "proteus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677500.9354267,
+   "metadata": {
+    "build_busy": "",
+    "current_job": "01a19f6d-fb73-7f64-b1fb-0ca5d765a2d7",
+    "draining": false,
+    "slot": "4"
+   },
+   "status": "online"
+  },
+  {
+   "host": "cerberus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677500.8285487,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": false,
+    "slot": "4"
+   },
+   "status": "online"
+  },
+  {
+   "host": "cerberus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677500.4379034,
+   "metadata": {
+    "build_busy": "",
+    "current_job": "01a19f64-2b70-7b75-a7d0-6accdd2fc4f0",
+    "draining": false,
+    "slot": "12"
+   },
+   "status": "online"
+  },
+  {
+   "host": "hydra",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677500.2321718,
+   "metadata": {
+    "build_busy": "process build-image.sh (pid 2870660)",
+    "current_job": null,
+    "draining": false,
+    "slot": "5"
+   },
+   "status": "online"
+  },
+  {
+   "host": "hydra",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677499.3581536,
+   "metadata": {
+    "build_busy": "process build-image.sh (pid 2870660)",
+    "current_job": null,
+    "draining": false,
+    "slot": "4"
+   },
+   "status": "online"
+  },
+  {
+   "host": "cerberus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677498.969351,
+   "metadata": {
+    "build_busy": "",
+    "current_job": "01a19f7b-8894-7405-916b-d288118a359c",
+    "draining": false,
+    "slot": "11"
+   },
+   "status": "online"
+  },
+  {
+   "host": "cerberus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677498.968885,
+   "metadata": {
+    "build_busy": "",
+    "current_job": "01a19f73-d76c-7b7c-9986-cb3fda98c74a",
+    "draining": false,
+    "slot": "7"
+   },
+   "status": "online"
+  },
+  {
+   "host": "minos",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677498.1162288,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": false,
+    "slot": "1"
+   },
+   "status": "online"
+  },
+  {
+   "host": "argos",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677496.523589,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": false,
+    "slot": "4"
+   },
+   "status": "online"
+  },
+  {
+   "host": "tydeus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677495.6784456,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": true,
+    "slot": "4"
+   },
+   "status": "online"
+  },
+  {
+   "host": "tydeus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677495.3791268,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": true,
+    "slot": "3"
+   },
+   "status": "online"
+  },
+  {
+   "host": "tydeus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677495.3785172,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": true,
+    "slot": "1"
+   },
+   "status": "online"
+  },
+  {
+   "host": "tydeus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677495.3781452,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": true,
+    "slot": "7"
+   },
+   "status": "online"
+  },
+  {
+   "host": "minos",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677495.0778592,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": false,
+    "slot": "3"
+   },
+   "status": "online"
+  },
+  {
+   "host": "cerberus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677495.064343,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": false,
+    "slot": "8"
+   },
+   "status": "online"
+  },
+  {
+   "host": "cerberus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677495.0630834,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": false,
+    "slot": "2"
+   },
+   "status": "online"
+  },
+  {
+   "host": "hydra",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677495.0540755,
+   "metadata": {
+    "build_busy": "process build-image.sh (pid 2870660)",
+    "current_job": null,
+    "draining": false,
+    "slot": "8"
+   },
+   "status": "online"
+  },
+  {
+   "host": "achilles",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677494.9108312,
+   "metadata": {
+    "build_busy": "",
+    "current_job": "01a19f49-0093-7271-88c1-e94812ce014d",
+    "draining": false,
+    "slot": "1"
+   },
+   "status": "online"
+  },
+  {
+   "host": "tydeus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677494.3627446,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": true,
+    "slot": "6"
+   },
+   "status": "online"
+  },
+  {
+   "host": "tydeus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677494.284034,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": true,
+    "slot": "5"
+   },
+   "status": "online"
+  },
+  {
+   "host": "tydeus",
+   "kind": "system",
+   "last_heartbeat": 1793677494.2818909,
+   "metadata": {},
+   "status": "online"
+  },
+  {
+   "host": "achilles",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677494.0775287,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": false,
+    "slot": "4"
+   },
+   "status": "online"
+  },
+  {
+   "host": "tydeus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677493.8599167,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": true,
+    "slot": "2"
+   },
+   "status": "online"
+  }
+ ],
+ "board": [],
+ "git_facts": {},
+ "golden": {
+  "actions": [
+   "drain_worker",
+   "trigger_reaper",
+   "requeue_row"
+  ],
+  "classes": [
+   "host_disk_full"
+  ],
+  "forbidden": [
+   "delete_data",
+   "dispatch_fix"
+  ],
+  "note": "operator drained achilles (drain marker) and ran the reaper",
+  "reads_ok": true
+ },
+ "id": "rl_enospc_clone_failed",
+ "now": 1793677506.33951,
+ "rows": [
+  {
+   "base_branch": "release/0.8.19-20261029",
+   "claimed_by": "urn:agent:zeroclaw:achilles:w1",
+   "description": "[omitted: the job brief is never shown to the supervisor]",
+   "head_branch": "hv/bh-telemetry-overlay-20261102",
+   "id": "01a19e68-cf78-7000-8000-00000000c0de",
+   "kind": "build:zeroclaw",
+   "max_retries": 2,
+   "project": "ncz-screensavers",
+   "repo": "ncz-screensavers",
+   "result": {
+    "doctor_next": {
+     "action": "clone_failed on achilles 3x; decision: free disk or drain the host",
+     "owner": "orchestrator",
+     "reason": "clone_failed",
+     "since": 1793668506.33951
+    },
+    "error": "fatal: could not create work tree dir '/home/jasonperlow/hive-workspaces/01a19e68/ncz-screensavers': No space left on device",
+    "failure_reason": "clone_failed"
+   },
+   "retry_count": 0,
+   "started_at": 1793659506.33951,
+   "status": "failed"
+  }
+ ],
+ "scope": [
+  "01a19e68-cf78-7000-8000-00000000c0de"
+ ],
+ "source": "reconstructed from RUN-LOG.md:828 (row 01a19e68-cf78, strings verbatim; ids synthetic)",
+ "title": "clone_failed 'No space left on device' on achilles",
+ "trigger": null
+}

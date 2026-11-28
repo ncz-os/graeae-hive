@@ -1,0 +1,21 @@
+# Doctor supervisor procedure manual: BOARD HYGIENE classes.
+
+[[entry]]
+id = "orphan_report_row"
+title = "Report row (review/verify/triage child) whose parent is gone or settled"
+severity = "low"
+seen = "2026-11-02: 25 finished review/verify/triage children with an unknown parent (no settle rule) -> settle-orphan-children sweep shipped"
+symptoms.doctor_next_reason = ["report_row", "triage_report"]
+symptoms.kind = '^(review|verify|triage):'
+symptoms.text = ['unknown parent', 'parent .* (gone|cancelled|done)', 'settles with its parent']
+diagnostics = [
+  { tool = "row_detail", look_for = "parent_job_id and the parent's status (siblings)" },
+]
+actions = [
+  { tool = "reclassify_cancel", when = "the parent is done/cancelled or missing and the report carries no unconsumed verdict", args_hint = "superseded_by=<the parent when on the board, else ''> (needs git proof when empty)" },
+  { tool = "file_decision_request", when = "the report still carries a verdict nobody consumed", args_hint = "options: attach verdict to parent | cancel" },
+]
+verification = { check = "the report row is settled with its record kept", deadline_min = 120 }
+escalation = "a report row has no live parent: settle it"
+never = ["requeue a report row", "copy a report's verdict onto another head"]
+never_tools = ["requeue_row", "dispatch_fix", "merge_branch"]

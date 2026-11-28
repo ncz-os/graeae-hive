@@ -1,0 +1,29 @@
+[Unit]
+# TEMPLATE ONLY: nothing installs this. First host: HYDRA (see
+# docs/DOCTOR_REMEDIATION.md "Verifier"). Install by the fleet's deployment
+# procedure, not from this checkout.
+Description=GRAEAE Hive deterministic verifier (doctor gates; no LLM)
+Documentation=file:///home/jasonperlow/graeae-hive/docs/DOCTOR_REMEDIATION.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=jasonperlow
+WorkingDirectory=/home/jasonperlow/graeae-hive
+# HIVE_URL and HIVE_GIT_BASE (required), optional HIVE_BUS_TOKEN and tuning;
+# copy deploy/hive-verifier.env.example there, fill it in, mode 0600.
+EnvironmentFile=/home/jasonperlow/.config/hive/hive-verifier.env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 -m hive.workers.hive_verifier
+Restart=on-failure
+RestartSec=30
+# SIGTERM lets the current verification finish its PATCH; a job is at most
+# HIVE_VERIFY_TIMEOUT (default 40 min) plus clone time.
+KillSignal=SIGTERM
+TimeoutStopSec=2700
+NoNewPrivileges=yes
+Nice=10
+
+[Install]
+WantedBy=multi-user.target

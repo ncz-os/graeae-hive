@@ -1,0 +1,120 @@
+{
+  "note": "recorded-shape work-item job rows (full result payloads); used to prove the compact projection is output-identical",
+  "rows": [
+    {
+      "id": "01a2aa01-0000-7000-8000-000000000001",
+      "parent_job_id": null,
+      "kind": "build:zeroclaw",
+      "repo": "graeae-hive",
+      "head_branch": "hv/fix-thing",
+      "status": "done",
+      "description": "fix: the thing",
+      "claimed_by": "urn:agent:zeroclaw:hydra:slot1",
+      "claimed_model": "MiniMax-M3.1-Flash",
+      "started_at": 1793992800.0,
+      "ended_at": 1793992900.0,
+      "result": {
+        "total_cost": 0.4125,
+        "model": "MiniMax-M3.1-Flash",
+        "commits": [
+          {
+            "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "subject": "fix"
+          }
+        ],
+        "suite": "passed",
+        "tail": "ALL GREEN\n"
+      }
+    },
+    {
+      "id": "01a2aa02-0000-7000-8000-000000000002",
+      "parent_job_id": "01a2aa01-0000-7000-8000-000000000001",
+      "kind": "review:zoder",
+      "repo": "graeae-hive",
+      "head_branch": "review/01a2aa01",
+      "status": "done",
+      "description": "review the thing",
+      "claimed_by": "urn:agent:zoder:cerberus:s7",
+      "claimed_model": "muse-spark-1.3-contributor",
+      "started_at": 1793992950.0,
+      "ended_at": 1793993100.0,
+      "result": {
+        "verdict": null,
+        "reviewer": {
+          "verdict": "approve",
+          "model": "muse-spark-1.3-contributor",
+          "display": "Muse Spark 1.3",
+          "family": "muse"
+        },
+        "remote_verified": true,
+        "remote_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "head_sha": "cccccccccccccccccccccccccccccccccccccccc",
+        "review_evidence": {
+          "reviewers": [
+            {
+              "verdict": "approve",
+              "model": "muse-spark-1.3-contributor"
+            }
+          ]
+        },
+        "tail": "done {\"total_cost_usd\": 0.12} end"
+      }
+    },
+    {
+      "id": "01a2aa03-0000-7000-8000-000000000003",
+      "parent_job_id": "01a2aa01-0000-7000-8000-000000000001",
+      "kind": "build:zeroclaw",
+      "repo": "graeae-hive",
+      "head_branch": "hv/fix-thing",
+      "status": "failed",
+      "description": "[verify] verification",
+      "claimed_by": "urn:agent:zeroclaw:cerberus:s2",
+      "claimed_model": null,
+      "started_at": 1793993200.0,
+      "ended_at": 1793993300.0,
+      "result": {
+        "error": "suite failed: 2 tests\n",
+        "model": "zoder",
+        "tail": "FAILED test_x\nFAILED test_y\n"
+      }
+    },
+    {
+      "id": "01a2aa04-0000-7000-8000-000000000004",
+      "parent_job_id": "01a2aa01-0000-7000-8000-000000000001",
+      "kind": "review:zoder",
+      "repo": "graeae-hive",
+      "head_branch": "review/01a2aa01-r1",
+      "status": "done",
+      "description": "re-review",
+      "claimed_by": "urn:agent:zoder:ultra:s3",
+      "claimed_model": "gemma4-31b",
+      "started_at": 1793993400.0,
+      "ended_at": 1793993500.0,
+      "result": {
+        "verdict": {
+          "verdict": "request_changes",
+          "model": "gemma4-31b"
+        },
+        "review_model": "gemma4-31b",
+        "tail": "nope"
+      }
+    },
+    {
+      "id": "01a2aa05-0000-7000-8000-000000000005",
+      "parent_job_id": null,
+      "kind": "build:codex",
+      "repo": "zoder",
+      "head_branch": "hv/other",
+      "status": "done",
+      "description": "build other",
+      "claimed_by": "urn:agent:codex:hydra:s4",
+      "claimed_model": "gpt-5-codex",
+      "started_at": 1793993600.0,
+      "ended_at": 1793993700.0,
+      "result": {
+        "tail": "no usage frame here",
+        "model": "gpt-5-codex"
+      }
+    }
+  ]
+}

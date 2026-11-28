@@ -1,0 +1,35 @@
+# What the doctor (and its supervisor) can NOT do. Rendered into
+# docs/DOCTOR_PLAYBOOK.md and enforced by the catalog: none of these has a
+# safe-write tool; where a tool exists it is gated (a proposal only).
+
+[[cannot]]
+what = "Merge to a protected or release branch"
+why = "The merge pass and the orchestrator merge. The supervisor can only propose merge_branch."
+
+[[cannot]]
+what = "Deploy, or restart PYTHIA services (bus, doctor, MNEMOS)"
+why = "Deploy windows are announced by the orchestrator; a restart can drop in-flight work. deploy_service is a proposal."
+
+[[cannot]]
+what = "Restart a worker daemon or touch a host"
+why = "Orchestrator-only, by exact PID, only when the host is idle. restart_worker_daemon, drain_worker and trigger_reaper are proposals."
+
+[[cannot]]
+what = "Delete data (rows, branches, workspaces, files)"
+why = "Cancellation keeps the record; deletion is irreversible. delete_data is a proposal."
+
+[[cannot]]
+what = "Touch RiskyEats / lane B rows"
+why = "Another lane owns them. Lane-B rows are refused before any model call and never in scope."
+
+[[cannot]]
+what = "Spend beyond its caps or change keys"
+why = "The supervisor has its own daily cap and call rate; raise_spend_cap and change_key are proposals."
+
+[[cannot]]
+what = "Run a shell command or emit code"
+why = "The model emits a JSON plan naming catalog tools; deterministic code validates and runs it."
+
+[[cannot]]
+what = "Act on a row outside the invocation's scope"
+why = "Every row id in a step must be the row (or cluster) it was asked about; ids copied from evidence text are refused."

@@ -1,0 +1,132 @@
+# Doctor supervisor procedure manual: MERGE / DELIVERY classes.
+
+[[entry]]
+id = "stale_base"
+title = "Head cannot merge into its target (stale base, merge conflict)"
+severity = "medium"
+seen = "2026-11-02: row 01a19562-f835 'stale_base for 7.9h ... merge conflict with deploy/integrate-20261017 in hive/workers/doctor.py; newer row 01a19f6d (claimed)'; 01a19dc2 merge_pass blocked 'conflict hive/workers/doctor.py'"
+symptoms.doctor_next_reason = ["stale_base"]
+symptoms.text = ['merge conflict', 'conflict [^ ]+\.(py|rs|c|h|toml|sh)', 'cannot merge into its target']
+diagnostics = [
+  { tool = "row_detail", look_for = "siblings: is a newer row (continuation, merge-pass continuation, -rN branch) live or done for the same task?" },
+  { tool = "git_ref_info", look_for = "how far behind the target; is the head already contained in it?" },
+]
+actions = [
+  { tool = "reclassify_cancel", when = "a newer row carries the same task and is claimed/running/done", args_hint = "superseded_by=<that row id>" },
+  { tool = "file_decision_request", when = "no newer row and no continuation in flight", args_hint = "options: rebase by hand | cancel as superseded | dispatch a rebase continuation" },
+]
+verification = { check = "row cancelled with superseded_by, or a continuation delivers a head that merges cleanly", deadline_min = 240 }
+escalation = "the head cannot merge into its target: cancel it as superseded or rebase it by hand"
+never = ["requeue the same stale head (it conflicts again)", "resolve the conflict itself"]
+never_tools = ["requeue_row", "merge_branch"]
+
+[[entry]]
+id = "merge_pass_infra_blocked"
+title = "Merge pass blocked by infrastructure, not by the code"
+severity = "high"
+seen = "2026-11-02: merge-pass unblock work for 'cargo: command not found' on the runner PATH and pytest collection errors ('base suite could not run (exit 2)'); 2026-11-01 HYDRA env drift: base failed 28 tests, 'mcp_bridge requires mcp>=2,<3; found 1.30.0'"
+symptoms.text = ['cargo: command not found', 'base suite could not run', 'exit 2\)', 'collection error', 'ModuleNotFoundError', 'requires [a-z_-]+>=', 'command not found']
+diagnostics = [
+  { tool = "merge_pass_decision", look_for = "decision blocked/waiting, and whether the BASE alone fails the same way" },
+  { tool = "host_health", look_for = "which runner host; is it the build host that drifted?" },
+]
+actions = [
+  { tool = "retry_verification", when = "a one-off (the same base passed earlier today)", args_hint = "" },
+  { tool = "file_decision_request", when = "the base itself cannot run its suite on the runner", args_hint = "options: fix the runner environment | run the gate on another host | merge by hand after a manual suite" },
+]
+verification = { check = "the next merge-pass record on this head is not the same infra failure", deadline_min = 120 }
+escalation = "the merge pass cannot run the suite on its runner (environment, not code): fix the runner or run the gate elsewhere"
+never = ["dispatch a code fix for an environment failure", "mark the gate passed"]
+never_tools = ["dispatch_fix", "merge_branch"]
+
+[[entry]]
+id = "merged_tree_broken"
+title = "The merged tree does not compile or fails tests the base passes"
+severity = "high"
+seen = "2026-11-02: workdir-exec merge 39229dc broke 31 existing tests -> rework dispatched; vb merged tree failed 7 of its own tests -> rework; 2026-10-31 'cargo: custom build command for ring v0.17.14 failed'"
+symptoms.text = ['merged tree', 'new_failing', 'merged_failing_count', 'did not compile', 'error\[E[0-9]+\]', 'could not compile']
+diagnostics = [
+  { tool = "merge_pass_decision", look_for = "new_failing names: failing on the merged tree but not on the base" },
+  { tool = "row_history", look_for = "is a rework already in flight?" },
+]
+actions = [
+  { tool = "dispatch_fix", when = "new failures are named, the base passes, and no fix is open", args_hint = "objection: the failing test names / compiler error, one line" },
+  { tool = "file_decision_request", when = "the base also fails (not this branch's fault) or the fix cap is spent", args_hint = "options: fix base first | rework | cancel" },
+]
+verification = { check = "a later head on the row passes the merged-tree gate", deadline_min = 360 }
+escalation = "the merged tree breaks tests the base passes: rework or cancel"
+never = ["merge a tree with new failures", "edit tests to make them pass"]
+never_tools = ["merge_branch", "requeue_row"]
+
+[[entry]]
+id = "continuation_cap"
+title = "Continuation cap reached (automatic continuations exhausted)"
+severity = "medium"
+seen = "2026-11-02: row 01a19dc2-9e63 merge_pass 'operator: 2 automatic continuations already filed for this branch (cap 2); a human must take over'"
+symptoms.doctor_next_reason = ["continuation"]
+symptoms.text = ['continuations already filed', 'cap 2\)', 'a human must take over', 'continuation .* has not delivered']
+diagnostics = [
+  { tool = "row_detail", look_for = "the continuation rows (siblings): delivered, claimed, failed?" },
+]
+actions = [
+  { tool = "reclassify_cancel", when = "a continuation delivered the work (it is done or merge_ready)", args_hint = "superseded_by=<the continuation>" },
+  { tool = "file_decision_request", when = "no continuation delivered", args_hint = "options: take it over by hand | cancel | rerun once more with a stronger author" },
+]
+verification = { check = "the original row is cancelled, or the orchestrator answered", deadline_min = 240 }
+escalation = "a doctor continuation has not delivered and the cap is spent: cancel or rerun it by hand"
+never = ["file a third continuation"]
+never_tools = ["requeue_row", "dispatch_fix"]
+
+[[entry]]
+id = "obsolete_merged"
+title = "Obsolete: the work is already merged elsewhere"
+severity = "low"
+seen = "2026-11-02: 12 needs-review rows whose commits were all ancestors of their base were cancelled with a reason; 5 obsolete approved_mergeable rows cancelled"
+symptoms.doctor_next_reason = ["obsolete_merged", "obsolete_superseded", "nothing_delivered"]
+symptoms.text = ['already merged', 'ancestor of', 'merged elsewhere', 'superseded by']
+diagnostics = [
+  { tool = "git_ref_info", look_for = "is the head contained in the target (git-proven merge)?" },
+]
+actions = [
+  { tool = "reclassify_cancel", when = "git proves the head is in the target, or a newer done row carries it", args_hint = "superseded_by='' when git-proven, else the newer row" },
+]
+verification = { check = "the row is cancelled with its record kept", deadline_min = 60 }
+escalation = "the row looks merged but git cannot prove it: confirm and cancel"
+never = ["cancel without git proof or a superseding row"]
+never_tools = ["requeue_row", "merge_branch"]
+
+[[entry]]
+id = "duplicate_fixers"
+title = "Two fixer/continuation jobs on one head"
+severity = "medium"
+seen = "2026-11-02: doctor continuation 01a19f66 and merge-pass continuation 01a19f6d both claimed on the same branch family (parent 01a19dc2)"
+symptoms.text = ['merge-pass continuation', 'continuation 01[0-9a-f-]+ \(claimed\)']
+diagnostics = [
+  { tool = "row_detail", look_for = "siblings: two non-terminal fix/continuation rows on the same task slug" },
+]
+actions = [
+  { tool = "reclassify_cancel", when = "the evidence names two live fixers on one head: cancel the NEWER one, superseded_by the older (it holds the claim longer)", args_hint = "row_id=<the newer duplicate, must be in scope>, superseded_by=<the older>" },
+  { tool = "post_note", when = "the duplicate is not in scope", args_hint = "text: name both rows" },
+]
+verification = { check = "one fixer left on the head", deadline_min = 60 }
+escalation = "two fixers work one head: keep one"
+never = ["cancel both", "cancel a row outside scope"]
+never_tools = ["requeue_row"]
+
+[[entry]]
+id = "deploy_needed"
+title = "Code merged but not deployed"
+severity = "low"
+seen = "2026-11-02: 'doctor author-gap fix MERGED (not deployed)'; graeae-hive integrate 81afbc8 not deployed; the deploy batch was held for lane B's evening publish"
+symptoms.text = ['not deployed', 'merged, not deployed', 'deploy needed', 'awaiting deploy']
+diagnostics = [
+  { tool = "board_summary", look_for = "how many rows wait on the same deploy" },
+]
+actions = [
+  { tool = "deploy_service", when = "always a proposal: deploys are the orchestrator's", args_hint = "service, ref, reason" },
+  { tool = "post_note", when = "a deploy window is already announced", args_hint = "" },
+]
+verification = { check = "the orchestrator acknowledged the proposal", deadline_min = 480 }
+escalation = "merged code is waiting for a deploy window"
+never = ["deploy", "restart a PYTHIA service"]
+never_tools = ["restart_worker_daemon", "merge_branch"]

@@ -1,0 +1,352 @@
+[[providers]]
+id = "tydeus-coder"
+engine_provider_ref = "custom.coder"
+base_url = "http://192.0.2.73:8006/v1"
+kind = "openai-chat"
+auth = { type = "bearer", token = "local-none" }
+paid = false
+billing = "free"
+serves = ["qwen38"]
+
+[[providers]]
+id = "minimax-m3"
+engine_provider_ref = "custom.minimax"
+base_url = "https://api.minimax.io/v1"
+kind = "openai-chat"
+auth = { type = "bearer", token = "__MINIMAX_API_KEY__" }
+paid = false
+billing = "free"
+serves = ["MiniMax-M3"]
+
+[[providers]]
+id = "minimax-flash"
+engine_provider_ref = "custom.minimax_flash"
+base_url = "https://api.minimax.io/v1"
+kind = "openai-chat"
+auth = { type = "bearer", token = "__MINIMAX_API_KEY__" }
+paid = false
+billing = "free"
+serves = ["MiniMax-M3.1-Flash"]
+
+[[providers]]
+id = "cerberus-reviewer"
+engine_provider_ref = "custom.reviewer"
+base_url = "http://192.0.2.96:8080/v1"
+kind = "openai-chat"
+auth = { type = "bearer", token = "local-none" }
+paid = false
+billing = "free"
+serves = ["cerberus-reviewer"]
+# llama-server on CERBERUS reports its FIRST --alias as the response model, so
+# a reply to "cerberus-reviewer" can name cerberus-narrator or gpt-oss-20b.
+# One alias group (it must include the requested id) lets the reviewer
+# provenance check accept all three from THIS provider only. Needs zoder
+# master 6032fee or later; older builds reject the key and drop the overlay.
+model_aliases = [["cerberus-reviewer", "cerberus-narrator", "gpt-oss-20b"]]
+# llama-server --ctx-size 131072 --kv-unified. With the window set, zoder
+# reviews a diff that fits in one call and only falls back to the 32000-byte
+# chunk cap (review.toml) when it does not. Benchmark 2026-10-26 (zoder
+# docs/REVIEW-CHUNKING.md): single review 6/8 recall, 0 FP, 1 call vs 4-16.
+max_context_tokens = 131072
+
+# TYDEUS GPU0 (Jetson Thor iGPU, container): gemma-4-26B-A4B as tydeus-reviewer,
+# a local non-OpenAI reviewer (cross-family for gpt-oss and for Codex-authored
+# work) ahead of the cloud fallbacks. Seeded benchmark 2026-10-26: 6/8 at 9 KB.
+[[providers]]
+id = "tydeus-reviewer"
+engine_provider_ref = "custom.tydeus_reviewer"
+base_url = "http://192.0.2.73:8005/v1"
+kind = "openai-chat"
+auth = { type = "bearer", token = "local-none" }
+paid = false
+billing = "free"
+serves = ["tydeus-reviewer"]
+
+# DeepSeek-direct (operator 2026-10-01: not SiliconFlow, not EIH). Metered
+# prepaid API, so paid=true: $0.15/$0.60 per MTok off-peak, 2x during peak
+# windows (01:00-04:00 and 06:00-10:00 UTC, Mon-Fri); cache-hit input $0.003.
+[[providers]]
+id = "deepseek-direct"
+engine_provider_ref = "custom.deepseek"
+base_url = "https://api.deepseek.com/v1"
+kind = "openai-chat"
+auth = { type = "bearer", token = "__DEEPSEEK_API_KEY__" }
+paid = true
+billing = "metered"
+# Only the canonical id is served/pinned. `deepseek-v4-pro` still resolves
+# but is the SAME V4.1-Flash weights since 2026-09-14, so pinning it here
+# would verify identical weights twice.
+serves = ["deepseek-flash"]
+
+[[providers]]
+id = "nvidia-eih"
+engine_provider_ref = "custom.eih_reviewer"
+base_url = "https://integrate.api.nvidia.com/v1"
+kind = "openai-chat"
+auth = { type = "bearer", token = "__NVIDIA_API_KEY__" }
+paid = false
+billing = "free"
+serves = ["nvidia/nemotron-3-ultra-550b-a55b"]
+
+# GLM on the Enterprise LLM Gateway (operator 2026-10-23: "yes" to a free
+# second GLM route beside Arcee). Measured the same day: z-ai/glm-5.3 20/20
+# replies, first token 1.3 s median / 3.0 s worst, slowest full reply 20.9 s.
+# z-ai/glm-5.3-flash on the same gateway was 5/20 (15 timeouts at 90 s) and is
+# NOT wired. OPTIONAL in deploy.py: a gateway 429/503 or outage reports in
+# optional_failures instead of rolling back the fleet install. Separate
+# provider because an engine profile carries exactly one model id.
+[[providers]]
+id = "nvidia-eih-glm"
+engine_provider_ref = "custom.eih_glm"
+base_url = "https://integrate.api.nvidia.com/v1"
+kind = "openai-chat"
+auth = { type = "bearer", token = "__NVIDIA_API_KEY__" }
+paid = false
+billing = "free"
+serves = ["z-ai/glm-5.3"]
+
+# OpenRouter zero-cost experiment (operator 2026-10-17; MNEMOS probe:
+# Super-120B free answered a review probe in 10 s with a valid JSON verdict,
+# the other free candidates 429'd or returned empty). OPT-IN ONLY: it is not
+# the default, not a reviewer, and never a fallback -- it runs only when named
+# explicitly (--reviewer-allowed-routes openrouter-free=... or --agent
+# openrouter_free).
+# Free OpenRouter models may log prompts or train on them, so this route is for
+# PUBLIC-repo work only. ~50 requests/day free tier. No closed models through
+# OpenRouter, ever; DeepSeek stays direct-only.
+[[providers]]
+id = "openrouter-free"
+engine_provider_ref = "custom.openrouter_free"
+base_url = "https://openrouter.ai/api/v1"
+kind = "openai-chat"
+auth = { type = "bearer", token = "__OPENROUTER_API_KEY__" }
+paid = false
+billing = "free"
+serves = ["nvidia/nemotron-3-super-120b-a12b:free"]
+
+# xAI direct (operator 2026-10-05: prioritize xAI prepaid credits). Metered
+# prepaid, so paid=true: grok-4.7 = $2/$6 per MTok, grok-build-0.1 = $1/$2.
+# Not default; reached with --agent xai / xai_build.
+[[providers]]
+id = "xai-direct"
+engine_provider_ref = "custom.xai"
+base_url = "https://api.x.ai/v1"
+kind = "openai-chat"
+auth = { type = "bearer", token = "__XAI_API_KEY__" }
+paid = true
+billing = "metered"
+serves = ["grok-4.7"]
+
+[[providers]]
+id = "xai-build"
+engine_provider_ref = "custom.xai_build"
+base_url = "https://api.x.ai/v1"
+kind = "openai-chat"
+auth = { type = "bearer", token = "__XAI_API_KEY__" }
+paid = true
+billing = "metered"
+serves = ["grok-build-0.1"]
+
+# Arcee direct, hosting zai-org GLM (operator 2026-10-23: "test glm as
+# reviewer", after Arcee deprecated its own model). Metered prepaid, so
+# paid=true: glm-5.3 = $1.40/$4.40 per MTok (cached input $0.26). Reviewer
+# family distinct from qwen/gemma/minimax/deepseek. Opt-in: named in a panel
+# or reached with --agent arcee; never a default or fallback. OPTIONAL in
+# deploy.py, so a host without the key skips it instead of rolling back.
+[[providers]]
+id = "arcee-direct"
+engine_provider_ref = "custom.arcee"
+base_url = "https://api.arcee.ai/v1"
+kind = "openai-chat"
+auth = { type = "bearer", token = "__ARCEE_API_KEY__" }
+paid = true
+billing = "metered"
+serves = ["zai-org/glm-5.3"]
+
+# Xiaomi MiMo direct (operator 2026-10-26: approved with a $50 prepaid credit).
+# Metered pay-as-you-go against prepaid credit, so paid=true: every call needs
+# --allow-paid. Prices per 1M tokens from public feeds, NOT verified against
+# Xiaomi's own page: mimo-v2.6-flash $0.14 in / $0.28 out / $0.0028 cache hit;
+# mimo-v2.6-pro $0.435 / $0.87. No peak window is known. Both are reasoning
+# models; the engine profiles send reasoning_effort="none" (measured: 0
+# reasoning tokens, "minimal" is rejected with HTTP 400).
+# EXPLICIT OPT-IN ONLY: never the default, a reviewer_model entry, a fallback or
+# the Hive worker route; reached only with -m <id> or --agent mimo_flash/mimo_pro.
+# OPTIONAL in deploy.py, and the key is installed only on the hosts in
+# deploy.py MIMO_KEY_HOSTS. mimo-v2.6-pro-ultraspeed is deliberately not wired
+# ($4.35 / $8.70, ten times pro). One provider per model: an engine profile
+# carries exactly one model id.
+[[providers]]
+id = "xiaomi-mimo"
+engine_provider_ref = "custom.mimo_flash"
+base_url = "https://api.xiaomimimo.com/v1"
+kind = "openai-chat"
+auth = { type = "bearer", token = "__XIAOMI_MIMO_API_KEY__" }
+paid = true
+billing = "metered"
+serves = ["mimo-v2.6-flash"]
+
+[[providers]]
+id = "xiaomi-mimo-pro"
+engine_provider_ref = "custom.mimo_pro"
+base_url = "https://api.xiaomimimo.com/v1"
+kind = "openai-chat"
+auth = { type = "bearer", token = "__XIAOMI_MIMO_API_KEY__" }
+paid = true
+billing = "metered"
+serves = ["mimo-v2.6-pro"]
+
+# Meta "Muse Spark" direct API (operator task 2026-10-30), OpenAI-compatible
+# chat completions with a bearer key. Metered pay-as-you-go, so paid=true:
+# every call needs --allow-paid. Two model ids that differ ONLY by data policy;
+# prices per 1M tokens (verified by the orchestrator against the live API):
+#   muse-spark-1.3-contributor  $0.10 in / $0.002 cached in / $0.20 out
+#   muse-spark-1.3              $1.25 in / $0.15  cached in / $4.25 out
+# The config schema has no price fields (PROVIDER_FIELDS in
+# tests/test_fleet_deployment_keys.py); zoder prices ledger rows from its own
+# model catalog, so the rates live here and in README "Meta Muse Spark" only.
+# REASONING model: with a small max_tokens the visible reply is EMPTY and
+# finish_reason is "length" (40 tokens all went to hidden reasoning). The
+# engine profiles send reasoning_effort "low"; review.toml gives both ids a
+# 16384-token review floor and deploy.py PROBE_SETTINGS probes with 4096.
+# EXPLICIT OPT-IN ONLY, like openrouter-free: never the default, a
+# reviewer_model entry, a fallback, a failover/pool member or the Hive worker
+# route; it runs only when named
+# (--reviewer-allowed-routes meta-muse-contrib=muse-spark-1.3-contributor, or
+# --agent muse_contrib / muse). OPTIONAL in deploy.py: a Meta outage, 402 or
+# 429, or a missing key (key master entry meta_muse_spark_api) is reported in
+# optional_failures and never rolls the fleet install back. One provider per
+# model: an engine profile carries exactly one model id.
+#
+# DATA POLICY: meta-muse-contrib lets Meta TRAIN ON SUBMITTED PROMPTS (that is
+# why it is cheap). Use it ONLY for repositories the operator has approved for
+# third-party training exposure. Private repositories use meta-muse (standard
+# tier, data not used for training) or the local reviewers (cerberus-reviewer,
+# tydeus-reviewer). tests/test_meta_muse_route.py pins that no default,
+# failover or pool surface names the contributor route.
+[[providers]]
+id = "meta-muse-contrib"
+engine_provider_ref = "custom.muse_contrib"
+base_url = "https://api.meta.ai/v1"
+kind = "openai-chat"
+auth = { type = "bearer", token = "__META_MUSE_API_KEY__" }
+paid = true
+billing = "metered"
+serves = ["muse-spark-1.3-contributor"]
+
+# Codex IS a reviewer too (operator 2026-11-01). This entry declares the route;
+# it does NOT make Codex reachable through the zoder engine. The reviewer is the
+# confined LOCAL Hive Codex worker on CERBERUS (hive-worker-codex.service,
+# workspace-write limited to the job workspace, gated by
+# review_queue.codex_gate), and graeae-hive models it as the roster row
+# codex-worker (hive/core/reviewer-roster.json). Why a provider entry at all:
+# "every model mode is part of the fleet zoder config as a CODE or REVIEW route,
+# from ONE source of truth", and deploy.py's gate (union of router serves ==
+# MODELS) then keeps Codex a modelled route instead of an undeclared side path.
+#   * family openai, like gpt-oss: it never reviews openai-authored work, and
+#     Codex-authored code always needs a non-OpenAI structured review
+#     (HIVE_CODEX_REVIEWER, tydeus-reviewer);
+#   * NEVER via EIH (a closed frontier model) and never in the doctor's own LLM
+#     chain: doctor _is_codex_alias rejects the alias, so Codex never runs
+#     unattended inside the doctor;
+#   * reached only through the worker route -- no pool, default,
+#     reviewer_model or hive-worker-reviewer-routes line names a Codex model id;
+#   * model ladder gpt-6-luna -> gpt-6.1-terra -> gpt-6-sol; gpt-6-astra ONLY on
+#     explicit operator authorisation each time (never in any pool or default);
+#   * PYTHIA holds the master OAuth token; no other host logs in or refreshes
+#     it. This block stores no credential at all.
+# The overlay's provider schema denies unknown fields (an unknown key voids the
+# WHOLE overlay while `zoder config --validate` still says VALID), so this block
+# carries only schema keys: the role is in provider-role-map.json, the ladder in
+# graeae-hive reviewer-roster.json. paid = true because a Codex run is spent
+# against the plan, not a free tier.
+[[providers]]
+id = "codex-worker"
+# Not an engine route: the reference must still name a real custom profile, and
+# the Codex reviewer is launched by hive-worker-codex.service, not by zoder.
+engine_provider_ref = "custom.coder"
+base_url = "http://192.0.2.96:8080/v1"
+kind = "openai-chat"
+# Plain HTTP on an RFC1918 address with a dummy token: this is the LAN-only
+# llama-server listener on CERBERUS (same host as cerberus-reviewer above), like
+# the tydeus rows above, so TLS is not in the trust boundary
+# (the traffic never leaves the fleet LAN switch). "local-none" is a
+# placeholder the server does not check, NOT a secret; the real Codex
+# credential is the OAuth token PYTHIA holds and never appears in this file.
+# If this listener is ever moved off the LAN, this must become https.
+auth = { type = "bearer", token = "local-none" }
+paid = true
+billing = "subscription"
+serves = ["gpt-6-luna"]
+
+# Standard tier: differs from the contributor id only by data policy; data is
+# NOT used for training. This is the Muse route for private repositories.
+# EXPLICIT OPT-IN ONLY, like the contributor tier: README "Meta Muse Spark"
+# says both tiers are never a default, never in reviewer_model, never a
+# fallback or failover-pool member. It runs only when named
+# (--reviewer-allowed-routes meta-muse=muse-spark-1.3, or --agent muse).
+[[providers]]
+id = "meta-muse"
+engine_provider_ref = "custom.muse"
+base_url = "https://api.meta.ai/v1"
+kind = "openai-chat"
+auth = { type = "bearer", token = "__META_MUSE_API_KEY__" }
+paid = true
+billing = "metered"
+serves = ["muse-spark-1.3"]
+
+# Global deployment profile (zoder master 6032fee or later): fleet-only
+# defaults (runner job id at loop checkpoints, 750 ms daemon cancel budget,
+# fleet context levers) key on this. Older builds reject the table and ignore
+# the whole overlay, so deploy the binary first.
+[deployment]
+mode = "fleet"
+
+[profile]
+name = "fleet"
+default = true
+default_provider = "tydeus-coder"
+primary_model = "qwen38"
+reviewer_model = "cerberus-reviewer,tydeus-reviewer,nvidia/nemotron-3-ultra-550b-a55b,z-ai/glm-5.3,MiniMax-M3,deepseek-flash"
+# The reviewer_model chain is the same rule as hive-worker-reviewer-routes
+# (operator 2026-10-31 / task 2026-11-01): local -> free EIH -> paid, and the
+# chain stops at DeepSeek. BOTH Muse tiers stay OUT: the standard tier
+# (muse-spark-1.3, metered) and the contributor tier (muse-spark-1.3-contributor,
+# trains on inputs) are metered opt-ins reached only when named, exactly as
+# README "Meta Muse Spark" states. Neither is ever a ladder rung. Every Codex
+# model id stays OUT too: Codex is reached only through the codex-worker route.
+
+# Reviewer cross-family map (zoder master 99d894d or later; older builds reject
+# the table and ignore the whole overlay, so deploy the binary first). Family
+# names match zoder's built-in public families (openai, gemma, qwen, nemotron,
+# minimax, deepseek, glm), so fleet aliases land in the same family as the
+# public ids: cerberus-reviewer serves gpt-oss-20b, which is the openai family
+# that Codex models (gpt-*) also resolve to.
+[model_families]
+"cerberus-reviewer" = "openai"
+"cerberus-narrator" = "openai"
+"gpt-oss-20b" = "openai"
+"tydeus-reviewer" = "gemma"
+"gemma*" = "gemma"
+"qwen38" = "qwen"
+"qwen*" = "qwen"
+"nvidia/nemotron*" = "nemotron"
+"minimax-*" = "minimax"
+"deepseek-*" = "deepseek"
+"z-ai/glm*" = "glm"
+# zoder has no built-in MiMo family, so without this each MiMo id is its own
+# family and mimo-v2.6-pro would pass as cross-family to mimo-v2.6-flash work.
+"*mimo*" = "mimo"
+# Likewise no built-in Meta family: without this each Muse id is its own family,
+# so muse-spark-1.3 would pass as cross-family to muse-spark-1.3-contributor
+# work (the same model lineage on a different data tier).
+"muse-spark*" = "muse"
+# Codex: the confined worker route (role codex-worker) and the ladder models
+# are the openai family, exactly like gpt-oss. Without this a Codex model id
+# would be its own family and gpt-oss (cerberus-reviewer) could review
+# Codex-authored work, and its own work could be reviewed by the same lineage.
+"codex-worker" = "openai"
+"gpt-6-luna" = "openai"
+"gpt-6.1-terra" = "openai"
+"gpt-6-sol" = "openai"
+"gpt-6-astra" = "openai"

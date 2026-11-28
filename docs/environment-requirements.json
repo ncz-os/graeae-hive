@@ -1,0 +1,1092 @@
+{
+  "schema_version": 1,
+  "_comment": [
+    "Machine-readable form of docs/ENVIRONMENT.md.",
+    "",
+    "The markdown is what an operator reads; this file is what scripts/check_env.py",
+    "reads. test_check_env_20261029.py asserts the two agree, so neither can drift",
+    "from the other: a variable added to one and not the other fails the suite.",
+    "",
+    "Fields per variable:",
+    "  name    - the environment variable name.",
+    "  kind    - how it is validated: url | url_list | text | text_list | secret | inventory.",
+    "  required- true when the deploy gate fails if this variable is missing or",
+    "           malformed. 'required' applies to the profiles named in 'profiles'.",
+    "  profiles- the deployment profiles the 'required' flag applies to. Omitted",
+    "           means every profile.",
+    "  why     - what breaks when it is missing. Keep it true.",
+    "  meaning - one line, mirrored in the markdown table.",
+    "  example - a placeholder value. Never a real address or token.",
+    "  source  - where in the tree the variable is read, so a reader can check it."
+  ],
+  "variables": [
+    {
+      "name": "HIVE_URL",
+      "kind": "url",
+      "required": true,
+      "profiles": [
+        "doctor"
+      ],
+      "why": "Every bus call the doctor makes goes through it; unset and the doctor sees no bus at all.",
+      "meaning": "Base URL of the graeae-hive bus.",
+      "example": "http://<bus-host>:5005",
+      "source": "hive/workers/doctor.py:78"
+    },
+    {
+      "name": "HIVE_BUS_TOKEN",
+      "kind": "secret",
+      "required": false,
+      "why": "Worker-tier bearer token; only needed when the bus requires worker auth.",
+      "meaning": "Optional worker-tier bearer token.",
+      "example": "",
+      "source": "hive/workers/doctor.py:92"
+    },
+    {
+      "name": "HIVE_BUS_ADMIN_TOKEN",
+      "kind": "secret",
+      "required": true,
+      "profiles": [
+        "doctor"
+      ],
+      "why": "The doctor registers as an orchestrator and calls /v1/admin/*; both use the admin token.",
+      "meaning": "Admin-tier bearer token; the doctor needs it to register as an orchestrator and to call /v1/admin/*.",
+      "example": "",
+      "source": "hive/workers/doctor.py:93"
+    },
+    {
+      "name": "HIVE_FLEET_INVENTORY",
+      "kind": "inventory",
+      "required": true,
+      "profiles": [
+        "doctor"
+      ],
+      "why": "Without it no host address is known, so restarts and token-mismatch auto-fix are refused.",
+      "meaning": "Path to the fleet inventory JSON. No default path, because a default path would itself carry an address.",
+      "example": "/etc/graeae/fleet-inventory.json",
+      "source": "hive/core/fleet_inventory.py:42"
+    },
+    {
+      "name": "ARGONAS_SSH_HOST",
+      "kind": "text",
+      "required": false,
+      "why": "Needed to build ssh:// clone URLs and to run ARGONAS discovery; the NFS mount covers cloning without it.",
+      "meaning": "ARGONAS hostname or address, used to build ssh:// clone URLs and to run ARGONAS discovery.",
+      "example": "<argonas-host>",
+      "source": "hive/registry.py:43"
+    },
+    {
+      "name": "ARGONAS_SSH_PASS",
+      "kind": "secret",
+      "required": false,
+      "why": "Discovery only; the doctor never needs it to clone.",
+      "meaning": "Password for the ARGONAS discovery user.",
+      "example": "",
+      "source": "hive/core/config.py:117"
+    },
+    {
+      "name": "DOCTOR_OPENWEIGHT_BASE_URL",
+      "kind": "url",
+      "required": true,
+      "profiles": [
+        "doctor"
+      ],
+      "why": "Serves the triage and review phases and every unknown phase; unset disables the model call entirely.",
+      "meaning": "OpenAI-compatible base for the triage/review phases and any unknown phase.",
+      "example": "http://<openweight-host>:8080/v1",
+      "source": "hive/workers/doctor.py:141"
+    },
+    {
+      "name": "DOCTOR_TRIAGE_BASE_URL",
+      "kind": "url",
+      "required": false,
+      "why": "Defaults to DOCTOR_OPENWEIGHT_BASE_URL; only needed to send triage somewhere else.",
+      "meaning": "Triage phase base. Defaults to DOCTOR_OPENWEIGHT_BASE_URL.",
+      "example": "http://<triage-host>:8080/v1",
+      "source": "hive/workers/doctor.py:152"
+    },
+    {
+      "name": "DOCTOR_REVIEW_BASE_URL",
+      "kind": "url",
+      "required": false,
+      "why": "Defaults to DOCTOR_OPENWEIGHT_BASE_URL; only needed to send review somewhere else.",
+      "meaning": "Review phase base. Defaults to DOCTOR_OPENWEIGHT_BASE_URL.",
+      "example": "http://<review-host>:8080/v1",
+      "source": "hive/workers/doctor.py:153"
+    },
+    {
+      "name": "DOCTOR_FIX_BASE_URL",
+      "kind": "url",
+      "required": true,
+      "profiles": [
+        "doctor"
+      ],
+      "why": "Where the fix model is served; unset disables the fix phase with one log line.",
+      "meaning": "Fix phase base (where the fix model is served).",
+      "example": "http://<fix-host>:8006/v1",
+      "source": "hive/workers/doctor.py:154"
+    },
+    {
+      "name": "DOCTOR_FALLBACK_BASE_URLS",
+      "kind": "url_list",
+      "required": false,
+      "why": "With no rungs there is no failover; the phase base is the whole chain.",
+      "meaning": "Comma list of local bases tried after the phase base, in order. No default rungs.",
+      "example": "http://<fallback-a>:8080/v1,http://<fallback-b>:8080/v1",
+      "source": "hive/workers/doctor.py:171"
+    },
+    {
+      "name": "DOCTOR_FALLBACK_MODELS",
+      "kind": "text_list",
+      "required": false,
+      "why": "Parallel to the fallback bases; does nothing with no bases.",
+      "meaning": "Parallel list of model ids, one per fallback base.",
+      "example": "gemma4-e2b,gemma4-e2b",
+      "source": "hive/workers/doctor.py:179"
+    },
+    {
+      "name": "DOCTOR_OPENWEIGHT_MODEL",
+      "kind": "text",
+      "required": true,
+      "profiles": [
+        "doctor"
+      ],
+      "why": "The model id the open-weight path asks for; there is no safe default to guess.",
+      "meaning": "Model id for the open-weight path.",
+      "example": "gpt-oss-20b",
+      "source": "hive/workers/doctor.py:142"
+    },
+    {
+      "name": "DOCTOR_OPENWEIGHT_API_KEY",
+      "kind": "secret",
+      "required": false,
+      "why": "Only when the serving side wants a key.",
+      "meaning": "Key for the open-weight path, when the server wants one.",
+      "example": "",
+      "source": "hive/workers/doctor.py:143"
+    },
+    {
+      "name": "DOCTOR_REVIEWER_HEALTH_URL",
+      "kind": "url",
+      "required": false,
+      "why": "Unset means assume healthy; the requeue cap still applies.",
+      "meaning": "Optional bounded probe used by the loop sweep before an automatic requeue.",
+      "example": "http://<review-host>:8080/health",
+      "source": "hive/workers/loop_outcome.py:147"
+    },
+    {
+      "name": "HIVE_TYDEUS_BASE_URL",
+      "kind": "url",
+      "required": false,
+      "why": "Unset leaves the strict-route coder's base checked for shape only, and logs that once.",
+      "meaning": "Pins the exact base the strict-route coder must be served from.",
+      "example": "http://<strict-route-host>:8006/v1",
+      "source": "deploy/hive_worker.py:194"
+    },
+    {
+      "name": "MNEMOS_URL",
+      "kind": "url",
+      "required": true,
+      "profiles": [
+        "doctor"
+      ],
+      "why": "Loop-event fetches go to MNEMOS; without it the doctor cannot classify a failed loop.",
+      "meaning": "MNEMOS base URL (MCP bridge, Settings.mnemos_url, loop-event fetches).",
+      "example": "http://<mnemos-host>:5002",
+      "source": "hive/workers/loop_outcome.py:70"
+    },
+    {
+      "name": "MNEMOS_TOKEN",
+      "kind": "secret",
+      "required": true,
+      "profiles": [
+        "doctor"
+      ],
+      "why": "fetch_loop_events returns None without it, so the doctor's loop classification silently stops.",
+      "meaning": "MNEMOS bearer token.",
+      "example": "",
+      "source": "hive/workers/loop_outcome.py:70"
+    },
+    {
+      "name": "HIVE_BUS_URL",
+      "kind": "url",
+      "required": false,
+      "why": "Only the deepseek spend alert reads it.",
+      "meaning": "Bus base URL used by hive/tools/deepseek_spend_alert.py.",
+      "example": "http://<bus-host>:5005",
+      "source": "hive/tools/deepseek_spend_alert.py:106"
+    },
+    {
+      "name": "CIXMINI_IP",
+      "kind": "text",
+      "required": false,
+      "why": "cixmini's address is its own variable because the restart recipe needs it separately from the inventory.",
+      "meaning": "Address of the cixmini host, used by the restart allowlist.",
+      "example": "<cixmini-host>",
+      "source": "hive/workers/doctor_gates.py:273"
+    },
+    {
+      "name": "DOCTOR_CIXMINI_SUDO_USER",
+      "kind": "text",
+      "required": false,
+      "why": "The restart recipe needs a sudo user; unset and the cixmini restart is refused.",
+      "meaning": "Sudo user for the cixmini restart recipe.",
+      "example": "<cixmini-sudo-user>",
+      "source": "hive/workers/doctor_gates.py:276"
+    },
+    {
+      "name": "CIXMINI_SSH_PASSWORD",
+      "kind": "secret",
+      "required": false,
+      "why": "Only needed when cixmini's inventory entry says auth=password.",
+      "meaning": "SSH password for the cixmini host.",
+      "example": "",
+      "source": "hive/workers/doctor_gates.py:279"
+    },
+    {
+      "name": "HIVE_AGENT_STALE_SECONDS",
+      "kind": "text",
+      "required": false,
+      "why": "Optional. Shortens the window after which an agent with no heartbeat is marked offline; unset keeps the built-in 300 s rule.",
+      "meaning": "Seconds without a heartbeat before the bus reaper marks an agent offline (values above 300 are ignored).",
+      "example": "120",
+      "source": "hive/bus/app.py:agent_offline_after"
+    },
+    {
+      "name": "HIVE_REQUIRE_JOB_REPO",
+      "kind": "text",
+      "required": false,
+      "why": "Optional. Makes the bus reject a build:*/review:* job submitted with no repo (HTTP 422) instead of only warning; unset keeps warn-only.",
+      "meaning": "Set to 1/true/yes/on to reject repo-less build:/review: job submissions at POST /v1/jobs.",
+      "example": "1",
+      "source": "hive/bus/routers/jobs.py:create_job"
+    },
+    {
+      "name": "HIVE_LOOP_DEPLOYER_MODE",
+      "kind": "text",
+      "required": false,
+      "why": "Optional. Unset or unknown means off: the deployer loop plans nothing and touches nothing. dry_run records the plan as a decision row only; live runs it with automatic rollback and only for lanes whose auto_deploy flag is set.",
+      "meaning": "Control-plane deployer loop mode: off | dry_run | live (default off).",
+      "example": "dry_run",
+      "source": "hive/cp/deployer.py:mode_from_env"
+    },
+    {
+      "name": "HIVE_CLASS_REMEDY_MODE",
+      "kind": "text",
+      "required": false,
+      "why": "Optional. Turns on the control-plane class remedy sweep the loop runner runs each tick, in dry_run or live; unset (off) leaves stuck classes to the existing doctor sweeps.",
+      "meaning": "off (default), dry_run or live for the class remedy sweep; dry_run records remedies and rows before/after without changing any row.",
+      "example": "dry_run",
+      "source": "hive/cp/class_remedy.py:mode_from_env (called by hive/cp/remedy_tick.py)"
+    },
+    {
+      "name": "HIVE_CP_TRANSIENT_RETRY",
+      "kind": "text",
+      "required": false,
+      "why": "Optional. Unset keeps it on; off restores the old class ladders and the questions about reviewer outages.",
+      "meaning": "Kill switch for the transient failure classes: retried with backoff, never asked or escalated.",
+      "example": "1",
+      "source": "hive/cp/class_remedy.py:transient_enabled"
+    },
+    {
+      "name": "HIVE_CP_REMEDY_BACKOFF_S",
+      "kind": "text",
+      "required": false,
+      "why": "Optional. Unset or unreadable keeps 300,900,3600,14400.",
+      "meaning": "Retry delays in seconds for a transient class, by attempt; the last repeats.",
+      "example": "300,900,3600,14400",
+      "source": "hive/cp/class_remedy.py:backoff_schedule"
+    },
+    {
+      "name": "HIVE_CP_REBASE_CLEAN",
+      "kind": "text",
+      "required": false,
+      "why": "Optional. Unset keeps it on (it still acts live only when rebase_onto_target is in HIVE_CP_LIVE_ACTIONS_MERGE_TRAIN); off keeps the one-question path.",
+      "meaning": "Kill switch for the merge train's clean rebase of a self-based merge_ready row onto its lane target.",
+      "example": "1",
+      "source": "hive/cp/target_mismatch.py:rebase_clean_enabled"
+    },
+    {
+      "name": "HIVE_CP_SNAPSHOT_BASE",
+      "kind": "text",
+      "required": false,
+      "why": "Optional. Unset keeps it on (it still acts live only when rebase_onto_target is in HIVE_CP_LIVE_ACTIONS_MERGE_TRAIN and the lane has apply true); off puts a snapshot-based row back on the stacked path (a refresh, a hold, then the question).",
+      "meaning": "Kill switch for the merge train's snapshot-base rule: a merge_ready row based on a topic snapshot of the lane target is moved onto the lane target with no authoring job.",
+      "example": "1",
+      "source": "hive/cp/target_mismatch.py:snapshot_base_enabled"
+    },
+    {
+      "name": "HIVE_CP_SNAPSHOT_SUFFIXES",
+      "kind": "text",
+      "required": false,
+      "why": "Optional. Unset, empty or unreadable keeps the default -start-YYYYMMDD / -base-YYYYMMDD pair, and so does a value whose entries all fail to compile (a non-compiling entry is dropped, never disabling the rule); deploy/, rollout/ and deployment/ bases are never snapshots whatever it says.",
+      "meaning": "Comma-separated regexes, matched at the end of the base branch name, that name a topic snapshot of the lane target.",
+      "example": "-start-\\d{4}\\d{2}\\d{2},-base-\\d{4}\\d{2}\\d{2}",
+      "source": "hive/cp/target_mismatch.py:snapshot_suffixes"
+    },
+    {
+      "name": "HIVE_CP_OWN_COMMITS",
+      "kind": "text",
+      "required": false,
+      "why": "Optional. Unset keeps it on; off puts such rows back on the stacked path.",
+      "meaning": "Kill switch for the merge train's own-commits rule: a row whose head carries none of its base's unmerged commits is moved onto the lane target.",
+      "example": "1",
+      "source": "hive/cp/target_mismatch.py:own_commits_enabled"
+    },
+    {
+      "name": "HIVE_CP_REBASE_ONTO",
+      "kind": "text",
+      "required": false,
+      "why": "Optional. Unset keeps it on (live only when rebase_own_commits_onto_target is in HIVE_CP_LIVE_ACTIONS_MERGE_TRAIN); off keeps the old question after the hold.",
+      "meaning": "Kill switch for the rebase-own-commits rule: a stacked row past its hold gets one job rebasing only base..head onto the target into a new head branch.",
+      "example": "1",
+      "source": "hive/cp/target_mismatch.py:rebase_onto_enabled"
+    },
+    {
+      "name": "HIVE_CP_REBASE_ONTO_PER_REPO_HOUR",
+      "kind": "text",
+      "required": false,
+      "why": "Optional. Unset, negative or unreadable keeps the default 3.",
+      "meaning": "At most this many rebase-own-commits jobs per repo per hour.",
+      "example": "3",
+      "source": "hive/cp/live_mergetrain.py:rebase_onto_repo_cap"
+    },
+    {
+      "name": "HIVE_CP_TARGET_MOVING",
+      "kind": "text",
+      "required": false,
+      "why": "Optional. Unset: no lane is held. Entries expire on their own; the latest matching entry wins.",
+      "meaning": "Lanes whose target is about to move (<lane-or-repo>:<ISO time>,...): stacked rows are held instead of rebased until that time.",
+      "example": "cix-installer:2026-12-02T00:00Z",
+      "source": "hive/cp/target_mismatch.py:target_moving_until"
+    },
+    {
+      "name": "HIVE_CP_ALERTS",
+      "kind": "text",
+      "required": false,
+      "why": "Optional. Unset keeps alerts on; off records no alert rows.",
+      "meaning": "Kill switch for the alerts computed in the runner tick.",
+      "example": "1",
+      "source": "hive/cp/alerts.py:alerts_enabled"
+    },
+    {
+      "name": "HIVE_CP_RENOTIFY",
+      "kind": "text",
+      "required": false,
+      "why": "Optional. Unset keeps it on; off sends no reminders.",
+      "meaning": "Kill switch for re-notifying open questions that name a person.",
+      "example": "1",
+      "source": "hive/cp/alerts.py:renotify_enabled"
+    },
+    {
+      "name": "HIVE_CP_RENOTIFY_S",
+      "kind": "text",
+      "required": false,
+      "why": "Optional. Unset keeps 86400.",
+      "meaning": "Seconds between re-notifications of one open question.",
+      "example": "86400",
+      "source": "hive/cp/alerts.py:RENOTIFY_S_ENV"
+    },
+    {
+      "name": "HIVE_CP_ALERT_SILENT_LOOP_S",
+      "kind": "text",
+      "required": false,
+      "why": "Optional. Unset keeps 900.",
+      "meaning": "Heartbeat age in seconds that makes a dry_run/live loop a silent_loop alert.",
+      "example": "900",
+      "source": "hive/cp/alerts.py:SILENT_ENV"
+    },
+    {
+      "name": "HIVE_CP_ALERT_QUESTION_S",
+      "kind": "text",
+      "required": false,
+      "why": "Optional. Unset keeps 86400.",
+      "meaning": "Age in seconds that makes an open question a question_unanswered alert.",
+      "example": "86400",
+      "source": "hive/cp/alerts.py:QUESTION_ENV"
+    },
+    {
+      "name": "HIVE_CP_LANE_FLOORS",
+      "kind": "text",
+      "required": false,
+      "why": "Optional. Unset means no floors and no lane alerts.",
+      "meaning": "Merge floors per lane (lane=merges_per_hour,...) for the lane_under_floor alert.",
+      "example": "graeae-hive=1",
+      "source": "hive/cp/alerts.py:lane_floors"
+    },
+    {
+      "name": "HIVE_CP_ALERT_LANE_WINDOW_S",
+      "kind": "text",
+      "required": false,
+      "why": "Optional. Unset keeps 10800.",
+      "meaning": "Window in seconds the lane floor is measured over.",
+      "example": "10800",
+      "source": "hive/cp/alerts.py:LANE_WINDOW_ENV"
+    },
+    {
+      "name": "HIVE_CP_ALERT_NTFY_URL",
+      "kind": "url",
+      "required": false,
+      "why": "Optional. Unset: alerts are only in GET /v1/cp/alerts.",
+      "meaning": "ntfy topic URL that receives new alerts and re-notifications as plain text.",
+      "example": "https://<ntfy-host>/<topic>",
+      "source": "hive/cp/alerts.py:ntfy_notifier"
+    },
+    {
+      "name": "HIVE_CP_PIN_CONVERT_MIN_HOSTS",
+      "kind": "text",
+      "required": false,
+      "why": "Optional. Unset keeps 4; below it every converted pin is kept beside its requirement.",
+      "meaning": "Known hosts required before the pin conversion removes an eligible_hosts pin.",
+      "example": "4",
+      "source": "hive/cp/placer_bus.py:pin_convert_min_hosts"
+    },
+    {
+      "name": "DOCTOR_NEEDS_REVIEW_ESCALATE_SECONDS",
+      "kind": "text",
+      "required": false,
+      "why": "Optional. Sets how long a needs-review row may sit untouched, with no automatic review action left, before the doctor announces it once; unset keeps 1800 s.",
+      "meaning": "Seconds before an untouched needs-review row the doctor cannot act on gets one doctor.needs_review_stuck message (zero or negative turns it off).",
+      "example": "1800",
+      "source": "hive/workers/doctor.py:NEEDS_REVIEW_ESCALATE_SECONDS"
+    },
+    {
+      "name": "AGENT_BUS_DB",
+      "kind": "text",
+      "required": false,
+      "why": "Optional. Overrides the sqlite database path; unset keeps /srv/agent-bus/agents.db.",
+      "meaning": "SQLite bus database file used when HIVE_BACKEND=sqlite.",
+      "example": "/srv/agent-bus/agents.db",
+      "source": "hive/persistence/factory.py:15"
+    },
+    {
+      "name": "HIVE_CP_DB",
+      "kind": "text",
+      "required": false,
+      "why": "Optional. Unset keeps cp.db next to AGENT_BUS_DB, else ./cp.db; only used when the control plane is served from its own file, which is every backend but sqlite.",
+      "meaning": "SQLite file holding the control-plane tables (lifecycle, decisions, loop_control, merge_lanes, class_remedy, host_caps, routes, base_suite_cache, verify_ledger) on a non-sqlite backend.",
+      "example": "/srv/agent-bus/cp.db",
+      "source": "hive/cp/store.py"
+    },
+    {
+      "name": "HIVE_CP_STORE",
+      "kind": "text",
+      "required": false,
+      "why": "Optional. Unset keeps today's behaviour: the bus database on sqlite, the control-plane file on every other backend; only an explicit bus|file overrides that choice.",
+      "meaning": "Where the control-plane tables live: bus (the bus connection) or file (the HIVE_CP_DB file). Defaults off: unset is unchanged behaviour.",
+      "example": "file",
+      "source": "hive/cp/store.py"
+    },
+    {
+      "name": "HIVE_CP_OVERVIEW",
+      "kind": "text",
+      "required": false,
+      "why": "Optional. Unset keeps the route on.",
+      "meaning": "Kill switch for GET /v1/cp/overview, the work-item board numbers the dashboard's flow line and STUCK tile read. Optional. Unset (or anything but 0/false/off/no) serves the route; 0 answers 404 and the dashboard derives its numbers as before.",
+      "example": "0",
+      "source": "hive/bus/routers/cp_overview.py"
+    },
+    {
+      "name": "HIVE_HOSTS_POOLS",
+      "kind": "text",
+      "required": false,
+      "why": "Optional. Unset keeps the pools in the hosts feed.",
+      "meaning": "Kill switch for the agent pools in GET /v1/hosts (pools per host, agent_pools, agents_online), which replace the dashboard's /v1/agents fetch. Optional. Unset keeps them; 0 leaves them out and the dashboard fetches /v1/agents again.",
+      "example": "0",
+      "source": "hive/bus/routers/agents.py"
+    },
+    {
+      "name": "HIVE_CP_LOOPS_WRITABLE",
+      "kind": "text",
+      "required": false,
+      "why": "Optional. Unset keeps the control visible to the dashboard.",
+      "meaning": "The writable flag of GET /v1/cp/loops: whether the dashboard shows the loop mode control. Optional. Unset keeps it true; 0 hides the control. The PUT itself still needs admin tier.",
+      "example": "0",
+      "source": "hive/bus/routers/cp_decisions.py"
+    },
+    {
+      "name": "HIVE_CP_RUNNER_HOST",
+      "kind": "text",
+      "required": false,
+      "why": "Optional. Unset reports no host.",
+      "meaning": "Host name GET /v1/cp/loops reports as each loop's host. Optional. Unset reports an empty host.",
+      "example": "<host>",
+      "source": "hive/bus/routers/cp_decisions.py"
+    },
+    {
+      "name": "HIVE_CP_ACTOR_URN",
+      "kind": "text",
+      "required": false,
+      "why": "Unblocks the disposition loop's live executor only: unset (or blank) keeps today's behaviour, every disposition decision is recorded dry_run and no admin call is made. Live mode is also gated by the loop's own loop_control.mode, GET/PUT on which is unchanged.",
+      "meaning": "Actor URN the control plane records on a live disposition action; unset means no live bus client at all.",
+      "example": "<actor-urn>",
+      "source": "hive/cp/bus_client.py:actor_urn"
+    },
+    {
+      "name": "HIVE_CP_LIVE_ACTIONS",
+      "kind": "text_list",
+      "required": false,
+      "why": "Narrows the actions a live disposition tick may execute; unset keeps the only executable action (requeue_elsewhere). Nothing is executed outside this allow-list, whatever the loop mode says.",
+      "meaning": "Comma-separated allow-list of disposition actions a live tick may execute; unset keeps requeue_elsewhere.",
+      "example": "requeue_elsewhere",
+      "source": "hive/cp/bus_client.py:live_actions"
+    },
+    {
+      "name": "HIVE_CP_LIVE_COOLDOWN_S",
+      "kind": "text",
+      "required": false,
+      "why": "Bounds how often a live tick may act on the same job; unset keeps 1800 s. Only an executed action starts the cooldown, so a dry_run record or a failed call never silences the next tick.",
+      "meaning": "Seconds after a live-executed action during which the same job is not acted on again; unset keeps 1800.",
+      "example": "1800",
+      "source": "hive/cp/bus_client.py:live_cooldown_s"
+    },
+    {
+      "name": "HIVE_CP_LIVE_FAIL_COOLDOWN_S",
+      "kind": "text",
+      "required": false,
+      "why": "Stops a refusing bus endpoint from being re-hit for every eligible row on every tick: an ATTEMPTED call that fails starts this clock for that job only. Unset keeps 600 s. The attempted call still spends its hourly budget unit, so a failure is never cheaper than a success, and the job is attempted again once the clock runs out.",
+      "meaning": "Seconds after a live action that was attempted and failed during which the same job is not acted on again; unset keeps 600.",
+      "example": "600",
+      "source": "hive/cp/live_executor.py:fail_cooldown_s"
+    },
+    {
+      "name": "HIVE_CP_LIVE_ROUTE_CHANGE",
+      "kind": "text",
+      "required": false,
+      "why": "Off by default: unset keeps today's live requeue body (job ids, reason and failed_hosts only), so the re-offer can be claimed on the same model. Set it (1/true/yes/on) to let a live disposition requeue send the decision's avoid_models -- route_change decisions only -- which the bus removes from the job's preferred_models before the row is queued again.",
+      "meaning": "Whether a live disposition requeue carries the decision's avoid_models so the job is routed around the model that just changed nothing.",
+      "example": "1",
+      "source": "hive/cp/live_executor.py:route_change_enabled"
+    },
+    {
+      "name": "HIVE_CP_LIVE_EXCLUDE_REPOS",
+      "kind": "text_list",
+      "required": false,
+      "why": "Extra repositories no live action may touch. Unset keeps the default (riskyeats, the owner's lane), which is always excluded whatever this says, so a partial or mistyped value can never remove that protection.",
+      "meaning": "Comma-separated repositories added to the lane-B set no live action may touch; unset keeps riskyeats.",
+      "example": "<repo-name>",
+      "source": "hive/cp/bus_client.py:excluded_repos"
+    },
+    {
+      "name": "HIVE_BACKEND",
+      "kind": "text",
+      "required": false,
+      "why": "Optional. Selects the persistence backend; unset keeps sqlite.",
+      "meaning": "Persistence backend: sqlite, oracle, or db2.",
+      "example": "sqlite",
+      "source": "hive/bus/app.py:87"
+    },
+    {
+      "name": "ORACLE_DSN",
+      "kind": "secret",
+      "required": false,
+      "why": "Only needed for HIVE_BACKEND=oracle; unset and oracle rows cannot be read.",
+      "meaning": "Oracle connection string for the oracle backend.",
+      "example": "<oracle-dsn>",
+      "source": "hive/persistence/factory.py:24"
+    },
+    {
+      "name": "DB2_DSN",
+      "kind": "secret",
+      "required": false,
+      "why": "Only needed for HIVE_BACKEND=db2; HIVE_DB2_DSN is honoured as a fallback.",
+      "meaning": "Db2 connection string for the db2 backend.",
+      "example": "<db2-dsn>",
+      "source": "hive/persistence/factory.py:30"
+    },
+    {
+      "name": "CLAIM_LEASE_SECONDS",
+      "kind": "text",
+      "required": false,
+      "why": "Optional. Unset keeps 1800.",
+      "meaning": "Claim lease lifetime in seconds.",
+      "example": "1800",
+      "source": "hive/bus/domain/jobs.py:224"
+    },
+    {
+      "name": "CLAIM_SCAN_WINDOW",
+      "kind": "text",
+      "required": false,
+      "why": "Optional. Unset keeps 10000.",
+      "meaning": "Maximum queued rows scanned per claim pass.",
+      "example": "10000",
+      "source": "hive/bus/deps.py:155"
+    },
+    {
+      "name": "HIVE_HOST_DENYLIST",
+      "kind": "text_list",
+      "required": false,
+      "why": "Optional. Empty (unset) denies nothing.",
+      "meaning": "Comma-separated hostnames never eligible for claims.",
+      "example": "<host-a>,<host-b>",
+      "source": "hive/bus/deps.py:46"
+    },
+    {
+      "name": "HIVE_LLM_CAP_GATE",
+      "kind": "text",
+      "required": false,
+      "why": "Optional. Unset (or 0) disables the gate.",
+      "meaning": "Set to 1/true/yes/on to exclude hosts with no llm-* provider from LLM work instead of maintaining HIVE_HOST_DENYLIST by hand.",
+      "example": "1",
+      "source": "hive/bus/domain/eligibility.py:136"
+    },
+    {
+      "name": "HIVE_LOOP_PLACER_MODE",
+      "kind": "text",
+      "required": false,
+      "why": "Optional. Unset (or off) keeps the legacy eligibility filter on POST /v1/jobs/next; dry_run only records placer verdicts in decisions and placement_reason; live skips a host the job already failed on and re-offers it elsewhere.",
+      "meaning": "Control-plane placer mode: off | dry_run | live.",
+      "example": "dry_run",
+      "source": "hive/cp/placer.py"
+    },
+    {
+      "name": "HIVE_HOST_CAPS_FILE",
+      "kind": "text",
+      "required": false,
+      "why": "Optional. Unset means host capabilities come from the system watcher specs alone and every host is a permanent build|general host.",
+      "meaning": "Path to the per-host capability file (JSON or TOML, [hosts.<name>]: classes, temporary, drain_at, hardware_id, slots, min_workers, max_workers, reserved_cpu, reserved_ram_gb) read by GET /v1/cp/hosts, the placer and the pool manager's capacity target.",
+      "example": "/etc/hive/host-caps.toml",
+      "source": "hive/cp/host_caps.py"
+    },
+    {
+      "name": "HIVE_LOOP_POOL_MODE",
+      "kind": "text",
+      "required": false,
+      "why": "Optional. Unset keeps off: the pool manager observes only and decides nothing.",
+      "meaning": "Control-plane pool manager loop mode: off, dry_run (decisions recorded, nothing changed) or live.",
+      "example": "dry_run",
+      "source": "hive/cp/pool.py"
+    },
+    {
+      "name": "HIVE_DASHBOARD_CP_PANEL",
+      "kind": "text",
+      "required": false,
+      "why": "Optional. Unset (or anything but 1) hides the panel and makes no extra bus calls.",
+      "meaning": "Set to 1 to show the read-only Control plane panel above the Triage Queue: control loops from GET /v1/cp/loops and the newest 25 decisions from GET /v1/cp/decisions.",
+      "example": "1",
+      "source": "static/dashboard.js"
+    },
+    {
+      "name": "HIVE_POOL_REVIEW_RESERVE",
+      "kind": "text",
+      "required": false,
+      "why": "Optional. Unset keeps 1.",
+      "meaning": "Slots the pool manager keeps free for review on a saturated model route so authoring cannot starve reviews.",
+      "example": "1",
+      "source": "hive/cp/pool.py"
+    },
+    {
+      "name": "HIVE_POOL_CONTROLLER_HOSTS",
+      "kind": "text_list",
+      "required": false,
+      "why": "Optional. Unset keeps the bus host only.",
+      "meaning": "Comma-separated hostnames the pool manager always targets at zero worker slots (the control-plane host).",
+      "example": "<bus-host>",
+      "source": "hive/cp/pool.py"
+    },
+    {
+      "name": "AGENT_HOST",
+      "kind": "text",
+      "required": false,
+      "why": "Optional. Defaults to the short hostname.",
+      "meaning": "Agent hostname announced at registration.",
+      "example": "<worker-host>",
+      "source": "hive/workers/doctor.py:96"
+    },
+    {
+      "name": "DOCTOR_TRIAGE_MODEL",
+      "kind": "text",
+      "required": false,
+      "why": "Optional. Unset keeps cerberus-reviewer.",
+      "meaning": "Model id for the doctor triage phase.",
+      "example": "cerberus-reviewer",
+      "source": "hive/workers/doctor.py:132"
+    },
+    {
+      "name": "DOCTOR_REVIEW_MODEL",
+      "kind": "text",
+      "required": false,
+      "why": "Optional. Unset keeps cerberus-reviewer.",
+      "meaning": "Model id for the doctor review phase.",
+      "example": "cerberus-reviewer",
+      "source": "hive/workers/doctor.py:133"
+    },
+    {
+      "name": "DOCTOR_FIX_MODEL",
+      "kind": "text",
+      "required": false,
+      "why": "Optional. Unset keeps qwen38.",
+      "meaning": "Model id for the in-doctor fix phase.",
+      "example": "qwen38",
+      "source": "hive/workers/doctor.py:134"
+    },
+    {
+      "name": "DOCTOR_VERDICT_COMPLETION_DRY_RUN",
+      "kind": "text",
+      "required": false,
+      "why": "Optional. Unset (or anything but 1) performs the call.",
+      "meaning": "Set to 1 to log the verdict-completion call without performing it.",
+      "example": "1",
+      "source": "hive/workers/doctor.py:310"
+    },
+    {
+      "name": "LOOP_WINDOW_SEC",
+      "kind": "text",
+      "required": false,
+      "why": "Optional. Unset keeps 1800 (30 min).",
+      "meaning": "Loop-outcome window in seconds for escalation counting.",
+      "example": "1800",
+      "source": "hive/workers/doctor.py:110"
+    },
+    {
+      "name": "LOOP_ESCALATE_THRESHOLD",
+      "kind": "text",
+      "required": false,
+      "why": "Optional. Unset keeps 3.",
+      "meaning": "Failures within the loop window before a loop escalates.",
+      "example": "3",
+      "source": "hive/workers/doctor.py:111"
+    },
+    {
+      "name": "MAX_SSH_PER_HOUR",
+      "kind": "text",
+      "required": false,
+      "why": "Optional. Unset keeps 3.",
+      "meaning": "Cap on SSH recovery attempts per host per hour.",
+      "example": "3",
+      "source": "hive/workers/doctor.py:100"
+    },
+    {
+      "name": "MIN_HOST_COOLDOWN",
+      "kind": "text",
+      "required": false,
+      "why": "Optional. Unset keeps 1800.",
+      "meaning": "Seconds a host stays cooled down after a recovery attempt.",
+      "example": "1800",
+      "source": "hive/workers/doctor.py:104"
+    },
+    {
+      "name": "MAX_TOKEN_FIX_PER_HOST",
+      "kind": "text",
+      "required": false,
+      "why": "Optional. Unset keeps 3.",
+      "meaning": "Cap on token-fix attempts per host.",
+      "example": "3",
+      "source": "hive/workers/doctor.py:436"
+    },
+    {
+      "name": "NEEDS_REVIEW_SCAN_INTERVAL",
+      "kind": "text",
+      "required": false,
+      "why": "Optional. Unset keeps 3600.",
+      "meaning": "Seconds between needs-review follow-up sweeps.",
+      "example": "3600",
+      "source": "hive/workers/doctor.py:299"
+    },
+    {
+      "name": "NEEDS_REVIEW_OLDER_HOURS",
+      "kind": "text",
+      "required": false,
+      "why": "Optional. Unset keeps 24.",
+      "meaning": "Only follow up needs-review rows older than this many hours.",
+      "example": "24",
+      "source": "hive/workers/doctor.py:300"
+    },
+    {
+      "name": "REVIEW_FOLLOWUP_MAX_PER_SWEEP",
+      "kind": "text",
+      "required": false,
+      "why": "Optional. Unset keeps 3.",
+      "meaning": "Maximum review follow-ups performed per sweep.",
+      "example": "3",
+      "source": "hive/workers/doctor.py:354"
+    },
+    {
+      "name": "HIVE_ARGONAS_GIT_ROOT",
+      "kind": "text",
+      "required": false,
+      "why": "Optional. Unset uses the registry's NFS mount constant.",
+      "meaning": "Local root of the ARGONAS git mirror.",
+      "example": "<argonas-git-root>",
+      "source": "hive/repos.py:298"
+    },
+    {
+      "name": "HIVE_SHARED_SECRET",
+      "kind": "secret",
+      "required": false,
+      "why": "Optional. Unset disables shared-token auth on the bus.",
+      "meaning": "Shared token the bus compares against the X-Hive-Token header.",
+      "example": "",
+      "source": "hive/bus/deps.py:269"
+    },
+    {
+      "name": "HIVE_WORKER_CLEAN",
+      "kind": "text",
+      "required": false,
+      "why": "Stops finished job clones filling the workspace disk (PROTEUS reached 97%).",
+      "meaning": "\"1\" (default) lets the worker clean a finished workspace once it is clean and every commit is on ARGONAS; \"0\" keeps every workspace.",
+      "example": "1",
+      "source": "deploy/hive_worker.py:2530"
+    },
+    {
+      "name": "HIVE_WORKER_CLEAN_GRACE_MIN",
+      "kind": "text",
+      "required": false,
+      "why": "Short window to inspect a fresh result before its clone goes.",
+      "meaning": "Minutes a clean, pushed done/needs-review workspace is kept before removal.",
+      "example": "120",
+      "source": "deploy/hive_worker.py:2531"
+    },
+    {
+      "name": "HIVE_WORKER_CLEAN_FAILED_GRACE_MIN",
+      "kind": "text",
+      "required": false,
+      "why": "Failed rows keep their checkout a day for diagnosis.",
+      "meaning": "Minutes a clean, pushed failed/cancelled (or workspace_preserved) workspace is kept.",
+      "example": "1440",
+      "source": "deploy/hive_worker.py:2532"
+    },
+    {
+      "name": "HIVE_WORKER_CLEAN_STUB_HOURS",
+      "kind": "text",
+      "required": false,
+      "why": "Answers where a job's checkout went.",
+      "meaning": "Hours the WORKSPACE_ROOT/.hive-clean/<job>.json stub outlives the removed workspace.",
+      "example": "24",
+      "source": "deploy/hive_worker.py:2533"
+    },
+    {
+      "name": "HIVE_WORKER_CLEAN_HEAVY_MB",
+      "kind": "text",
+      "required": false,
+      "why": "Frees target/ and caches at once, without waiting for the grace.",
+      "meaning": "Ignored directories larger than this are removed right after a clean, pushed job, as are known build/cache dirs.",
+      "example": "100",
+      "source": "deploy/hive_worker.py:2534"
+    },
+    {
+      "name": "HIVE_WORKER_CLEAN_SWEEP_SEC",
+      "kind": "text",
+      "required": false,
+      "why": "Bounds how often expired workspaces are re-checked.",
+      "meaning": "Seconds between the worker's cleanup sweeps of expired workspaces.",
+      "example": "60",
+      "source": "deploy/hive_worker.py:2535"
+    },
+    {
+      "name": "HIVE_WORKER_DISK_MAX_PCT",
+      "kind": "text",
+      "required": false,
+      "why": "Disk gate: a full disk fails every job it starts.",
+      "meaning": "The worker claims nothing while the workspace filesystem is above this Use%.",
+      "example": "92",
+      "source": "deploy/hive_worker.py:2561"
+    },
+    {
+      "name": "HIVE_WORKER_MIN_FREE_GB",
+      "kind": "text",
+      "required": false,
+      "why": "Disk gate floor.",
+      "meaning": "The worker claims nothing while the workspace filesystem has less than this many GB free; also the floor of the clone preflight.",
+      "example": "15",
+      "source": "deploy/hive_worker.py:2562"
+    },
+    {
+      "name": "HIVE_WORKER_REPO_SIZE_GB",
+      "kind": "text",
+      "required": false,
+      "why": "Refuses a clone that would cross the free-space floor.",
+      "meaning": "Clone size assumed by the preflight for a repo this host has not measured.",
+      "example": "2",
+      "source": "deploy/hive_worker.py:2564"
+    },
+    {
+      "name": "HIVE_WORKER_REAPER",
+      "kind": "text",
+      "required": false,
+      "why": "Frees space beyond the worker's own workspaces, under the reaper's own guards.",
+      "meaning": "The scratch reaper the disk gate runs with --apply when it trips (PATH, else ~/.local/bin).",
+      "example": "ncz-scratch-reaper",
+      "source": "deploy/hive_worker.py:2567"
+    },
+    {
+      "name": "HIVE_WORKER_DISK_REAP_SEC",
+      "kind": "text",
+      "required": false,
+      "why": "Eight workers tripping together start one reaper.",
+      "meaning": "At most one reaper run per host per this many seconds.",
+      "example": "3600",
+      "source": "deploy/hive_worker.py:2568"
+    },
+    {
+      "name": "HIVE_WORKER_DISK_REAP_TIMEOUT",
+      "kind": "text",
+      "required": false,
+      "why": "Bounds the gate's wait.",
+      "meaning": "Seconds before a reaper run started by the disk gate is abandoned.",
+      "example": "1800",
+      "source": "deploy/hive_worker.py:2569"
+    },
+    {
+      "name": "HIVE_MERGE_LANES_MODE",
+      "kind": "text",
+      "required": false,
+      "why": "Optional. Unset, the merge-lanes tooling only plans and reports: it writes decision records tagged dry_run and changes no lane and no lifecycle row.",
+      "meaning": "Control-plane merge lanes write mode: dry_run (default) or live (sync merge_lanes from the merge-pass table and set lifecycle.target_branch for retargeted rows).",
+      "example": "dry_run",
+      "source": "hive/cp/merge_lanes.py:resolve_mode"
+    },
+    {
+      "name": "HIVE_CP_LANE_AUTO",
+      "kind": "text",
+      "required": false,
+      "why": "Optional. Unset, merge_policy = auto lanes keep their standing approval; 0/off/false/no makes every auto lane wait for a human approval.",
+      "meaning": "Kill switch for the standing approval of every merge_policy = auto lane.",
+      "example": "1",
+      "source": "hive/cp/approvals.py:lane_auto_enabled"
+    },
+    {
+      "name": "HIVE_CP_LANE_MERGE_CAP_PER_HOUR",
+      "kind": "text",
+      "required": false,
+      "why": "Optional. Unset, a lane lands at most 6 standing-approval merges per rolling hour; a lane's merge_cap_per_hour overrides it and 0 stops them.",
+      "meaning": "Standing-approval merges per lane per rolling hour.",
+      "example": "6",
+      "source": "hive/cp/approvals.py:lane_merge_cap"
+    },
+    {
+      "name": "HIVE_CP_MERGED_VERIFY_CAP_PER_DAY",
+      "kind": "text",
+      "required": false,
+      "why": "Optional. Unset, a merge-ready row of an auto lane gets at most 6 merged-tree verifications per rolling 24 h; past it the merge train refuses merged_tree_verification_cap and asks the lane's owner. A negative value is 0; a value that is not an integer keeps 6.",
+      "meaning": "Merged-tree verifications per merge-ready row per rolling 24 h.",
+      "example": "6",
+      "source": "hive/cp/live_mergetrain.py:merged_verify_cap"
+    },
+    {
+      "name": "HIVE_CP_MERGE_COMMIT",
+      "kind": "text",
+      "required": false,
+      "why": "Optional. Unset, merge_policy = auto lanes land clean not-fast-forward branches by a merge commit whose merged tree passed its suite; any value but 1/true/yes/on turns that off. Other lanes never write a merge commit.",
+      "meaning": "Kill switch for the verified merge-commit path of auto lanes.",
+      "example": "1",
+      "source": "hive/cp/live_mergetrain.py:merge_commit_enabled"
+    },
+    {
+      "name": "HIVE_LOOP_MERGE_TRAIN_MODE",
+      "kind": "text",
+      "required": false,
+      "why": "Optional. Unset or unknown keeps the merge-train loop off; dry_run records decisions without pushing; live pushes on apply=true lanes.",
+      "meaning": "Merge-train lane runner mode: off, dry_run or live.",
+      "example": "dry_run",
+      "source": "hive/cp/merge_train.py:49"
+    },
+    {
+      "name": "HIVE_LOOP_REVIEWER_MODE",
+      "kind": "text",
+      "required": false,
+      "why": "Every control loop ships behind one switch that defaults off.",
+      "meaning": "Reviewer loop mode: off, dry_run or live. Unset (or any other value) keeps off.",
+      "example": "dry_run",
+      "source": "hive/cp/reviewer.py"
+    },
+    {
+      "name": "HIVE_DAEMON_FAULT_QUARANTINE_THRESHOLD",
+      "kind": "text",
+      "required": false,
+      "why": "Worker/daemon faults must not be read as author failures and must not touch host state; the report names a host that keeps faulting.",
+      "meaning": "Worker/daemon faults one claiming host may hit in an hour before the disposition decision reports it as a quarantine_candidate. Unset, blank or not a number keeps 2. Decision only: no host is changed.",
+      "example": "2",
+      "source": "hive/cp/disposition.py"
+    },
+    {
+      "name": "HIVE_REVIEW_MAX_ROUNDS",
+      "kind": "text",
+      "required": false,
+      "why": "Review rounds must converge instead of spawning -rN sibling branches.",
+      "meaning": "Fix rounds on one branch before findings at or below medium merge with a follow-up item and higher ones become a repo-owner question. Unset or below 1 keeps 2.",
+      "example": "2",
+      "source": "hive/cp/reviewer.py"
+    },
+    {
+      "name": "HIVE_VERIFY_ONCE",
+      "kind": "text",
+      "required": false,
+      "why": "Optional. Unset keeps verify-once on; 0/off/false/no goes back to the old per-row verifier rule (the ledger is still written, never read).",
+      "meaning": "Kill switch for one verification per (repo, head, target tip, policy) via the verify_ledger table.",
+      "example": "1",
+      "source": "hive/cp/verify_ledger.py"
+    },
+    {
+      "name": "HIVE_VERIFY_POLICY_VERSION",
+      "kind": "text",
+      "required": false,
+      "why": "Optional. Unset keeps 1; changing it makes every head a new key, verified once more.",
+      "meaning": "Policy half of the verification key.",
+      "example": "1",
+      "source": "hive/cp/verify_ledger.py"
+    },
+    {
+      "name": "HIVE_VERIFY_SUBMITS_PER_HOUR",
+      "kind": "text",
+      "required": false,
+      "why": "Optional. Unset or not a number keeps 30; 0 stops new submissions.",
+      "meaning": "Most verifications the verifier submits in a rolling hour.",
+      "example": "30",
+      "source": "hive/cp/verify_ledger.py"
+    },
+    {
+      "name": "HIVE_VERIFY_INLINE_REVIEW",
+      "kind": "text",
+      "required": false,
+      "why": "Optional. Unset keeps the brief review off verify jobs (the bus answers 409 to it); 1 restores it.",
+      "meaning": "Whether the hive-reviewer may record its brief review on verify: jobs.",
+      "example": "0",
+      "source": "hive/bus/routers/jobs.py"
+    },
+    {
+      "name": "HIVE_DOCTOR_SIBLING_BRANCHES",
+      "kind": "text",
+      "required": false,
+      "why": "Optional. Unset keeps continuations on the row's own branch; 1 brings back -rN siblings (rollback).",
+      "meaning": "HCP-03 rollback only. 1 restores the legacy <branch>-rN sibling for a doctor continuation (lost-work and stale-base). Unset (default): the continuation is a new head on the row's own branch (hive.cp.reviewer.same_branch); an existing -rN row is continued on its own branch, never a new -rN+1; a stale branch carrying another line's history goes to the operator instead of a sibling rebase.",
+      "example": "1",
+      "source": "hive/workers/doctor_remediation.py:sibling_branches_enabled"
+    },
+    {
+      "name": "HIVE_DOCTOR_SWEEP_MIRROR_PREFETCH",
+      "kind": "text",
+      "required": false,
+      "why": "Optional. Unset keeps the prefetch; 0/off skips it (the remediation sweep then fetches per row).",
+      "meaning": "HCP-02 kill switch, default on. 0/off stops the per-cycle git mirror prefetch for needs-review rows. Its only consumer is the remediation sweep (off while HIVE_DOCTOR_REMEDIATE=0); the verifier and merge-train loops keep their own mirrors. Shown in the doctor activity record hooks.disabled.",
+      "example": "0",
+      "source": "hive/workers/doctor_retire.py:SWITCHES"
+    },
+    {
+      "name": "HIVE_DOCTOR_SWEEP_MERGED_SETTLE",
+      "kind": "text",
+      "required": false,
+      "why": "Optional. Unset keeps the doctor's merged settle; 0/off hands it to the disposition loop.",
+      "meaning": "HCP-02 kill switch, default on. 0/off stops the doctor's merged-row settle (cancel a row whose commits are all in its base); the disposition loop's superseded_by_merged -> close_with_evidence covers it. The sweep then reports merged_settle.refused.",
+      "example": "0",
+      "source": "hive/workers/doctor_retire.py:SWITCHES"
+    },
+    {
+      "name": "HIVE_DOCTOR_SCENARIOS_OFF",
+      "kind": "text",
+      "required": false,
+      "why": "Optional. Unset: the doctor acts on every scenario; a list hands only the migrated ones (S5, S10, S12) to their loop.",
+      "meaning": "HCP-02 kill switch, default empty. Comma list of triage scenario ids the doctor stops acting on and paging for, because a live loop resolves them: only S5, S10 and S12 are accepted; any other id is ignored (still acted on) and listed in hooks.scenarios_ignored. The row is still classified and logged (wait: handed_over).",
+      "example": "S12,S5",
+      "source": "hive/workers/doctor_retire.py:SCENARIOS_OFF_ENV"
+    },
+    {
+      "name": "HIVE_REVIEW_FLOOR_CRITICAL_SECOND",
+      "kind": "text",
+      "required": false,
+      "why": "Optional. Unset, critical work counts a second non-author family's approve from strength 0.74 (one approval must still meet the 0.85 top floor). Every floor of every tier has the same HIVE_REVIEW_FLOOR_<TIER>_<KEY> override.",
+      "meaning": "The second-family strength floor of the critical review tier.",
+      "example": "<strength 0 to 1, e.g. 0.74>",
+      "source": "hive/review_policy.py:floors"
+    }
+  ]
+}

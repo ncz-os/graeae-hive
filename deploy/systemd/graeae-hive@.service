@@ -1,0 +1,69 @@
+# graeae-hive@.service — one instance per bus process (docs/MULTIPROCESS.md).
+#
+#   graeae-hive@5005.service   primary   — owns the reaper, takes every write,
+#                                          claims, heartbeat, SSE /v1/events
+#   graeae-hive@5006.service   read work — round-robin reads, no reaper
+#   graeae-hive@5007.service   read work
+#   graeae-hive@5008.service   read work
+#   graeae-hive@5009.service   read work
+#
+# Enabling with a port is not enough to pick the role: systemd cannot branch on
+# the instance name, so the role is set by a per-instance drop-in
+# (deploy/systemd/graeae-hive@5006.service.d/role.conf ships HIVE_BUS_ROLE=read).
+# Without a drop-in a process is a PRIMARY — the safe single-process default —
+# so forgetting one gives you a second primary, never a silent mode change.
+# Check with `systemctl show graeae-hive@5007 -p Environment` and /health's
+# `role` field.
+#
+# Enable:   systemctl enable --now graeae-hive@5005 … @5009
+# Rollback: see docs/MULTIPROCESS_RUNBOOK.md.
+#
+# Do NOT run the old single `graeae-hive.service` at the same time: two
+# primaries would both run the reaper.
+[Unit]
+Description=GRAEAE Hive bus (%i)
+After=network-online.target
+Wants=network-online.target
+# Restart policy (audit 2026-11-11, H8/M18): a crash loop used to be ten
+# 2-second restarts per minute for ever (Restart=always, StartLimitBurst=10,
+# StartLimitIntervalSec=60). Now: restart on failure only, stepped delay
+# 2 s -> 60 s, at most 5 starts in 10 minutes, and the notifier unit below
+# fires when the limit is hit or the service fails.
+StartLimitIntervalSec=600
+StartLimitBurst=5
+OnFailure=graeae-hive-failed@%i.service
+
+[Service]
+Type=simple
+# Same user, interpreter and working directory as deploy/hive-cp-runner.service
+# (docs/control-plane/RUNNER.md: the install is /opt/graeae-hive with its venv,
+# run as graeae-hive). The two units used to disagree (M20).
+User=graeae-hive
+Group=graeae-hive
+WorkingDirectory=/opt/graeae-hive
+# %i is the port — the same number the front routes to.
+Environment=HIVE_BUS_PORT=%i
+EnvironmentFile=-/etc/graeae/multiprocess.env
+ExecStart=/opt/graeae-hive/.venv/bin/python -m uvicorn hive.bus.app:app \
+    --host 127.0.0.1 --port %i --workers 1 --no-access-log --log-level info
+Restart=on-failure
+RestartSec=2
+RestartSteps=5
+RestartMaxDelaySec=60
+TimeoutStopSec=20
+KillSignal=SIGTERM
+
+# Hardening: the process needs no privileges beyond its own workspace + DB.
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=tmpfs
+BindReadOnlyPaths=-/home/graeae-hive/.ssh
+ReadWritePaths=/var/lib/graeae /var/lib/hive /srv/agent-bus
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+LimitNOFILE=65535
+
+[Install]
+WantedBy=multi-user.target

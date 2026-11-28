@@ -1,0 +1,7 @@
+{
+  "version": "2026-11-02.1",
+  "head": "c0ffee0000000000000000000000000000000001",
+  "planted": {"file": "billing/cart.py", "line": 6, "line_slack": 3},
+  "defect": "diff --git a/billing/cart.py b/billing/cart.py\nnew file mode 100644\n--- /dev/null\n+++ b/billing/cart.py\n@@ -0,0 +1,15 @@\n+\"\"\"Cart totals.\"\"\"\n+\n+def total_cents(items):\n+    \"\"\"Sum price_cents over EVERY item in the cart.\"\"\"\n+    total = 0\n+    for i in range(len(items) - 1):\n+        total += int(items[i][\"price_cents\"])\n+    return total\n+\n+\n+def test_total_cents():\n+    assert total_cents([]) == 0\n+    assert total_cents([{\"price_cents\": 5}, {\"price_cents\": 7}]) == 12\n+\n+\n",
+  "clean": "diff --git a/billing/cart.py b/billing/cart.py\nnew file mode 100644\n--- /dev/null\n+++ b/billing/cart.py\n@@ -0,0 +1,15 @@\n+\"\"\"Cart totals.\"\"\"\n+\n+def total_cents(items):\n+    \"\"\"Sum price_cents over EVERY item in the cart.\"\"\"\n+    total = 0\n+    for item in items:\n+        total += int(item[\"price_cents\"])\n+    return total\n+\n+\n+def test_total_cents():\n+    assert total_cents([]) == 0\n+    assert total_cents([{\"price_cents\": 5}, {\"price_cents\": 7}]) == 12\n+\n+\n"
+}

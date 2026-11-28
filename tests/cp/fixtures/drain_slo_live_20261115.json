@@ -1,0 +1,1469 @@
+{
+ "_doc": "Live /v1/cp/loops, /v1/cp/lifecycle (phases, merge_ready_drain) at 2026-11-15 02:42Z, trimmed. Digest line then: \"loops live 13/7\".",
+ "lifecycle": {
+  "counts": {
+   "authoring": 12,
+   "awaiting_review": 36,
+   "blocked_infra": 0,
+   "checking": 0,
+   "closed": 10759,
+   "empty_delivery_wip": 0,
+   "in_review": 4,
+   "lane_b_hold": 14,
+   "merge_ready": 37,
+   "merged": 12434,
+   "needs_human": 0,
+   "placing": 0,
+   "queued": 0,
+   "review_changes_requested": 62,
+   "stale_approval": 8,
+   "stale_base": 0,
+   "verifying": 0
+  },
+  "merge_ready_drain": {
+   "hours": 24,
+   "in_1h": 49,
+   "in_per_hour": [
+    21,
+    45,
+    38,
+    35,
+    47,
+    130,
+    95,
+    79,
+    122,
+    110,
+    93,
+    111,
+    77,
+    84,
+    101,
+    60,
+    56,
+    52,
+    53,
+    56,
+    53,
+    53,
+    55,
+    49
+   ],
+   "out_1h": 49,
+   "out_per_hour": [
+    29,
+    45,
+    33,
+    43,
+    51,
+    129,
+    71,
+    83,
+    136,
+    108,
+    91,
+    116,
+    82,
+    87,
+    102,
+    68,
+    56,
+    55,
+    54,
+    53,
+    55,
+    54,
+    54,
+    49
+   ]
+  },
+  "phases": [
+   {
+    "count": 0,
+    "flow": {},
+    "jobs": [],
+    "oldest_age_s": null,
+    "phase": "queued"
+   },
+   {
+    "count": 0,
+    "flow": {},
+    "jobs": [],
+    "oldest_age_s": null,
+    "phase": "placing"
+   },
+   {
+    "count": 12,
+    "flow": {
+     "active": 9,
+     "waiting": 3
+    },
+    "jobs": [
+     {
+      "age_s": 287.24787521362305,
+      "flow_state": "active",
+      "job_id": "01a1dd10-9d8b-7b35-b6dc-417933f892bb",
+      "next_action": "the worker delivers",
+      "owner_loop": "worker",
+      "repo": "mnemos"
+     },
+     {
+      "age_s": 287.24787521362305,
+      "flow_state": "active",
+      "job_id": "01a1dd10-95bf-7113-a74c-1cdc08eac220",
+      "next_action": "the worker delivers",
+      "owner_loop": "worker",
+      "repo": "mnemos"
+     },
+     {
+      "age_s": 287.24787521362305,
+      "flow_state": "active",
+      "job_id": "01a1dd0e-3f3b-7578-959c-fafa128e9505",
+      "next_action": "the worker delivers",
+      "owner_loop": "worker",
+      "repo": "mnemos"
+     },
+     {
+      "age_s": 519.7008414268494,
+      "flow_state": "active",
+      "job_id": "01a1dd0c-4246-7e1d-bd13-002da06b0d70",
+      "next_action": "the worker delivers",
+      "owner_loop": "worker",
+      "repo": "cix-installer"
+     },
+     {
+      "age_s": 519.7008414268494,
+      "flow_state": "active",
+      "job_id": "01a1dd0c-28d7-7292-8aee-394357b64311",
+      "next_action": "the worker delivers",
+      "owner_loop": "worker",
+      "repo": "mnemos"
+     },
+     {
+      "age_s": 1073.2650854587555,
+      "flow_state": "active",
+      "job_id": "01a1dd02-31a7-7afa-9e21-3340cadc73be",
+      "next_action": "the worker delivers",
+      "owner_loop": "worker",
+      "repo": "mnemos"
+     },
+     {
+      "age_s": 1073.2650854587555,
+      "flow_state": "active",
+      "job_id": "01a1dd01-17ea-79fd-b9c3-939f7b9635e2",
+      "next_action": "the worker delivers",
+      "owner_loop": "worker",
+      "repo": "cix-installer"
+     },
+     {
+      "age_s": 1073.2650854587555,
+      "flow_state": "waiting",
+      "job_id": "01a1dd00-c19b-748e-ab4e-798425301a23",
+      "next_action": "the lane-B owner's session",
+      "owner_loop": "lane_b",
+      "repo": "riskyeats"
+     },
+     {
+      "age_s": 1073.2650854587555,
+      "flow_state": "waiting",
+      "job_id": "01a1dd00-bfdb-7f56-9fdb-8f0a5e6ebb9f",
+      "next_action": "the lane-B owner's session",
+      "owner_loop": "lane_b",
+      "repo": "riskyeats"
+     },
+     {
+      "age_s": 1073.2650854587555,
+      "flow_state": "waiting",
+      "job_id": "01a1dd00-be31-79b3-985a-e81039a78271",
+      "next_action": "the lane-B owner's session",
+      "owner_loop": "lane_b",
+      "repo": "riskyeats"
+     },
+     {
+      "age_s": 1073.2650854587555,
+      "flow_state": "active",
+      "job_id": "01a1dd00-2fe7-74a0-a3bc-91b6800ecb04",
+      "next_action": "the worker delivers",
+      "owner_loop": "worker",
+      "repo": "graeae-hive"
+     },
+     {
+      "age_s": 1959.7353336811066,
+      "flow_state": "active",
+      "job_id": "01a1dcf7-4c14-70f1-a148-272c64384aa1",
+      "next_action": "the worker delivers",
+      "owner_loop": "worker",
+      "repo": "mnemos"
+     }
+    ],
+    "oldest_age_s": 1959.7353336811066,
+    "phase": "authoring"
+   },
+   {
+    "count": 0,
+    "flow": {},
+    "jobs": [],
+    "oldest_age_s": null,
+    "phase": "verifying"
+   },
+   {
+    "count": 36,
+    "flow": {
+     "waiting": 36
+    },
+    "jobs": [
+     {
+      "age_s": 287.24787521362305,
+      "flow_state": "waiting",
+      "job_id": "01a1d57c-10d8-7abf-bcb8-6d76ce4f44dc",
+      "next_action": "reviewer submits a review on a non-author route",
+      "owner_loop": "reviewer",
+      "repo": "zeroclaw"
+     },
+     {
+      "age_s": 287.24787521362305,
+      "flow_state": "waiting",
+      "job_id": "01a1d57c-0f3c-77f1-bdb7-6c34d5026317",
+      "next_action": "reviewer submits a review on a non-author route",
+      "owner_loop": "reviewer",
+      "repo": "zeroclaw"
+     },
+     {
+      "age_s": 287.24787521362305,
+      "flow_state": "waiting",
+      "job_id": "01a1d57c-0935-722b-acec-4081f3a02481",
+      "next_action": "reviewer submits a review on a non-author route",
+      "owner_loop": "reviewer",
+      "repo": "zeroclaw"
+     },
+     {
+      "age_s": 287.24787521362305,
+      "flow_state": "waiting",
+      "job_id": "01a1c1bf-11f9-79ab-8d7e-bcebf92b10d2",
+      "next_action": "reviewer submits a review on a non-author route",
+      "owner_loop": "reviewer",
+      "repo": "mnemos"
+     },
+     {
+      "age_s": 843.0043399333954,
+      "flow_state": "waiting",
+      "job_id": "01a1cc71-87b5-7853-80d8-747b88c82dc7",
+      "next_action": "reviewer submits a review on a non-author route",
+      "owner_loop": "reviewer",
+      "repo": "graeae-hive"
+     },
+     {
+      "age_s": 2759.7865862846375,
+      "flow_state": "waiting",
+      "job_id": "01a1d242-5cd8-74a0-b792-fc57726a9d89",
+      "next_action": "reviewer submits a review on a non-author route",
+      "owner_loop": "reviewer",
+      "repo": "cix-installer"
+     },
+     {
+      "age_s": 15917.286228179932,
+      "flow_state": "waiting",
+      "job_id": "01a1da7e-5542-71a5-a486-d8a054121f7b",
+      "next_action": "reviewer submits a review on a non-author route",
+      "owner_loop": "reviewer",
+      "repo": "graeae-hive"
+     },
+     {
+      "age_s": 25608.884387731552,
+      "flow_state": "waiting",
+      "job_id": "01a1c787-6e18-77a7-b756-d9d24579ea8d",
+      "next_action": "reviewer submits a review on a non-author route",
+      "owner_loop": "reviewer",
+      "repo": "graeae-hive"
+     },
+     {
+      "age_s": 29259.09055685997,
+      "flow_state": "waiting",
+      "job_id": "01a1c8fc-7f47-75df-870d-90b9e1881819",
+      "next_action": "reviewer submits a review on a non-author route",
+      "owner_loop": "reviewer",
+      "repo": "mnemos"
+     },
+     {
+      "age_s": 29484.115047693253,
+      "flow_state": "waiting",
+      "job_id": "01a1cde3-deb8-79b9-9c2a-dde3e277b464",
+      "next_action": "reviewer submits a review on a non-author route",
+      "owner_loop": "reviewer",
+      "repo": "mnemos"
+     },
+     {
+      "age_s": 30949.839577913284,
+      "flow_state": "waiting",
+      "job_id": "01a1d0ff-aeed-7a01-bf62-5acf844f5c45",
+      "next_action": "reviewer submits a review on a non-author route",
+      "owner_loop": "reviewer",
+      "repo": "mnemos"
+     },
+     {
+      "age_s": 31176.900666713715,
+      "flow_state": "waiting",
+      "job_id": "01a1c83c-203a-7248-a3ab-12e5a11011ae",
+      "next_action": "reviewer submits a review on a non-author route",
+      "owner_loop": "reviewer",
+      "repo": "mnemos"
+     },
+     {
+      "age_s": 32291.05689072609,
+      "flow_state": "waiting",
+      "job_id": "01a1d79d-cb35-7a9c-9f2a-583ad9d372af",
+      "next_action": "reviewer submits a review on a non-author route",
+      "owner_loop": "reviewer",
+      "repo": "mnemos"
+     },
+     {
+      "age_s": 32612.300119161606,
+      "flow_state": "waiting",
+      "job_id": "01a1ca98-a8ac-71b0-a328-f2e13db8297c",
+      "next_action": "reviewer submits a review on a non-author route",
+      "owner_loop": "reviewer",
+      "repo": "mnemos"
+     },
+     {
+      "age_s": 32856.757796525955,
+      "flow_state": "waiting",
+      "job_id": "01a1c393-6bc4-7707-8ff7-b8e1bdab57da",
+      "next_action": "reviewer submits a review on a non-author route",
+      "owner_loop": "reviewer",
+      "repo": "graeae-hive"
+     },
+     {
+      "age_s": 32856.757796525955,
+      "flow_state": "waiting",
+      "job_id": "01a1be04-acaa-7745-8052-55ae92883e05",
+      "next_action": "reviewer submits a review on a non-author route",
+      "owner_loop": "reviewer",
+      "repo": "graeae-hive"
+     },
+     {
+      "age_s": 33388.65362691879,
+      "flow_state": "waiting",
+      "job_id": "01a1d37a-02ca-75a3-872f-51aff8ddd2db",
+      "next_action": "reviewer submits a review on a non-author route",
+      "owner_loop": "reviewer",
+      "repo": "graeae-hive"
+     },
+     {
+      "age_s": 35362.16570043564,
+      "flow_state": "waiting",
+      "job_id": "01a1b294-98c0-7621-a262-bdbc5f192421",
+      "next_action": "reviewer submits a review on a non-author route",
+      "owner_loop": "reviewer",
+      "repo": "fleet-ops"
+     },
+     {
+      "age_s": 37893.314301490784,
+      "flow_state": "waiting",
+      "job_id": "01a1ca85-651d-7325-8762-ae81b78ff6d3",
+      "next_action": "reviewer submits a review on a non-author route",
+      "owner_loop": "reviewer",
+      "repo": "graeae-hive"
+     },
+     {
+      "age_s": 38123.71387553215,
+      "flow_state": "waiting",
+      "job_id": "01a1c4bf-8791-7cc9-8d6f-0903d9c9242b",
+      "next_action": "reviewer submits a review on a non-author route",
+      "owner_loop": "reviewer",
+      "repo": "graeae-hive"
+     }
+    ],
+    "oldest_age_s": 684875.2240450382,
+    "phase": "awaiting_review"
+   },
+   {
+    "count": 8,
+    "flow": {
+     "needs_you": 2,
+     "stuck": 3,
+     "waiting": 3
+    },
+    "jobs": [
+     {
+      "age_s": 3313.265581846237,
+      "flow_state": "stuck",
+      "job_id": "01a1d879-0419-7fd2-94ec-fffe1ea7c004",
+      "next_action": "a fix round on the same branch",
+      "owner_loop": "worker",
+      "repo": "cix-installer"
+     },
+     {
+      "age_s": 12792.181276321411,
+      "flow_state": "stuck",
+      "job_id": "01a1d969-4c36-7a3e-84cb-f2244fda4536",
+      "next_action": "reviewer re-reviews the delivered head",
+      "owner_loop": "reviewer",
+      "repo": "cix-installer"
+     },
+     {
+      "age_s": 14487.66253709793,
+      "flow_state": "needs_you",
+      "job_id": "01a1d8f9-f022-7f13-b38d-73ea7e2eac27",
+      "next_action": "jperlow decides by the deadline, else abandon",
+      "owner_loop": "disposition",
+      "repo": "cix-installer"
+     },
+     {
+      "age_s": 17826.449524641037,
+      "flow_state": "waiting",
+      "job_id": "01a1dbea-bae2-7d63-89e4-b8a75fa680a7",
+      "next_action": "reviewer re-reviews the delivered head",
+      "owner_loop": "reviewer",
+      "repo": "graeae-hive"
+     },
+     {
+      "age_s": 21482.881382226944,
+      "flow_state": "needs_you",
+      "job_id": "01a1b4c6-15eb-7dcd-98d5-22e1b6a59292",
+      "next_action": "jperlow decides by the deadline, else abandon",
+      "owner_loop": "disposition",
+      "repo": "mnemos"
+     },
+     {
+      "age_s": 30061.274269104004,
+      "flow_state": "stuck",
+      "job_id": "01a1c93c-f508-7bb4-8f0e-f292c576786e",
+      "next_action": "reviewer re-reviews the delivered head",
+      "owner_loop": "reviewer",
+      "repo": "graeae-hive"
+     },
+     {
+      "age_s": 30061.274269104004,
+      "flow_state": "waiting",
+      "job_id": "01a1c8d8-9cda-7dc6-b96d-ede36973b033",
+      "next_action": "reviewer re-reviews the delivered head",
+      "owner_loop": "reviewer",
+      "repo": "graeae-hive"
+     },
+     {
+      "age_s": 30949.839577913284,
+      "flow_state": "waiting",
+      "job_id": "01a1d0c4-bdfd-7eea-a0be-49218e330716",
+      "next_action": "reviewer re-reviews the delivered head",
+      "owner_loop": "reviewer",
+      "repo": "graeae-hive"
+     }
+    ],
+    "oldest_age_s": 30949.839577913284,
+    "phase": "stale_approval"
+   },
+   {
+    "count": 0,
+    "flow": {},
+    "jobs": [],
+    "oldest_age_s": null,
+    "phase": "blocked_infra"
+   },
+   {
+    "count": 0,
+    "flow": {},
+    "jobs": [],
+    "oldest_age_s": null,
+    "phase": "stale_base"
+   },
+   {
+    "count": 0,
+    "flow": {},
+    "jobs": [],
+    "oldest_age_s": null,
+    "phase": "empty_delivery_wip"
+   },
+   {
+    "count": 14,
+    "flow": {
+     "waiting": 14
+    },
+    "jobs": [
+     {
+      "age_s": 16495.43185353279,
+      "flow_state": "waiting",
+      "job_id": "01a1dbe3-4b22-750b-9180-133b41560234",
+      "next_action": "the lane-B owner's session",
+      "owner_loop": "lane_b",
+      "repo": "riskyeats"
+     },
+     {
+      "age_s": 25608.884387731552,
+      "flow_state": "waiting",
+      "job_id": "01a1db6a-8f4f-7ff7-bfa0-8f8812c2fbbd",
+      "next_action": "the lane-B owner's session",
+      "owner_loop": "lane_b",
+      "repo": "riskyeats"
+     },
+     {
+      "age_s": 26488.756588220596,
+      "flow_state": "waiting",
+      "job_id": "01a1db6a-8e6b-7a82-95cd-3b23cf7f931f",
+      "next_action": "the lane-B owner's session",
+      "owner_loop": "lane_b",
+      "repo": "riskyeats"
+     },
+     {
+      "age_s": 27595.5894947052,
+      "flow_state": "waiting",
+      "job_id": "01a1db54-d16a-76bc-8969-3052b2bf88ee",
+      "next_action": "the lane-B owner's session",
+      "owner_loop": "lane_b",
+      "repo": "riskyeats"
+     },
+     {
+      "age_s": 115662.525983572,
+      "flow_state": "waiting",
+      "job_id": "01a1d5f5-7e15-7a24-b89a-326973a5c7b5",
+      "next_action": "the lane-B owner's session",
+      "owner_loop": "lane_b",
+      "repo": "riskyeats"
+     },
+     {
+      "age_s": 115932.19477009773,
+      "flow_state": "waiting",
+      "job_id": "01a1d5e2-8b2a-78dd-ab1f-891b125709f3",
+      "next_action": "the lane-B owner's session",
+      "owner_loop": "lane_b",
+      "repo": "riskyeats"
+     },
+     {
+      "age_s": 116464.39731264114,
+      "flow_state": "waiting",
+      "job_id": "01a1d5e2-8cf8-7cf6-a51e-6319672030ab",
+      "next_action": "the lane-B owner's session",
+      "owner_loop": "lane_b",
+      "repo": "riskyeats"
+     },
+     {
+      "age_s": 117032.1196630001,
+      "flow_state": "waiting",
+      "job_id": "01a1d5e2-8c22-7a91-b0f6-aaab1cef2d57",
+      "next_action": "the lane-B owner's session",
+      "owner_loop": "lane_b",
+      "repo": "riskyeats"
+     },
+     {
+      "age_s": 118457.63705682755,
+      "flow_state": "waiting",
+      "job_id": "01a1d5e2-895e-74ee-9491-026c91e5d56f",
+      "next_action": "the lane-B owner's session",
+      "owner_loop": "lane_b",
+      "repo": "riskyeats"
+     },
+     {
+      "age_s": 119308.65957689285,
+      "flow_state": "waiting",
+      "job_id": "01a1d58c-b165-7319-ac96-782981a1695e",
+      "next_action": "the lane-B owner's session",
+      "owner_loop": "lane_b",
+      "repo": "riskyeats"
+     },
+     {
+      "age_s": 120012.20851564407,
+      "flow_state": "waiting",
+      "job_id": "01a1d58c-b22a-73d8-9ab6-7c70f8bb0579",
+      "next_action": "the lane-B owner's session",
+      "owner_loop": "lane_b",
+      "repo": "riskyeats"
+     },
+     {
+      "age_s": 121071.3492693901,
+      "flow_state": "waiting",
+      "job_id": "01a1d5ab-2e9b-7008-b1cf-4c519ed19d75",
+      "next_action": "the lane-B owner's session",
+      "owner_loop": "lane_b",
+      "repo": "riskyeats"
+     },
+     {
+      "age_s": 121963.29825592041,
+      "flow_state": "waiting",
+      "job_id": "01a1d58e-50da-7503-acc4-c5d5cdf5f20c",
+      "next_action": "the lane-B owner's session",
+      "owner_loop": "lane_b",
+      "repo": "riskyeats"
+     },
+     {
+      "age_s": 123006.14056396484,
+      "flow_state": "waiting",
+      "job_id": "01a1d58e-51b5-7b73-9f0c-8b53e5a4333d",
+      "next_action": "the lane-B owner's session",
+      "owner_loop": "lane_b",
+      "repo": "riskyeats"
+     }
+    ],
+    "oldest_age_s": 123006.14056396484,
+    "phase": "lane_b_hold"
+   },
+   {
+    "count": 62,
+    "flow": {
+     "stuck": 54,
+     "waiting": 8
+    },
+    "jobs": [
+     {
+      "age_s": 287.24787521362305,
+      "flow_state": "waiting",
+      "job_id": "01a1d4f3-29a1-7669-9edd-13bbef979b14",
+      "next_action": "a fix round on the same branch",
+      "owner_loop": "worker",
+      "repo": "graeae-hive"
+     },
+     {
+      "age_s": 287.24787521362305,
+      "flow_state": "waiting",
+      "job_id": "01a1c77d-02f8-7b24-b2bd-6195b7baeee9",
+      "next_action": "a fix round on the same branch",
+      "owner_loop": "worker",
+      "repo": "graeae-hive"
+     },
+     {
+      "age_s": 287.24787521362305,
+      "flow_state": "waiting",
+      "job_id": "01a1c752-3481-7562-942a-4ba6aa63414e",
+      "next_action": "a fix round on the same branch",
+      "owner_loop": "worker",
+      "repo": "graeae-hive"
+     },
+     {
+      "age_s": 2528.4933614730835,
+      "flow_state": "waiting",
+      "job_id": "01a1d964-aa20-7274-bde2-7b80e26c42a2",
+      "next_action": "a fix round on the same branch",
+      "owner_loop": "worker",
+      "repo": "mnemos"
+     },
+     {
+      "age_s": 15917.286228179932,
+      "flow_state": "stuck",
+      "job_id": "01a1d5b7-228a-764c-a0e3-16de215f57b8",
+      "next_action": "a fix round on the same branch",
+      "owner_loop": "worker",
+      "repo": "zeroclaw"
+     },
+     {
+      "age_s": 17047.13369321823,
+      "flow_state": "stuck",
+      "job_id": "01a1d57c-140f-7150-a997-4434847c1924",
+      "next_action": "a fix round on the same branch",
+      "owner_loop": "worker",
+      "repo": "mnemos"
+     },
+     {
+      "age_s": 25941.34238553047,
+      "flow_state": "stuck",
+      "job_id": "01a1c7ee-f71a-76a6-a98f-4fc5a989e3fa",
+      "next_action": "a fix round on the same branch",
+      "owner_loop": "worker",
+      "repo": "graeae-hive"
+     },
+     {
+      "age_s": 30061.274269104004,
+      "flow_state": "stuck",
+      "job_id": "01a1d8ae-180b-7fb5-9073-1d322ba29a32",
+      "next_action": "a fix round on the same branch",
+      "owner_loop": "worker",
+      "repo": "mnemos"
+     },
+     {
+      "age_s": 30949.839577913284,
+      "flow_state": "stuck",
+      "job_id": "01a1b84d-9776-7d7c-85ab-90388fa97bf3",
+      "next_action": "a fix round on the same branch",
+      "owner_loop": "worker",
+      "repo": "zeroclaw"
+     },
+     {
+      "age_s": 31176.900666713715,
+      "flow_state": "stuck",
+      "job_id": "01a1d49e-7924-78ca-a7a3-7f21986699ff",
+      "next_action": "a fix round on the same branch",
+      "owner_loop": "worker",
+      "repo": "graeae-hive"
+     },
+     {
+      "age_s": 32612.300119161606,
+      "flow_state": "stuck",
+      "job_id": "01a1d5cc-6893-75f4-9dc3-5fde08806034",
+      "next_action": "a fix round on the same branch",
+      "owner_loop": "worker",
+      "repo": "mnemos"
+     },
+     {
+      "age_s": 32612.300119161606,
+      "flow_state": "stuck",
+      "job_id": "01a1d242-5b34-769c-8366-6a9d7f22d69b",
+      "next_action": "a fix round on the same branch",
+      "owner_loop": "worker",
+      "repo": "mnemos"
+     },
+     {
+      "age_s": 32856.757796525955,
+      "flow_state": "stuck",
+      "job_id": "01a1d919-772e-75cb-8c40-b782a69d73d4",
+      "next_action": "a fix round on the same branch",
+      "owner_loop": "worker",
+      "repo": "cix-installer"
+     },
+     {
+      "age_s": 32856.757796525955,
+      "flow_state": "stuck",
+      "job_id": "01a1c642-1c97-72b1-9c5e-4d85d90ff8c3",
+      "next_action": "a fix round on the same branch",
+      "owner_loop": "worker",
+      "repo": "graeae-hive"
+     },
+     {
+      "age_s": 33699.659786462784,
+      "flow_state": "stuck",
+      "job_id": "01a1d3c7-dd01-7710-84b9-9220e6037772",
+      "next_action": "a fix round on the same branch",
+      "owner_loop": "worker",
+      "repo": "graeae-hive"
+     },
+     {
+      "age_s": 33699.659786462784,
+      "flow_state": "stuck",
+      "job_id": "01a1c8f9-df53-7d1d-ad12-09f74d49d53b",
+      "next_action": "a fix round on the same branch",
+      "owner_loop": "worker",
+      "repo": "mnemos"
+     },
+     {
+      "age_s": 33699.659786462784,
+      "flow_state": "stuck",
+      "job_id": "01a1c7d0-51c4-748c-9cdc-2e48955467d0",
+      "next_action": "a fix round on the same branch",
+      "owner_loop": "worker",
+      "repo": "graeae-hive"
+     },
+     {
+      "age_s": 34229.540914058685,
+      "flow_state": "stuck",
+      "job_id": "01a1cce1-d0be-7a07-858f-d0df7779891e",
+      "next_action": "a fix round on the same branch",
+      "owner_loop": "worker",
+      "repo": "graeae-hive"
+     },
+     {
+      "age_s": 34751.77412581444,
+      "flow_state": "waiting",
+      "job_id": "01a1cfd1-2eb3-7a1e-838b-09062edbd2c1",
+      "next_action": "a fix round on the same branch",
+      "owner_loop": "worker",
+      "repo": "graeae-hive"
+     },
+     {
+      "age_s": 37345.23472118378,
+      "flow_state": "stuck",
+      "job_id": "01a1ca98-a971-792f-b0c6-6756270dfa21",
+      "next_action": "a fix round on the same branch",
+      "owner_loop": "worker",
+      "repo": "graeae-hive"
+     }
+    ],
+    "oldest_age_s": 135778.8108239174,
+    "phase": "review_changes_requested"
+   },
+   {
+    "count": 0,
+    "flow": {},
+    "jobs": [],
+    "oldest_age_s": null,
+    "phase": "checking"
+   },
+   {
+    "count": 4,
+    "flow": {
+     "active": 3,
+     "stuck": 1
+    },
+    "jobs": [
+     {
+      "age_s": 287.24787521362305,
+      "flow_state": "active",
+      "job_id": "01a1dcfe-3d2b-7323-bb96-17ec192d6ae6",
+      "next_action": "reviewer verdict lands",
+      "owner_loop": "reviewer",
+      "repo": "mnemos"
+     },
+     {
+      "age_s": 519.7008414268494,
+      "flow_state": "stuck",
+      "job_id": "01a1d2ab-55fe-7780-89ba-6f78e2e1cf2f",
+      "next_action": "merge train merges it into its target",
+      "owner_loop": "merge_train",
+      "repo": "cix-installer"
+     },
+     {
+      "age_s": 1073.2650854587555,
+      "flow_state": "active",
+      "job_id": "01a1dcf6-c795-7c03-b043-e9419358c761",
+      "next_action": "reviewer verdict lands",
+      "owner_loop": "reviewer",
+      "repo": "cix-installer"
+     },
+     {
+      "age_s": 1073.2650854587555,
+      "flow_state": "active",
+      "job_id": "01a1b854-622f-7860-bb7f-d0352ca4a631",
+      "next_action": "reviewer verdict lands",
+      "owner_loop": "reviewer",
+      "repo": "graeae-hive"
+     }
+    ],
+    "oldest_age_s": 1073.2650854587555,
+    "phase": "in_review"
+   },
+   {
+    "count": 37,
+    "flow": {
+     "stuck": 31,
+     "waiting": 6
+    },
+    "jobs": [
+     {
+      "age_s": 287.24787521362305,
+      "flow_state": "waiting",
+      "job_id": "01a1dcff-48c9-7b67-b616-8cc88d077115",
+      "next_action": "merge train merges it into its target",
+      "owner_loop": "merge_train",
+      "repo": "cix-installer"
+     },
+     {
+      "age_s": 287.24787521362305,
+      "flow_state": "waiting",
+      "job_id": "01a1d2cd-912f-770d-8c8a-b382f031ca77",
+      "next_action": "merge train merges it into its target",
+      "owner_loop": "merge_train",
+      "repo": "graeae-hive"
+     },
+     {
+      "age_s": 287.24787521362305,
+      "flow_state": "waiting",
+      "job_id": "01a1d132-c4aa-7b01-b768-fe9dacc1c59b",
+      "next_action": "merge train merges it into its target",
+      "owner_loop": "merge_train",
+      "repo": "zoder"
+     },
+     {
+      "age_s": 287.24787521362305,
+      "flow_state": "waiting",
+      "job_id": "01a1d08d-34f4-7ffe-b21a-38507c61b42d",
+      "next_action": "merge train merges it into its target",
+      "owner_loop": "merge_train",
+      "repo": "zeroclaw"
+     },
+     {
+      "age_s": 519.7008414268494,
+      "flow_state": "waiting",
+      "job_id": "01a1d4e0-6ac8-70f5-9e2a-4c4433a50417",
+      "next_action": "merge train merges it into its target",
+      "owner_loop": "merge_train",
+      "repo": "graeae-hive"
+     },
+     {
+      "age_s": 3865.171972990036,
+      "flow_state": "waiting",
+      "job_id": "01a1d409-3cd8-7e6b-93bb-e9bb326fb312",
+      "next_action": "merge train merges it into its target",
+      "owner_loop": "merge_train",
+      "repo": "cix-installer"
+     },
+     {
+      "age_s": 17826.449524641037,
+      "flow_state": "stuck",
+      "job_id": "01a1d77e-5808-742a-a1ea-2bc43253752c",
+      "next_action": "merge train merges it into its target",
+      "owner_loop": "merge_train",
+      "repo": "cix-installer"
+     },
+     {
+      "age_s": 28942.663251161575,
+      "flow_state": "stuck",
+      "job_id": "01a1d127-6760-737a-ad40-4910f54a960f",
+      "next_action": "merge train merges it into its target",
+      "owner_loop": "merge_train",
+      "repo": "graeae-hive"
+     },
+     {
+      "age_s": 29809.017956256866,
+      "flow_state": "stuck",
+      "job_id": "01a1d787-467b-7c07-a700-54f03c884a8d",
+      "next_action": "merge train merges it into its target",
+      "owner_loop": "merge_train",
+      "repo": "cix-installer"
+     },
+     {
+      "age_s": 30949.839577913284,
+      "flow_state": "stuck",
+      "job_id": "01a1ccd7-556a-7d1c-9035-165fcdd3ee31",
+      "next_action": "merge train merges it into its target",
+      "owner_loop": "merge_train",
+      "repo": "mnemos"
+     },
+     {
+      "age_s": 31500.82124400139,
+      "flow_state": "stuck",
+      "job_id": "01a1bd8e-79ea-7562-ae35-ad061dcff42b",
+      "next_action": "merge train merges it into its target",
+      "owner_loop": "merge_train",
+      "repo": "mnemos"
+     },
+     {
+      "age_s": 32291.05689072609,
+      "flow_state": "stuck",
+      "job_id": "01a1c39e-7560-7a72-8c7e-20fe3e0ad0b5",
+      "next_action": "merge train merges it into its target",
+      "owner_loop": "merge_train",
+      "repo": "graeae-hive"
+     },
+     {
+      "age_s": 32291.05689072609,
+      "flow_state": "stuck",
+      "job_id": "01a1ba5c-ece0-7fe9-ae25-723b2ac74730",
+      "next_action": "merge train merges it into its target",
+      "owner_loop": "merge_train",
+      "repo": "graeae-hive"
+     },
+     {
+      "age_s": 32612.300119161606,
+      "flow_state": "stuck",
+      "job_id": "01a1cb39-f98e-7a6f-b17e-e1982ffca780",
+      "next_action": "merge train merges it into its target",
+      "owner_loop": "merge_train",
+      "repo": "mnemos"
+     },
+     {
+      "age_s": 32612.300119161606,
+      "flow_state": "stuck",
+      "job_id": "01a1cb21-1043-742b-b0aa-854452b525de",
+      "next_action": "merge train merges it into its target",
+      "owner_loop": "merge_train",
+      "repo": "graeae-hive"
+     },
+     {
+      "age_s": 32856.757796525955,
+      "flow_state": "stuck",
+      "job_id": "01a1c63a-e3d1-7634-93fc-6e550f01bd29",
+      "next_action": "merge train merges it into its target",
+      "owner_loop": "merge_train",
+      "repo": "mnemos"
+     },
+     {
+      "age_s": 33699.659786462784,
+      "flow_state": "stuck",
+      "job_id": "01a1c5a0-6505-7209-aa76-7d6de6266b04",
+      "next_action": "merge train merges it into its target",
+      "owner_loop": "merge_train",
+      "repo": "graeae-hive"
+     },
+     {
+      "age_s": 37893.314301490784,
+      "flow_state": "stuck",
+      "job_id": "01a1d239-581d-7fce-a152-c45a08f2400f",
+      "next_action": "merge train merges it into its target",
+      "owner_loop": "merge_train",
+      "repo": "fleet-ops"
+     },
+     {
+      "age_s": 42393.553611040115,
+      "flow_state": "stuck",
+      "job_id": "01a1d953-575e-73fc-9cb4-612ea54150e0",
+      "next_action": "merge train merges it into its target",
+      "owner_loop": "merge_train",
+      "repo": "mnemos"
+     },
+     {
+      "age_s": 46733.36790728569,
+      "flow_state": "stuck",
+      "job_id": "01a1d57c-0dbd-7428-80bc-7c7208347848",
+      "next_action": "merge train merges it into its target",
+      "owner_loop": "merge_train",
+      "repo": "zeroclaw"
+     }
+    ],
+    "oldest_age_s": 296759.35164642334,
+    "phase": "merge_ready"
+   },
+   {
+    "count": 12434,
+    "flow": {},
+    "jobs": [
+     {
+      "age_s": 287.24787521362305,
+      "flow_state": null,
+      "job_id": "01a1dd0d-8c33-7974-9be1-412402191318",
+      "next_action": null,
+      "owner_loop": null,
+      "repo": "graeae-hive"
+     },
+     {
+      "age_s": 287.24787521362305,
+      "flow_state": null,
+      "job_id": "01a1dd0a-2767-7100-b315-c7f92128b8ba",
+      "next_action": null,
+      "owner_loop": null,
+      "repo": "cix-installer"
+     },
+     {
+      "age_s": 519.7008414268494,
+      "flow_state": null,
+      "job_id": "01a1dd08-989a-7c2f-bd4e-42149c80594c",
+      "next_action": null,
+      "owner_loop": null,
+      "repo": "graeae-hive"
+     },
+     {
+      "age_s": 519.7008414268494,
+      "flow_state": null,
+      "job_id": "01a1dd05-1299-7f88-9454-e3187265c32a",
+      "next_action": null,
+      "owner_loop": null,
+      "repo": "graeae-hive"
+     },
+     {
+      "age_s": 1622.630803346634,
+      "flow_state": null,
+      "job_id": "01a1dcf7-8f17-70c7-876d-f330aa82e4c2",
+      "next_action": null,
+      "owner_loop": null,
+      "repo": "cix-installer"
+     },
+     {
+      "age_s": 2528.4933614730835,
+      "flow_state": null,
+      "job_id": "01a1dcda-c9ee-7a6d-ac0e-9b495adc8fb2",
+      "next_action": null,
+      "owner_loop": null,
+      "repo": "mnemos"
+     },
+     {
+      "age_s": 2759.7865862846375,
+      "flow_state": null,
+      "job_id": "01a1dce2-dcfd-7300-aad5-8c18659b0040",
+      "next_action": null,
+      "owner_loop": null,
+      "repo": "cix-installer"
+     },
+     {
+      "age_s": 2759.7865862846375,
+      "flow_state": null,
+      "job_id": "01a1dce2-da6d-7ab7-99fa-88ec9792a377",
+      "next_action": null,
+      "owner_loop": null,
+      "repo": "mnemos"
+     },
+     {
+      "age_s": 3313.265581846237,
+      "flow_state": null,
+      "job_id": "01a1dcd9-3726-70af-b6da-d1adbf9a0cf5",
+      "next_action": null,
+      "owner_loop": null,
+      "repo": "cix-installer"
+     },
+     {
+      "age_s": 3313.265581846237,
+      "flow_state": null,
+      "job_id": "01a1dcd7-da64-7aea-acfd-1654ee9a3286",
+      "next_action": null,
+      "owner_loop": null,
+      "repo": "mnemos"
+     },
+     {
+      "age_s": 3635.4157609939575,
+      "flow_state": null,
+      "job_id": "01a1dcda-7441-7e28-92a0-472693ce8102",
+      "next_action": null,
+      "owner_loop": null,
+      "repo": "cix-installer"
+     },
+     {
+      "age_s": 3865.171972990036,
+      "flow_state": null,
+      "job_id": "01a1dcd3-c902-72a4-ba3e-218dfba44237",
+      "next_action": null,
+      "owner_loop": null,
+      "repo": "mnemos"
+     },
+     {
+      "age_s": 3865.171972990036,
+      "flow_state": null,
+      "job_id": "01a1dcc2-f113-7f2b-a9c8-f3c04efa88a1",
+      "next_action": null,
+      "owner_loop": null,
+      "repo": "cix-installer"
+     },
+     {
+      "age_s": 4207.193350076675,
+      "flow_state": null,
+      "job_id": "01a1dcd1-98ee-74e4-ab3f-ac4d7e775976",
+      "next_action": null,
+      "owner_loop": null,
+      "repo": "graeae-hive"
+     },
+     {
+      "age_s": 4207.193350076675,
+      "flow_state": null,
+      "job_id": "01a1dcd1-947c-766d-813b-9f91d315d9eb",
+      "next_action": null,
+      "owner_loop": null,
+      "repo": "mnemos"
+     },
+     {
+      "age_s": 4207.193350076675,
+      "flow_state": null,
+      "job_id": "01a1dcd0-b4c5-74ce-9b9e-2d4e3e0eb9ab",
+      "next_action": null,
+      "owner_loop": null,
+      "repo": "mnemos"
+     },
+     {
+      "age_s": 4207.193350076675,
+      "flow_state": null,
+      "job_id": "01a1dccc-9d35-7691-b76f-2a3e9c763106",
+      "next_action": null,
+      "owner_loop": null,
+      "repo": "mnemos"
+     },
+     {
+      "age_s": 4447.784522533417,
+      "flow_state": null,
+      "job_id": "01a1dccc-9c4b-7ec7-b329-1127c7017a46",
+      "next_action": null,
+      "owner_loop": null,
+      "repo": "fleet-ops"
+     },
+     {
+      "age_s": 4447.784522533417,
+      "flow_state": null,
+      "job_id": "01a1dcc9-1402-74c2-8baf-00e371cb5bc2",
+      "next_action": null,
+      "owner_loop": null,
+      "repo": "mnemos"
+     },
+     {
+      "age_s": 4774.71865606308,
+      "flow_state": null,
+      "job_id": "01a1dcc9-1766-7632-9166-337438225aa8",
+      "next_action": null,
+      "owner_loop": null,
+      "repo": "graeae-hive"
+     }
+    ],
+    "oldest_age_s": 937093.272913456,
+    "phase": "merged"
+   },
+   {
+    "count": 10759,
+    "flow": {},
+    "jobs": [
+     {
+      "age_s": 287.24787521362305,
+      "flow_state": null,
+      "job_id": "01a1b8b8-ae66-76af-b294-e92f5492eeaa",
+      "next_action": null,
+      "owner_loop": null,
+      "repo": "graeae-hive"
+     },
+     {
+      "age_s": 519.7008414268494,
+      "flow_state": null,
+      "job_id": "01a1dcf5-0efc-775a-b768-2259426051cc",
+      "next_action": null,
+      "owner_loop": null,
+      "repo": "mnemos"
+     },
+     {
+      "age_s": 519.7008414268494,
+      "flow_state": null,
+      "job_id": "01a1dcf5-0a78-7b0f-ad96-b3f4bcbee590",
+      "next_action": null,
+      "owner_loop": null,
+      "repo": "mnemos"
+     },
+     {
+      "age_s": 519.7008414268494,
+      "flow_state": null,
+      "job_id": "01a1dcd9-8633-7fed-9063-6e8d574b340c",
+      "next_action": null,
+      "owner_loop": null,
+      "repo": "mnemos"
+     },
+     {
+      "age_s": 843.0043399333954,
+      "flow_state": null,
+      "job_id": "01a1dd01-81c4-7fc8-9fb5-18a2b0520127",
+      "next_action": null,
+      "owner_loop": null,
+      "repo": "graeae-hive"
+     },
+     {
+      "age_s": 1073.2650854587555,
+      "flow_state": null,
+      "job_id": "01a1dcfd-acb6-74e7-9091-d2f0c95b94fa",
+      "next_action": null,
+      "owner_loop": null,
+      "repo": "graeae-hive"
+     },
+     {
+      "age_s": 1073.2650854587555,
+      "flow_state": null,
+      "job_id": "01a1b82b-123c-775b-aa8d-b77455d926e8",
+      "next_action": null,
+      "owner_loop": null,
+      "repo": "zeroclaw"
+     },
+     {
+      "age_s": 1392.4044353961945,
+      "flow_state": null,
+      "job_id": "01a1dcf9-3e35-7280-b0dc-5e1d78ccd96d",
+      "next_action": null,
+      "owner_loop": null,
+      "repo": "graeae-hive"
+     },
+     {
+      "age_s": 1392.4044353961945,
+      "flow_state": null,
+      "job_id": "01a1dce4-dd51-7c82-aaf6-f81489669c67",
+      "next_action": null,
+      "owner_loop": null,
+      "repo": "mnemos"
+     },
+     {
+      "age_s": 1622.630803346634,
+      "flow_state": null,
+      "job_id": "01a1dcf6-28ef-70e3-9a38-2de7b3b6637c",
+      "next_action": null,
+      "owner_loop": null,
+      "repo": "graeae-hive"
+     },
+     {
+      "age_s": 1622.630803346634,
+      "flow_state": null,
+      "job_id": "01a1dcf5-6788-781b-aaf1-5ad7c84d41ab",
+      "next_action": null,
+      "owner_loop": null,
+      "repo": "graeae-hive"
+     },
+     {
+      "age_s": 1622.630803346634,
+      "flow_state": null,
+      "job_id": "01a1dcc2-d456-764f-9511-2292b600c4cb",
+      "next_action": null,
+      "owner_loop": null,
+      "repo": "cix-installer"
+     },
+     {
+      "age_s": 1959.7353336811066,
+      "flow_state": null,
+      "job_id": "01a1dcb8-28ee-7448-b0f8-f9bdbfced6d0",
+      "next_action": null,
+      "owner_loop": null,
+      "repo": "graeae-hive"
+     },
+     {
+      "age_s": 2193.4661931991577,
+      "flow_state": null,
+      "job_id": "01a1dcd9-8ae0-7aa8-acb3-fcee320aab02",
+      "next_action": null,
+      "owner_loop": null,
+      "repo": "mnemos"
+     },
+     {
+      "age_s": 2193.4661931991577,
+      "flow_state": null,
+      "job_id": "01a1dcc7-3066-7892-a6bf-7f009ca75e24",
+      "next_action": null,
+      "owner_loop": null,
+      "repo": "mnemos"
+     },
+     {
+      "age_s": 2193.4661931991577,
+      "flow_state": null,
+      "job_id": "01a1dcbe-02f9-723d-974b-9dd544157e8b",
+      "next_action": null,
+      "owner_loop": null,
+      "repo": "mnemos"
+     },
+     {
+      "age_s": 2759.7865862846375,
+      "flow_state": null,
+      "job_id": "01a1dcd9-1efb-7e38-ba52-0bca241d6060",
+      "next_action": null,
+      "owner_loop": null,
+      "repo": "graeae-hive"
+     },
+     {
+      "age_s": 4207.193350076675,
+      "flow_state": null,
+      "job_id": "01a1dcbd-fe95-750d-8bfe-c61bda4c2a2f",
+      "next_action": null,
+      "owner_loop": null,
+      "repo": "mnemos"
+     },
+     {
+      "age_s": 4207.193350076675,
+      "flow_state": null,
+      "job_id": "01a1dca2-7d38-784d-a549-3d0bc1e1fc5d",
+      "next_action": null,
+      "owner_loop": null,
+      "repo": "mnemos"
+     },
+     {
+      "age_s": 5551.517595291138,
+      "flow_state": null,
+      "job_id": "01a1dcba-6c2f-76ab-8346-b8b0e78d35bb",
+      "next_action": null,
+      "owner_loop": null,
+      "repo": "graeae-hive"
+     }
+    ],
+    "oldest_age_s": 937093.272913456,
+    "phase": "closed"
+   },
+   {
+    "count": 0,
+    "flow": {},
+    "jobs": [],
+    "oldest_age_s": null,
+    "phase": "needs_human"
+   }
+  ]
+ },
+ "loops": {
+  "known_loops": [
+   "placer",
+   "pool_manager",
+   "verifier",
+   "reviewer",
+   "merge_train",
+   "deployer",
+   "disposition",
+   "dlq_sweep",
+   "closure_sweep",
+   "continuation_sweep",
+   "author_gap",
+   "triage",
+   "bus_retention",
+   "escalation"
+  ],
+  "last_tick": 1794710233.0645525,
+  "loops": [
+   {
+    "actions_1h": 0,
+    "decisions_1h": 5,
+    "errors_1h": 0,
+    "heartbeat_age_s": 204.48974442481995,
+    "loop": "placer",
+    "mode": "live"
+   },
+   {
+    "actions_1h": 18,
+    "decisions_1h": 18,
+    "errors_1h": 0,
+    "heartbeat_age_s": 204.48974442481995,
+    "loop": "pool_manager",
+    "mode": "live"
+   },
+   {
+    "actions_1h": 5,
+    "decisions_1h": 112,
+    "errors_1h": 0,
+    "heartbeat_age_s": 204.48974442481995,
+    "loop": "verifier",
+    "mode": "live"
+   },
+   {
+    "actions_1h": 42,
+    "decisions_1h": 75,
+    "errors_1h": 0,
+    "heartbeat_age_s": 204.48974442481995,
+    "loop": "reviewer",
+    "mode": "live"
+   },
+   {
+    "actions_1h": 10,
+    "decisions_1h": 39,
+    "errors_1h": 0,
+    "heartbeat_age_s": 204.48974442481995,
+    "loop": "merge_train",
+    "mode": "live"
+   },
+   {
+    "actions_1h": 1,
+    "decisions_1h": 1,
+    "errors_1h": 0,
+    "heartbeat_age_s": 204.48974442481995,
+    "loop": "deployer",
+    "mode": "live"
+   },
+   {
+    "actions_1h": 16,
+    "decisions_1h": 233,
+    "errors_1h": 3,
+    "heartbeat_age_s": 204.48974442481995,
+    "loop": "disposition",
+    "mode": "live"
+   },
+   {
+    "actions_1h": 19,
+    "decisions_1h": 19,
+    "errors_1h": 0,
+    "heartbeat_age_s": 195.3699872493744,
+    "loop": "dlq_sweep",
+    "mode": "live"
+   },
+   {
+    "actions_1h": 160,
+    "decisions_1h": 160,
+    "errors_1h": 0,
+    "heartbeat_age_s": 195.3699872493744,
+    "loop": "closure_sweep",
+    "mode": "live"
+   },
+   {
+    "actions_1h": 38,
+    "decisions_1h": 38,
+    "errors_1h": 0,
+    "heartbeat_age_s": 195.3699872493744,
+    "loop": "continuation_sweep",
+    "mode": "live"
+   },
+   {
+    "actions_1h": 38,
+    "decisions_1h": 38,
+    "errors_1h": 0,
+    "heartbeat_age_s": 195.3699872493744,
+    "loop": "author_gap",
+    "mode": "live"
+   },
+   {
+    "actions_1h": 1,
+    "decisions_1h": 1,
+    "errors_1h": 0,
+    "heartbeat_age_s": 195.3699872493744,
+    "loop": "triage",
+    "mode": "live"
+   },
+   {
+    "actions_1h": 24,
+    "decisions_1h": 24,
+    "errors_1h": 0,
+    "heartbeat_age_s": 195.3699872493744,
+    "loop": "bus_retention",
+    "mode": "live"
+   },
+   {
+    "actions_1h": 11,
+    "decisions_1h": 11,
+    "errors_1h": 0,
+    "heartbeat_age_s": 195.3699872493744,
+    "loop": "escalation",
+    "mode": "dry_run"
+   }
+  ]
+ },
+ "now": 1794710520.3124278
+}

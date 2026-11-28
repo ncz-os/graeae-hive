@@ -1,0 +1,63 @@
+# The scratch environment (PRODUCT-RELEASE-PLAN-20261111 5.3 and 9.6): a throwaway Postgres, one bus
+# primary, the control plane and the engine's selftest, from the images deploy/images/build.sh built.
+# Never pointed at production: the database, the control-plane store and every port are its own.
+#
+#   HIVE_TAG=<tag> HIVE_SCRATCH_PG_PASSWORD=<random> podman compose -f deploy/compose/hive.yaml up -d
+#
+# deploy/compose/scratch-smoke.sh brings it up, checks it and tears it down (volumes included).
+# Host networking throughout: rootless podman without pasta/slirp4netns has no other network, and
+# every service binds 127.0.0.1 on its own scratch port.
+name: hive-scratch
+
+x-store: &store
+  HIVE_BACKEND: postgres
+  POSTGRES_DSN: postgresql://hive:${HIVE_SCRATCH_PG_PASSWORD:?set a throwaway password}@127.0.0.1:${HIVE_SCRATCH_PG_PORT:-25432}/hive
+  # the control-plane tables stay in their own SQLite file on any non-sqlite backend (hive/cp/store.py),
+  # shared by the bus and the runner exactly as on the bus host today
+  HIVE_CP_STORE: file
+  HIVE_CP_DB: /var/lib/hive/cp.db
+
+services:
+  postgres:
+    # 16 by default, as on the bus host; HIVE_SCRATCH_PG_VERSION=17 runs the same smoke on 17 (the bus's JSON
+    # functions are hive_json_value/hive_json_query since 2026-11-12: 17 made JSON_VALUE SQL/JSON syntax)
+    image: docker.io/library/postgres:${HIVE_SCRATCH_PG_VERSION:-16}
+    network_mode: host
+    environment:
+      POSTGRES_USER: hive
+      POSTGRES_DB: hive
+      POSTGRES_PASSWORD: ${HIVE_SCRATCH_PG_PASSWORD:?set a throwaway password}
+    command: ["postgres", "-c", "listen_addresses=127.0.0.1", "-p", "${HIVE_SCRATCH_PG_PORT:-25432}"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  hive-bus:
+    image: localhost/hive-bus:${HIVE_TAG:?set the image tag build.sh printed}
+    network_mode: host
+    depends_on: [postgres]
+    environment:
+      <<: *store
+      HIVE_BUS_ROLE: primary
+    command: ["--host", "127.0.0.1", "--port", "${HIVE_SCRATCH_BUS_PORT:-25005}"]
+    volumes:
+      - cpstore:/var/lib/hive
+
+  hive-control-plane:
+    image: localhost/hive-control-plane:${HIVE_TAG:?set the image tag build.sh printed}
+    network_mode: host
+    depends_on: [hive-bus]
+    environment:
+      <<: *store
+    # every loop starts off (loop_control): this tick reads the bus and heartbeats, it acts on nothing
+    command: ["--interval", "60", "--bus-url", "http://127.0.0.1:${HIVE_SCRATCH_BUS_PORT:-25005}"]
+    volumes:
+      - cpstore:/var/lib/hive
+
+  hive-engine-selftest:
+    image: localhost/hive-engine:${HIVE_TAG:?set the image tag build.sh printed}
+    network_mode: none
+    command: ["selftest"]
+
+volumes:
+  pgdata: {}
+  cpstore: {}

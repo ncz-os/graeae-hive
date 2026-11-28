@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "caps": {
+    "per_tick": 5,
+    "per_hour": 20,
+    "per_repo_per_tick": 2,
+    "questions_per_tick": 2,
+    "questions_per_hour": 6,
+    "strong_min": 0.8,
+    "retry_s": 3900
+  },
+  "person_digest": {
+    "age_s": 43200,
+    "top": 10,
+    "refresh_s": 86400,
+    "merge_active_s": 3600,
+    "blocker_classes": ["conflict", "draining", "hold", "suite_red", "suite_unknown", "target_mismatch"]
+  },
+  "classes": {
+    "waiting_for_review": {
+      "label": "WAITING FOR REVIEW",
+      "triage_class": "new",
+      "states": ["awaiting_review"],
+      "sla_s": 10800,
+      "human": "orchestrator",
+      "rungs": [
+        {"rung": 1, "after_sla": 1.0, "settle_s": 0, "max_attempts": 1, "max_refusals": 2,
+         "options": [{"action": "submit_review"}]},
+        {"rung": 2, "after_sla": 2.0, "settle_s": 3600, "max_attempts": 1, "max_refusals": 2,
+         "options": [{"action": "submit_review", "params": {"fresh_family": true, "strong_only": true}}]}
+      ],
+      "human_rung": {"rung": 3, "after_sla": 4.0, "settle_s": 7200}
+    },
+    "review_again": {
+      "label": "REVIEW AGAIN",
+      "triage_class": "re_review",
+      "states": ["stale_approval"],
+      "sla_s": 7200,
+      "human": "orchestrator",
+      "rungs": [
+        {"rung": 1, "after_sla": 1.0, "settle_s": 0, "max_attempts": 1, "max_refusals": 2,
+         "options": [{"action": "submit_review", "params": {"fresh_family": true}}]},
+        {"rung": 2, "after_sla": 2.0, "settle_s": 3600, "max_attempts": 1, "max_refusals": 2,
+         "options": [{"action": "submit_review", "params": {"fresh_family": true, "strong_only": true}}]}
+      ],
+      "human_rung": {"rung": 3, "after_sla": 4.0, "settle_s": 7200}
+    },
+    "fix_in_progress": {
+      "label": "FIX IN PROGRESS",
+      "triage_class": "code_change",
+      "states": ["review_changes_requested"],
+      "sla_s": 7200,
+      "human": "orchestrator",
+      "rungs": [
+        {"rung": 1, "after_sla": 1.0, "settle_s": 0, "max_attempts": 1, "max_refusals": 2,
+         "options": [
+           {"action": "fix_round_same_branch"},
+           {"action": "submit_review", "params": {"strong_only": true}}
+         ]},
+        {"rung": 2, "after_sla": 2.0, "settle_s": 3600, "max_attempts": 1, "max_refusals": 2,
+         "options": [
+           {"action": "fix_round_same_branch"},
+           {"action": "submit_review", "params": {"fresh_family": true, "strong_only": true}}
+         ]}
+      ],
+      "human_rung": {"rung": 3, "after_sla": 4.0, "settle_s": 7200}
+    },
+    "ready_to_merge": {
+      "label": "READY TO MERGE",
+      "triage_class": "merge_ready",
+      "states": ["merge_ready"],
+      "sla_s": 3600,
+      "human": "orchestrator",
+      "rungs": [
+        {"rung": 1, "after_sla": 1.0, "settle_s": 0, "max_attempts": 1, "max_refusals": 2,
+         "options": [
+           {"action": "request_refresh", "when": ["conflict"]},
+           {"action": "submit_review", "when": ["needs_approval"], "params": {"floor": true, "strong_only": true}}
+         ]},
+        {"rung": 2, "after_sla": 2.0, "settle_s": 3600, "max_attempts": 1, "max_refusals": 2,
+         "options": [
+           {"action": "submit_review", "when": ["needs_approval"],
+            "params": {"floor": true, "strong_only": true, "fresh_family": true}}
+         ]}
+      ],
+      "human_rung": {"rung": 3, "after_sla": 4.0, "settle_s": 7200}
+    }
+  }
+}

@@ -1,0 +1,89 @@
+# The merge-pass lanes with the 2026-11-07 merge policy (lifecycle review item 1), as proposed for
+# fleet-ops gitops/fleet/merge-pass/merge-pass.toml. Only the keys the hive loader reads are copied here
+# (remote, checks, subdir, python and lane_b_prefixes stay as they are in the live file).
+#
+#   merge_policy        never | approval (default) | auto
+#   merge_cap_per_hour  standing-approval merges per lane per hour (default HIVE_CP_LANE_MERGE_CAP_PER_HOUR = 6)
+#
+# apply is written out on every lane: the hive loader defaults it to false, while the merge pass defaults
+# pytest/cargo lanes to true, so a lane without the key would be synced to apply = 0.
+
+[repos.zoder]
+project = "zoder"
+repo = "zoder"
+target = "master"
+kind = "cargo"
+apply = true
+merge_policy = "auto"
+build_hosts = ["hydra", "achilles", "proteus"]
+
+[repos.mnemos]
+project = "mnemos"
+repo = "mnemos"
+target = "master"
+kind = "pytest"
+apply = true
+merge_policy = "auto"
+build_hosts = ["hydra", "achilles", "proteus"]
+
+[repos.graeae-hive]
+project = "graeaehive"
+repo = "graeae-hive"
+targets = ["main", "deploy/integrate-20261017"]
+kind = "pytest"
+apply = true
+merge_policy = "auto"
+build_hosts = ["hydra", "achilles", "proteus"]
+
+[repos.fleet-ops]
+project = "fleetops"
+repo = "fleet-ops"
+target = "main"
+kind = "pytest"
+apply = true
+merge_policy = "auto"
+build_hosts = ["achilles", "proteus", "hydra"]
+
+[repos.ncz-screensavers]
+project = "nczscreensavers"
+repo = "ncz-screensavers"
+target = "release/0.8.19-20261029"
+kind = "pytest"
+apply = true
+merge_policy = "approval"
+build_hosts = ["hydra", "achilles", "proteus"]
+
+[repos.amd64-kernel-t2]
+project = "amd64-kernel-t2"
+repo = "amd64-kernel-t2"
+targets = ["feat/amd64-7.4-rc1-20261102"]
+kind = "command"
+apply = false
+merge_policy = "approval"
+build_hosts = ["hydra", "proteus", "achilles"]
+
+[repos.meta-cix]
+project = "meta-cix"
+repo = "meta-cix"
+targets = ["feat/sky1-*", "kb/sky1-*"]
+kind = "command"
+apply = false
+merge_policy = "approval"
+build_hosts = ["hydra", "proteus", "achilles"]
+
+[repos.cix-installer]
+project = "cix-installer"
+repo = "cix-installer"
+targets = ["release/preview4-20261025", "release-img/*"]
+kind = "command"
+apply = false
+merge_policy = "approval"
+build_hosts = ["hydra", "proteus", "achilles"]
+
+# unchanged: no merge_policy key (approval), apply false, lane B
+[repos.riskyeats]
+project = "riskyeats"
+repo = "riskyeats"
+target = "main"
+kind = "pytest"
+build_hosts = ["proteus"]

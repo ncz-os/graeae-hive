@@ -1,0 +1,30 @@
+[Unit]
+Description=Hive control-plane loop runner
+Documentation=file:///opt/graeae-hive/docs/control-plane/RUNNER.md
+# The bus is graeae-hive@5005.service (deploy/systemd/graeae-hive@.service);
+# "hive-bus.service" never existed, so the ordering was silently void (M19).
+After=network-online.target graeae-hive@5005.service
+Wants=network-online.target
+StartLimitIntervalSec=600
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=graeae-hive
+Group=graeae-hive
+EnvironmentFile=/etc/hive/hive-cp-runner.env
+WorkingDirectory=/opt/graeae-hive
+ExecStart=/opt/graeae-hive/.venv/bin/python -m hive.cp.runner --interval 60
+Restart=on-failure
+RestartSec=15
+StandardOutput=journal
+StandardError=journal
+# the store lives under the service user's own directory
+ReadWritePaths=/var/lib/hive
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=read-only
+
+[Install]
+WantedBy=multi-user.target

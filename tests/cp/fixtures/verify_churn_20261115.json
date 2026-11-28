@@ -1,0 +1,328 @@
+{
+ "_doc": "verify:build children of one graeae-hive merge_ready row (job 01a1b8b8, branch freebuff/FB* approved), 2026-11-14/15, from GET /v1/jobs?parent_job_id=. Same head measured against a new target tip every 40-90 min.",
+ "entries": [
+  {
+   "child_id": "01a1bdff-e33e-7e0f-be5b-9e02bfac33ee",
+   "repo": "graeae-hive",
+   "head_sha": "003d3a7b0e41d127396be058fd8b57298fa8ac2c",
+   "target_sha": "3d09dfa1ae1520b0e92b28b2d1d8a86ed752bab3",
+   "started_at": 1794189026.110658,
+   "finished_at": 1794189303.0494382,
+   "tests_base": {
+    "passed": 2972,
+    "failed": 3
+   },
+   "tests_head": {
+    "passed": 2531,
+    "failed": 4
+   },
+   "host": "argos"
+  },
+  {
+   "child_id": "01a1be6c-2e71-778e-881e-281592ba531c",
+   "repo": "graeae-hive",
+   "head_sha": "003d3a7b0e41d127396be058fd8b57298fa8ac2c",
+   "target_sha": "3acfaafa06260a6b6c1811439463c1ebc8451246",
+   "started_at": 1794196123.2493312,
+   "finished_at": 1794196972.1387856,
+   "tests_base": {
+    "passed": 10305,
+    "failed": 11
+   },
+   "tests_head": {
+    "passed": 9463,
+    "failed": 5
+   },
+   "host": "typhon"
+  },
+  {
+   "child_id": "01a1c00b-3430-7256-b7ec-ec17aab39545",
+   "repo": "graeae-hive",
+   "head_sha": "003d3a7b0e41d127396be058fd8b57298fa8ac2c",
+   "target_sha": "286053c7ab6d0fce8080cb46353c55c5eaec2a47",
+   "started_at": 1794223322.160327,
+   "finished_at": 1794224175.31072,
+   "tests_base": {
+    "passed": 3289,
+    "failed": 3
+   },
+   "tests_head": {
+    "passed": 2585,
+    "failed": 3
+   },
+   "host": "pool-pegasus"
+  },
+  {
+   "child_id": "01a1d781-600b-7aef-a13c-a17267107b50",
+   "repo": "graeae-hive",
+   "head_sha": "003d3a7b0e41d127396be058fd8b57298fa8ac2c",
+   "target_sha": "7dfe953b93da261aebfb511b88c2aa1bdb70b419",
+   "started_at": 1794616942.603904,
+   "finished_at": 1794617986.6554954,
+   "tests_base": {
+    "passed": 6891,
+    "failed": 11
+   },
+   "tests_head": {
+    "passed": 9463,
+    "failed": 5
+   },
+   "host": "pool-pegasus"
+  },
+  {
+   "child_id": "01a1d7be-b93c-7a86-935b-678b85544cf2",
+   "repo": "graeae-hive",
+   "head_sha": "003d3a7b0e41d127396be058fd8b57298fa8ac2c",
+   "target_sha": "0d09f515f04c6b57be8956197c4b7e24596202af",
+   "started_at": 1794620963.1325607,
+   "finished_at": 1794624426.701283,
+   "tests_base": {
+    "passed": 6890,
+    "failed": 8
+   },
+   "tests_head": {
+    "passed": 9462,
+    "failed": 6
+   },
+   "host": "minos"
+  },
+  {
+   "child_id": "01a1d7fa-510c-7e10-a89f-e16d27bdb081",
+   "repo": "graeae-hive",
+   "head_sha": "003d3a7b0e41d127396be058fd8b57298fa8ac2c",
+   "target_sha": "c2ab605bdfa5fecfa1705d8d0084bc51ee379d3a",
+   "started_at": 1794624868.6208417,
+   "finished_at": 1794626235.286664,
+   "tests_base": {
+    "passed": 6861,
+    "failed": 23
+   },
+   "tests_head": {
+    "passed": 9388,
+    "failed": 35
+   },
+   "host": "achilles"
+  },
+  {
+   "child_id": "01a1d815-c89e-72ee-b883-9031c21994a3",
+   "repo": "graeae-hive",
+   "head_sha": "003d3a7b0e41d127396be058fd8b57298fa8ac2c",
+   "target_sha": "4522a6db41098876a0ad729d993525585a7baef1",
+   "started_at": 1794626668.702553,
+   "finished_at": 1794627803.917957,
+   "tests_base": {
+    "passed": 6892,
+    "failed": 25
+   },
+   "tests_head": {
+    "passed": 9444,
+    "failed": 24
+   },
+   "host": "proteus"
+  },
+  {
+   "child_id": "01a1d844-ca59-7777-aa01-d2cfd90e0d4a",
+   "repo": "graeae-hive",
+   "head_sha": "003d3a7b0e41d127396be058fd8b57298fa8ac2c",
+   "target_sha": "935df67c5040371754c42bf2b9bb07ceae9ed7ab",
+   "started_at": 1794629749.3371754,
+   "finished_at": 1794632533.0365827,
+   "tests_base": {
+    "passed": 6908,
+    "failed": 9
+   },
+   "tests_head": {
+    "passed": 9461,
+    "failed": 7
+   },
+   "host": "minos"
+  },
+  {
+   "child_id": "01a1d870-3ea4-70ac-804a-0ced7ab1adf1",
+   "repo": "graeae-hive",
+   "head_sha": "003d3a7b0e41d127396be058fd8b57298fa8ac2c",
+   "target_sha": "016bccce4ba426e1915fb808fa3d26e4e991f4af",
+   "started_at": 1794632597.1562035,
+   "finished_at": 1794637676.016261,
+   "tests_base": {
+    "passed": 7077,
+    "failed": 12
+   },
+   "tests_head": {
+    "passed": 9462,
+    "failed": 6
+   },
+   "host": "minos"
+  },
+  {
+   "child_id": "01a1d8c3-d58f-73cd-98b4-a0fac052bd37",
+   "repo": "graeae-hive",
+   "head_sha": "003d3a7b0e41d127396be058fd8b57298fa8ac2c",
+   "target_sha": "3896be3b44e53e25317b6a1773e926439f71d529",
+   "started_at": 1794638075.279925,
+   "finished_at": 1794638616.7089672,
+   "tests_base": {
+    "passed": 7343,
+    "failed": 25
+   },
+   "tests_head": {
+    "passed": 9443,
+    "failed": 25
+   },
+   "host": "proteus"
+  },
+  {
+   "child_id": "01a1d8e2-e8ad-7d90-b219-7320c4c805b8",
+   "repo": "graeae-hive",
+   "head_sha": "003d3a7b0e41d127396be058fd8b57298fa8ac2c",
+   "target_sha": "7fcdd75e66add01f90431cb664087aaf0b26e187",
+   "started_at": 1794640111.7897313,
+   "finished_at": 1794641323.4271736,
+   "tests_base": {
+    "passed": 7427,
+    "failed": 25
+   },
+   "tests_head": {
+    "passed": 9445,
+    "failed": 23
+   },
+   "host": "proteus"
+  },
+  {
+   "child_id": "01a1d900-2681-7c11-9e48-40e2493de489",
+   "repo": "graeae-hive",
+   "head_sha": "003d3a7b0e41d127396be058fd8b57298fa8ac2c",
+   "target_sha": "d1380b94e9e5f42ea45bd1bb84a57041059a4e57",
+   "started_at": 1794642028.161106,
+   "finished_at": 1794643841.2649236,
+   "tests_base": {
+    "passed": 7775,
+    "failed": 25
+   },
+   "tests_head": {
+    "passed": 9443,
+    "failed": 25
+   },
+   "host": "proteus"
+  },
+  {
+   "child_id": "01a1d91c-757f-7112-b77c-dcbb806a0212",
+   "repo": "graeae-hive",
+   "head_sha": "003d3a7b0e41d127396be058fd8b57298fa8ac2c",
+   "target_sha": "9d01b823d734a4f655cb80b028a3b4642725d541",
+   "started_at": 1794643883.391454,
+   "finished_at": 1794647723.471755,
+   "tests_base": {
+    "passed": 7988,
+    "failed": 26
+   },
+   "tests_head": {
+    "passed": 9444,
+    "failed": 24
+   },
+   "host": "proteus"
+  },
+  {
+   "child_id": "01a1d964-9acf-7a11-89f5-cb3ea3ebcb62",
+   "repo": "graeae-hive",
+   "head_sha": "003d3a7b0e41d127396be058fd8b57298fa8ac2c",
+   "target_sha": "9c66a4371368a91146d75cf8761101f3fd492c40",
+   "started_at": 1794648611.5353482,
+   "finished_at": 1794650790.6423035,
+   "tests_base": {
+    "passed": 7987,
+    "failed": 24
+   },
+   "tests_head": {
+    "passed": 9388,
+    "failed": 35
+   },
+   "host": "achilles"
+  },
+  {
+   "child_id": "01a1d9bd-b88d-73b9-9402-f088fb5653d5",
+   "repo": "graeae-hive",
+   "head_sha": "003d3a7b0e41d127396be058fd8b57298fa8ac2c",
+   "target_sha": "88b9d58066d6b716b1419e199445c038f1be817c",
+   "started_at": 1794654451.85336,
+   "finished_at": 1794655649.5861764,
+   "tests_base": {
+    "passed": 7988,
+    "failed": 12
+   },
+   "tests_head": {
+    "passed": 2532,
+    "failed": 3
+   },
+   "host": "argos"
+  },
+  {
+   "child_id": "01a1da08-3058-760a-8019-72d4517f05a8",
+   "repo": "graeae-hive",
+   "head_sha": "bf58e089055a0551eef5f31030c4c5209c2c6371",
+   "target_sha": "08802791cabdb339aa96b489df4472dd38395569",
+   "started_at": 1794659332.185018,
+   "finished_at": 1794660851.0216672,
+   "tests_base": {
+    "passed": 8102,
+    "failed": 9
+   },
+   "tests_head": {
+    "passed": 8029,
+    "failed": 12
+   },
+   "host": "pool-pegasus"
+  },
+  {
+   "child_id": "01a1da4c-7bc7-70fa-be67-8a73a9167163",
+   "repo": "graeae-hive",
+   "head_sha": "bf58e089055a0551eef5f31030c4c5209c2c6371",
+   "target_sha": "ee73fd820835abe2fd9fe0fdb10ea99a049a5b35",
+   "started_at": 1794663807.943562,
+   "finished_at": 1794664063.7063384,
+   "tests_base": {
+    "passed": 8049,
+    "failed": 6
+   },
+   "tests_head": {
+    "passed": 7976,
+    "failed": 9
+   },
+   "host": "typhon"
+  },
+  {
+   "child_id": "01a1dab6-72f0-7d57-b396-20fdf9773207",
+   "repo": "graeae-hive",
+   "head_sha": "bf58e089055a0551eef5f31030c4c5209c2c6371",
+   "target_sha": "a5f314226cec17033024a686fc559d112c3c40a6",
+   "started_at": 1794670752.4961028,
+   "finished_at": 1794672742.6031494,
+   "tests_base": {
+    "passed": 8101,
+    "failed": 10
+   },
+   "tests_head": {
+    "passed": 8028,
+    "failed": 13
+   },
+   "host": "cerberus"
+  },
+  {
+   "child_id": "01a1db18-09bc-792e-ab44-eaf0d3b30670",
+   "repo": "graeae-hive",
+   "head_sha": "bf58e089055a0551eef5f31030c4c5209c2c6371",
+   "target_sha": "83085ede102b0f9397e8f4bc1049fb99d61b129b",
+   "started_at": 1794677148.092321,
+   "finished_at": 1794679326.7748554,
+   "tests_base": {
+    "passed": 8199,
+    "failed": 12
+   },
+   "tests_head": {
+    "passed": 7975,
+    "failed": 14
+   },
+   "host": "tydeus"
+  }
+ ]
+}

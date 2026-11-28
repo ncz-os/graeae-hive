@@ -1,0 +1,1808 @@
+{
+ "_source": "live board GET /v1/jobs?limit=500 at 2026-11-03T02:23Z (read-only) and doctor journal on PYTHIA; review replies captured 2026-11-03T02:28-02:45Z by replaying the doctor's own request (doctor_review.user_prompt + chat) from STUDIO; descriptions and worker tails dropped",
+ "replies": {
+  "deepseek_ok_32k": {
+   "head": "b81ffb761e7b94d77f4d555f3524750b4f9f1a82",
+   "latency_s": 126.8,
+   "max_tokens": 32768,
+   "payload": {
+    "choices": [
+     {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+       "content": "{\"verdict\": \"approve\", \"reviewed_head\": \"b81ffb761e7b94d77f4d555f3524750b4f9f1a82\", \"findings\": [{\"severity\": \"medium\", \"file\": \"pyproject.toml\", \"line\": 70, \"title\": \"Global python_classes widening to \\\"Test*\\\" changes collection for every test module, not just the new file\", \"body\": \"python_classes applies to every module matched by python_files in both testpaths entries ('tests' and the repo root). Any class under tests/ whose name starts with 'Test' but was deliberately not collected under the repo convention '*Tests' (e.g. a helper/mixin holding test_* methods meant only to be inherited, or a small helper class with an __init__) becomes a test class now: its test_* methods run standalone (duplicate execution / failures in files this change did not touch) or pytest reports 'cannot collect test class ... because it has a __init__ constructor' (a warning, or a hard failure where filterwarnings=error is configured). Renaming the new module's classes to the repo's '*Tests' convention would give identical coverage for this file without altering collection semantics for the rest of the suite.\"}, {\"severity\": \"medium\", \"file\": \"test_dialect_characterisation_20261102.py\", \"line\": 395, \"title\": \"Pinned expectation uppercases 'create table if not exists', which the test's own description of the rule cannot produce\", \"body\": \"test_lowercase_identity_columns_uppercase_replacement feeds 'create table if not exists t (a integer primary key autoincrement)' and expects 'CREATE TABLE IF NOT EXISTS t (a BIGINT AUTO_INCREMENT PRIMARY KEY)'. The mechanism documented in the comment (an IGNORECASE match of 'integer primary key autoincrement' replaced by 'BIGINT AUTO_INCREMENT PRIMARY KEY') only rewrites the identity clause; it cannot uppercase the leading 'create table if not exists' \u2014 the only other normalisation this suite pins is the CREATE INDEX IF NOT EXISTS rewrite (test_create_index_if_not_exists_stripped). This test is not marked xfail, so if mysql_ddl does not uppercase statement keywords (as the pinned behaviour suggests) the assertion fails and the whole suite goes red; if such a rule does exist, the comment misdescribes what is being pinned. Either way the expected string is not the output the documented characterisation produces.\"}, {\"severity\": \"low\", \"file\": \"test_dialect_characterisation_20261102.py\", \"line\": 233, \"title\": \"xfail pin contradicts its own reason and the module docstring for dotted excluded. paths\", \"body\": \"The xfail reason (lines 224-227) and the module docstring (line 28) both state that 'excluded.b.excluded.c' becomes 'VALUES(b).VALUES(c)', but the assertion expects 'ON DUPLICATE KEY UPDATE a=VALUES(b.excluded.c)'. Today's transform rewrites each non-overlapping 'excluded.<word>' occurrence (re.sub keeps scanning after the replaced 'b'), so the asserted literal is not the current output; the test only reports xfail because the wrong expected value happens not to match the real result. The pin therefore does not record today's exact misbehaviour as the module promises, and if the helper were changed to emit the asserted string the strict xfail would turn into an XPASS failure with a misleading reason.\"}]}",
+       "reasoning_content": "Let me analyze the diff. The change: pyproject.toml `python_classes = [\"*Tests\", \"Test*\"]` and a new test file at repo root.\n\nKey concerns:\n\n1. The new test file is at repo root, not in tests/. testpaths = [\"tests\", \".\"] and python_files = [\"test_*.py\"] \u2014 the root \".\" is in testpaths already, and python_files \"test_*.py\" matches \"test_dialect_characterisation_20261102.py\". So it will be collected.\n\n2. The pyproject change: adding \"Test*\" to python_classes. This means any class starting with \"Test\" in the whole test suite will be collected as a test class \u2014 not just subclasses of unittest.TestCase. This could cause collection of helper classes named Test... in existing tests, or classes that pytest currently doesn't collect. Could this cause a regression? For example, a class named `TestX` used as a plain helper/fixture-holder in another test file, previously not collected, now collected and possibly erroring (e.g., a class with `__init__` -> pytest warns/errors \"cannot collect test class because it has a __init__ constructor\"). Actually pytest just warns in recent versions (PytestCollectionWarning) but... in some versions it's an error? It's a warning. But if a class named Test* has an __init__, pytest emits a warning, not failure. However with `-W error` or filterwarnings = error, that would fail. Let me consider whether the repo has filterwarnings. Not in the diff. Hmm.\n\nAlso, note that the potential regression: previously, python_classes = [\"*Tests\"], so \"Test*\" classes we... [trimmed for the fixture: 98149 chars in the live reply]",
+       "role": "assistant"
+      }
+     }
+    ],
+    "created": 1793673189,
+    "id": "83cb21a6-5472-4982-96ab-21187ed85ab1",
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+    "usage": {
+     "completion_tokens": 26969,
+     "completion_tokens_details": {
+      "reasoning_tokens": 26215
+     },
+     "prompt_cache_hit_tokens": 6656,
+     "prompt_cache_miss_tokens": 167,
+     "prompt_tokens": 6823,
+     "prompt_tokens_details": {
+      "cached_tokens": 6656
+     },
+     "total_tokens": 33792
+    }
+   },
+   "route": "deepseek-direct",
+   "row": "01a19eba-2743-7348-869f-3c64ff2df8cd"
+  },
+  "deepseek_truncated": {
+   "head": "b81ffb761e7b94d77f4d555f3524750b4f9f1a82",
+   "max_tokens": 8192,
+   "payload": {
+    "choices": [
+     {
+      "finish_reason": "length",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+       "content": "",
+       "reasoning_content": "Let me review this diff. Two files: pyproject.toml (python_classes adds \"Test*\") and a new test file.\n\nKey concerns:\n\n1. The pyproject change: `python_classes = [\"*Tests\", \"Test*\"]`. Adding \"Test*\" broadens collection of classes named Test*. Is that a regression? It could cause pytest to try collecting classes named Test* that aren't tests \u2014 but they'd only collect with `__init__`? Actually pytest warns about classes with `__init__`. In the existing repo, there might be classes named Test* that aren't intended for collection (e.g., helper classes in test files). Also existing production code classes named Test* in hive/... could get collected if they're in files matching python_files test_*.py \u2014 unlikely. But testpaths = [\"tests\", \".\"] \u2014 collecting the whole repo. Hmm.\n\nRealistic risk: with \"Test*\", pytest collects any class named Test\u2026 in test_*.py files; if such a class has a `__init__` constructor, pytest emits PytestCollectionWarning (warning, not failure unless -W error). Let's check whether the repo has filterwarnings = error. The diff only shows part of pyproject.toml. We don't know. Hmm.\n\nActually the more interesting defect: the test file itself. Let me verify the assertions match actual behaviour described in the docstring. The docstring says `excluded.b.excluded.c` -> `VALUES(b).VALUES(c)`, but the xfail test asserts `\"ON DUPLICATE KEY UPDATE a=VALUES(b.excluded.c)\"`. With strict=True xfail, if the actual behaviour is `VALUES(b).VALUES(c)`, the assertion fails \u2192 xf... [trimmed for the fixture: 31151 chars in the live reply]",
+       "role": "assistant"
+      }
+     }
+    ],
+    "created": 1793673137,
+    "id": "f702ca80-40f7-4887-9e20-833bace00e25",
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+    "usage": {
+     "completion_tokens": 8192,
+     "completion_tokens_details": {
+      "reasoning_tokens": 8192
+     },
+     "prompt_cache_hit_tokens": 6656,
+     "prompt_cache_miss_tokens": 167,
+     "prompt_tokens": 6823,
+     "prompt_tokens_details": {
+      "cached_tokens": 6656
+     },
+     "total_tokens": 15015
+    }
+   },
+   "prompt_bytes": 22676,
+   "route": "deepseek-direct",
+   "row": "01a19eba-2743-7348-869f-3c64ff2df8cd"
+  },
+  "muse_ok_24k": {
+   "head": "44ccea720340ef65af2a8fbc9066013595929c05",
+   "latency_s": 122.1,
+   "max_tokens": 24576,
+   "payload": {
+    "choices": [
+     {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+       "content": "{\"findings\": [{\"body\": \"Archive a directory with N files: count_files() counts only non-directories (N), but tar -tf | wc -l counts directory entries too (N + number of dirs + top dir). For a dir with 1 file local_files=1 remote_files=2, so ev.remote_files != ev.local_files always, ev.reasons gets 'listing count ... != local file count', ev.ok stays False and --evacuate never deletes a directory. Fails closed but breaks the feature.\", \"file\": \"gitops/fleet/studio-reaper/studio-projects-reaper\", \"line\": 950, \"severity\": \"high\", \"title\": \"Evacuation file-count can never match for directories\"}, {\"body\": \"Call remote_refs() where ls-remote succeeds but fetch_in_scratch() returns a note (e.g. fetch probe fails). remote_refs builds warnings list and appends the fetch note, then returns refs, \\\"\\\" discarding warnings. The documented 'fetch failure still reported in the notes' never reaches the caller, so detail is always empty on success.\", \"file\": \"gitops/fleet/studio-reaper/studio-projects-reaper\", \"line\": 700, \"severity\": \"medium\", \"title\": \"Fetch probe warnings discarded\"}, {\"body\": \"Run check_in_use() where lsof -t +D returns a single pid '4242'. Code does holders.extend(f\\\"pid {pid}\\\") then holders.extend(sorted(pids)), yielding ['pid 4242','4242'] \u2014 duplicate bare pid appended after the formatted entry.\", \"file\": \"gitops/fleet/studio-reaper/studio-projects-reaper\", \"line\": 550, \"severity\": \"low\", \"title\": \"Liveness holders duplicated\"}], \"reviewed_head\": \"44ccea720340ef65af2a8fbc9066013595929c05\", \"verdict\": \"request_changes\"}",
+       "refusal": null,
+       "role": "assistant"
+      }
+     }
+    ],
+    "created": 1793673123,
+    "id": "chatcmpl-01a19f3f-d645-7371-bc5f-d0bd26cb82e0",
+    "model": "muse-spark-1.3-contributor",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 12562,
+     "completion_tokens_details": {
+      "reasoning_tokens": 12146
+     },
+     "prompt_tokens": 28889,
+     "prompt_tokens_details": {
+      "cached_tokens": 28785
+     },
+     "total_tokens": 41451
+    }
+   },
+   "route": "meta-muse",
+   "row": "01a1988a-7f27-7cb4-b0ab-359fb738e7bd"
+  },
+  "muse_ok_effort_low": {
+   "head": "44ccea720340ef65af2a8fbc9066013595929c05",
+   "latency_s": 31.7,
+   "max_tokens": 8192,
+   "payload": {
+    "choices": [
+     {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+       "content": "{\"findings\": [{\"body\": \"classify_scratch marks a plain old scratch directory (not a repo, not a .bundle) as eligible, but _recheck calls bundle_refs_pushed(path, False) for every scratch dir, which calls git_eligibility and returns ineligible 'not a git work tree'. Every such item is then refused with 'no longer verifiable' in apply_items, so scratch-directory deletion can never succeed.\", \"file\": \"gitops/fleet/studio-reaper/studio-projects-reaper\", \"line\": 1085, \"severity\": \"high\", \"title\": \"scratch recheck always refuses plain dirs\"}, {\"body\": \"remote_refs builds a warnings list from fetch_in_scratch but returns (refs, '') unconditionally, discarding the note. The second 'if detail' branch in git_eligibility is therefore dead and a broken fetch transport is never surfaced in reasons or notes.\", \"file\": \"gitops/fleet/studio-reaper/studio-projects-reaper\", \"line\": 620, \"severity\": \"medium\", \"title\": \"fetch probe warning discarded\"}, {\"body\": \"apply_items wraps guard_delete in 'except Refused' only. Any OSError from lstat, tree walk, unlink or rmdir (permission denied, concurrent removal, IO error) escapes run() before write_report, so one bad entry aborts the whole daily run with no JSON/human report and a traceback instead of a refused record.\", \"file\": \"gitops/fleet/studio-reaper/studio-projects-reaper\", \"line\": 1115, \"severity\": \"medium\", \"title\": \"unhandled OSError aborts apply\"}, {\"body\": \"check_in_use appends both 'pid <pid>' strings and then the bare pids again for the same lsof +D result, duplicating every holder in the report and human output.\", \"file\": \"gitops/fleet/studio-reaper/studio-projects-reaper\", \"line\": 540, \"severity\": \"low\", \"title\": \"duplicate lsof holders\"}], \"reviewed_head\": \"44ccea720340ef65af2a8fbc9066013595929c05\", \"verdict\": \"request_changes\"}",
+       "refusal": null,
+       "role": "assistant"
+      }
+     }
+    ],
+    "created": 1793672994,
+    "id": "chatcmpl-01a19f3d-e056-71ec-823e-2ab25f9952a4",
+    "model": "muse-spark-1.3-contributor",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 3072,
+     "completion_tokens_details": {
+      "reasoning_tokens": 2597
+     },
+     "prompt_tokens": 28889,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "total_tokens": 31961
+    }
+   },
+   "reasoning_effort": "low",
+   "route": "meta-muse",
+   "row": "01a1988a-7f27-7cb4-b0ab-359fb738e7bd"
+  },
+  "muse_truncated": {
+   "head": "44ccea720340ef65af2a8fbc9066013595929c05",
+   "max_tokens": 8192,
+   "payload": {
+    "choices": [
+     {
+      "finish_reason": "length",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+       "content": null,
+       "refusal": null,
+       "role": "assistant"
+      }
+     }
+    ],
+    "created": 1793672941,
+    "id": "chatcmpl-01a19f3d-0f98-7736-984f-7afe5e949302",
+    "model": "muse-spark-1.3-contributor",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 8192,
+     "completion_tokens_details": {
+      "reasoning_tokens": 8190
+     },
+     "prompt_tokens": 28889,
+     "prompt_tokens_details": {
+      "cached_tokens": 28785
+     },
+     "total_tokens": 37081
+    }
+   },
+   "prompt_bytes": 103538,
+   "route": "meta-muse",
+   "row": "01a1988a-7f27-7cb4-b0ab-359fb738e7bd"
+  }
+ },
+ "rows": [
+  {
+   "base_branch": "fix/refind-addonly-append-uniqueness-20261102",
+   "claimed_model": "MiniMax-M3.1-Flash",
+   "ended_at": 1793672140.8501606,
+   "head_branch": "fix/refind-addonly-append-uniqueness-20261102",
+   "id": "01a19f26-5934-7dd5-8d54-ae0c307d4eb3",
+   "kind": "followup:build:zeroclaw",
+   "last_update_at": 1793672140.8501606,
+   "parent_job_id": "01a19e1b-929d-7cca-a22c-d482cbc7c721",
+   "project": "cix-installer",
+   "repo": "cix-installer",
+   "result": {
+    "base_sha": "ae4df28046fe72b5613c0cff2077b81e7ce62ca6",
+    "branch": "fix/refind-addonly-append-uniqueness-20261102",
+    "commits": [
+     "5cfc9e44659fa9d63041acb5d7811d46f4fe32e1"
+    ],
+    "exit_code": 0,
+    "files_changed": [
+     "assets/refind/ncz-refind-refresh-amd64.sh",
+     "assets/refind/zz2-ncz-refind-promote-guard",
+     "build/test-refind-addonly.sh",
+     "build/test-refind-image-install.sh"
+    ],
+    "head_sha": "5cfc9e44659fa9d63041acb5d7811d46f4fe32e1",
+    "models": {
+     "author": "MiniMax-M3.1-Flash",
+     "reviewers": [
+      "cerberus-reviewer"
+     ],
+     "reviewers_source": "zoder_verdict",
+     "source": "ledger"
+    },
+    "pushed": true,
+    "remote_ref": "refs/heads/fix/refind-addonly-append-uniqueness-20261102",
+    "remote_verified": true
+   },
+   "started_at": 1793671452.9806144,
+   "status": "done",
+   "submitter_urn": "urn:agent:doctor:pythia:c0f8b116-d4da-4cce-a010-87456cee67dd"
+  },
+  {
+   "base_branch": "fix/refind-addonly-append-uniqueness-20261102",
+   "claimed_model": "qwen38",
+   "ended_at": null,
+   "head_branch": "fix/refind-addonly-append-uniqueness-20261102",
+   "id": "01a19f26-0942-7903-8c52-df08f46e5b9a",
+   "kind": "followup:build:zeroclaw",
+   "last_update_at": 1793672610.6833599,
+   "parent_job_id": "01a19e1b-929d-7cca-a22c-d482cbc7c721",
+   "project": "cix-installer",
+   "repo": "cix-installer",
+   "result": {},
+   "started_at": 1793671432.5145843,
+   "status": "claimed",
+   "submitter_urn": "urn:agent:doctor:pythia:c0f8b116-d4da-4cce-a010-87456cee67dd"
+  },
+  {
+   "base_branch": "hv/bh-verify-harness-20261031",
+   "claimed_model": "qwen38",
+   "ended_at": null,
+   "head_branch": "hv/bh-verify-harness-20261031",
+   "id": "01a19f25-a58b-7b0e-a7af-e3238d961dac",
+   "kind": "build:zeroclaw",
+   "last_update_at": 1793672604.1122303,
+   "parent_job_id": "01a19873-2191-778d-ba50-c4bd85a009f6",
+   "project": "ncz-screensavers",
+   "repo": "ncz-screensavers",
+   "result": {},
+   "started_at": 1793671406.9871194,
+   "status": "claimed",
+   "submitter_urn": "urn:agent:doctor:pythia:c0f8b116-d4da-4cce-a010-87456cee67dd"
+  },
+  {
+   "base_branch": "deploy/integrate-20261017",
+   "claimed_model": "qwen38",
+   "ended_at": null,
+   "head_branch": "hv/ty-dialect-20261102",
+   "id": "01a19eba-2743-7348-869f-3c64ff2df8cd",
+   "kind": "build:zeroclaw",
+   "last_update_at": 1793672600.9186502,
+   "parent_job_id": null,
+   "project": "graeae-hive",
+   "repo": "graeae-hive",
+   "result": {
+    "base_sha": "81afbc8ebb59694f3278b8ad0ff7326110c04539",
+    "branch": "hv/ty-dialect-20261102",
+    "commits": [
+     "0798fdc65d7a92a8226eaf10cd4c022fd87ba228",
+     "b81ffb761e7b94d77f4d555f3524750b4f9f1a82"
+    ],
+    "doctor_next": {
+     "action": "deepseek/deepseek-flash: truncated; meta/muse-spark-1.3-contributor: busy; deepseek/deepseek-flash: truncated; meta/muse-spark-1.3-contributor: busy; attempt 0/6; ladder deepseek-direct (the only strong route for this row); next strong family at 2026-11-03T02:24:49Z",
+     "owner": "doctor",
+     "reason": "strong_review_failed",
+     "since": 1793672578.7112832
+    },
+    "exit_code": 50,
+    "failure_reason": "loop_unresolved_work_rescued",
+    "files_changed": [
+     "test_dialect_characterisation_20261102.py"
+    ],
+    "head_sha": "b81ffb761e7b94d77f4d555f3524750b4f9f1a82",
+    "models": {
+     "author": "qwen38",
+     "observed_reviewers": [
+      "cerberus-reviewer",
+      "MiniMax-M3.1-Flash",
+      "tydeus-reviewer",
+      "nvidia/nemotron-3-ultra-550b-a55b",
+      "zai-org/glm-5.3"
+     ],
+     "reviewers": [
+      "nvidia/nemotron-3-ultra-550b-a55b"
+     ],
+     "reviewers_source": "launched_route",
+     "source": "ledger"
+    },
+    "pushed": true,
+    "remote_ref": "refs/heads/hv/ty-dialect-20261102",
+    "remote_verified": true,
+    "review_state": {
+     "attempt": 0,
+     "author": "qwen38",
+     "author_family": "alibaba",
+     "claimed_failure": "review_failed",
+     "consumed_auto_review_job_id": "b8290df0-0114-47d3-b17e-7359eabab911",
+     "last_failure": "review_failed",
+     "max_attempts": 3,
+     "next_attempt_at": 1793673264.9903738,
+     "review_job_id": null,
+     "state": "awaiting_review",
+     "strong_review": {
+      "abandoned": [],
+      "attempt": 0,
+      "family": "deepseek",
+      "head": "b81ffb761e7b94d77f4d555f3524750b4f9f1a82",
+      "job_id": null,
+      "ladder": [
+       "deepseek-direct"
+      ],
+      "last_failure": "busy",
+      "max_attempts": 6,
+      "mode": "direct",
+      "model": "deepseek-flash",
+      "next_attempt_at": 1793672689.0337813,
+      "requested_at": 1793672455.1800623,
+      "route": "deepseek-direct",
+      "state": "failed",
+      "tried": [
+       {
+        "at": 1793672104.473609,
+        "detail": "finish_reason=length",
+        "failure": "truncated",
+        "family": "deepseek",
+        "groups": 1,
+        "how": "truncated",
+        "job_id": "doctor-review:d9694333386b4b22a417d3efcbf0426a",
+        "latency": 129.3,
+        "model_id": "deepseek-flash",
+        "profile": "deepseek",
+        "ran_as": "deepseek-flash",
+        "repaired": true,
+        "route": "deepseek-direct"
+       },
+       {
+        "at": 1793672233.8196483,
+        "failure": "busy",
+        "family": "meta",
+        "how": "busy",
+        "job_id": "doctor-review:d9694333386b4b22a417d3efcbf0426a",
+        "model_id": "muse-spark-1.3-contributor",
+        "route": "meta-muse"
+       },
+       {
+        "at": 1793672456.828506,
+        "detail": "finish_reason=length",
+        "failure": "truncated",
+        "family": "deepseek",
+        "groups": 1,
+        "how": "truncated",
+        "job_id": "doctor-review:bd3ceeddaf524e97b42d1da6dd79bbdc",
+        "latency": 112.11,
+        "model_id": "deepseek-flash",
+        "profile": "deepseek",
+        "ran_as": "deepseek-flash",
+        "repaired": true,
+        "route": "deepseek-direct"
+       },
+       {
+        "at": 1793672569.0039005,
+        "failure": "busy",
+        "family": "meta",
+        "how": "busy",
+        "job_id": "doctor-review:bd3ceeddaf524e97b42d1da6dd79bbdc",
+        "model_id": "muse-spark-1.3-contributor",
+        "route": "meta-muse"
+       }
+      ],
+      "updated_at": 1793672569.0337813
+     },
+     "tried": [],
+     "updated_at": 1793672569.0337813
+    }
+   },
+   "started_at": 1793664362.3078697,
+   "status": "needs-review",
+   "submitter_urn": "urn:agent:claude-code:studio:2bb420a1-e799-4062-a7b4-8278be4c4f52"
+  },
+  {
+   "base_branch": "release/preview4-20261025",
+   "claimed_model": "deepseek-flash",
+   "ended_at": null,
+   "head_branch": null,
+   "id": "01a19e1b-929d-7cca-a22c-d482cbc7c721",
+   "kind": "followup:build:zeroclaw",
+   "last_update_at": 1793671487.10604,
+   "parent_job_id": "01a19cc5-056c-7bd0-8ed6-ac339bfe2a00",
+   "project": "cix-installer",
+   "repo": "cix-installer",
+   "result": {
+    "base_sha": "2104a40f28d434744e062cf58f3ccd2eb718bdbd",
+    "branch": "fix/refind-addonly-append-uniqueness-20261102",
+    "commits": [
+     "ae4df28046fe72b5613c0cff2077b81e7ce62ca6",
+     "c4be98e3501e4b93b4abf5b32e985dab864ec6ee",
+     "57ccb33c9b1294fd9b5028e3f8bc32b0a4f7fef2",
+     "275cba345de14099a37b9ab1bfc73588033f5bf5",
+     "e5d91b4c0a7a364684ef0dddeafca3cab8168577",
+     "15c2ed863bb733e3be5e96d70d911e557cc3b1f6",
+     "86749ca09c973bc2ab3000a7f7aca069bfed04b4",
+     "097feb1e691166fb55a21f06043ba0b1634dfcec",
+     "5c7422e447f7f7c6d2e06938fa7258712bf1cf2e",
+     "1c6351ef9ed5f86cfa9035bab2dc25c6826722d7",
+     "f3021b4cf16525b5e3ae25eeb19ce8e1bc9f7fd9"
+    ],
+    "doctor_next": {
+     "action": "no fixer model usable now on the ladder (MiniMax tight, DeepSeek peak, Codex gate off); retried next sweep",
+     "owner": "doctor",
+     "reason": "request_changes",
+     "since": 1793655879.6862283
+    },
+    "exit_code": 50,
+    "failure_reason": "loop_unresolved_work_rescued",
+    "files_changed": [
+     "assets/refind/ncz-refind-refresh-amd64.sh",
+     "assets/refind/zz1-ncz-refind-refresh-amd64",
+     "assets/refind/zz2-ncz-refind-promote-guard",
+     "build/iso/write-usb-image.py",
+     "build/test-refind-addonly.sh",
+     "build/test-refind-image-install.sh",
+     "build/verify-kernel-default-policy.sh",
+     "post-install/70-bootloader.sh"
+    ],
+    "head_sha": "ae4df28046fe72b5613c0cff2077b81e7ce62ca6",
+    "models": {
+     "author": "deepseek-flash",
+     "reviewers": [
+      "cerberus-reviewer"
+     ],
+     "reviewers_source": "zoder_verdict",
+     "source": "ledger"
+    },
+    "pushed": true,
+    "remote_ref": "refs/heads/fix/refind-addonly-append-uniqueness-20261102",
+    "remote_verified": true,
+    "review_state": {
+     "attempt": 1,
+     "author": "deepseek-flash",
+     "author_family": "deepseek",
+     "claimed_failure": "review_empty",
+     "doctor_reviews": [
+      {
+       "at": 1793655879.6862283,
+       "diff_bytes": 99774,
+       "family": "meta",
+       "files": 8,
+       "findings": [
+        {
+         "body": "With KVER_STABLE unset the promote path aborts before it can run. zz2 calls \"$REFRESH\" --promote \"$TOKEN\" with no KVER_STABLE in the environment (and test 10 does env -u KVER_STABLE). Under the file-top `set -u`, the guard `if [ -z \"$KVER_STABLE\" ] && [ \"$NCZ_VERB\" != promote ]` expands $KVER_STABLE first and exits with \"unbound variable\", so --promote never reaches ncz_promote. The second site was changed to ${KVER_STABLE:-} but this one was not. Fix: use ${KVER_STABLE:-}.",
+         "file": "assets/refind/ncz-refind-refresh-amd64.sh",
+         "line": 167,
+         "severity": "high",
+         "title": "--promote still requires KVER_STABLE to be set (set -u abort)"
+        },
+        {
+         "body": "zz2 ends with `\"$REFRESH\" --promote \"$TOKEN\"` as the last command under `set -uo pipefail` with no rc handling and no `exit 0`. When the pin is stale (token matches no menuentry) --promote returns 1, so zz2 exits 1 from /etc/kernel/postinst.d and fails the kernel dpkg configuration. zz1 explicitly converts --add rc to `exit 0` for the same reason. Failing sequence: echo stale title > /etc/ncz/refind-default-token, install any kernel -> kernel postinst fails even though the running system is bootable.",
+         "file": "assets/refind/zz2-ncz-refind-promote-guard",
+         "line": 48,
+         "severity": "high",
+         "title": "zz2 propagates promote failure and breaks kernel installs on stale pin"
+        }
+       ],
+       "id": "doctor-review:6149af9143a04e949464fa29a606aec9",
+       "ran_as": "muse-spark-1.3",
+       "reviewed_head": "ae4df28046fe72b5613c0cff2077b81e7ce62ca6",
+       "route": "meta-muse",
+       "verdict": "request_changes"
+      }
+     ],
+     "last_failure": null,
+     "max_attempts": 3,
+     "next_attempt_at": null,
+     "parked_reason": null,
+     "rearm_count": 1,
+     "review_job_id": "01a19f22-4802-7a78-bcd2-64613550f699",
+     "review_kind": "review:followup:build:zeroclaw-20261103",
+     "review_model": "z-ai/glm-5.3",
+     "review_route": "nvidia-eih-glm",
+     "state": "awaiting_review",
+     "strong_review": {
+      "abandoned": [],
+      "attempt": 1,
+      "family": "meta",
+      "head": "ae4df28046fe72b5613c0cff2077b81e7ce62ca6",
+      "job_id": "doctor-review:6149af9143a04e949464fa29a606aec9",
+      "ladder": [
+       "meta-muse"
+      ],
+      "last_failure": null,
+      "max_attempts": 6,
+      "mode": "direct",
+      "model": "muse-spark-1.3",
+      "next_attempt_at": null,
+      "requested_at": 1793655808.9677563,
+      "route": "meta-muse",
+      "state": "request_changes",
+      "tried": [
+       {
+        "at": 1793655810.452588,
+        "failure": "",
+        "family": "meta",
+        "groups": 1,
+        "how": "",
+        "job_id": "doctor-review:6149af9143a04e949464fa29a606aec9",
+        "latency": 70.45,
+        "model_id": "muse-spark-1.3",
+        "profile": "muse",
+        "ran_as": "muse-spark-1.3",
+        "repaired": false,
+        "route": "meta-muse"
+       }
+      ],
+      "updated_at": 1793655879.6862283,
+      "verdict": "request_changes",
+      "verdict_at": 1793655879.6862283
+     },
+     "tried": [
+      {
+       "at": 1793655593.1625514,
+       "failure": "review_submitted",
+       "family": "google",
+       "model_id": "tydeus-reviewer"
+      },
+      {
+       "at": 1793655870.8398073,
+       "failure": "review_overreach",
+       "family": "google",
+       "model_id": "tydeus-reviewer"
+      },
+      {
+       "at": 1793657730.7330406,
+       "failure": "review_submitted",
+       "family": "minimax",
+       "model_id": "MiniMax-M3"
+      },
+      {
+       "at": 1793662625.1725261,
+       "failure": "review_empty",
+       "family": "minimax",
+       "model_id": "MiniMax-M3"
+      },
+      {
+       "at": 1793666293.09806,
+       "failure": "review_submitted",
+       "family": "meta",
+       "model_id": "muse-spark-1.3"
+      },
+      {
+       "at": 1793671107.4962857,
+       "failure": "review_empty",
+       "family": "meta",
+       "model_id": "muse-spark-1.3"
+      },
+      {
+       "at": 1793671186.3166811,
+       "failure": "review_submitted",
+       "family": "zhipu",
+       "model_id": "z-ai/glm-5.3"
+      }
+     ],
+     "updated_at": 1793671186.3166811
+    }
+   },
+   "started_at": 1793653969.5653198,
+   "status": "needs-review",
+   "submitter_urn": "urn:agent:doctor:pythia:480adb0b-275e-4fa1-8521-3419a6e9e630"
+  },
+  {
+   "base_branch": "kb/amd64-74-20261102",
+   "claimed_model": "deepseek-flash",
+   "ended_at": null,
+   "head_branch": "hv/k74b-port-4xxx-20261031",
+   "id": "01a19c7e-3ffe-75f4-b8d2-ea401d97b617",
+   "kind": "build:zeroclaw",
+   "last_update_at": 1793672402.4778202,
+   "parent_job_id": null,
+   "project": "amd64-kernel-t2",
+   "repo": "amd64-kernel-t2",
+   "result": {
+    "base_sha": "378d0d6087a6346134dd63f59716a910027791f0",
+    "branch": "hv/k74b-port-4xxx-20261031",
+    "commits": [
+     "56db734a4b2c979a6f6baffba6c10c6854d97122",
+     "27912a12dd5fec00de4e7f07afdd61b58b6a1cc4",
+     "4eefec72bbc7702c1067e74a881c9c9776708930",
+     "11e9ac8f0a238db22d89f4bed93314444c31e25d"
+    ],
+    "doctor_next": {
+     "action": "meta/muse-spark-1.3: truncated; meta/muse-spark-1.3: review_missing; meta/muse-spark-1.3: truncated (finish_reason=length); attempt 2/6; ladder meta-muse (the only strong route for this row); next strong family at 2026-11-03T02:39:36Z",
+     "owner": "doctor",
+     "reason": "strong_review_failed",
+     "since": 1793672401.7582881
+    },
+    "exit_code": 1,
+    "failure_reason": "reviewer_unavailable",
+    "files_changed": [
+     "docs/PORT-7.4-rc1-4xxx.md",
+     "patches/7.4/4001-asahi-trackpad.patch",
+     "patches/7.4/4003-HID-apple-ignore-the-trackpad-on-T2-Macs.dropped",
+     "patches/7.4/4004-HID-magicmouse-Add-support-for-trackpads-found-on-T2.dropped",
+     "patches/7.4/4004-HID-magicmouse-Add-support-for-trackpads-found-on-T2.patch",
+     "patches/7.4/5001-HID-appletb-kbd-add-option-to-switch-default-layer-o.dropped",
+     "patches/7.4/5002-drm-appletbdrm-Add-suspend-and-resume-support.dropped",
+     "patches/7.4/8002-Necessary-modifications-to-build-APFS-with-the-kerne.patch",
+     "patches/7.4/9504-HID-apple-touchbar-avoid-nested-runtime-PM-in-PM-callbacks.dropped",
+     "tests/series_apply_74_test.sh"
+    ],
+    "head_sha": "56db734a4b2c979a6f6baffba6c10c6854d97122",
+    "models": {
+     "author": "deepseek-flash",
+     "observed_reviewers": [
+      "nvidia/nemotron-3-ultra-550b-a55b",
+      "cerberus-reviewer",
+      "MiniMax-M3.1-Flash"
+     ],
+     "reviewers": [
+      "cerberus-reviewer"
+     ],
+     "reviewers_source": "zoder_verdict",
+     "source": "ledger"
+    },
+    "pushed": true,
+    "remote_ref": "refs/heads/hv/k74b-port-4xxx-20261031",
+    "remote_verified": true,
+    "review_state": {
+     "approved": null,
+     "approved_mergeable": null,
+     "attempt": 1,
+     "author": "deepseek-flash",
+     "author_family": "deepseek",
+     "claimed_failure": "review_failed",
+     "consumed_auto_review_job_id": "01a19d2d-4cfe-7d9c-a8b5-36a2001c7456",
+     "last_failure": null,
+     "max_attempts": 3,
+     "next_attempt_at": null,
+     "parked_reason": null,
+     "rearm_count": 2,
+     "review_head_match": {
+      "action": "merge pass may merge the delivered head",
+      "at": 1793656009.8210104,
+      "files": [
+       "REVIEW_VERDICT_hv-k74b-port-4xxx-20261031.json"
+      ],
+      "newer_work": false,
+      "ok_for_tip": true,
+      "reason": "approved at 5a2d7eee454f9d5d28c2455ad76b44e8aa12c1e2 (verdict-only descendant of 56db734a4b2c979a6f6baffba6c10c6854d97122)",
+      "reviewed": "5a2d7eee454f9d5d28c2455ad76b44e8aa12c1e2",
+      "tip": "56db734a4b2c979a6f6baffba6c10c6854d97122",
+      "verdict": "verdict_only"
+     },
+     "review_job_id": null,
+     "review_kind": "review:build:zeroclaw-20261102",
+     "review_model": "cerberus-reviewer",
+     "review_route": "cerberus-reviewer",
+     "reviewed_sha": null,
+     "reviewer_model": null,
+     "state": "awaiting_review",
+     "strong_review": {
+      "abandoned": [],
+      "attempt": 2,
+      "family": "meta",
+      "head": "56db734a4b2c979a6f6baffba6c10c6854d97122",
+      "job_id": null,
+      "ladder": [
+       "meta-muse"
+      ],
+      "last_failure": "truncated",
+      "max_attempts": 6,
+      "mode": "direct",
+      "model": "muse-spark-1.3",
+      "next_attempt_at": 1793673576.3759449,
+      "requested_at": 1793672128.388857,
+      "route": "meta-muse",
+      "state": "failed",
+      "tried": [
+       {
+        "at": 1793670096.1775236,
+        "detail": "finish_reason=length",
+        "failure": "truncated",
+        "family": "meta",
+        "groups": 3,
+        "how": "truncated",
+        "job_id": "doctor-review:faa0653c6a4f4c82ba43445f4f4e4376",
+        "latency": 253.75,
+        "model_id": "muse-spark-1.3",
+        "profile": "muse",
+        "ran_as": "muse-spark-1.3",
+        "repaired": true,
+        "route": "meta-muse"
+       },
+       {
+        "at": 1793671386.7137175,
+        "failure": "review_missing",
+        "family": "meta",
+        "how": "review_missing",
+        "job_id": "doctor-review:adb248f291fd4f6fa42b8529d5fb1f34",
+        "model_id": "muse-spark-1.3"
+       },
+       {
+        "at": 1793672129.4885502,
+        "detail": "finish_reason=length",
+        "failure": "truncated",
+        "family": "meta",
+        "groups": 3,
+        "how": "truncated",
+        "job_id": "doctor-review:2ea0bba2e4304b2083163ac2d76ec9f4",
+        "latency": 246.77,
+        "model_id": "muse-spark-1.3",
+        "profile": "muse",
+        "ran_as": "muse-spark-1.3",
+        "repaired": true,
+        "route": "meta-muse"
+       }
+      ],
+      "updated_at": 1793672376.3759449
+     },
+     "strong_review_handoff": {
+      "at": 1793656019.020389,
+      "head": "56db734a4b2c979a6f6baffba6c10c6854d97122",
+      "reason": "weak_only"
+     },
+     "tried": [
+      {
+       "at": 1793630702.9735224,
+       "failure": "review_busy",
+       "family": "nvidia",
+       "model_id": "nvidia/nemotron-3-ultra-550b-a55b"
+      },
+      {
+       "at": 1793630724.105361,
+       "failure": "review_submitted",
+       "family": "google",
+       "model_id": "tydeus-reviewer"
+      },
+      {
+       "at": 1793636515.2348905,
+       "failure": "review_failed",
+       "family": "google",
+       "model_id": "tydeus-reviewer"
+      },
+      {
+       "at": 1793638353.9368083,
+       "failure": "review_submitted",
+       "family": "meta",
+       "model_id": "muse-spark-1.3"
+      },
+      {
+       "at": 1793642630.4603708,
+       "failure": "review_submitted",
+       "family": "openai",
+       "model_id": "cerberus-reviewer"
+      },
+      {
+       "at": 1793646398.9552526,
+       "failure": "review_failed",
+       "family": "openai",
+       "model_id": "cerberus-reviewer"
+      },
+      {
+       "at": 1793646473.0600867,
+       "failure": "review_submitted",
+       "family": "minimax",
+       "model_id": "MiniMax-M3"
+      },
+      {
+       "at": 1793648545.3801775,
+       "failure": "review_submitted",
+       "family": "zhipu",
+       "model_id": "z-ai/glm-5.3"
+      },
+      {
+       "at": 1793650613.2437687,
+       "failure": "review_failed",
+       "family": "zhipu",
+       "model_id": "z-ai/glm-5.3"
+      },
+      {
+       "at": 1793654236.2019114,
+       "failure": "review_submitted",
+       "family": "openai",
+       "model_id": "cerberus-reviewer"
+      },
+      {
+       "at": 1793655593.1625514,
+       "failure": "review_failed",
+       "family": "openai",
+       "model_id": "cerberus-reviewer"
+      },
+      {
+       "at": 1793655664.513511,
+       "failure": "review_submitted",
+       "family": "openai",
+       "model_id": "cerberus-reviewer"
+      },
+      {
+       "approval": {
+        "approved_sha": "5a2d7eee454f9d5d28c2455ad76b44e8aa12c1e2",
+        "at": 1793656009.8210104,
+        "basis": "verdict_only",
+        "head_sha": "56db734a4b2c979a6f6baffba6c10c6854d97122",
+        "review_job_id": "01a19e35-7076-7cf0-803f-bd5357f431e5",
+        "reviewers": [
+         "cerberus-reviewer"
+        ],
+        "verdict_only_descendant": true
+       },
+       "approval_keys": [
+        "approved_mergeable",
+        "approved"
+       ],
+       "at": 1793656019.020389,
+       "demoted_from": "approved_mergeable",
+       "failure": "weak_approval_not_quorum",
+       "family": "openai",
+       "head": "56db734a4b2c979a6f6baffba6c10c6854d97122",
+       "model_id": "cerberus-reviewer",
+       "reason": "weak_only",
+       "reviewed_sha": null,
+       "reviewer_model": null
+      }
+     ],
+     "updated_at": 1793672376.3759449
+    }
+   },
+   "started_at": 1793626882.0463822,
+   "status": "needs-review",
+   "submitter_urn": "urn:agent:claude-code:studio:2bb420a1-e799-4062-a7b4-8278be4c4f52"
+  },
+  {
+   "base_branch": "deploy/hive-canonical-20261029",
+   "claimed_model": "deepseek-flash",
+   "ended_at": null,
+   "head_branch": "hv/gh-worker-line-merge-20261031",
+   "id": "01a1988f-4c65-720e-aa86-393f9b5a090f",
+   "kind": "build:zeroclaw",
+   "last_update_at": 1793671750.7098427,
+   "parent_job_id": null,
+   "project": "graeae-hive",
+   "repo": "graeae-hive",
+   "result": {
+    "base_sha": "5988df8750905cb6fb27ddf4a4376e0229ca06be",
+    "branch": "hv/gh-worker-line-merge-20261031",
+    "commits": [
+     "d9ce700a84ef5f20bae7423dd66bc80cbb364b42",
+     "b5abccb206cc92c956d3175fcd4fa224df17bfdf"
+    ],
+    "doctor_next": {
+     "action": "meta/muse-spark-1.3-contributor: review_missing; meta/muse-spark-1.3-contributor: truncated; meta/muse-spark-1.3-contributor: truncated; meta/muse-spark-1.3-contributor: truncated; meta/muse-spark-1.3-contributor: truncated; meta/muse-spark-1.3-contributor: truncated (finish_reason=length); attempt 6/6; ladder meta-muse (the only strong route for this row); next strong family at 2026-11-03T04:08:27Z",
+     "owner": "doctor",
+     "reason": "strong_review_failed",
+     "since": 1793671739.086643
+    },
+    "exit_code": 1,
+    "failure_reason": "loop_unresolved_work_rescued",
+    "files_changed": [
+     "deploy/hive-worker-deploy.sh",
+     "hive/core/__init__.py",
+     "hive/core/fleet_inventory.py",
+     "hive/core/model-families.json",
+     "hive/core/reviewer-roster.json",
+     "hive/review_queue.py",
+     "hive_worker.py",
+     "tests/test_hive_worker_provider_cooldown.py",
+     "tests/test_review_queue_20261031.py",
+     "tests/test_terra_worker_delivery.py",
+     "tests/test_worker_patch_idempotency_20261029.py",
+     "tests/test_worker_review_queue_20261031.py"
+    ],
+    "head_sha": "d9ce700a84ef5f20bae7423dd66bc80cbb364b42",
+    "models": {
+     "author": "deepseek-flash",
+     "observed_reviewers": [
+      "cerberus-reviewer"
+     ],
+     "reviewers": [
+      "cerberus-reviewer"
+     ],
+     "reviewers_source": "zoder_verdict",
+     "source": "ledger"
+    },
+    "pushed": true,
+    "remote_ref": "refs/heads/hv/gh-worker-line-merge-20261031",
+    "remote_verified": true,
+    "review_state": {
+     "adopted_from": "legacy-needs-review:reviewer_unavailable",
+     "adopted_head": "d9ce700a84ef5f20bae7423dd66bc80cbb364b42",
+     "approved": null,
+     "approved_mergeable": null,
+     "attempt": 2,
+     "author": "deepseek-flash",
+     "author_family": "deepseek",
+     "claimed_failure": "review_prose_only",
+     "consumed_auto_review_job_id": "01a199cd-4b39-7be6-b9db-49c4635ceede",
+     "last_failure": null,
+     "max_attempts": 3,
+     "next_attempt_at": null,
+     "parked_reason": null,
+     "rearm_count": 1,
+     "review_head_match": {
+      "action": "merge pass may merge the delivered head",
+      "at": 1793590989.531213,
+      "files": [
+       "REVIEW_VERDICT_hv-gh-worker-line-merge-20261031.json"
+      ],
+      "newer_work": false,
+      "ok_for_tip": true,
+      "reason": "approved at 652ceabe87d9da8b55c96decf85e4a339dd19871 (verdict-only descendant of d9ce700a84ef5f20bae7423dd66bc80cbb364b42)",
+      "reviewed": "652ceabe87d9da8b55c96decf85e4a339dd19871",
+      "tip": "d9ce700a84ef5f20bae7423dd66bc80cbb364b42",
+      "verdict": "verdict_only"
+     },
+     "review_job_id": null,
+     "review_kind": "review:build:zeroclaw-20261102",
+     "review_model": "cerberus-reviewer",
+     "review_route": "cerberus-reviewer",
+     "reviewed_sha": null,
+     "reviewer_model": null,
+     "state": "awaiting_review",
+     "strong_review": {
+      "abandoned": [],
+      "attempt": 6,
+      "family": "meta",
+      "head": "d9ce700a84ef5f20bae7423dd66bc80cbb364b42",
+      "job_id": null,
+      "ladder": [
+       "meta-muse"
+      ],
+      "last_failure": "truncated",
+      "max_attempts": 6,
+      "mode": "direct",
+      "model": "muse-spark-1.3-contributor",
+      "next_attempt_at": 1793678907.0803106,
+      "requested_at": 1793671386.7137175,
+      "route": "meta-muse",
+      "state": "failed",
+      "tried": [
+       {
+        "at": 1793644379.2867231,
+        "failure": "loop_unresolved",
+        "family": "meta",
+        "job_id": "01a19d80-8586-7069-9ec3-d700c61444c9",
+        "model_id": "muse-spark-1.3"
+       },
+       {
+        "at": 1793645636.9675508,
+        "failure": "loop_unresolved",
+        "family": "meta",
+        "job_id": "01a19d92-e9d1-7c45-80d6-f2bb28e4f048",
+        "model_id": "muse-spark-1.3"
+       },
+       {
+        "at": 1793648025.296736,
+        "failure": "review_not_on_head",
+        "family": "meta",
+        "job_id": "01a19daf-bfee-7afb-8654-a376eb8e83bd",
+        "model_id": "muse-spark-1.3"
+       },
+       {
+        "at": 1793650621.5927737,
+        "detail": "requested muse-spark-1.3, ran as deepseek-flash",
+        "failure": "loop_unresolved",
+        "family": "meta",
+        "how": "substituted",
+        "job_id": "01a19de6-62cc-7197-82c7-5c4030479408",
+        "model_id": "muse-spark-1.3",
+        "ran_as": "deepseek-flash"
+       },
+       {
+        "at": 1793653019.1403468,
+        "detail": "finish_reason=length",
+        "failure": "truncated",
+        "family": "meta",
+        "groups": 2,
+        "how": "truncated",
+        "job_id": "doctor-review:ec44d198130d41c7a993ab705c1480f1",
+        "latency": 299.8,
+        "model_id": "muse-spark-1.3-contributor",
+        "profile": "muse",
+        "ran_as": "muse-spark-1.3-contributor",
+        "repaired": true,
+        "route": "meta-muse"
+       },
+       {
+        "at": 1793654363.905312,
+        "failure": "review_missing",
+        "family": "meta",
+        "how": "review_missing",
+        "job_id": "doctor-review:d0004dd86ef24090b2ceaf3ef6879711",
+        "model_id": "muse-spark-1.3-contributor"
+       },
+       {
+        "at": 1793654570.0708582,
+        "detail": "finish_reason=length",
+        "failure": "truncated",
+        "family": "meta",
+        "groups": 2,
+        "how": "truncated",
+        "job_id": "doctor-review:913627c36c594701ab80d18b942460e7",
+        "latency": 225.47,
+        "model_id": "muse-spark-1.3-contributor",
+        "profile": "muse",
+        "ran_as": "muse-spark-1.3-contributor",
+        "repaired": true,
+        "route": "meta-muse"
+       },
+       {
+        "at": 1793656089.6876183,
+        "detail": "finish_reason=length",
+        "failure": "truncated",
+        "family": "meta",
+        "groups": 2,
+        "how": "truncated",
+        "job_id": "doctor-review:b29e602e0cd74acb917215e93315b727",
+        "latency": 198.18,
+        "model_id": "muse-spark-1.3-contributor",
+        "profile": "muse",
+        "ran_as": "muse-spark-1.3-contributor",
+        "repaired": true,
+        "route": "meta-muse"
+       },
+       {
+        "at": 1793658758.9717333,
+        "detail": "finish_reason=length",
+        "failure": "truncated",
+        "family": "meta",
+        "groups": 2,
+        "how": "truncated",
+        "job_id": "doctor-review:8ea1650874214753a974f4cc9e66ea13",
+        "latency": 207.87,
+        "model_id": "muse-spark-1.3-contributor",
+        "profile": "muse",
+        "ran_as": "muse-spark-1.3-contributor",
+        "repaired": true,
+        "route": "meta-muse"
+       },
+       {
+        "at": 1793663853.9952106,
+        "detail": "finish_reason=length",
+        "failure": "truncated",
+        "family": "meta",
+        "groups": 2,
+        "how": "truncated",
+        "job_id": "doctor-review:1524baca196d4e4a9086a9cdb60c1f25",
+        "latency": 161.56,
+        "model_id": "muse-spark-1.3-contributor",
+        "profile": "muse",
+        "ran_as": "muse-spark-1.3-contributor",
+        "repaired": true,
+        "route": "meta-muse"
+       },
+       {
+        "at": 1793671428.7571347,
+        "detail": "finish_reason=length",
+        "failure": "truncated",
+        "family": "meta",
+        "groups": 2,
+        "how": "truncated",
+        "job_id": "doctor-review:c8237abcbab64dcc8f201da3fcf1b69f",
+        "latency": 278.2,
+        "model_id": "muse-spark-1.3-contributor",
+        "profile": "muse",
+        "ran_as": "muse-spark-1.3-contributor",
+        "repaired": true,
+        "route": "meta-muse"
+       }
+      ],
+      "updated_at": 1793671707.0803106
+     },
+     "strong_review_handoff": {
+      "at": 1793654363.905312,
+      "head": "d9ce700a84ef5f20bae7423dd66bc80cbb364b42",
+      "reason": "weak_only"
+     },
+     "tried": [
+      {
+       "at": 1793564883.5055993,
+       "failure": "reviewer_unavailable",
+       "family": "openai",
+       "model_id": "cerberus-reviewer"
+      },
+      {
+       "at": 1793564881.9493191,
+       "failure": "review_submitted",
+       "family": "minimax",
+       "model_id": "MiniMax-M3"
+      },
+      {
+       "at": 1793565016.5132122,
+       "failure": "review_failed",
+       "family": "minimax",
+       "model_id": "MiniMax-M3"
+      },
+      {
+       "at": 1793566825.4487045,
+       "failure": "review_submitted",
+       "family": "google",
+       "model_id": "gemma4-31b"
+      },
+      {
+       "at": 1793566893.2786174,
+       "failure": "review_http_503",
+       "family": "google",
+       "model_id": "gemma4-31b"
+      },
+      {
+       "at": 1793570518.571669,
+       "failure": "review_submitted",
+       "family": "alibaba",
+       "model_id": "qwen38"
+      },
+      {
+       "at": 1793570654.421346,
+       "failure": "review_failed",
+       "family": "alibaba",
+       "model_id": "qwen38"
+      },
+      {
+       "at": 1793581728.8435524,
+       "failure": "review_submitted",
+       "family": "meta",
+       "model_id": "muse-spark-1.3"
+      },
+      {
+       "at": 1793582596.8593206,
+       "failure": "review_prose_only",
+       "family": "meta",
+       "model_id": "muse-spark-1.3"
+      },
+      {
+       "at": 1793582666.6261773,
+       "failure": "review_prose_only",
+       "family": "meta",
+       "model_id": "muse-spark-1.3"
+      },
+      {
+       "at": 1793582735.956313,
+       "failure": "review_prose_only",
+       "family": "meta",
+       "model_id": "muse-spark-1.3"
+      },
+      {
+       "at": 1793582804.111671,
+       "failure": "review_prose_only",
+       "family": "meta",
+       "model_id": "muse-spark-1.3"
+      },
+      {
+       "at": 1793582872.558851,
+       "failure": "review_prose_only",
+       "family": "meta",
+       "model_id": "muse-spark-1.3"
+      },
+      {
+       "at": 1793582940.990164,
+       "failure": "review_prose_only",
+       "family": "meta",
+       "model_id": "muse-spark-1.3"
+      },
+      {
+       "at": 1793583009.513214,
+       "failure": "review_prose_only",
+       "family": "meta",
+       "model_id": "muse-spark-1.3"
+      },
+      {
+       "at": 1793583077.910009,
+       "failure": "review_prose_only",
+       "family": "meta",
+       "model_id": "muse-spark-1.3"
+      },
+      {
+       "at": 1793583146.2170913,
+       "failure": "review_prose_only",
+       "family": "meta",
+       "model_id": "muse-spark-1.3"
+      },
+      {
+       "at": 1793583214.970928,
+       "failure": "review_prose_only",
+       "family": "meta",
+       "model_id": "muse-spark-1.3"
+      },
+      {
+       "at": 1793583285.0395339,
+       "failure": "review_prose_only",
+       "family": "meta",
+       "model_id": "muse-spark-1.3"
+      },
+      {
+       "at": 1793583353.9181497,
+       "failure": "review_prose_only",
+       "family": "meta",
+       "model_id": "muse-spark-1.3"
+      },
+      {
+       "at": 1793583423.353471,
+       "failure": "review_prose_only",
+       "family": "meta",
+       "model_id": "muse-spark-1.3"
+      },
+      {
+       "at": 1793583491.722056,
+       "failure": "review_prose_only",
+       "family": "meta",
+       "model_id": "muse-spark-1.3"
+      },
+      {
+       "at": 1793588324.909701,
+       "failure": "review_submitted",
+       "family": "openai",
+       "model_id": "cerberus-reviewer"
+      },
+      {
+       "approval": {
+        "approved_sha": "652ceabe87d9da8b55c96decf85e4a339dd19871",
+        "at": 1793590989.531213,
+        "basis": "verdict_only",
+        "head_sha": "d9ce700a84ef5f20bae7423dd66bc80cbb364b42",
+        "review_job_id": "01a19a31-eeab-7e65-b1c6-f866e7039fa4",
+        "reviewers": [
+         "cerberus-reviewer"
+        ],
+        "verdict_only_descendant": true
+       },
+       "approval_keys": [
+        "approved_mergeable",
+        "approved"
+       ],
+       "at": 1793654363.905312,
+       "demoted_from": "approved_mergeable",
+       "failure": "weak_approval_not_quorum",
+       "family": "openai",
+       "head": "d9ce700a84ef5f20bae7423dd66bc80cbb364b42",
+       "model_id": "cerberus-reviewer",
+       "reason": "weak_only",
+       "reviewed_sha": null,
+       "reviewer_model": null
+      }
+     ],
+     "updated_at": 1793671707.0803106
+    }
+   },
+   "started_at": 1793560890.4696383,
+   "status": "needs-review",
+   "submitter_urn": "urn:agent:claude-code:studio:2bb420a1-e799-4062-a7b4-8278be4c4f52"
+  },
+  {
+   "base_branch": "main",
+   "claimed_model": "deepseek-flash",
+   "ended_at": null,
+   "head_branch": "hv/fo-studio-projects-reaper-20261031",
+   "id": "01a1988a-7f27-7cb4-b0ab-359fb738e7bd",
+   "kind": "build:zeroclaw",
+   "last_update_at": 1793672128.8106894,
+   "parent_job_id": null,
+   "project": "fleet-ops",
+   "repo": "fleet-ops",
+   "result": {
+    "base_sha": "2019f6b4ab3af0675bdea3c2f5a68de49b2b7d9c",
+    "branch": "hv/fo-studio-projects-reaper-20261031",
+    "commits": [
+     "0322d35ed7d26d07d02894e9548d52ed3fc01b4e",
+     "413fad08937441115b18683f88fb31d26a207f7a",
+     "44ccea720340ef65af2a8fbc9066013595929c05",
+     "89c2db7fad6cbf0a0e127352a13fe4674fa68b87",
+     "9c7cd747c8fdcfb0323e2cabf69bfc55e4197f00"
+    ],
+    "doctor_next": {
+     "action": "meta/muse-spark-1.3-contributor: truncated (finish_reason=length); attempt 1/6; ladder meta-muse (the only strong route for this row); next strong family at 2026-11-03T02:25:19Z",
+     "owner": "doctor",
+     "reason": "strong_review_failed",
+     "since": 1793672128.388857
+    },
+    "exit_code": 1,
+    "failure_reason": "loop_unresolved_work_rescued",
+    "files_changed": [
+     "gitops/fleet/studio-reaper/.writetest",
+     "gitops/fleet/studio-reaper/launchd/com.ncz.studio-projects-reaper.plist",
+     "gitops/fleet/studio-reaper/pytest.ini",
+     "gitops/fleet/studio-reaper/studio-projects-reaper",
+     "gitops/fleet/studio-reaper/tests/conftest.py",
+     "gitops/fleet/studio-reaper/tests/test_git_eligibility.py",
+     "gitops/fleet/studio-reaper/tests/test_guard.py"
+    ],
+    "head_sha": "44ccea720340ef65af2a8fbc9066013595929c05",
+    "models": {
+     "author": "deepseek-flash",
+     "observed_reviewers": [
+      "cerberus-reviewer"
+     ],
+     "reviewers": [
+      "nvidia/nemotron-3-ultra-550b-a55b"
+     ],
+     "reviewers_source": "zoder_verdict",
+     "source": "ledger"
+    },
+    "pushed": true,
+    "remote_ref": "refs/heads/hv/fo-studio-projects-reaper-20261031",
+    "remote_verified": true,
+    "review_state": {
+     "approved": null,
+     "approved_mergeable": null,
+     "attempt": 3,
+     "author": "deepseek-flash",
+     "author_family": "deepseek",
+     "claimed_failure": "review_failed",
+     "doctor_reviews": [
+      {
+       "at": 1793653018.3947105,
+       "diff_bytes": 88090,
+       "family": "meta",
+       "files": 7,
+       "findings": [
+        {
+         "body": "_lsof_pids does splitlines()[1:] and tok.split()[0]. With `-t +D` (terse, PID-per-line, no header) the first holder PID is dropped: a repo with a single open file returns empty set and check_in_use reports not-in-use. With `-Fpn` for the cwd scan lines are `p<pid>`/`n<path>`, so pids_c contains `p123` while pid_list contains `123`; the intersection `pids_c & set(pid_list)` is always empty and _lsof_cwd is never called. Failing scenario: `sleep 30` with cwd inside Projects/entry or single open file handle -> lsof reports holder but reaper classifies eligible and --apply deletes an in-use tree.",
+         "file": "gitops/fleet/studio-reaper/studio-projects-reaper",
+         "line": 540,
+         "severity": "critical",
+         "title": "lsof parsing drops holders and breaks cwd check"
+        },
+        {
+         "body": "build_archive computes sha256 then unconditionally `os.unlink(dest)` in `finally` before returning. evacuate() then does `os.path.getsize(local)` and `scp local` on the deleted staging file, raising FileNotFoundError and forcing `evacuation failed`. Failing scenario: run `--evacuate --apply` on a stale >7d non-git entry -> evacuation always reports sha/size failure and item is never evacuated, breaking the opt-in evacuate behaviour.",
+         "file": "gitops/fleet/studio-reaper/studio-projects-reaper",
+         "line": 1025,
+         "severity": "high",
+         "title": "build_archive deletes archive before verification"
+        },
+        {
+         "body": "remote_refs does `override = overrides.get(remote.url); rel = remote.path.rsplit(os.sep,1)[-1]; url = os.path.join(override, rel)`. conftest remotes_json maps full scp-like URL to the bare repo file itself (e.g. `.../remotes/shipped.git`), so join yields `.../shipped.git/shipped.git` which does not exist. `git ls-remote` then fails and every clean pushed repo is marked `remote NOT reachable / branch not on a verified remote`. Failing scenario: box.repo('shipped') + age + --apply with SPR_TEST_REMOTES set -> eligible repo kept instead of reaped; contradicts _test_remotes docstring (directory mapping).",
+         "file": "gitops/fleet/studio-reaper/studio-projects-reaper",
+         "line": 685,
+         "severity": "high",
+         "title": "test-remote override builds non-existent path"
+        },
+        {
+         "body": "guard_delete refuses when `shutil.rmtree.avoids_symlink_attacks is False`. On Darwin (STUDIO target, launchd agent) that attribute is False, so every directory delete raises Refused('rmtree cannot be trusted'). Failing scenario: run --apply on STUDIO (darwin) on an eligible clean pushed repo -> scan says eligible but apply refuses via guard, nothing is ever deleted in production while Linux CI (True) passes.",
+         "file": "gitops/fleet/studio-reaper/studio-projects-reaper",
+         "line": 475,
+         "severity": "high",
+         "title": "guard refuses all deletes on Darwin"
+        }
+       ],
+       "id": "doctor-review:65c01c7cc92542cb8e41fe606fb71bca",
+       "ran_as": "muse-spark-1.3-contributor",
+       "reviewed_head": "0322d35ed7d26d07d02894e9548d52ed3fc01b4e",
+       "route": "meta-muse",
+       "verdict": "request_changes"
+      }
+     ],
+     "last_failure": null,
+     "max_attempts": 3,
+     "next_attempt_at": null,
+     "parked_reason": null,
+     "rearm_count": 2,
+     "review_head_match": {
+      "action": "reviewed 24a946878b47 is not on the head branch: push the reviewed tip as a fast-forward, or re-review the branch tip",
+      "at": 1793611996.3925707,
+      "files": [
+       "REVIEW_VERDICT_hv-fo-studio-projects-reaper-20261031.json",
+       "reports/REVIEW_VERDICT_hv-fo-studio-projects-reaper-20261031.json"
+      ],
+      "newer_work": true,
+      "ok_for_tip": false,
+      "reason": "approval covers newer work not on the head branch: reviewed 24a946878b47 descends from 0322d35ed7d2 and changed reports/REVIEW_VERDICT_hv-fo-studio-projects-reaper-20261031.json",
+      "rescue": "unavailable",
+      "reviewed": "24a946878b4716e8e83a5b151be902a54f4cf4bf",
+      "tip": "0322d35ed7d26d07d02894e9548d52ed3fc01b4e",
+      "verdict": "code_descendant"
+     },
+     "review_job_id": null,
+     "review_kind": "review:build:zeroclaw-20261102",
+     "review_model": "nvidia/nemotron-3-ultra-550b-a55b",
+     "review_route": "nvidia-eih",
+     "reviewed_sha": null,
+     "reviewer_model": null,
+     "state": "awaiting_review",
+     "strong_review": {
+      "abandoned": [],
+      "attempt": 1,
+      "family": "meta",
+      "head": "44ccea720340ef65af2a8fbc9066013595929c05",
+      "job_id": null,
+      "ladder": [
+       "meta-muse"
+      ],
+      "last_failure": "truncated",
+      "max_attempts": 6,
+      "mode": "direct",
+      "model": "muse-spark-1.3-contributor",
+      "next_attempt_at": 1793672719.45884,
+      "requested_at": 1793671808.0534587,
+      "route": "meta-muse",
+      "state": "failed",
+      "tried": [
+       {
+        "at": 1793671828.395506,
+        "detail": "finish_reason=length",
+        "failure": "truncated",
+        "family": "meta",
+        "groups": 1,
+        "how": "truncated",
+        "job_id": "doctor-review:3f0ec248b23248289a73fc72f6f2dd75",
+        "latency": 290.98,
+        "model_id": "muse-spark-1.3-contributor",
+        "profile": "muse",
+        "ran_as": "muse-spark-1.3-contributor",
+        "repaired": true,
+        "route": "meta-muse"
+       }
+      ],
+      "updated_at": 1793672119.45884
+     },
+     "strong_review_handoff": {
+      "at": 1793671439.5277936,
+      "head": "44ccea720340ef65af2a8fbc9066013595929c05",
+      "reason": "stale_head"
+     },
+     "tried": [
+      {
+       "at": 1793567230.3697457,
+       "failure": "review_submitted",
+       "family": "google",
+       "model_id": "gemma4-31b"
+      },
+      {
+       "at": 1793571202.9072695,
+       "failure": "review_failed",
+       "family": "google",
+       "model_id": "gemma4-31b"
+      },
+      {
+       "at": 1793573047.7255578,
+       "failure": "review_submitted",
+       "family": "alibaba",
+       "model_id": "qwen38"
+      },
+      {
+       "at": 1793573185.5730388,
+       "failure": "review_failed",
+       "family": "alibaba",
+       "model_id": "qwen38"
+      },
+      {
+       "at": 1793576819.6005619,
+       "failure": "review_submitted",
+       "family": "minimax",
+       "model_id": "MiniMax-M3"
+      },
+      {
+       "at": 1793579310.1307418,
+       "failure": "review_failed",
+       "family": "minimax",
+       "model_id": "MiniMax-M3"
+      },
+      {
+       "at": 1793581728.8435524,
+       "failure": "review_submitted",
+       "family": "meta",
+       "model_id": "muse-spark-1.3"
+      },
+      {
+       "at": 1793583531.0311155,
+       "failure": "review_failed",
+       "family": "meta",
+       "model_id": "muse-spark-1.3"
+      },
+      {
+       "at": 1793591681.3632398,
+       "failure": "review_submitted",
+       "family": "minimax",
+       "model_id": "MiniMax-M3"
+      },
+      {
+       "at": 1793604187.8088465,
+       "failure": "review_submitted",
+       "family": "meta",
+       "model_id": "muse-spark-1.3"
+      },
+      {
+       "at": 1793612135.081694,
+       "failure": "review_submitted",
+       "family": "google",
+       "model_id": "tydeus-reviewer"
+      },
+      {
+       "at": 1793615845.5533755,
+       "failure": "review_overreach",
+       "family": "google",
+       "model_id": "tydeus-reviewer"
+      },
+      {
+       "at": 1793617691.9989207,
+       "failure": "review_submitted",
+       "family": "meta",
+       "model_id": "muse-spark-1.3-contributor"
+      },
+      {
+       "at": 1793621356.6755354,
+       "failure": "review_failed",
+       "family": "meta",
+       "model_id": "muse-spark-1.3-contributor"
+      },
+      {
+       "at": 1793625003.2962248,
+       "failure": "review_submitted",
+       "family": "nvidia",
+       "model_id": "nvidia/nemotron-3-ultra-550b-a55b"
+      },
+      {
+       "approval": {
+        "at": 1793631270.6753302,
+        "head_sha": "0322d35ed7d26d07d02894e9548d52ed3fc01b4e",
+        "review_job_id": "01a19c61-95bd-7d32-9380-aca5921cf55a",
+        "reviewers": [
+         "nvidia/nemotron-3-ultra-550b-a55b"
+        ]
+       },
+       "approval_keys": [
+        "approved"
+       ],
+       "at": 1793671439.5277936,
+       "demoted_from": "awaiting_review",
+       "failure": "weak_approval_not_quorum",
+       "family": "nvidia",
+       "head": "44ccea720340ef65af2a8fbc9066013595929c05",
+       "model_id": "nvidia/nemotron-3-ultra-550b-a55b",
+       "reason": "stale_head",
+       "reviewed_sha": null,
+       "reviewer_model": null
+      }
+     ],
+     "updated_at": 1793672119.45884
+    }
+   },
+   "started_at": 1793560575.7839222,
+   "status": "needs-review",
+   "submitter_urn": "urn:agent:claude-code:studio:2bb420a1-e799-4062-a7b4-8278be4c4f52"
+  },
+  {
+   "base_branch": "release/0.8.19-20261029",
+   "claimed_model": "deepseek-flash",
+   "ended_at": null,
+   "head_branch": "hv/bh-verify-harness-20261031",
+   "id": "01a19873-2191-778d-ba50-c4bd85a009f6",
+   "kind": "build:zeroclaw",
+   "last_update_at": 1793671450.141365,
+   "parent_job_id": null,
+   "project": "ncz-screensavers",
+   "repo": "ncz-screensavers",
+   "result": {
+    "base_sha": "1fd28679c407b9bab21e128498beeb9a5a58193d",
+    "branch": "hv/bh-verify-harness-20261031",
+    "commits": [
+     "4dd0ce59b987690b07fac08adc83cc3e6e8e7b1c",
+     "790bfd280dc78f7e459829f2530b4b978f2e9f89",
+     "02b6fc7cdb0e1804e2674cc32b43831b54721f32"
+    ],
+    "doctor_next": {
+     "action": "fix 01a19f25-a58b (claimed, qwen38) is working on hv/bh-verify-harness-20261031",
+     "owner": "doctor",
+     "reason": "fix_in_flight",
+     "since": 1793671439.5277936
+    },
+    "exit_code": 143,
+    "failure_reason": "loop_unresolved_work_rescued",
+    "files_changed": [
+     ".gitignore",
+     "meson.build",
+     "scripts/bh-verify.sh",
+     "tools/tests/conftest.py",
+     "tools/tests/test_bh_verify.py"
+    ],
+    "head_sha": "4dd0ce59b987690b07fac08adc83cc3e6e8e7b1c",
+    "models": {
+     "author": "deepseek-flash",
+     "observed_reviewers": [
+      "cerberus-reviewer",
+      "qwen38",
+      "tydeus-reviewer",
+      "MiniMax-M3.1-Flash",
+      "MiniMax-M3",
+      "nvidia/nemotron-3-ultra-550b-a55b"
+     ],
+     "reviewers": [
+      "cerberus-reviewer"
+     ],
+     "reviewers_source": "zoder_verdict",
+     "source": "ledger"
+    },
+    "pushed": true,
+    "remote_ref": "refs/heads/hv/bh-verify-harness-20261031",
+    "remote_verified": true,
+    "review_state": {
+     "approved": null,
+     "approved_mergeable": null,
+     "attempt": 1,
+     "author": "deepseek-flash",
+     "author_family": "deepseek",
+     "claimed_failure": "review_failed",
+     "consumed_auto_review_job_id": "dca21f47-e0a3-4c33-82cb-cb500246d619",
+     "doctor_reviews": [
+      {
+       "at": 1793653833.2557747,
+       "diff_bytes": 59574,
+       "family": "meta",
+       "files": 5,
+       "findings": [
+        {
+         "body": "Run `scripts/bh-verify.sh bh/missing-rebased-1` where the name does not exist in the source repo as the first branch. `ensure_branch_ref`/`fetch_branch` leave `ref` empty, the `if [ -z \"$ref\" ]` MISSING path runs `mkdir -p \"$BR_SCRATCH\"` but `BR_SCRATCH` is only assigned later after a successful merge (`BR_SCRATCH=$SCRATCH/builds-$slugged`). With `set -u` the expansion aborts the shell with `BR_SCRATCH: unbound variable` instead of emitting the documented `merged:false` JSON line; on a later branch it reuses the previous branch's directory.",
+         "file": "scripts/bh-verify.sh",
+         "line": 927,
+         "severity": "high",
+         "title": "Missing-branch path uses unset BR_SCRATCH"
+        },
+        {
+         "body": "Run once with `--keep` to measure the base, then rerun with `--no-base --compare-base $SCRATCH`. `measure_base` writes `$SCRATCH/base-rounds.json` (`write_rounds ... > \"$STATE_DIR/base-rounds.json\"`) and only logs in `$SCRATCH/base-runs/run*.log`, but `load_base_rounds` requires `$dir/base-runs/rounds.json` and `die`s with `no base-runs/rounds.json`. The replay mode documented in the header can never find the file the harness itself produced, and its `json.load` expects a JSON array while `write_rounds` writes JSON Lines.",
+         "file": "scripts/bh-verify.sh",
+         "line": 742,
+         "severity": "high",
+         "title": "--compare-base reads path never written"
+        }
+       ],
+       "id": "doctor-review:86d4bd77975847b389733bd45baa1fe3",
+       "ran_as": "muse-spark-1.3-contributor",
+       "reviewed_head": "4dd0ce59b987690b07fac08adc83cc3e6e8e7b1c",
+       "route": "meta-muse",
+       "verdict": "request_changes"
+      }
+     ],
+     "last_failure": null,
+     "max_attempts": 3,
+     "next_attempt_at": null,
+     "parked_reason": null,
+     "rearm_count": 1,
+     "review_head_match": {
+      "action": "merge pass may merge the delivered head",
+      "at": 1793611451.8840253,
+      "files": [
+       "REVIEW_VERDICT_hv-bh-verify-harness-20261031.json"
+      ],
+      "newer_work": false,
+      "ok_for_tip": true,
+      "reason": "approved at db0cb47731d4a1eb738c4a162fd83b1ca61f94d0 (verdict-only descendant of 4dd0ce59b987690b07fac08adc83cc3e6e8e7b1c)",
+      "reviewed": "db0cb47731d4a1eb738c4a162fd83b1ca61f94d0",
+      "tip": "4dd0ce59b987690b07fac08adc83cc3e6e8e7b1c",
+      "verdict": "verdict_only"
+     },
+     "review_job_id": null,
+     "review_kind": "review:build:zeroclaw-20261102",
+     "review_model": "z-ai/glm-5.3",
+     "review_route": "nvidia-eih-glm",
+     "reviewer_model": null,
+     "state": "changes_requested",
+     "strong_review": {
+      "abandoned": [],
+      "attempt": 2,
+      "family": "meta",
+      "head": "4dd0ce59b987690b07fac08adc83cc3e6e8e7b1c",
+      "job_id": "doctor-review:86d4bd77975847b389733bd45baa1fe3",
+      "ladder": [
+       "meta-muse"
+      ],
+      "last_failure": null,
+      "max_attempts": 6,
+      "mode": "direct",
+      "model": "muse-spark-1.3-contributor",
+      "next_attempt_at": null,
+      "requested_at": 1793653561.5341468,
+      "route": "meta-muse",
+      "state": "request_changes",
+      "tried": [
+       {
+        "at": 1793646411.515653,
+        "failure": "loop_unresolved",
+        "family": "meta",
+        "job_id": "01a19d7f-709f-716a-846e-082edec64f56",
+        "model_id": "muse-spark-1.3"
+       },
+       {
+        "at": 1793648828.887487,
+        "detail": "requested muse-spark-1.3, ran as qwen38",
+        "failure": "review_not_on_head",
+        "family": "meta",
+        "how": "substituted",
+        "job_id": "01a19db1-e2c2-7af2-a8fc-03587f0e51f9",
+        "model_id": "muse-spark-1.3",
+        "ran_as": "qwen38"
+       },
+       {
+        "at": 1793650690.1853795,
+        "detail": "requested muse-spark-1.3, ran as deepseek-flash",
+        "failure": "loop_unresolved",
+        "family": "meta",
+        "how": "substituted",
+        "job_id": "01a19de0-0602-7808-bf69-fe8125c82da5",
+        "model_id": "muse-spark-1.3",
+        "ran_as": "deepseek-flash"
+       },
+       {
+        "at": 1793652540.7765236,
+        "detail": "finish_reason=length",
+        "failure": "truncated",
+        "family": "meta",
+        "groups": 1,
+        "how": "truncated",
+        "job_id": "doctor-review:048f0cd5d2f34edeb38a7b28174b3866",
+        "latency": 240.12,
+        "model_id": "muse-spark-1.3-contributor",
+        "profile": "muse",
+        "ran_as": "muse-spark-1.3-contributor",
+        "repaired": true,
+        "route": "meta-muse"
+       },
+       {
+        "at": 1793653562.037268,
+        "failure": "",
+        "family": "meta",
+        "groups": 1,
+        "how": "",
+        "job_id": "doctor-review:86d4bd77975847b389733bd45baa1fe3",
+        "latency": 232.85,
+        "model_id": "muse-spark-1.3-contributor",
+        "profile": "muse",
+        "ran_as": "muse-spark-1.3-contributor",
+        "repaired": true,
+        "route": "meta-muse"
+       }
+      ],
+      "updated_at": 1793653833.2557747,
+      "verdict": "request_changes",
+      "verdict_at": 1793653833.2557747
+     },
+     "tried": [
+      {
+       "at": 1793584492.9600992,
+       "failure": "review_submitted",
+       "family": "google",
+       "model_id": "tydeus-reviewer"
+      },
+      {
+       "at": 1793591609.4061816,
+       "failure": "review_failed",
+       "family": "google",
+       "model_id": "tydeus-reviewer"
+      },
+      {
+       "at": 1793593948.8687057,
+       "failure": "review_submitted",
+       "family": "meta",
+       "model_id": "muse-spark-1.3-contributor"
+      },
+      {
+       "at": 1793595468.8739903,
+       "failure": "review_failed",
+       "family": "meta",
+       "model_id": "muse-spark-1.3-contributor"
+      },
+      {
+       "at": 1793599326.0602837,
+       "failure": "review_submitted",
+       "family": "meta",
+       "model_id": "muse-spark-1.3-contributor"
+      },
+      {
+       "at": 1793604881.6030316,
+       "failure": "review_failed",
+       "family": "meta",
+       "model_id": "muse-spark-1.3-contributor"
+      },
+      {
+       "at": 1793608358.0623379,
+       "failure": "review_submitted",
+       "family": "zhipu",
+       "model_id": "z-ai/glm-5.3"
+      }
+     ],
+     "updated_at": 1793653833.2557747
+    }
+   },
+   "started_at": 1793559044.49715,
+   "status": "needs-review",
+   "submitter_urn": "urn:agent:claude-code:studio:2bb420a1-e799-4062-a7b4-8278be4c4f52"
+  }
+ ]
+}

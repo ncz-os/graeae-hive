@@ -1,0 +1,19 @@
+# failover pool for the zoder loop reviewer: first = primary, rest = fallback (operator 2026-10-29: either reviewer can approve)
+# ORDER (operator rule 2026-10-31, task 2026-11-01): local -> free EIH -> paid.
+#   1. local (cost_class local, zero spend, zero quota): cerberus-reviewer
+#      (openai, primary), tydeus-reviewer (gemma), tydeus-coder=qwen38 (qwen)
+#   2. free EIH (cost_class free, hosted + rate limited): nemotron ultra, glm
+#   3. MiniMax M3 (cost_class paid -- paid = false, billing = "free" in
+#      config.fleet.toml -- so $0 marginal, but quota guard minimax: a spent
+#      5-hour window returns HTTP 429 and the ladder moves on)
+#   4. paid (cost_class paid, paid = true): deepseek (quota guard
+#      deepseek_peak: just after its off-peak windows reset). The ladder STOPS
+#      here: Meta Muse (both tiers) is a metered opt-in reached only when a
+#      person names the route, per README "Meta Muse Spark".
+# The author's own model is dropped at job time, and zoder skips a reviewer of
+# the author's family ([model_families]), so a pool member is never a
+# same-family reviewer. BOTH Muse tiers are EXPLICIT OPT-IN ONLY and must never
+# appear on this line (the contributor tier trains on inputs; the standard tier
+# is metered); neither may any Codex model id (the Codex reviewer is reached
+# only through the codex-worker route, behind review_queue.codex_gate).
+cerberus-reviewer=cerberus-reviewer,tydeus-reviewer=tydeus-reviewer,tydeus-coder=qwen38,nvidia-eih=nvidia/nemotron-3-ultra-550b-a55b,nvidia-eih-glm=z-ai/glm-5.3,minimax-m3=MiniMax-M3,deepseek-direct=deepseek-flash

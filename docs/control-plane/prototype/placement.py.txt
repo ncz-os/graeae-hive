@@ -1,0 +1,400 @@
+"""Capability-based placement scheduler for the Hive control plane.
+
+Replaces hand-pinned ``eligible_hosts`` with a declarative ``Requirement`` on
+each job matched against a declarative ``HostCapabilities`` record per host.
+
+Properties the scheduler guarantees (all covered by tests):
+
+* **Capability matching** — arch, GPU/NPU, min RAM, host class (build / test /
+  model-serving), hardware_id, model_route saturation, exclusivity.
+* **Headroom** — a host is offered a job only when it has a free slot and the
+  model route it needs has free concurrency.
+* **Fairness** — deficit-round-robin across tenants (repo or submitter) so one
+  busy repo cannot starve the others; priority still orders within a tenant
+  and a high priority can pre-empt the fairness pick within a bounded ratio.
+* **Re-offer on failure** — a job that failed on host H is never offered to H
+  again (``failed_hosts``), and is offered to another capable host at once.
+* **Host backoff** — a host that keeps failing jobs is quarantined for a
+  growing window; it keeps heartbeating but receives nothing until it either
+  succeeds a probe job or the operator clears it.
+* **Temporary hosts** — a host flagged ``temporary`` is only offered jobs whose
+  expected runtime fits before its announced ``drain_at`` deadline; a host that
+  is draining receives nothing.
+* **Explainability** — every non-placement has a reason code, so the triage
+  view can say *why* a job is queued ("no host with arch=arm64 and gpu")
+  instead of "queued forever".
+
+The module is pure (no I/O) so the bus can call it inside the existing
+``/v1/jobs/next`` dequeue and the triage endpoint.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from enum import Enum
+from typing import Iterable
+
+
+class HostClass(str, Enum):
+    BUILD = "build"
+    TEST = "test"
+    MODEL_SERVING = "model-serving"
+    GENERAL = "general"
+
+
+@dataclass
+class HostCapabilities:
+    """What a host *is*. Reported by the system watcher on heartbeat."""
+
+    host: str
+    arch: str  # "amd64" | "arm64"
+    cores: int
+    ram_gb: float
+    classes: frozenset[HostClass] = frozenset({HostClass.GENERAL})
+    gpu: str | None = None  # vendor string e.g. "nvidia", "amd"
+    npu: str | None = None
+    hardware_id: str | None = None  # e.g. "rpi5-16g", a specific test machine
+    temporary: bool = False
+    model_routes: frozenset[str] = frozenset()  # routes served *from* this host
+
+
+@dataclass
+class HostState:
+    """What a host is *doing*. Live load from heartbeats + scheduler ledger."""
+
+    caps: HostCapabilities
+    slots: int = 1
+    in_flight: int = 0
+    draining: bool = False
+    drain_at: float | None = None  # epoch seconds; temporary host goes away
+    quarantined_until: float = 0.0
+    consecutive_failures: int = 0
+    cpu_load: float = 0.0  # 0..1
+    disk_free_gb: float = 1e9
+    last_heartbeat: float = 0.0
+    running_exclusive: bool = False
+
+    @property
+    def free_slots(self) -> int:
+        return max(0, self.slots - self.in_flight)
+
+
+@dataclass
+class RouteState:
+    """A model route (e.g. ``qwen@gpu-host``) with hard concurrency."""
+
+    name: str
+    concurrency: int
+    in_flight: int = 0
+    saturated_until: float = 0.0  # rate limited / out of credit / quota window
+    available: bool = True
+
+    def free(self, now: float) -> int:
+        if not self.available or now < self.saturated_until:
+            return 0
+        return max(0, self.concurrency - self.in_flight)
+
+
+@dataclass
+class Requirement:
+    """Declarative placement requirement carried on a job (``requirements`` JSON)."""
+
+    arch: str | None = None
+    needs_gpu: bool = False
+    gpu_vendor: str | None = None
+    needs_npu: bool = False
+    min_ram_gb: float = 0.0
+    min_cores: int = 0
+    host_class: HostClass | None = None
+    hardware_id: str | None = None
+    model_route: str | None = None
+    exclusive: bool = False
+    min_disk_gb: float = 0.0
+    expected_runtime_s: float = 900.0
+    allow_temporary: bool = True
+
+
+@dataclass
+class Job:
+    id: str
+    tenant: str  # fairness key: repo (default) or submitter
+    priority: int = 5  # higher = more urgent
+    requirement: Requirement = field(default_factory=Requirement)
+    submitted_at: float = 0.0
+    failed_hosts: set[str] = field(default_factory=set)
+    attempts: int = 0
+    # legacy compatibility: honoured as an *additional* filter while present
+    eligible_hosts: set[str] | None = None
+
+
+class Reason(str, Enum):
+    PLACED = "placed"
+    NO_HOST_MATCHES = "no_host_matches_requirement"
+    ALL_MATCHING_HOSTS_FAILED = "all_matching_hosts_already_failed_this_job"
+    NO_HEADROOM = "matching_hosts_have_no_free_slot"
+    ROUTE_SATURATED = "model_route_saturated"
+    HOSTS_QUARANTINED = "matching_hosts_quarantined"
+    HOSTS_DRAINING = "matching_hosts_draining"
+    TEMP_HOST_TOO_SHORT = "temporary_host_lifetime_shorter_than_job"
+    EXCLUSIVE_BUSY = "exclusive_job_needs_idle_host"
+    LEGACY_PIN_UNSATISFIABLE = "legacy_eligible_hosts_pin_unsatisfiable"
+
+
+@dataclass
+class Decision:
+    job_id: str
+    host: str | None
+    reason: Reason
+    detail: str = ""
+
+
+def capability_match(req: Requirement, caps: HostCapabilities) -> tuple[bool, str]:
+    """Static match: does this host *ever* qualify for this requirement?"""
+    if req.arch and req.arch != caps.arch:
+        return False, f"arch {caps.arch}!={req.arch}"
+    if req.needs_gpu and not caps.gpu:
+        return False, "no gpu"
+    if req.gpu_vendor and caps.gpu != req.gpu_vendor:
+        return False, f"gpu {caps.gpu}!={req.gpu_vendor}"
+    if req.needs_npu and not caps.npu:
+        return False, "no npu"
+    if req.min_ram_gb and caps.ram_gb < req.min_ram_gb:
+        return False, f"ram {caps.ram_gb}<{req.min_ram_gb}"
+    if req.min_cores and caps.cores < req.min_cores:
+        return False, f"cores {caps.cores}<{req.min_cores}"
+    if req.host_class and req.host_class not in caps.classes:
+        return False, f"class {req.host_class.value} not in {sorted(c.value for c in caps.classes)}"
+    if req.hardware_id and caps.hardware_id != req.hardware_id:
+        return False, f"hardware_id {caps.hardware_id}!={req.hardware_id}"
+    if caps.temporary and not req.allow_temporary:
+        return False, "temporary host not allowed"
+    return True, "ok"
+
+
+# backoff schedule for a host that keeps failing: 5m, 15m, 1h, 4h (cap)
+BACKOFF_SCHEDULE_S = (300, 900, 3600, 14400)
+
+
+class Scheduler:
+    """Deficit-round-robin, capability-aware placement.
+
+    Call ``place(now)`` to get the next (job, host) offers; call
+    ``report(job, host, ok)`` when a job finishes so the ledger, the host
+    backoff and the job's ``failed_hosts`` are updated.
+    """
+
+    def __init__(
+        self,
+        hosts: Iterable[HostState],
+        routes: Iterable[RouteState] = (),
+        quantum: float = 1.0,
+        priority_preempt_delta: int = 3,
+    ):
+        self.hosts: dict[str, HostState] = {h.caps.host: h for h in hosts}
+        self.routes: dict[str, RouteState] = {r.name: r for r in routes}
+        self.quantum = quantum
+        self.priority_preempt_delta = priority_preempt_delta
+        self._deficit: dict[str, float] = {}
+        self.queue: list[Job] = []
+        self.running: dict[str, tuple[Job, str]] = {}
+        self.last_reasons: dict[str, Decision] = {}
+
+    # ------------------------------------------------------------------ queue
+    def submit(self, job: Job) -> None:
+        self.queue.append(job)
+        self._deficit.setdefault(job.tenant, 0.0)
+
+    def tenants(self) -> list[str]:
+        return sorted({j.tenant for j in self.queue})
+
+    # --------------------------------------------------------------- matching
+    def _candidates(self, job: Job, now: float) -> tuple[list[HostState], Reason, str]:
+        req = job.requirement
+        matching: list[HostState] = []
+        detail = []
+        for h in self.hosts.values():
+            ok, why = capability_match(req, h.caps)
+            if not ok:
+                detail.append(f"{h.caps.host}: {why}")
+                continue
+            if job.eligible_hosts is not None and h.caps.host not in job.eligible_hosts:
+                detail.append(f"{h.caps.host}: outside legacy pin")
+                continue
+            matching.append(h)
+        if not matching:
+            if job.eligible_hosts is not None and any(
+                capability_match(req, h.caps)[0] for h in self.hosts.values()
+            ):
+                return [], Reason.LEGACY_PIN_UNSATISFIABLE, "; ".join(detail)
+            return [], Reason.NO_HOST_MATCHES, "; ".join(detail)
+
+        not_failed = [h for h in matching if h.caps.host not in job.failed_hosts]
+        if not not_failed:
+            return [], Reason.ALL_MATCHING_HOSTS_FAILED, f"failed on {sorted(job.failed_hosts)}"
+
+        live = [h for h in not_failed if now >= h.quarantined_until]
+        if not live:
+            return [], Reason.HOSTS_QUARANTINED, ""
+        live2 = [h for h in live if not h.draining]
+        if not live2:
+            return [], Reason.HOSTS_DRAINING, ""
+        live3 = []
+        for h in live2:
+            if h.caps.temporary and h.drain_at is not None and now + req.expected_runtime_s > h.drain_at:
+                continue
+            live3.append(h)
+        if not live3:
+            return [], Reason.TEMP_HOST_TOO_SHORT, ""
+        if req.min_disk_gb:
+            live3 = [h for h in live3 if h.disk_free_gb >= req.min_disk_gb] or live3
+        with_slot = [h for h in live3 if h.free_slots > 0 and not h.running_exclusive]
+        if req.exclusive:
+            with_slot = [h for h in with_slot if h.in_flight == 0]
+            if not with_slot:
+                return [], Reason.EXCLUSIVE_BUSY, ""
+        if not with_slot:
+            return [], Reason.NO_HEADROOM, ""
+        if req.model_route:
+            r = self.routes.get(req.model_route)
+            if r is None or r.free(now) <= 0:
+                return [], Reason.ROUTE_SATURATED, req.model_route
+            # prefer hosts that serve the route locally (no LAN hop)
+            local = [h for h in with_slot if req.model_route in h.caps.model_routes]
+            if local:
+                with_slot = local
+        return with_slot, Reason.PLACED, ""
+
+    @staticmethod
+    def _score(h: HostState, job: Job) -> tuple:
+        """Best-fit: permanent hosts first, then most free slots, then least load."""
+        return (
+            0 if not h.caps.temporary else 1,
+            -h.free_slots,
+            h.cpu_load,
+            h.consecutive_failures,
+        )
+
+    # ---------------------------------------------------------------- placing
+    def _pick_tenant(self) -> str | None:
+        """Deficit round robin: tenant with largest deficit that has a queued job."""
+        present = {j.tenant for j in self.queue}
+        if not present:
+            return None
+        for t in present:
+            self._deficit[t] = self._deficit.get(t, 0.0) + self.quantum
+        return max(present, key=lambda t: (self._deficit[t], t))
+
+    def place(self, now: float, max_offers: int | None = None) -> list[Decision]:
+        decisions: list[Decision] = []
+        placed_ids: set[str] = set()
+        stalled_tenants: set[str] = set()
+        progress = True
+        while progress and (max_offers is None or len(placed_ids) < max_offers):
+            progress = False
+            pending = [j for j in self.queue if j.id not in placed_ids]
+            if not pending:
+                break
+            tenants_left = {j.tenant for j in pending} - stalled_tenants
+            if not tenants_left:
+                break
+            # fairness pick, but allow a much higher priority job elsewhere to jump
+            for t in tenants_left:
+                self._deficit[t] = self._deficit.get(t, 0.0) + self.quantum
+            tenant = max(tenants_left, key=lambda t: (self._deficit[t], t))
+            tenant_jobs = sorted(
+                (j for j in pending if j.tenant == tenant),
+                key=lambda j: (-j.priority, j.submitted_at),
+            )
+            best_other = max(
+                (j for j in pending if j.tenant != tenant and j.tenant not in stalled_tenants),
+                key=lambda j: j.priority,
+                default=None,
+            )
+            ordered = tenant_jobs
+            if best_other is not None and best_other.priority >= tenant_jobs[0].priority + self.priority_preempt_delta:
+                ordered = [best_other] + tenant_jobs
+            placed_one = False
+            for job in ordered:
+                hosts, reason, detail = self._candidates(job, now)
+                if not hosts:
+                    self.last_reasons[job.id] = Decision(job.id, None, reason, detail)
+                    continue
+                host = min(hosts, key=lambda h: self._score(h, job))
+                self._start(job, host, now)
+                d = Decision(job.id, host.caps.host, Reason.PLACED)
+                self.last_reasons[job.id] = d
+                decisions.append(d)
+                placed_ids.add(job.id)
+                self._deficit[job.tenant] -= self.quantum * max(1, job.requirement.expected_runtime_s / 900.0)
+                placed_one = True
+                progress = True
+                break
+            if not placed_one:
+                stalled_tenants.add(tenant)
+                progress = True  # keep trying other tenants
+        self.queue = [j for j in self.queue if j.id not in placed_ids]
+        return decisions
+
+    def _start(self, job: Job, host: HostState, now: float) -> None:
+        host.in_flight += 1
+        if job.requirement.exclusive:
+            host.running_exclusive = True
+        if job.requirement.model_route:
+            self.routes[job.requirement.model_route].in_flight += 1
+        job.attempts += 1
+        self.running[job.id] = (job, host.caps.host)
+
+    # -------------------------------------------------------------- reporting
+    def report(self, job_id: str, ok: bool, now: float, host_fault: bool = True) -> Job:
+        """Finish a job. On failure the job returns to the queue with the host
+        recorded in ``failed_hosts`` so the next ``place`` re-offers elsewhere.
+        ``host_fault=False`` marks a failure that is the *job's* fault (e.g. a
+        test failure) so the host is not penalised."""
+        job, hostname = self.running.pop(job_id)
+        host = self.hosts[hostname]
+        host.in_flight -= 1
+        if job.requirement.exclusive:
+            host.running_exclusive = False
+        if job.requirement.model_route:
+            self.routes[job.requirement.model_route].in_flight -= 1
+        if ok:
+            host.consecutive_failures = 0
+            return job
+        job.failed_hosts.add(hostname)
+        if host_fault:
+            host.consecutive_failures += 1
+            idx = min(host.consecutive_failures - 1, len(BACKOFF_SCHEDULE_S) - 1)
+            if host.consecutive_failures >= 2:
+                host.quarantined_until = now + BACKOFF_SCHEDULE_S[idx]
+        self.queue.append(job)
+        return job
+
+    # ---------------------------------------------------------- pool manager
+    def admit_host(self, state: HostState) -> None:
+        self.hosts[state.caps.host] = state
+
+    def drain_host(self, hostname: str, now: float, drain_at: float | None = None) -> None:
+        h = self.hosts[hostname]
+        if drain_at is None:
+            h.draining = True
+        else:
+            h.drain_at = drain_at
+
+    def remove_host(self, hostname: str, now: float) -> list[Job]:
+        """Host vanished (temporary machine re-imaged). Its running jobs are
+        re-queued with the host recorded as failed, without penalising the
+        job's attempts budget."""
+        requeued = []
+        for jid, (job, hn) in list(self.running.items()):
+            if hn == hostname:
+                self.running.pop(jid)
+                job.failed_hosts.add(hostname)
+                job.attempts -= 1
+                if job.requirement.model_route:
+                    self.routes[job.requirement.model_route].in_flight -= 1
+                self.queue.append(job)
+                requeued.append(job)
+        self.hosts.pop(hostname, None)
+        return requeued
+
+    def explain(self, job_id: str) -> Decision | None:
+        return self.last_reasons.get(job_id)

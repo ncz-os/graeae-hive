@@ -1,0 +1,21 @@
+# failover pool for the zoder loop reviewer: first = primary, rest = fallback (operator 2026-10-29: either reviewer can approve)
+# 2026-11-11 operator: "local resources first then api escalation". The hosts ran a 10-29 local-only copy
+# (nothing deployed this file), so build reviews died reviewer_unavailable after the two local engines.
+# ORDER (operator rule 2026-10-31, updated 2026-11-16): local -> free EIH -> plans -> direct paid.
+#   1. local (cost_class local, zero spend, zero quota): cerberus-reviewer
+#      (openai, primary), tydeus-reviewer (gemma), tydeus-coder=qwen38 (qwen)
+#   2. free EIH (cost_class free, hosted + rate limited): nemotron ultra
+#   3. MiniMax M3 (cost_class paid -- paid = false, billing = "free" in
+#      config.fleet.toml -- so $0 marginal, but quota guard minimax: a spent
+#      5-hour window returns HTTP 429 and the ladder moves on)
+#   4. paid-plan: Alibaba Qwen4 Max, same qwen family as Arete, so never reviews qwen work.
+#   5. paid-plan: Alibaba GLM-5.3, cross-family reviewer, optional on plan credit.
+#   6. paid metered: direct DeepSeek, last (quota guard deepseek_peak).
+#      Muse contributor is NOT on this line for now (2026-11-11 05:55Z): with Muse in the pool, Muse-authored builds
+#      failed fast ("secondary reviewer pool must not contain ... an author route") because the worker drops the
+#      author by agent name, not model id. Re-add once the worker maps the author agent to its model.
+# The author's own model is dropped at job time, and zoder skips a reviewer of
+# the author's family ([model_families]), so a pool member is never a
+# same-family reviewer. No Codex model id may appear on this line (the Codex reviewer is reached
+# only through the codex-worker route, behind review_queue.codex_gate).
+cerberus-reviewer=cerberus-reviewer,tydeus-reviewer=tydeus-reviewer,tydeus-coder=qwen38,nvidia-eih=nvidia/nemotron-3-ultra-550b-a55b,minimax-m3=MiniMax-M3,deepseek-direct=deepseek-flash

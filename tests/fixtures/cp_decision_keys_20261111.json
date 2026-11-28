@@ -1,0 +1,301 @@
+{
+ "source": "PYTHIA /srv/agent-bus/cp.db decision_keys, read-only, 2026-11-11 15:05Z (prod d4ec8f7d)",
+ "note": "every (loop, action) pair the control plane ever recorded; counts are SUM(count)",
+ "pairs": [
+  {
+   "loop": "author_gap",
+   "action": "decided",
+   "count": 2037
+  },
+  {
+   "loop": "author_gap",
+   "action": "set_mode",
+   "count": 1
+  },
+  {
+   "loop": "closure_sweep",
+   "action": "close_empty_diff_parent",
+   "count": 10
+  },
+  {
+   "loop": "closure_sweep",
+   "action": "close_superseded_on_branch",
+   "count": 85
+  },
+  {
+   "loop": "closure_sweep",
+   "action": "decided",
+   "count": 1473
+  },
+  {
+   "loop": "closure_sweep",
+   "action": "record_closure_state",
+   "count": 3635
+  },
+  {
+   "loop": "closure_sweep",
+   "action": "set_mode",
+   "count": 2
+  },
+  {
+   "loop": "closure_sweep",
+   "action": "submit_strong_review",
+   "count": 58
+  },
+  {
+   "loop": "continuation_sweep",
+   "action": "apply_continuation",
+   "count": 28
+  },
+  {
+   "loop": "continuation_sweep",
+   "action": "decided",
+   "count": 3339
+  },
+  {
+   "loop": "continuation_sweep",
+   "action": "set_mode",
+   "count": 2
+  },
+  {
+   "loop": "cp_notify",
+   "action": "renotify",
+   "count": 6
+  },
+  {
+   "loop": "decision_logic",
+   "action": "decided",
+   "count": 880
+  },
+  {
+   "loop": "deployer",
+   "action": "deploy",
+   "count": 84
+  },
+  {
+   "loop": "deployer",
+   "action": "wait",
+   "count": 11
+  },
+  {
+   "loop": "disposition",
+   "action": "ask_human",
+   "count": 985
+  },
+  {
+   "loop": "disposition",
+   "action": "close_with_evidence",
+   "count": 4267
+  },
+  {
+   "loop": "disposition",
+   "action": "decided",
+   "count": 762
+  },
+  {
+   "loop": "disposition",
+   "action": "decision_pending",
+   "count": 329
+  },
+  {
+   "loop": "disposition",
+   "action": "deploy",
+   "count": 8136
+  },
+  {
+   "loop": "disposition",
+   "action": "redo_same_branch",
+   "count": 83
+  },
+  {
+   "loop": "disposition",
+   "action": "remove_dead_letter",
+   "count": 56
+  },
+  {
+   "loop": "disposition",
+   "action": "requeue_elsewhere",
+   "count": 141
+  },
+  {
+   "loop": "disposition",
+   "action": "submit_review",
+   "count": 14
+  },
+  {
+   "loop": "disposition",
+   "action": "submit_verification",
+   "count": 511
+  },
+  {
+   "loop": "disposition",
+   "action": "wait",
+   "count": 461586
+  },
+  {
+   "loop": "dlq_sweep",
+   "action": "decided",
+   "count": 77
+  },
+  {
+   "loop": "dlq_sweep",
+   "action": "dlq_needs_review",
+   "count": 959
+  },
+  {
+   "loop": "dlq_sweep",
+   "action": "remove_dead_letter",
+   "count": 2
+  },
+  {
+   "loop": "dlq_sweep",
+   "action": "set_mode",
+   "count": 2
+  },
+  {
+   "loop": "merge_train",
+   "action": "ask_human",
+   "count": 420
+  },
+  {
+   "loop": "merge_train",
+   "action": "decided",
+   "count": 80
+  },
+  {
+   "loop": "merge_train",
+   "action": "decision_pending",
+   "count": 474
+  },
+  {
+   "loop": "merge_train",
+   "action": "merge",
+   "count": 5967
+  },
+  {
+   "loop": "merge_train",
+   "action": "retarget_to_configured_branch",
+   "count": 167
+  },
+  {
+   "loop": "merge_train",
+   "action": "wait",
+   "count": 4309
+  },
+  {
+   "loop": "placer",
+   "action": "observe",
+   "count": 5
+  },
+  {
+   "loop": "placer",
+   "action": "offer",
+   "count": 23742
+  },
+  {
+   "loop": "placer",
+   "action": "withhold",
+   "count": 2665
+  },
+  {
+   "loop": "pool_manager",
+   "action": "hold_authoring",
+   "count": 212
+  },
+  {
+   "loop": "pool_manager",
+   "action": "observe",
+   "count": 5
+  },
+  {
+   "loop": "pool_manager",
+   "action": "reoffer",
+   "count": 282
+  },
+  {
+   "loop": "pool_manager",
+   "action": "set_slot_target",
+   "count": 40847
+  },
+  {
+   "loop": "pool_manager",
+   "action": "set_target_workers",
+   "count": 1396
+  },
+  {
+   "loop": "reviewer",
+   "action": "ask_human",
+   "count": 80
+  },
+  {
+   "loop": "reviewer",
+   "action": "decided",
+   "count": 185
+  },
+  {
+   "loop": "reviewer",
+   "action": "decision_pending",
+   "count": 626
+  },
+  {
+   "loop": "reviewer",
+   "action": "fix_round_same_branch",
+   "count": 382
+  },
+  {
+   "loop": "reviewer",
+   "action": "mark_merge_ready",
+   "count": 2696
+  },
+  {
+   "loop": "reviewer",
+   "action": "reroute_review",
+   "count": 1557
+  },
+  {
+   "loop": "reviewer",
+   "action": "submit_review",
+   "count": 7655
+  },
+  {
+   "loop": "reviewer",
+   "action": "wait",
+   "count": 18952
+  },
+  {
+   "loop": "triage",
+   "action": "decided",
+   "count": 217
+  },
+  {
+   "loop": "triage",
+   "action": "set_mode",
+   "count": 1
+  },
+  {
+   "loop": "verifier",
+   "action": "ask_human",
+   "count": 17
+  },
+  {
+   "loop": "verifier",
+   "action": "decided",
+   "count": 383
+  },
+  {
+   "loop": "verifier",
+   "action": "decision_pending",
+   "count": 478
+  },
+  {
+   "loop": "verifier",
+   "action": "submit_verification",
+   "count": 2616
+  },
+  {
+   "loop": "verifier",
+   "action": "wait",
+   "count": 18479
+  }
+ ]
+}

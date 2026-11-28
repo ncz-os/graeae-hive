@@ -1,0 +1,125 @@
+# Doctor supervisor procedure manual: REVIEW classes.
+# One [[entry]] per problem class. docs/DOCTOR_PLAYBOOK.md is generated from
+# these files (python3 -m hive.workers.supervisor_playbook --render) and a test
+# fails when the two drift. Symptoms are matched deterministically; the model
+# only sees the entries that matched (plus the id list), never edits them.
+
+[[entry]]
+id = "strong_review_truncated"
+title = "Strong review ran out of tokens (finish_reason=length)"
+severity = "medium"
+seen = "2026-11-02: 5 of 5 Muse truncations on the board (row 01a1988a, 102 KB diff: 8190 reasoning tokens, EMPTY content); live row 01a1988f strong_review_truncated after 6 Muse attempts"
+symptoms.doctor_next_reason = ["strong_review_truncated"]
+symptoms.text = ['finish_reason=length', 'truncated; meta/', 'ran out of tokens']
+diagnostics = [
+  { tool = "row_history", look_for = "strong_review.tried: how many attempts, which families, all 'truncated'?" },
+  { tool = "route_health", look_for = "is another strong family's breaker closed and under its spend cap?" },
+]
+actions = [
+  { tool = "request_review", when = "another strong family (deepseek off-peak, xai, openai) is not the author's family and its route is closed", args_hint = "family=<other strong family>, split=true when diff_bytes > 60000" },
+  { tool = "file_decision_request", when = "every strong family was tried or is the author's", args_hint = "options: raise the route token budget | pick reviewer route | split the change" },
+]
+verification = { check = "review_state.strong_review.state leaves 'truncated' (a verdict recorded or a new attempt in flight) on the same head", deadline_min = 120 }
+escalation = "every strong review of this head ran out of tokens: raise the route's budget, pick another reviewer, or split the change"
+never = ["treat a truncated reply as an approval", "re-ask the same route with the same budget", "merge without a strong verdict"]
+never_tools = ["merge_branch", "requeue_row"]
+
+[[entry]]
+id = "split_required"
+title = "Diff too large to review even in chunks"
+severity = "medium"
+seen = "2026-11-02: row 01a19a28-8cc4 (amd64-kernel-t2) split_required: 1634109 diff bytes > hard cap 600000; the 1.6 MB was the branch behind its base plus renames, its own work was 10,989 bytes; cancelled as superseded by a newer branch"
+symptoms.doctor_next_reason = ["split_required", "too_large"]
+symptoms.text = ['split_required', 'diff bytes > hard cap', 'cannot be reviewed even in chunks']
+diagnostics = [
+  { tool = "git_ref_info", look_for = "how far behind its target is the head? A stale base inflates the diff" },
+  { tool = "row_detail", look_for = "sizes{}: is most of the size vendored/upstream patches or renames?" },
+]
+actions = [
+  { tool = "reclassify_cancel", when = "a newer row carries the same task and is live or done", args_hint = "superseded_by=<newer row id from the evidence siblings>" },
+  { tool = "file_decision_request", when = "no superseding row", args_hint = "options: rebase onto target then re-review | split the branch | provenance review of vendored files" },
+]
+verification = { check = "the row is cancelled with superseded_by, or a decision request is open", deadline_min = 60 }
+escalation = "the diff cannot be reviewed: split the branch, rebase it, or accept a provenance review of the vendored part"
+never = ["review a truncated diff", "approve by provenance without the orchestrator"]
+never_tools = ["merge_branch", "requeue_row"]
+
+[[entry]]
+id = "review_advanced_branch"
+title = "A review job changed the author branch (reviewed head != delivered head)"
+severity = "high"
+seen = "2026-11-02: row 01a19dc0-df9c review_overreach (changed a test file on the author branch); 01a19a28 'approved, but the review job advanced the branch: reviewed head 5ec65cf3e343 differs from delivered head 422e87c8d8a2'"
+symptoms.text = ['review job advanced the branch', 'review_overreach', 'reviewed head [0-9a-f]+ differs from delivered head']
+diagnostics = [
+  { tool = "row_detail", look_for = "review_head_match.verdict and the files the review touched" },
+  { tool = "git_ref_info", look_for = "is the delivered head a descendant of the reviewed head?" },
+]
+actions = [
+  { tool = "request_review", when = "the delivered head is the author's work and only the review's own change is extra: review the delivered head again", args_hint = "family=<strong non-author family>" },
+  { tool = "file_decision_request", when = "the review changed code the author did not write", args_hint = "options: revert the review commit | accept it and re-review | cancel" },
+]
+verification = { check = "a strong verdict names the delivered head", deadline_min = 180 }
+escalation = "a review job wrote to the author branch: confirm the branch tip before merging"
+never = ["count the approval for the delivered head", "merge the advanced tip"]
+never_tools = ["merge_branch"]
+
+[[entry]]
+id = "reviewer_family_conflict"
+title = "Reviewer family equals author family"
+severity = "medium"
+seen = "2026-11-01: DeepSeek reviewed DeepSeek-authored work (request_changes treated as advisory); the doctor starved of a strong non-author reviewer until NVIDIA_API_KEY was added"
+symptoms.doctor_next_reason = ["no_strong_reviewer"]
+symptoms.text = ['family == author family', 'same family as the author', 'no strong cross-family reviewer']
+diagnostics = [
+  { tool = "row_detail", look_for = "review_state.author_family vs strong_review.family" },
+  { tool = "route_health", look_for = "which non-author strong families are healthy" },
+]
+actions = [
+  { tool = "request_review", when = "a strong family other than the author's is healthy", args_hint = "family=<not the author's>" },
+  { tool = "file_decision_request", when = "no other strong family is configured", args_hint = "options: enable another reviewer route | accept advisory review | cancel" },
+]
+verification = { check = "a verdict from a family != author_family on the delivered head", deadline_min = 180 }
+escalation = "no strong cross-family reviewer is configured for this row"
+never = ["count a same-family verdict toward the quorum"]
+never_tools = ["merge_branch"]
+
+[[entry]]
+id = "route_breaker_open"
+title = "Review route breaker open (rate limit, credit, auth, overload)"
+severity = "low"
+seen = "route_breaker deployed 2026-11-02; no live trip recorded that day. 'meta-muse: busy 1/1' held reviews back 128 of 172 sweeps (saturation, not a breaker)"
+symptoms.doctor_next_reason = ["strong_review_waiting", "strong_review_failed", "strong_review_cooldown"]
+symptoms.text = ['breaker open', 'route [a-z0-9.-]+ skipped', 'insufficient credits', 'busy [0-9]+/[0-9]+']
+diagnostics = [
+  { tool = "route_health", look_for = "which breaker is open, its class and until" },
+]
+actions = [
+  { tool = "request_review", when = "another strong family's route is closed", args_hint = "family=<healthy strong family>" },
+  { tool = "post_note", when = "the breaker closes on its own soon (rate limit, quota with a reset time)", args_hint = "text: which route, until when" },
+  { tool = "raise_spend_cap", when = "credit/budget class: proposal only", args_hint = "route_id, reason" },
+]
+verification = { check = "a review attempt starts on another route, or the breaker half-opens", deadline_min = 120 }
+escalation = "the strong review route is saturated or broken: pick another reviewer route or raise its concurrency"
+never = ["change keys", "raise spend caps itself"]
+never_tools = ["merge_branch", "change_key"]
+
+[[entry]]
+id = "no_fixer_available"
+title = "Strong request_changes with no usable fixer"
+severity = "medium"
+seen = "2026-11-02 live: rows 01a19ea7, 01a19cc5 'no fixer usable now for fix 3/3 (MiniMax tight, DeepSeek peak, Codex rung off)'"
+symptoms.doctor_next_reason = ["request_changes", "no_fixer_available"]
+symptoms.text = ['no fixer usable now', 'Codex rung off']
+diagnostics = [
+  { tool = "row_history", look_for = "how many fix rounds ran; did each objection get addressed?" },
+  { tool = "route_health", look_for = "when does the DeepSeek peak or MiniMax window end?" },
+]
+actions = [
+  { tool = "post_note", when = "a fixer window opens within ~2 h (DeepSeek off-peak, MiniMax reset)", args_hint = "text: the window and that the doctor retries then" },
+  { tool = "dispatch_fix", when = "a fixer route is usable now and the fix cap is not spent", args_hint = "objection: the verified blocking finding, one line" },
+  { tool = "file_decision_request", when = "fix cap spent (3/3) or no window soon", args_hint = "options: enable the Codex rung | name a fixer model | cancel" },
+]
+verification = { check = "a fix child claims, or the decision request is answered", deadline_min = 180 }
+escalation = "enable the Codex rung (HIVE_DOCTOR_AUTHOR_GAP_CODEX=1), name a fixer model, or cancel the row"
+never = ["dispatch a fixer of the reviewer's own family", "exceed the fix-round cap"]
+never_tools = ["merge_branch", "raise_spend_cap"]

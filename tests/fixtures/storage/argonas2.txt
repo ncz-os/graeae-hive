@@ -1,0 +1,118 @@
+### zpool list
+boot-pool	61740154880	11997822976	49742331904	-	-	26	19	1.00	ONLINE	-
+datapool	55989193670656	26296401289216	29692792381440	-	-	6	46	1.00	ONLINE	/mnt
+fast	126701535232	3469312	126698065920	-	-	1	0	1.00	ONLINE	/mnt
+### zpool status
+  pool: boot-pool
+ state: ONLINE
+  scan: scrub repaired 0B in 00:01:54 with 0 errors on Wed Nov 11 03:46:56 2026
+config:
+
+	NAME         STATE     READ WRITE CKSUM
+	boot-pool    ONLINE       0     0     0
+	  mmcblk0p3  ONLINE       0     0     0
+
+errors: No known data errors
+
+  pool: datapool
+ state: ONLINE
+status: Some supported and requested features are not enabled on the pool.
+	The pool can still be used, but some features are unavailable.
+action: Enable all features using 'zpool upgrade'. Once this is done,
+	the pool may no longer be accessible by software that does not support
+	the features. See zpool-features(7) for details.
+  scan: scrub repaired 0B in 1 days 01:50:20 with 0 errors on Mon Oct 26 01:50:22 2026
+config:
+
+	NAME                                      STATE     READ WRITE CKSUM
+	datapool                                  ONLINE       0     0     0
+	  raidz1-0                                ONLINE       0     0     0
+	    020288bb-8cb6-4762-84df-e230de4ef2ae  ONLINE       0     0     0
+	    8b206a1d-5e76-4219-81ba-8551297b0510  ONLINE       0     0     0
+	    d418603e-c79b-4624-b598-fe8a9c7137fc  ONLINE       0     0     0
+	    4628a35f-7c91-4e59-9e10-5d5efdcffd6f  ONLINE       0     0     0
+
+errors: No known data errors
+
+  pool: fast
+ state: ONLINE
+status: Some supported and requested features are not enabled on the pool.
+	The pool can still be used, but some features are unavailable.
+action: Enable all features using 'zpool upgrade'. Once this is done,
+	the pool may no longer be accessible by software that does not support
+	the features. See zpool-features(7) for details.
+  scan: scrub repaired 0B in 00:00:00 with 0 errors on Sun Oct 25 00:00:02 2026
+config:
+
+	NAME                                    STATE     READ WRITE CKSUM
+	fast                                    ONLINE       0     0     0
+	  abbfce6b-ff90-442d-b268-954d19d37092  ONLINE       0     0     0
+
+errors: No known data errors
+### zfs list d1
+boot-pool	11997720576	47830712320	98304	none	2.31
+boot-pool/ROOT	11935043584	47830712320	98304	none	2.32
+boot-pool/grub	9469952	47830712320	9469952	legacy	1.77
+datapool	19105978770048	21436230802816	178560	/mnt/datapool	1.23
+datapool/.system	2720331840	21436230802816	2282288448	legacy	1.07
+datapool/argonas-replica	7066983559104	21436230802816	154752	/mnt/datapool/argonas-replica	1.15
+datapool/backups	11488689236352	21436230802816	8186778030528	/mnt/datapool/backups	1.27
+datapool/config-backups	249984	21436230802816	249984	/mnt/datapool/config-backups	1.00
+datapool/jasonperlow	244032	21436230802816	244032	/mnt/datapool/jasonperlow	1.20
+datapool/models	189895006656	21436230802816	189894863808	/mnt/datapool/models	1.00
+datapool/timemachine	353846405952	21436230802816	353846405952	/mnt/datapool/timemachine	1.48
+fast	3465216	122772201472	98304	/mnt/fast	1.00
+fast/models	294912	122772201472	98304	/mnt/fast/models	1.00
+### snapshots
+377
+### df
+Filesystem                                                Type     1024-blocks       Used   Available Capacity Mounted on
+udev                                                      devtmpfs     7663988          0     7663988       0% /dev
+tmpfs                                                     tmpfs        1581552       6960     1574592       1% /run
+efivarfs                                                  efivarfs         128         40          84      33% /sys/firmware/efi/efivars
+boot-pool/ROOT/27.0.0-RC.1                                zfs         46868608     158976    46709632       1% /
+boot-pool/ROOT/27.0.0-RC.1/audit                          zfs         46718208       8576    46709632       1% /audit
+boot-pool/ROOT/27.0.0-RC.1/conf                           zfs         46718848       9216    46709632       1% /conf
+boot-pool/ROOT/27.0.0-RC.1/data                           zfs         46710016        384    46709632       1% /data
+boot-pool/ROOT/27.0.0-RC.1/etc                            zfs         46716544       6912    46709632       1% /etc
+boot-pool/ROOT/27.0.0-RC.1/home                           zfs         46709760        128    46709632       1% /home
+boot-pool/ROOT/27.0.0-RC.1/mnt                            zfs         46709760        128    46709632       1% /mnt
+boot-pool/ROOT/27.0.0-RC.1/opt                            zfs         46714624       4992    46709632       1% /opt
+boot-pool/ROOT/27.0.0-RC.1/root                           zfs         46709888        256    46709632       1% /root
+boot-pool/ROOT/27.0.0-RC.1/usr                            zfs         50613248    3903616    46709632       8% /usr
+boot-pool/ROOT/27.0.0-RC.1/var                            zfs         46714752       5120    46709632       1% /var
+boot-pool/ROOT/27.0.0-RC.1/var/ca-certificates            zfs         46709760        128    46709632       1% /var/local/ca-certificates
+boot-pool/ROOT/27.0.0-RC.1/var/lib                        zfs         46739968      30336    46709632       1% /var/lib
+boot-pool/ROOT/27.0.0-RC.1/var/log                        zfs         46732928      23296    46709632       1% /var/log
+boot-pool/ROOT/27.0.0-RC.1/var/log/journal                zfs         46764800      55168    46709632       1% /var/log/journal
+tmpfs                                                     tmpfs        7907744        352     7907392       1% /dev/shm
+### nfs
+10
+### smb
+1
+### uptime
+802811.72 5712362.50
+0.09 0.10 0.03 2/630 1500380
+### arcstats
+21 1 0x01 148 40256 5721210579 802812177415234
+name                            type data
+hits                            4    2948799357
+iohits                          4    56623970
+misses                          4    66343073
+hits                            4    2948799359
+misses                          4    66343073
+c_max                           4    15121321984
+size                            4    12032563608
+### disks
+sda           12.7T 1 disk ST14000NM001G-2KJ103
+sdb           12.7T 1 disk ST14000NM001G-2KJ103
+sdc           12.7T 1 disk ST14000NM001G-2KJ103
+sdd           12.7T 1 disk ST14000NM001G-2KJ103
+mmcblk0       58.3G 0 disk 
+nvme0n1      119.2G 0 disk SPCC M.2 PCIe SSD
+mmcblk0boot0     4M 0 disk 
+mmcblk0boot1     4M 0 disk 
+### temps
+hwmon0
+hwmon1
+hwmon2

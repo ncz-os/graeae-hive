@@ -1,0 +1,174 @@
+#!/bin/sh
+# ncz-merge-port-shell: forced command for the control-plane merge port key (hive-cp-merge-port@pythia).
+#
+# Installed on the bare-repo host as ~/bin/ncz-merge-port-shell and named by the key's
+# authorized_keys entry: command="<path>",no-pty,no-port-forwarding,no-agent-forwarding,no-X11-forwarding
+#
+# Tracked copy: graeae-hive deploy/argonas/ncz-merge-port-shell. Every git command line that
+# hive.cp.live_mergetrain.SshMergePort (and the ports built on it) sends must be accepted here;
+# tests/cp/test_merge_port_shell_20261111.py runs the port's real command lines through this file.
+# 2026-11-11: merge-tree / commit-tree / rev-list were missing, so every clean-merge check
+# answered "refused: subcommand merge-tree" and the train queued an LLM refresh for every
+# branch that was not a fast-forward.
+#
+# Allowed (no shell metacharacters anywhere, repository under $ROOT, no ".." in the git-dir; <rev> is a
+# sha, a ref name or <rev>^{commit}/^{tree}, never an option):
+#   git --git-dir=<ROOT>/<name>.git rev-parse [--verify] [-q] <rev>
+#   git --git-dir=<ROOT>/<name>.git merge-base [--is-ancestor] <rev> <rev>
+#   git --git-dir=<ROOT>/<name>.git update-ref refs/heads/<name> <sha> <old-sha>  (always a compare-and-swap)
+#   git --git-dir=<ROOT>/<name>.git update-ref -d refs/heads/<name> <old-sha>
+#   git --git-dir=<ROOT>/<name>.git log --format= --patch --no-ext-diff --no-textconv <sha>..<sha> --
+#   git --git-dir=<ROOT>/<name>.git merge-tree --write-tree --no-messages <rev> <rev>
+#   git --git-dir=<ROOT>/<name>.git commit-tree <sha> -p <sha> -p <sha>      (message on stdin)
+#   git --git-dir=<ROOT>/<name>.git hive-auto-merge <target-ref> <source-ref> <new> <old> <head>
+#   git --git-dir=<ROOT>/<name>.git rev-list --parents -n 1 <rev>
+#   git --git-dir=<ROOT>/<name>.git diff --quiet|--name-only <rev> <rev>
+#   git-upload-pack '<ROOT>/<name>.git'                                       (read-only fetch / ls-remote)
+# commit-tree runs as the merge-train identity below, whatever the caller's environment.
+ROOT="${NCZ_MERGE_PORT_ROOT:-/mnt/datapool/git}"
+c="$SSH_ORIGINAL_COMMAND"
+case "$c" in
+  *';'*|*'&'*|*'|'*|*'`'*|*'$('*|*'>'*|*'<'*|*'
+'*) echo "refused: shell metacharacters" >&2; exit 126;;
+esac
+set -f
+set -- $c
+# The caller quotes each word the way Python's shlex.quote does: a word with characters outside
+# [A-Za-z0-9@%+=:,./_-] arrives wrapped in single quotes (e.g. '<sha>^{commit}'). Strip one pair of
+# wrapping quotes per word; the metacharacter filter above already ran on the whole line.
+n=$#
+for a in "$@"; do
+  case "$a" in \'*\') a=${a#\'}; a=${a%\'};; esac
+  set -- "$@" "$a"
+done
+shift "$n"
+
+is_sha() { printf %s "$1" | grep -Eq '^[0-9a-fA-F]{7,64}$'; }
+is_rev() { printf %s "$1" | grep -Eq '^[A-Za-z0-9][A-Za-z0-9._/-]*(\^\{(commit|tree)\})?$'; }
+is_head_ref() { printf %s "$1" | grep -Eq '^refs/heads/[A-Za-z0-9][A-Za-z0-9._/-]*$'; }
+refuse() { echo "refused: $1" >&2; exit 126; }
+
+if [ "$1" = git-upload-pack ] && [ "$#" -eq 2 ]; then
+  d=$(printf %s "$2" | sed "s/^'//; s/'\$//")
+  case "$d" in *..*) refuse path;; "$ROOT"/*.git) ;; *) refuse git-dir;; esac
+  exec git-upload-pack "$d"
+fi
+
+[ "$1" = git ] || refuse command
+case "$2" in --git-dir="$ROOT"/*.git|--git-dir=\'"$ROOT"/*.git\') ;; *) refuse git-dir;; esac
+case "$2" in *..*) refuse path;; esac
+case "$3" in rev-parse|merge-base|update-ref|log|merge-tree|commit-tree|rev-list|diff|hash-object|hive-auto-merge) ;; *) refuse "subcommand $3";; esac
+sub="$3"
+case "$sub" in
+  rev-parse)
+    n=0; revs=0
+    for a in "$@"; do
+      n=$((n+1))
+      [ "$n" -le 3 ] && continue
+      case "$a" in
+        --verify|-q) ;;
+        *) is_rev "$a" || refuse "rev-parse arg"; revs=$((revs+1)) ;;
+      esac
+    done
+    [ "$revs" -eq 1 ] || refuse "rev-parse args"
+    ;;
+  merge-base)
+    if [ "$4" = --is-ancestor ]; then
+      [ "$#" -eq 6 ] && is_rev "$5" && is_rev "$6" || refuse "merge-base args"
+    else
+      [ "$#" -eq 5 ] && is_rev "$4" && is_rev "$5" || refuse "merge-base args"
+    fi
+    ;;
+  update-ref)
+    if [ "$4" = -d ]; then
+      [ "$#" -eq 6 ] && is_head_ref "$5" && is_sha "$6" || refuse "update-ref args"
+    else
+      [ "$#" -eq 6 ] && is_head_ref "$4" && is_sha "$5" && is_sha "$6" || refuse "update-ref args"
+    fi
+    ;;
+  log)
+    n=0
+    for a in "$@"; do
+      n=$((n+1))
+      [ "$n" -le 3 ] && continue
+      case "$a" in
+        --format=|--patch|--no-ext-diff|--no-textconv|--) ;;
+        *) printf %s "$a" | grep -Eq '^[0-9a-f]{7,64}[.][.][0-9a-f]{7,64}$' || refuse "log arg" ;;
+      esac
+    done
+    ;;
+  merge-tree)
+    [ "$#" -eq 7 ] && [ "$4" = --write-tree ] && [ "$5" = --no-messages ] && is_rev "$6" && is_rev "$7" || refuse "merge-tree args"
+    ;;
+  commit-tree)
+    [ "$#" -eq 8 ] && is_sha "$4" && [ "$5" = -p ] && is_sha "$6" && [ "$7" = -p ] && is_sha "$8" || refuse "commit-tree args"
+    ;;
+  hash-object)
+    [ "$#" -eq 7 ] && [ "$4" = -t ] && [ "$5" = commit ] && [ "$6" = -w ] && [ "$7" = --stdin ] || refuse "hash-object args"
+    ;;
+  rev-list)
+    [ "$#" -eq 7 ] && [ "$4" = --parents ] && [ "$5" = -n ] && [ "$6" = 1 ] && is_rev "$7" || refuse "rev-list args"
+    ;;
+  diff)
+    case "$4" in --quiet|--name-only) ;; *) refuse "diff args";; esac
+    if [ "$4" = --name-only ] && [ "$5" = --no-renames ]; then
+      [ "$#" -eq 7 ] && is_rev "$6" && is_rev "$7" || refuse "diff args"
+    else
+      [ "$#" -eq 6 ] && is_rev "$5" && is_rev "$6" || refuse "diff args"
+    fi
+    ;;
+esac
+d=$(printf %s "$2" | sed "s/^--git-dir=//; s/^'//; s/'\$//")
+shift 2
+if [ "$sub" = hive-auto-merge ]; then
+  [ "$#" -eq 6 ] || refuse "hive-auto-merge args"
+  target=$2 source=$3 new=$4 old=$5 head=$6
+  for ref in "$target" "$source"; do
+    is_head_ref "$ref" && git check-ref-format "$ref" || refuse "hive-auto-merge ref"
+    case "$ref" in refs/heads/rollout/*|refs/heads/deploy/*) refuse "protected ref";; esac
+  done
+  [ "$target" != "$source" ] || refuse "identical refs"
+  repo_git() { git --git-dir="$d" --no-replace-objects "$@"; }
+  case "$(repo_git rev-parse --show-object-format)" in
+    sha1) oid_length=40;;
+    sha256) oid_length=64;;
+    *) refuse "unknown object format";;
+  esac
+  for oid in "$new" "$old" "$head"; do
+    [ "${#oid}" -eq "$oid_length" ] && is_sha "$oid" || refuse "hive-auto-merge object id"
+    [ "$(repo_git rev-parse --verify "$oid^{commit}")" = "$oid" ] || refuse "hive-auto-merge commit"
+  done
+  for ref in "$target" "$source"; do
+    if repo_git symbolic-ref -q "$ref" >/dev/null; then
+      refuse "symbolic ref"
+    fi
+  done
+  if [ "$new" = "$head" ]; then
+    repo_git merge-base --is-ancestor "$old" "$new" || refuse "non-fast-forward"
+  else
+    parents=$(repo_git rev-list --parents -n 1 "$new") || refuse "merge parents"
+    [ "$parents" = "$new $old $head" ] || refuse "merge parents"
+    tree=$(repo_git merge-tree --write-tree --no-messages "$old" "$head") || refuse "merge tree"
+    [ "$(repo_git rev-parse "$new^{tree}")" = "$tree" ] || refuse "merge tree"
+  fi
+  printf 'start\noption no-deref\nupdate %s %s %s\noption no-deref\ndelete %s %s\nprepare\ncommit\n' \
+    "$target" "$new" "$old" "$source" "$head" | repo_git update-ref --stdin
+  exit $?
+fi
+if [ "$sub" = update-ref ]; then
+  # Candidate creation and cleanup must never follow a symbolic ref into a branch.
+  case "$2:$3" in
+    refs/heads/hive-merge/*:*|-d:refs/heads/hive-merge/*)
+      shift
+      exec git --git-dir="$d" update-ref --no-deref "$@"
+      ;;
+  esac
+fi
+if [ "$sub" = commit-tree ]; then
+  GIT_AUTHOR_NAME="Jason Perlow"
+  GIT_AUTHOR_EMAIL="jperlow@gmail.com"
+  GIT_COMMITTER_NAME="Jason Perlow"
+  GIT_COMMITTER_EMAIL="jperlow@gmail.com"
+  export GIT_AUTHOR_NAME GIT_AUTHOR_EMAIL GIT_COMMITTER_NAME GIT_COMMITTER_EMAIL
+fi
+exec git --git-dir="$d" "$@"

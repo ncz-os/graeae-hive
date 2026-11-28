@@ -1,0 +1,11 @@
+[Unit]
+Description=Hive upstream PR monitor every 30 minutes (jittered in the module)
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=30min
+RandomizedDelaySec=300
+Persistent=true
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "aliases": {
+    "cerberus-reviewer": "gpt-oss-20b",
+    "cerberus-narrator": "gpt-oss-20b",
+    "cerberus-gemma": "gemma4-31b",
+    "tydeus-gemma26": "tydeus-reviewer",
+    "tydeus-coder": "qwen38",
+    "tydeus-qwen38": "qwen38",
+    "coder": "qwen38",
+    "qwen3.8-27b": "qwen38",
+    "minimax": "MiniMax-M3",
+    "minimax-m3": "MiniMax-M3",
+    "minimax_flash": "MiniMax-M3.1-Flash",
+    "minimax-m3.1-flash": "MiniMax-M3.1-Flash",
+    "minimax-m3.1-flash-preview": "MiniMax-M3.1-Flash",
+    "minimax-m3-1-flash": "MiniMax-M3.1-Flash",
+    "muse": "muse-spark-1.3-contributor",
+    "muse_contrib": "muse-spark-1.3-contributor",
+    "deepseek": "deepseek-flash",
+    "deepseek-direct": "deepseek-flash",
+    "nemotron-3-ultra-550b-a55b": "nvidia/nemotron-3-ultra-550b-a55b",
+    "eih-nemotron": "nvidia/nemotron-3-ultra-550b-a55b",
+    "z-ai/glm-5.3": "zai-org/glm-5.3",
+    "glm-5.3": "zai-org/glm-5.3",
+    "arcee-direct": "zai-org/glm-5.3",
+    "mimo_flash": "mimo-v2.6-flash",
+    "mimo_pro": "mimo-v2.6-pro",
+    "arcee": "zai-org/glm-5.3"
+  },
+  "cost": {
+    "qwen38": {
+      "class": 0
+    },
+    "gpt-oss-20b": {
+      "class": 0
+    },
+    "gemma4-31b": {
+      "class": 0
+    },
+    "tydeus-reviewer": {
+      "class": 0
+    },
+    "nvidia/nemotron-3-ultra-550b-a55b": {
+      "class": 1
+    },
+    "MiniMax-M3": {
+      "class": 2
+    },
+    "MiniMax-M3.1-Flash": {
+      "class": 2
+    },
+    "mimo-v2.6-flash": {
+      "class": 3
+    },
+    "mimo-v2.6-pro": {
+      "class": 3
+    },
+    "deepseek-flash": {
+      "class": 5
+    },
+    "muse-spark-1.3-contributor": {
+      "class": 5
+    },
+    "zai-org/glm-5.3": {
+      "class": 5
+    },
+    "gemini-3.6-flash": {
+      "class": 5
+    },
+    "gemini-4-argon": {
+      "class": 5
+    }
+  },
+  "eih_good_hours_utc": [
+    [
+      5,
+      11
+    ],
+    [
+      14,
+      22
+    ]
+  ],
+  "eih_off_hours_class": 6,
+  "_comment": [
+    "Model strength snapshot for hive/review_policy.py, built by scripts/build_model_strength.py from the",
+    "zoder model corpus (agentic_score: SWE-bench Verified + arena Elo + arena agent). Exact model ids only;",
+    "a model missing from the corpus has score null and is eligible for no tier above its unknown default."
+  ],
+  "corpus_source": "public: litellm+openrouter pricing + public bench overlay + ncz known-good swe overlay",
+  "corpus_generated": "2026-11-07",
+  "arena_date": "2026-11-07",
+  "models": {
+    "gpt-oss-20b": {
+      "score": 0.5,
+      "swe_verified": 50.0,
+      "swe_source": "ncz-known-good",
+      "arena_coding_elo": null,
+      "corpus_id": "deepinfra/openai/gpt-oss-20b"
+    },
+    "gemma4-31b": {
+      "score": 0.449,
+      "swe_verified": null,
+      "swe_source": null,
+      "arena_coding_elo": 1369.5,
+      "corpus_id": "aiand/google/gemma-4-31b-it"
+    },
+    "tydeus-reviewer": {
+      "score": 0.431,
+      "swe_verified": null,
+      "swe_source": null,
+      "arena_coding_elo": 1358.8,
+      "corpus_id": "deepinfra/google/gemma-4-26B-A4B-it"
+    },
+    "qwen38": {
+      "score": 0.763,
+      "swe_verified": 86.0,
+      "swe_source": "vals.ai",
+      "arena_coding_elo": 1590.5,
+      "corpus_id": "aiand/qwen/qwen3.8-27b"
+    },
+    "MiniMax-M3": {
+      "score": 0.648,
+      "swe_verified": 75.0,
+      "swe_source": "vals.ai",
+      "arena_coding_elo": 1484.1,
+      "corpus_id": "novita/minimax/minimax-m3"
+    },
+    "MiniMax-M3.1-Flash": {
+      "score": 0.574,
+      "swe_verified": 61.0,
+      "swe_source": "ncz-known-good",
+      "arena_coding_elo": 1582.0,
+      "corpus_id": "kyma/minimax-m3.1-flash"
+    },
+    "muse-spark-1.3-contributor": {
+      "score": 0.339,
+      "swe_verified": null,
+      "swe_source": null,
+      "arena_coding_elo": 1653.6,
+      "corpus_id": "empiriolabs/muse-spark-1-3"
+    },
+    "deepseek-flash": {
+      "score": 0.864,
+      "swe_verified": 88.8,
+      "swe_source": "vals.ai",
+      "arena_coding_elo": 1581.7,
+      "corpus_id": "aiand/deepseek-ai/deepseek-v4-flash"
+    },
+    "nvidia/nemotron-3-ultra-550b-a55b": {
+      "score": 0.69,
+      "swe_verified": 69.0,
+      "swe_source": "vals.ai",
+      "arena_coding_elo": null,
+      "corpus_id": "gmi/nvidia/nemotron-3-ultra-550b-a55b"
+    },
+    "zai-org/glm-5.3": {
+      "score": 0.669,
+      "swe_verified": 95.4,
+      "swe_source": "vals.ai",
+      "arena_coding_elo": 1620.7,
+      "corpus_id": "aiand/zai-org/glm-5.3"
+    },
+    "mimo-v2.6-flash": {
+      "score": 0.642,
+      "swe_verified": null,
+      "swe_source": null,
+      "arena_coding_elo": 1636.3,
+      "corpus_id": "gmi/XiaomiMiMo/MiMo-V2.6-Flash"
+    },
+    "mimo-v2.6-pro": {
+      "score": 0.666,
+      "swe_verified": null,
+      "swe_source": null,
+      "arena_coding_elo": 1623.5,
+      "corpus_id": "gmi/XiaomiMiMo/MiMo-V2.6-Pro"
+    },
+    "gemini-3.6-flash": {
+      "score": 0.777,
+      "swe_verified": 79.6,
+      "swe_source": "vals.ai",
+      "arena_coding_elo": 1537.0,
+      "corpus_id": "gmi/google/gemini-3.6-flash"
+    },
+    "gemini-4-argon": {
+      "score": 0.861,
+      "swe_verified": null,
+      "swe_source": null,
+      "arena_coding_elo": 1682.7,
+      "corpus_id": "gmi/google/gemini-4-argon"
+    }
+  }
+}

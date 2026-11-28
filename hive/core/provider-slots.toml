@@ -1,0 +1,71 @@
+# Provider slot ledger: every capped account/model pool and its concurrency cap.
+#
+# Hosted plan accounts were the original ledger (operator rule 2026-11-19: a
+# local engine is also a limited resource, so it belongs in the SAME ledger).
+# A cap is how many leases may be live at once; a claim past the cap is
+# refused and escalates to the next ladder rung.
+
+[caps]
+alibaba-plan = 6  # Alibaba Pro plan 2026-11-25: 6-8 concurrent agents (console); low end
+mimo-plan = 4
+minimax = 5
+# Muse Code (High Usage plan): the plan publishes no concurrency limit and 6 concurrent `exec` calls all succeeded
+# (measured 2026-11-25), so the limit is the ALLOWANCE, not parallelism: ten one-word calls moved the 5 h window
+# 8% -> 21% and the week 2% -> 7%. Operator: volume over the week, "doesn't mean burn it quickly". 2 keeps the week on
+# pace; clean reports recover a halved cap to this configured ceiling.
+muse-code = 2
+grok = 3
+# The shared pool's hard ceiling includes review and verify leases.
+# The author.local-gpu pool gate still enforces pool_author_ceiling = 22.
+tydeus-coder = 26
+# reviewer-roster.json records 8 concurrent llama-server slots.
+cerberus-reviewer = 8
+
+[seeds]
+muse-code = 2
+grok = 3
+
+[ceilings]
+muse-code = 2
+grok = 3
+
+[families]
+grok = "xai"
+
+[uncapped]
+tydeus-reviewer = ["", "local", "tydeus-coder", "tydeus-reviewer"]
+gpt-oss-20b = ["", "local", "cerberus-reviewer"]
+
+# Alibaba plan claims may identify the subscription by public model ID or by
+# the provider/profile name supplied by the plan integration.
+[[slot]]
+provider = "alibaba-plan"
+models = ["qwen4-max", "qwen4-max-preview", "qwen3.8-max", "qwen3.8-flash", "glm-5.3", "glm-5.2", "qwen3.7-max", "qwen3.7-plus", "qwen3.6-flash"]
+provider_aliases = ["alibaba", "alibaba_plan", "custom.alibaba_plan_qwen4_max", "custom.alibaba_plan_qwen4_max_preview", "custom.alibaba_plan_qwen3_8_max", "custom.alibaba_plan_qwen3_8_flash", "custom.alibaba_plan_glm_5_3"]
+
+# Muse Code claims name the subscription CLI route (`muse-code`, alias `musecode`).
+[[slot]]
+provider = "muse-code"
+models = ["muse-code"]
+provider_aliases = ["musecode"]
+
+[[slot]]
+provider = "grok"
+models = ["grok"]
+provider_aliases = ["xai"]
+
+# A slot without a [[slot]] row is matched by its account name alone.
+[[slot]]
+provider = "tydeus-coder"
+models = ["qwen38", "arete-27b", "qwen3.8-27b", "tydeus-qwen38", "tydeus-coder"]
+# gpu_pool.ARETE_PROVIDERS identifies the claim provider as custom.coder.
+provider_aliases = ["tydeus", "custom.coder"]
+
+[[slot]]
+provider = "cerberus-reviewer"
+# reviewer-roster.json lists the model_id and narrator role for this route.
+models = ["cerberus-reviewer", "muse-glimmer-30b", "cerberus-narrator"]
+# Claims name the route by their zoder profile, not the ledger account: the author turn carries
+# custom.reviewer. The model list still decides the slot. (A review child carries the shared
+# profile name `local`; claim_provider resolves that one by model.)
+provider_aliases = ["cerberus", "custom.reviewer"]

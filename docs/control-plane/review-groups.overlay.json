@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "comment": "Reviewer-name grouping for hive/cp/review_quality.py (INBOX 2026-11-11 04:15Z). Deployment model names live here, never in the shipped package (the public-source guard, operator 2026-11-08 19:55Z). A group is a seat/route identity: a seat's history folds its old backing-model names (the gpt-oss / gemma / devstral era names) into the seat's own group so a rename never splits one reviewer's history. prior_model names the model whose public score in /etc/hive/model-strength.json is the group's prior.",
+  "groups": {
+    "glimmer": {
+      "exact": ["cerberus-reviewer", "cerberus-coder", "cerberus-narrator", "cerberus-gemma", "muse-glimmer-30b", "glimmer", "gpt-oss-20b", "gemma4-31b"],
+      "prefix": ["devstral", "glimmer", "cerberus"]
+    },
+    "tydeus-reviewer": {
+      "exact": ["tydeus-reviewer", "tydeus-gemma26"],
+      "prefix": ["tydeus", "gemma-4-26b", "gemma4-26b"]
+    },
+    "muse": {
+      "exact": ["muse-spark-1.3-contributor", "muse-spark", "muse_contrib"],
+      "prefix": ["muse"]
+    },
+    "deepseek": {
+      "exact": ["deepseek-flash", "deepseek-chat", "deepseek-direct"],
+      "prefix": ["deepseek"]
+    },
+    "glm": {
+      "exact": ["zai-org/glm-5.3", "z-ai/glm-5.3", "glm-5.3", "arcee-direct", "arcee"],
+      "prefix": ["glm"]
+    },
+    "nemotron": {
+      "exact": ["nvidia/nemotron-3-ultra-550b-a55b", "nemotron-3-ultra-550b-a55b", "eih-nemotron"],
+      "prefix": ["nemotron"]
+    },
+    "mimo": {
+      "exact": ["mimo-v2.6-flash", "mimo-v2.6-pro", "mimo_flash", "mimo_pro"],
+      "prefix": ["mimo"]
+    },
+    "gpt-oss-120b": {
+      "exact": ["openai/gpt-oss-120b", "gpt-oss-120b", "groq"],
+      "prefix": []
+    },
+    "qwen38": {
+      "exact": ["qwen38", "qwen3.8-27b", "tydeus-coder", "tydeus-qwen38"],
+      "prefix": ["qwen"]
+    },
+    "seat-agy": {
+      "exact": ["agy", "seat-agy"],
+      "prefix": []
+    },
+    "seat-freebuff": {
+      "exact": ["freebuff", "seat-freebuff"],
+      "prefix": []
+    }
+  },
+  "prior_model": {
+    "glimmer": "muse-glimmer-30b",
+    "tydeus-reviewer": "tydeus-reviewer",
+    "muse": "muse-spark-1.3-contributor",
+    "deepseek": "deepseek-flash",
+    "glm": "zai-org/glm-5.3",
+    "nemotron": "nvidia/nemotron-3-ultra-550b-a55b",
+    "mimo": "mimo-v2.6-pro",
+    "gpt-oss-120b": "openai/gpt-oss-120b",
+    "qwen38": "qwen38"
+  }
+}

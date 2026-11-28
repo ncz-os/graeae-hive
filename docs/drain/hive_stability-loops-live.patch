@@ -1,0 +1,25 @@
+--- a/forge-ncz-12h/hive_stability.py	2026-11-14 22:11:21
++++ b/forge-ncz-12h/hive_stability.py	2026-11-14 22:11:21
+@@ -17,6 +17,13 @@
+ tri = get("/v1/hive/triage?limit=2000"); cats = tri.get("counts", {})
+ loops = get("/v1/cp/loops"); stale = [l["loop"] for l in loops.get("loops", []) if l.get("mode") == "live" and (now - float(loops.get("last_tick") or now)) > 300]
+ modes = collections.Counter(l.get("mode") for l in loops.get("loops", []))
++# the expectation comes from the control plane's own list (W2 drain 2026-11-15): known loops minus the loops whose rollout is
++# deliberately not live (hive.cp.drain_slo.INTENDED_NOT_LIVE; edit both together when escalation is promoted)
++INTENDED_NOT_LIVE = {"escalation": "dry_run"}
++expected = [n for n in loops.get("known_loops", []) if n not in INTENDED_NOT_LIVE]
++by_loop = {l["loop"]: l for l in loops.get("loops", [])}
++live_n = sum(1 for n in expected if by_loop.get(n, {}).get("mode") == "live")
++drift = [n for n, m in INTENDED_NOT_LIVE.items() if by_loop.get(n, {}).get("mode") not in (m, None)]
+ lc = get("/v1/cp/lifecycle"); aw = next((p["count"] for p in lc["phases"] if p["phase"] == "awaiting_review"), 0)
+ rt = get("/v1/cp/routes"); rr = rt.get("routes", rt); infl = sum(x.get("in_flight", 0) for x in rr); cap = sum(x.get("concurrency", 0) for x in rr)
+ health = {u: 0 for u in ("v1/stats/costs", "v1/jobs?limit=3", "v1/hive/triage?limit=3", "v1/cp/routes", "v1/cp/lifecycle", "v1/cp/lanes", "v1/work-items?limit=2")}
+@@ -30,7 +37,7 @@
+  ("claims > 90 min", len(claims_old), len(claims_old) <= 2),
+  ("triage waiting/new rows", cats.get("new", 0), cats.get("new", 0) < 30),
+  ("lifecycle awaiting_review", aw, aw < 30),
+- ("loops live", f"{modes.get('live', 0)}/7", modes.get("live", 0) == 7 and not stale),
++ ("loops live", f"{live_n}/{len(expected)}", expected and live_n == len(expected) and not stale and not drift),
+  ("route in-flight / cap", f"{infl}/{cap}", True),
+  ("health endpoints 200", sum(1 for v in health.values() if v == 200), all(v == 200 for v in health.values())),
+ ]

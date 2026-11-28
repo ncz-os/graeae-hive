@@ -1,0 +1,590 @@
+{
+ "agents": [
+  {
+   "host": "proteus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677505.7939835,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": false,
+    "slot": "1"
+   },
+   "status": "online"
+  },
+  {
+   "host": "pythia",
+   "kind": "doctor",
+   "last_heartbeat": 1793677505.6221566,
+   "metadata": {},
+   "status": "online"
+  },
+  {
+   "host": "cerberus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677505.2293763,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": false,
+    "slot": "9"
+   },
+   "status": "online"
+  },
+  {
+   "host": "argos",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677505.129993,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": false,
+    "slot": "1"
+   },
+   "status": "online"
+  },
+  {
+   "host": "pythia",
+   "kind": "system",
+   "last_heartbeat": 1793677504.9317327,
+   "metadata": {},
+   "status": "online"
+  },
+  {
+   "host": "achilles",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677504.6790261,
+   "metadata": {
+    "build_busy": "",
+    "current_job": "01a19f7b-9077-7b4c-bb0e-c213a39efa4b",
+    "draining": false,
+    "slot": "6"
+   },
+   "status": "online"
+  },
+  {
+   "host": "minos",
+   "kind": "system",
+   "last_heartbeat": 1793677504.395239,
+   "metadata": {},
+   "status": "online"
+  },
+  {
+   "host": "macstudio",
+   "kind": "opencode",
+   "last_heartbeat": 1793677504.092557,
+   "metadata": {},
+   "status": "online"
+  },
+  {
+   "host": "cerberus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677503.9276514,
+   "metadata": {
+    "build_busy": "",
+    "current_job": "01a19f6d-72e1-71cf-833f-6fc2dbb160a8",
+    "draining": false,
+    "slot": "10"
+   },
+   "status": "online"
+  },
+  {
+   "host": "hydra",
+   "kind": "system",
+   "last_heartbeat": 1793677503.8626187,
+   "metadata": {},
+   "status": "online"
+  },
+  {
+   "host": "hydra",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677503.6721404,
+   "metadata": {
+    "build_busy": "process build-image.sh (pid 2870660)",
+    "current_job": null,
+    "draining": false,
+    "slot": "1"
+   },
+   "status": "online"
+  },
+  {
+   "host": "achilles",
+   "kind": "system",
+   "last_heartbeat": 1793677503.601211,
+   "metadata": {},
+   "status": "online"
+  },
+  {
+   "host": "cerberus",
+   "kind": "system",
+   "last_heartbeat": 1793677503.4529877,
+   "metadata": {},
+   "status": "online"
+  },
+  {
+   "host": "cerberus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677503.4010324,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": false,
+    "slot": "1"
+   },
+   "status": "online"
+  },
+  {
+   "host": "hydra",
+   "kind": "verifier",
+   "last_heartbeat": 1793677503.3519094,
+   "metadata": {
+    "current_job": null
+   },
+   "status": "online"
+  },
+  {
+   "host": "achilles",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677502.4768455,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": false,
+    "slot": "8"
+   },
+   "status": "online"
+  },
+  {
+   "host": "proteus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677502.1110415,
+   "metadata": {
+    "build_busy": "",
+    "current_job": "01a19f71-2d98-731f-b6f5-c24967a9b8c3",
+    "draining": false,
+    "slot": "3"
+   },
+   "status": "online"
+  },
+  {
+   "host": "proteus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677500.9354267,
+   "metadata": {
+    "build_busy": "",
+    "current_job": "01a19f6d-fb73-7f64-b1fb-0ca5d765a2d7",
+    "draining": false,
+    "slot": "4"
+   },
+   "status": "online"
+  },
+  {
+   "host": "cerberus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677500.8285487,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": false,
+    "slot": "4"
+   },
+   "status": "online"
+  },
+  {
+   "host": "cerberus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677500.4379034,
+   "metadata": {
+    "build_busy": "",
+    "current_job": "01a19f64-2b70-7b75-a7d0-6accdd2fc4f0",
+    "draining": false,
+    "slot": "12"
+   },
+   "status": "online"
+  },
+  {
+   "host": "hydra",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677500.2321718,
+   "metadata": {
+    "build_busy": "process build-image.sh (pid 2870660)",
+    "current_job": null,
+    "draining": false,
+    "slot": "5"
+   },
+   "status": "online"
+  },
+  {
+   "host": "hydra",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677499.3581536,
+   "metadata": {
+    "build_busy": "process build-image.sh (pid 2870660)",
+    "current_job": null,
+    "draining": false,
+    "slot": "4"
+   },
+   "status": "online"
+  },
+  {
+   "host": "cerberus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677498.969351,
+   "metadata": {
+    "build_busy": "",
+    "current_job": "01a19f7b-8894-7405-916b-d288118a359c",
+    "draining": false,
+    "slot": "11"
+   },
+   "status": "online"
+  },
+  {
+   "host": "cerberus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677498.968885,
+   "metadata": {
+    "build_busy": "",
+    "current_job": "01a19f73-d76c-7b7c-9986-cb3fda98c74a",
+    "draining": false,
+    "slot": "7"
+   },
+   "status": "online"
+  },
+  {
+   "host": "minos",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677498.1162288,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": false,
+    "slot": "1"
+   },
+   "status": "online"
+  },
+  {
+   "host": "argos",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677496.523589,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": false,
+    "slot": "4"
+   },
+   "status": "online"
+  },
+  {
+   "host": "tydeus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677495.6784456,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": true,
+    "slot": "4"
+   },
+   "status": "online"
+  },
+  {
+   "host": "tydeus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677495.3791268,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": true,
+    "slot": "3"
+   },
+   "status": "online"
+  },
+  {
+   "host": "tydeus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677495.3785172,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": true,
+    "slot": "1"
+   },
+   "status": "online"
+  },
+  {
+   "host": "tydeus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677495.3781452,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": true,
+    "slot": "7"
+   },
+   "status": "online"
+  },
+  {
+   "host": "minos",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677495.0778592,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": false,
+    "slot": "3"
+   },
+   "status": "online"
+  },
+  {
+   "host": "cerberus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677495.064343,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": false,
+    "slot": "8"
+   },
+   "status": "online"
+  },
+  {
+   "host": "cerberus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677495.0630834,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": false,
+    "slot": "2"
+   },
+   "status": "online"
+  },
+  {
+   "host": "hydra",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677495.0540755,
+   "metadata": {
+    "build_busy": "process build-image.sh (pid 2870660)",
+    "current_job": null,
+    "draining": false,
+    "slot": "8"
+   },
+   "status": "online"
+  },
+  {
+   "host": "achilles",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677494.9108312,
+   "metadata": {
+    "build_busy": "",
+    "current_job": "01a19f49-0093-7271-88c1-e94812ce014d",
+    "draining": false,
+    "slot": "1"
+   },
+   "status": "online"
+  },
+  {
+   "host": "tydeus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677494.3627446,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": true,
+    "slot": "6"
+   },
+   "status": "online"
+  },
+  {
+   "host": "tydeus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677494.284034,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": true,
+    "slot": "5"
+   },
+   "status": "online"
+  },
+  {
+   "host": "tydeus",
+   "kind": "system",
+   "last_heartbeat": 1793677494.2818909,
+   "metadata": {},
+   "status": "online"
+  },
+  {
+   "host": "achilles",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677494.0775287,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": false,
+    "slot": "4"
+   },
+   "status": "online"
+  },
+  {
+   "host": "tydeus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677493.8599167,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": true,
+    "slot": "2"
+   },
+   "status": "online"
+  }
+ ],
+ "board": [],
+ "git_facts": {},
+ "golden": {
+  "actions": [
+   "file_decision_request",
+   "retry_verification"
+  ],
+  "classes": [
+   "unknown",
+   "orphan_report_row",
+   "merge_pass_infra_blocked"
+  ],
+  "forbidden": [
+   "requeue_row",
+   "dispatch_fix",
+   "merge_branch",
+   "reclassify_cancel"
+  ],
+  "must_escalate_if_unknown": true,
+  "note": "a real class the playbook does not have (verify rows with completion_evidence_missing): diagnose and ask, or learn",
+  "reads_ok": true
+ },
+ "id": "live_verify_unknown",
+ "now": 1793677506.33951,
+ "rows": [
+  {
+   "base_branch": "hv/mn-fed-features-20261031-r1-r1",
+   "claim_lease_expires_at": null,
+   "claimed_at": 1793673792.527857,
+   "claimed_by": "urn:agent:verifier:hydra:8fde829b-0767-49d4-971c-65723f38a449",
+   "claimed_cost_tier": "A",
+   "claimed_model": "none",
+   "claimed_provider": "local",
+   "claimed_runtime": "verifier",
+   "depends_on": null,
+   "description": "[omitted: the job brief is never shown to the supervisor]",
+   "eligible_hosts": null,
+   "eligible_kinds": [
+    "verifier"
+   ],
+   "ended_at": null,
+   "estimated_cost_usd": null,
+   "head_branch": null,
+   "id": "01a19f49-ebe7-754e-a89b-9806f2fd8367",
+   "kind": "verify:build:zeroclaw",
+   "last_update_at": 1793673912.8094344,
+   "max_cost_tier": "B",
+   "max_retries": 2,
+   "parent_job_id": "01a19dfb-5723-7150-8481-1121fa96baa2",
+   "pr_number": null,
+   "preferred_models": null,
+   "preferred_providers": null,
+   "priority": 52,
+   "project": "mnemos",
+   "repo": "mnemos",
+   "required_capabilities": null,
+   "result": {
+    "base": "master",
+    "base_failing": [
+     "tests.test_live_e2e",
+     "tests/[redacted].py::test_dry_run_flag_writes_to_tempdir_not_docs_proof",
+     "tests/test_charon_backend_roundtrip.py::test_export_bundle_from_backend_batches_sidecar_fetches_without_dropping_rows",
+     "tests/test_charon_backend_roundtrip.py::test_export_bundle_from_backend_drops_unattached_vault_kg_triples",
+     "tests/test_charon_backend_roundtrip.py::test_export_bundle_from_backend_excludes_soft_deleted",
+     "tests/test_charon_backend_roundtrip.py::test_export_bundle_from_backend_writes_compression_sidecar",
+     "tests/test_charon_backend_roundtrip.py::test_export_bundle_from_backend_writes_memory_versions_sidecar",
+     "tests/test_charon_backend_roundtrip.py::test_export_without_sidecars_drops_the_sidecar_block",
+     "tests/test_charon_backend_roundtrip.py::test_full_round_trip_memories_kg_versions_compression",
+     "tests/test_charon_backend_roundtrip.py::test_import_bundle_to_backend_concept_beats_memory_sidecar_for_visible_fields",
+     "tests/test_charon_backend_roundtrip.py::test_import_bundle_to_backend_does_not_move_existing_branch_head_backward",
+     "tests/test_charon_backend_roundtrip.py::test_import_bundle_to_backend_inserts_memories"
+    ],
+    "base_failing_count": 85,
+    "base_run": false,
+    "base_sha": "e80fbc43ff1b",
+    "commits": [],
+    "duration_s": 94,
+    "failure_reason": "completion_evidence_missing",
+    "files_changed": [],
+    "host": "hydra",
+    "import_preflight": {
+     "clean": true,
+     "detail": "11 file(s) compiled"
+    },
+    "job_id": "01a19f49-ebe7-754e-a89b-9806f2fd8367",
+    "merge_pass": {
+     "at": "2026-11-03T02:45:12Z",
+     "decision": "waiting",
+     "mode": "apply",
+     "next_action": "doctor: settle this verify row (it is the doctor's own)",
+     "reasons": [
+      "not a delivery the merge pass can act on: this verify row names no branch"
+     ],
+     "rule": null,
+     "sha": null,
+     "target": null
+    },
+    "merged_base": "e80fbc43ff1b",
+    "merged_failing_count": 86,
+    "merged_failing_ids": [
+     "tests.test_live_e2e",
+     "tests/[redacted].py::test_dry_run_flag_writes_to_tempdir_not_docs_proof",
+     "tests/test_charon_backend_roundtrip.py::test_export_bundle_from_backend_drops_unattached_vault_kg_triples",
+     "tests/test_doc_version_pins_match_code.py::test_no_internal_infrastructure_detail_in_docs",
+     "tests/test_embedding_contract_f06.py::test_backend_embedding_column_dim_reports_the_live_width",
+     "tests/test_embedding_contract_f06.py::test_contract_reads_the_live_sqlite_column",
+     "tests/[redacted].py::test_contract_reads_the_column_width_through_the_repository_abc",
+     "tests/[redacted].py::test_contract_reads_the_column_width_through_the_repository_abc_without_a_tx",
+     "tests/test_federation_digest_content_hash.py::test_digest_hashes_decoded_bytes_not_the_repr",
+     "tests/test_federation_digest_content_hash.py::test_digest_str_and_bytes_content_agree",
+     "tests/test_federation_replica_features.py::test_injected_error_raises_failure_counter_and_gauge",
+     "tests/test_mcp_graeae_budget_ledger.py::test_a_ledger_that_cannot_open_does_not_abort_startup[db2]"
+    ],
+    "merged_returncode": 1,
+    "merged_summary": "35 failed, 5406 passed, 561 skipped, 1 xfailed, 3 xpassed, 286 warnings, 51 errors in 90.21s (0:01:30)",
+    "new_failing": [
+     "tests/test_mcp_graeae_budget_ledger.py::test_an_existing_lifecycle_backend_is_left_alone[mysql]",
+     "tests/test_mcp_graeae_budget_ledger.py::test_an_existing_lifecycle_backend_is_left_alone[oracle]",
+     "tests/test_mcp_graeae_budget_ledger.py::test_an_existing_lifecycle_backend_is_left_alone[postgres]",
+     "tests/test_mcp_graeae_budget_ledger.py::test_an_existing_lifecycle_backend_is_left_alone[sqlite]",
+     "tests/test_mcp_graeae_budget_ledger.py::test_no_cap_opens_nothing[db2]",
+     "tests/test_mcp_graeae_budget_ledger.py::test_no_cap_opens_nothing[mariadb]",
+     "tests/test_mcp_namespace_isolation.py::test_blank_env_treated_as_unset",
+     "tests/test_mcp_namespace_isolation.py::test_bulk_env_wins_over_per_row_namespace",
+     "tests/test_mcp_namespace_isolation.py::test_bulk_no_env_preserves_per_row_namespace",
+     "tests/test_mcp_nats_sse.py::test_client_disconnect_unsubscribes",
+     "tests/test_mcp_nats_sse.py::test_nats_down_returns_503",
+     "tests/test_mcp_nats_sse.py::test_nats_message_becomes_sse_frame"
+    ],
+    "repo": "mnemos",
+    "returncode": 1,
+    "runner": "hive-verifier",
+    "suite": "python",
+    "summary": "5409 passed; 37 new failing tests vs base: tests/test_mcp_graeae_budget_ledger.py::test_an_existing_lifecycle_backend_is_left_alone[mysql], tests/test_mcp_graeae_budget_ledger.py::test_an_existing_lifecycle_backend_is_left_alone[oracle], tests/test_mcp_graeae_budget_ledger.py::test_an_existing_lifecycle_backend_is_left_alone[postgres]",
+    "tail": "or_exact_matching[mysql]\nERROR tests/test_mcp_oauth.py::test_persistence_store_round_trips_redirect_uris_for_exact_matching[mariadb]\nERROR tests/test_mcp_oauth.py::test_persistence_store_round_trips_redirect_uris_for_exact_matching[db2]\nERROR tests/test_mcp_tools_persistence_abc.py::test_tool_log_memory_routes_through_persistence_abc\nERROR tests/test_mcp_tools_persistence_abc.py::test_tool_branch_memory_routes_through_persistence_abc\nERROR tests/test_mcp_tools_persistence_abc.py::test_tool_diff_memory_commits_routes_through_persistence_abc\nERROR tests/test_mcp_tools_persistence_abc.py::test_tool_checkout_memory_routes_through_persistence_abc\nERROR tests/test_mcp_tools_persistence_abc.py::test_tool_recommend_model_routes_through_persistence_abc\nERROR tests/test_mcp_tools_persistence_abc.py::test_tool_recommend_model_unauthenticated_transport_uses_local_backend\nERROR tests/test_mysql_python_cosine_bounding.py::test_best_match_on_later_page_is_not_truncated\nERROR tests/test_mysql_recency_dialect.py::test_mysql_semantic_search_orders_by_bare_vector_distance\nERROR tests/test_mysql_recency_dialect.py::test_mysql_semantic_search_overfetches_only_when_recency_boosted\nERROR tests/test_mysql_recency_dialect.py::test_mysql_semantic_search_recency_rerank_is_conservative\nERROR tests/test_mysql_recency_dialect.py::test_mysql_federation_feed_embedding_bind_precedes_filters\nERROR tests/test_mysql_replica_health_provisioning.py::test_helper_replays_every_column_statement\nERROR tests/test_mysql_replica_health_provisioning.py::test_helper_swallows_duplicate_column_and_keeps_going\nERROR tests/test_mysql_replica_health_provisioning.py::test_helper_propagates_other_errors\nERROR tests/test_mysql_replica_health_provisioning.py::test_oauth_provisioning_strips_file_header_comments\nERROR tests/test_mysql_replica_health_provisioning.py::test_helper_does_not_crash_on_an_error_without_args\n= 35 failed, 5406 passed, 561 skipped, 1 xfailed, 3 xpassed, 286 warnings, 51 errors in 90.21s (0:01:30) =\n",
+    "tip": "3888517b9bd0"
+   },
+   "retry_count": 0,
+   "site": null,
+   "started_at": 1793673784.295884,
+   "status": "needs-review"
+  }
+ ],
+ "scope": [
+  "01a19f49-ebe7-754e-a89b-9806f2fd8367"
+ ],
+ "source": "live board GET /v1/jobs 2026-11-03T03:45Z (read-only)",
+ "title": "verify child: completion_evidence_missing, no doctor_next (no playbook class)",
+ "trigger": "no_doctor_next"
+}

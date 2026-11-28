@@ -1,0 +1,234 @@
+{
+  "schema_version": 1,
+  "_comment": [
+    "THE model-family table (operator rule 2026-10-31): one source of truth.",
+    "A reviewer and an author must ALWAYS come from different families, so the",
+    "family of every roster model has to be answered in exactly one place.",
+    "Order inside a pattern list does not matter: the LONGEST matching pattern",
+    "wins, so 'gemma4' never shadows a more specific 'gemma4-31b' entry.",
+    "Names are matched case-insensitively. A roster route id or fleet role id",
+    "(cerberus-reviewer, tydeus-qwen38) resolves through reviewer-roster.json",
+    "to its model first. An unknown model is its own family",
+    "('model:<lower-cased id>') and matches nothing but itself.",
+    "2026-11-20: the LOCAL gemma4-31b row is RETIRED (CERBERUS serves cerberus-reviewer only; no fleet host serves the local gemma4-31b). Its exact row stays as a family fact so historical job rows keep resolving, and it is listed in the retired map. That map is documentation: no code reads it, so being listed does not by itself block anything -- what keeps the row unselectable is roles_allowed=[] in model-bands.json. The hosted spelling (Gemma-4-31B-IT, AMD TokenLab) is NOT retired and keeps its own exact row. cerberus-reviewer resolves through muse-glimmer-30b (same meta family), so no duplicate row is needed."
+  ],
+  "exact": {
+    "o3": {"family": "openai", "patterns": ["o3-2025-04-16", "openai/o3", "openai/o3-2025-04-16", "openai-credit-o3"]},
+    "anthropic-credit-sonnet": {"family": "anthropic", "patterns": ["anthropic-credit-sonnet"]},
+    "tydeus-reviewer": {
+      "family": "google",
+      "patterns": [
+        "tydeus-reviewer"
+      ]
+    },
+    "glm5": {
+      "family": "zhipu",
+      "patterns": [
+        "z-ai/glm*",
+        "zai-org/glm*",
+        "glm*"
+      ]
+    },
+    "qwen38": {
+      "family": "alibaba",
+      "patterns": [
+        "qwen*",
+        "arete*",
+        "coder",
+        "coder-*",
+        "custom.coder",
+        "*-qwen38",
+        "alibaba_*",
+        "zoder:alibaba_*",
+        "custom.alibaba_plan_*"
+      ]
+    },
+    "gemma4-31b": {
+      "family": "google",
+      "patterns": [
+        "gemma*"
+      ]
+    },
+    "muse-glimmer-30b": {
+      "family": "meta",
+      "patterns": [
+        "muse-glimmer*"
+      ]
+    },
+    "devstral-small-2": {
+      "family": "mistral",
+      "patterns": [
+        "devstral*",
+        "codestral*",
+        "mistral*",
+        "mistralai/*"
+      ]
+    },
+    "gpt-oss-20b": {
+      "family": "openai",
+      "patterns": [
+        "gpt-oss*",
+        "gpt-6*",
+        "codex*",
+        "*-codex*"
+      ]
+    },
+    "nemotron-3-ultra-550b-a55b": {
+      "family": "nvidia",
+      "patterns": [
+        "nemotron*",
+        "nvidia/nemotron*"
+      ]
+    },
+    "MiniMax-M3": {
+      "family": "minimax",
+      "patterns": [
+        "minimax*"
+      ]
+    },
+    "MiniMax-M3.1-Flash": {
+      "family": "minimax",
+      "patterns": [
+        "minimax*"
+      ]
+    },
+    "MiniMax-M3.1-Flash-Preview": {
+      "family": "minimax",
+      "patterns": [
+        "minimax*"
+      ],
+      "legacy_alias_of": "MiniMax-M3.1-Flash"
+    },
+    "gpt-6-luna": {
+      "family": "openai",
+      "patterns": [
+        "gpt-6-luna"
+      ]
+    },
+    "gpt-6.1-terra": {
+      "family": "openai",
+      "patterns": [
+        "gpt-6.1-terra"
+      ]
+    },
+    "gpt-6-sol": {
+      "family": "openai",
+      "patterns": [
+        "gpt-6-sol"
+      ]
+    },
+    "gpt-6-astra": {
+      "family": "openai",
+      "patterns": [
+        "gpt-6-astra"
+      ]
+    },
+    "gpt-6.2-sol": {
+      "family": "openai",
+      "patterns": [
+        "gpt-6.2-sol"
+      ]
+    },
+    "gpt-6.2-astra": {
+      "family": "openai",
+      "patterns": [
+        "gpt-6.2-astra"
+      ]
+    },
+    "deepseek-flash": {
+      "family": "deepseek",
+      "patterns": [
+        "deepseek*"
+      ]
+    },
+    "DeepSeek-V4-Flash": {
+      "family": "deepseek",
+      "patterns": [
+        "deepseek-v4-flash"
+      ],
+      "note": "AMD TokenLab, the older V4 weights (2026-11-12): explicit zoder route only"
+    },
+    "DeepSeek-V4.1-Flash": {
+      "family": "deepseek",
+      "patterns": [
+        "deepseek-v4.1-flash"
+      ],
+      "note": "AMD TokenLab strong reviewer route tokenlab-deepseek-v41 (2026-11-12)"
+    },
+    "Qwen3.8-27B": {
+      "family": "alibaba",
+      "patterns": [
+        "qwen3.8-27b"
+      ],
+      "note": "AMD TokenLab route (2026-11-12)"
+    },
+    "Gemma-4-31B-IT": {
+      "family": "google",
+      "patterns": [
+        "gemma-4-31b-it"
+      ],
+      "note": "AMD TokenLab route (2026-11-12)"
+    },
+    "muse-spark-1.3-contributor": {
+      "family": "meta",
+      "patterns": [
+        "muse-spark*"
+      ]
+    },
+    "muse-wonder-1.0": {
+      "family": "meta",
+      "patterns": [
+        "muse-wonder*"
+      ]
+    },
+    "muse-ember-1.0": {
+      "family": "meta",
+      "patterns": [
+        "muse-ember*"
+      ]
+    },
+    "muse-code": {
+      "family": "meta",
+      "patterns": [
+        "muse-code",
+        "musecode"
+      ]
+    },
+    "mimo-v2.6-flash": {
+      "family": "xiaomi",
+      "patterns": [
+        "mimo*"
+      ]
+    },
+    "stepfun-3.5": {
+      "family": "stepfun",
+      "patterns": [
+        "stepfun*"
+      ]
+    },
+    "claude-sonnet-4-6": {
+      "family": "anthropic",
+      "patterns": [
+        "claude*",
+        "anthropic/*"
+      ]
+    },
+    "grok-4.7": {
+      "family": "xai",
+      "patterns": [
+        "grok*",
+        "xai/grok*"
+      ]
+    },
+    "gemini": {
+      "family": "google",
+      "patterns": [
+        "gemini*",
+        "google/gemini*"
+      ]
+    }
+  },
+  "retired": {
+    "gemma4-31b": "Local retirement 2026-11-20: no fleet host serves gemma4-31b; CERBERUS serves cerberus-reviewer (Muse Glimmer). Not selectable because its model-bands row has roles_allowed=[]; this map has no reader."
+  }
+}

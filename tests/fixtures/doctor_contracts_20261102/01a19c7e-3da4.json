@@ -1,0 +1,228 @@
+{
+ "base_branch": "kb/amd64-74-20261102",
+ "claimed_model": "deepseek-flash",
+ "head_branch": "hv/k74a-buildsh-series-20261031",
+ "id": "01a19c7e-3da4-7ef0-b805-8cbaac396067",
+ "kind": "build:zeroclaw",
+ "parent_job_id": null,
+ "project": "amd64-kernel-t2",
+ "repo": "amd64-kernel-t2",
+ "result": {
+  "auto_review_job_id": "01a19cf9-6d06-729f-985d-2814fcb285f1",
+  "base_sha": "378d0d6087a6346134dd63f59716a910027791f0",
+  "branch": "hv/k74a-buildsh-series-20261031",
+  "commits": [
+   "7948c8cfad1a68c59dc09fd516061f9cf609958c",
+   "e97e867243636ea1f8fe4f3f8a2909debcd85717",
+   "8fbaaba72ea6fe4d7d7fa60caa351ea000ec0da1",
+   "ba8a529b6fab26fc9295ec8b47e2a3163efd36db",
+   "68d7c33ce7e77ba336de71662b5a701baf20bf8c"
+  ],
+  "files_changed": [
+   "build.sh",
+   "build_in_docker.sh",
+   "scripts/line-series.sh",
+   "tests/buildsh_line_series_test.sh",
+   "tests/line_series_test.sh"
+  ],
+  "head_sha": "7948c8cfad1a68c59dc09fd516061f9cf609958c",
+  "hive_reviews": [
+   {
+    "elapsed_s": 18,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b",
+    "review_text": "<redacted>",
+    "reviewed_at": 1793626916.8287673
+   },
+   {
+    "model": "cerberus-reviewer",
+    "source": "zoder_verdict",
+    "stage": "delivery",
+    "verdict": "approve"
+   }
+  ],
+  "models": {
+   "author": "deepseek-flash",
+   "observed_reviewers": [
+    "nvidia/nemotron-3-ultra-550b-a55b"
+   ],
+   "reviewers": [
+    "cerberus-reviewer"
+   ],
+   "reviewers_source": "zoder_verdict",
+   "source": "ledger"
+  },
+  "needs_review": true,
+  "pushed": true,
+  "remote_sha": "7948c8cfad1a68c59dc09fd516061f9cf609958c",
+  "remote_verified": true,
+  "review_state": {
+   "adopted_from": "legacy-needs-review:review_did_not_approve",
+   "adopted_head": "7948c8cfad1a68c59dc09fd516061f9cf609958c",
+   "approved": {
+    "approved_sha": "b815e5df28c459436e91bcb9695323eb216968ad",
+    "at": 1793650334.5296183,
+    "basis": "verdict_only",
+    "head_sha": "7948c8cfad1a68c59dc09fd516061f9cf609958c",
+    "review_job_id": "01a19ddf-e56c-79fe-a9c0-9e90c524e08e",
+    "reviewers": [
+     "cerberus-reviewer"
+    ],
+    "verdict_only_descendant": true
+   },
+   "approved_mergeable": {
+    "approved_sha": "b815e5df28c459436e91bcb9695323eb216968ad",
+    "at": 1793650334.5296183,
+    "basis": "verdict_only",
+    "head_sha": "7948c8cfad1a68c59dc09fd516061f9cf609958c",
+    "review_job_id": "01a19ddf-e56c-79fe-a9c0-9e90c524e08e",
+    "reviewers": [
+     "cerberus-reviewer"
+    ],
+    "verdict_only_descendant": true
+   },
+   "attempt": 3,
+   "author": "deepseek-flash",
+   "author_family": "deepseek",
+   "claimed_failure": "review_failed",
+   "consumed_auto_review_job_id": "01a19cf9-6d06-729f-985d-2814fcb285f1",
+   "last_failure": null,
+   "max_attempts": 3,
+   "next_attempt_at": null,
+   "parked_reason": null,
+   "rearm_count": 1,
+   "review_head_match": {
+    "action": "merge pass may merge the delivered head",
+    "at": 1793650334.5296183,
+    "files": [
+     "REVIEW_VERDICT_hv-k74a-buildsh-series-20261031.json"
+    ],
+    "newer_work": false,
+    "ok_for_tip": true,
+    "reason": "approved at b815e5df28c459436e91bcb9695323eb216968ad (verdict-only descendant of 7948c8cfad1a68c59dc09fd516061f9cf609958c)",
+    "reviewed": "b815e5df28c459436e91bcb9695323eb216968ad",
+    "tip": "7948c8cfad1a68c59dc09fd516061f9cf609958c",
+    "verdict": "verdict_only"
+   },
+   "review_job_id": null,
+   "review_kind": "review:build:zeroclaw-20261102",
+   "review_model": "tydeus-reviewer",
+   "review_route": "tydeus-reviewer",
+   "state": "approved_mergeable",
+   "strong_review": {
+    "abandoned": [],
+    "attempt": 2,
+    "family": "meta",
+    "head": "7948c8cfad1a68c59dc09fd516061f9cf609958c",
+    "job_id": "01a19dee-ca3f-782b-ac4b-a5531aabbd1e",
+    "max_attempts": 6,
+    "model": "muse-spark-1.3",
+    "next_attempt_at": null,
+    "requested_at": 1793651033.779195,
+    "route": "meta-muse",
+    "state": "requested",
+    "tried": [
+     {
+      "at": 1793650411.3758948,
+      "detail": "<redacted>",
+      "failure": "loop_unresolved",
+      "family": "meta",
+      "how": "substituted",
+      "job_id": "01a19de3-2bf2-71df-a737-1df5596eb919",
+      "model_id": "muse-spark-1.3",
+      "ran_as": "MiniMax-M3"
+     }
+    ],
+    "updated_at": 1793651033.779195
+   },
+   "tried": [
+    {
+     "at": 1793629233.177402,
+     "failure": "review_reported",
+     "family": "nvidia",
+     "model_id": "nvidia/nemotron-3-ultra-550b-a55b"
+    },
+    {
+     "at": 1793629233.1444325,
+     "failure": "review_submitted",
+     "family": "meta",
+     "model_id": "muse-spark-1.3"
+    },
+    {
+     "at": 1793633125.1873517,
+     "failure": "review_failed",
+     "family": "meta",
+     "model_id": "muse-spark-1.3"
+    },
+    {
+     "at": 1793634954.3552408,
+     "failure": "review_submitted",
+     "family": "openai",
+     "model_id": "cerberus-reviewer"
+    },
+    {
+     "at": 1793642230.0251474,
+     "failure": "review_submitted",
+     "family": "minimax",
+     "model_id": "MiniMax-M3"
+    },
+    {
+     "at": 1793642363.9224925,
+     "failure": "review_failed",
+     "family": "minimax",
+     "model_id": "MiniMax-M3"
+    },
+    {
+     "at": 1793642430.5728536,
+     "failure": "review_submitted",
+     "family": "zhipu",
+     "model_id": "z-ai/glm-5.3"
+    },
+    {
+     "at": 1793643367.6084838,
+     "failure": "review_failed",
+     "family": "zhipu",
+     "model_id": "z-ai/glm-5.3"
+    },
+    {
+     "at": 1793645213.6325855,
+     "failure": "review_submitted",
+     "family": "minimax",
+     "model_id": "MiniMax-M3"
+    },
+    {
+     "at": 1793646398.9552526,
+     "failure": "review_failed",
+     "family": "minimax",
+     "model_id": "MiniMax-M3"
+    },
+    {
+     "at": 1793650058.3031268,
+     "failure": "review_submitted",
+     "family": "google",
+     "model_id": "tydeus-reviewer"
+    }
+   ],
+   "updated_at": 1793651033.779195
+  },
+  "reviewer": {
+   "model": "cerberus-reviewer",
+   "models": [
+    "cerberus-reviewer"
+   ],
+   "source": "zoder_verdict",
+   "verdict": "approve"
+  },
+  "verdict": {
+   "approved_sha": "b815e5df28c459436e91bcb9695323eb216968ad",
+   "basis": "verdict_only",
+   "head_sha": "7948c8cfad1a68c59dc09fd516061f9cf609958c",
+   "reviewers": [
+    {
+     "model": "cerberus-reviewer",
+     "verdict": "approve"
+    }
+   ]
+  }
+ },
+ "status": "needs-review"
+}

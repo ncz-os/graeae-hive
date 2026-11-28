@@ -1,0 +1,14 @@
+{
+  "source": "hive/cp/disposition.py facts_for / RowFacts, 2026-11-11 (row 23 supersede port)",
+  "note": "the superseded-by-merged facts the loop engine closes with; doctor_autonomy.decide _not_pushed supersede parity",
+  "facts": [
+    {"head_merged_into_target": true, "newer_row_state": "merged", "superseded_by_job": "j9"},
+    {"head_merged_into_target": true, "newer_row_state": "deployed", "superseded_by_job": "j9"},
+    {"head_merged_into_target": true, "newer_row_state": "closed", "superseded_by_job": "j9"},
+    {"newer_row_landed": true, "superseded_by_landed_job": "j9", "superseded_by_sha": "deadbeef", "repo_class": "kernel"},
+    {"newer_row_landed": true, "superseded_by_landed_job": "j9", "superseded_by_sha": "deadbeef", "repo_class": "image"},
+    {"head_merged_into_target": false, "superseded_by_job": "j9"},
+    {"newer_row_landed": true, "superseded_by_landed_job": "j9", "superseded_by_sha": "deadbeef", "repo_class": "normal"},
+    {"newer_row_landed": true, "superseded_by_landed_job": "j9", "repo_class": "kernel"}
+  ]
+}

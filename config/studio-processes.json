@@ -1,0 +1,11 @@
+{"groups": [
+  {"name":"freebuff","label":"FREEBUFF","kind":"seat","expected":true,"match":["(?:^|[/ ])fbseat\\.py(?: |$)"],"tmux_session":"freebuff"},
+  {"name":"agy","label":"AGY","kind":"seat","expected":true,"match":["(?:^|[/ ])agyseat\\.py(?: |$)"]},
+  {"name":"seatreview","label":"SEATREVIEW","kind":"seat","match":["(?:^|[/ ])seatreview\\.py(?: |$)"]},
+  {"name":"feeders","label":"FEEDERS","kind":"daemon","match":["(?:^|[/ ])(?:fbfeed|keeper|tydeus_keeper)\\.py(?: |$)"]},
+  {"name":"claude","label":"CLAUDE","kind":"agent","match":["^(?:\\S*/)?claude(?: |$)"]},
+  {"name":"codex","label":"CODEX","kind":"agent","match":["^(?:\\S*/)?codex +exec(?: |$)"]},
+  {"name":"opencode","label":"OPENCODE","kind":"agent","match":["^(?:\\S*/)?opencode(?: |$)"]},
+  {"name":"heartbeats","label":"HEARTBEATS","kind":"daemon","match":["(?:^|[/ ])hb2?\\.sh(?: |$)"]},
+  {"name":"browser-free","label":"BROWSER-FREE","kind":"tool","match":["^(?:\\S*/)?(?:tiiny|rsync|scp)(?: |$)"]}
+]}

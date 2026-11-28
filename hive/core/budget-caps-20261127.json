@@ -1,0 +1,101 @@
+{
+ "_note": "Operator-set caps for the bus budget reservation (2026-11-27). Effective cap per call = min(fleet remaining, provider remaining). Money amounts in USD. Never derive remaining budget from zoder ledger cost_usd.",
+ "fleet": {
+  "ceiling_usd": 200,
+  "window": "week",
+  "warn_at_pct": 70,
+  "counts_toward_ceiling": "new metered API spend paid with real money only (operator 2026-11-27)",
+  "excluded_from_ceiling": [
+   "subscriptions and plans: MiniMax, Alibaba, Muse Code, Codex/ChatGPT seats",
+   "prepaid or granted credits: Anthropic credit ($185), OpenAI API grant ($100)",
+   "free routes: EIH, local models"
+  ]
+ },
+ "providers": {
+  "deepseek-direct": {
+   "kind": "metered",
+   "balance_source": "console balance API",
+   "status": "live: balance $94.75 on 2026-11-27 (console API /user/balance, topped_up $94.75, granted $0)",
+   "peak_window_gate": "deepseek-window.py",
+   "balance_usd_2026_11_27": 94.75,
+   "cap_rule": "live balance (GET https://api.deepseek.com/user/balance) only; no separate monthly ceiling (operator 2026-11-27); the fleet weekly ceiling still applies",
+   "peak_pricing": "reserve peak-window calls (01-04 and 06-10 UTC Mon-Fri) at 2x",
+   "counts_toward_fleet_ceiling": true
+  },
+  "anthropic-credit": {
+   "kind": "prepaid",
+   "credit_start_usd": 185.0,
+   "credit_start_date": "2026-11-27",
+   "soft_daily_usd": 20,
+   "hard_stop_remaining_usd": 10,
+   "warn_remaining_usd": 60,
+   "remaining_source": "~/anthropic-credit/usage.jsonl estimate; Console is the record",
+   "family_rule": "never reviews Claude-authored work",
+   "counts_toward_fleet_ceiling": false,
+   "own_cap_only": "limited by its own credit remaining/expiry, never by the fleet ceiling"
+  },
+  "openai-api-credit": {
+   "kind": "prepaid",
+   "grant_usd": 100,
+   "expires": "2026-12-26",
+   "ladder": "burn before expiry; high-stakes review and hard lane only; never unit tests; operator OK per use outside the Codex ladder",
+   "family_rule": "OpenAI-authored work gets a non-OpenAI reviewer",
+   "counts_toward_fleet_ceiling": false,
+   "own_cap_only": "limited by its own credit remaining/expiry, never by the fleet ceiling"
+  },
+  "mimo-direct": {
+   "kind": "prepaid",
+   "credit_usd": 50,
+   "fleet_backstop_usd": 40,
+   "gate": "only while MiniMax weekly window is spent; daily credit budget",
+   "never_reviews": true,
+   "counts_toward_fleet_ceiling": true
+  },
+  "meta-muse-api": {
+   "kind": "metered",
+   "ceiling_usd": 0,
+   "until": "2026-12-01",
+   "reason": "operator stop after a $30 bill; Muse Code (plan) unaffected",
+   "counts_toward_fleet_ceiling": true
+  },
+  "eih": {
+   "kind": "free",
+   "ceiling_usd": 0,
+   "counts_toward_fleet_ceiling": false
+  },
+  "minimax-plan": {
+   "kind": "plan",
+   "note": "windows (5 h + weekly), not dollars; gate with minimax-quota.py",
+   "counts_toward_fleet_ceiling": false
+  },
+  "alibaba-plan": {
+   "kind": "plan",
+   "note": "quota exhausted until 2026-12-17T16:00Z; flat credits, not dollars",
+   "counts_toward_fleet_ceiling": false
+  },
+  "muse-code-plan": {
+   "kind": "plan",
+   "note": "5 h + weekly windows; muse-quota.py",
+   "counts_toward_fleet_ceiling": false
+  }
+ },
+ "unknown_price": "treat as the model's maximum registry price; if no price at all, refuse the reservation",
+ "park_reason": "awaiting budget reservation",
+ "dashboard": {
+  "requirement": "operator 2026-11-27: if weekly spend exceeds the $200 fleet ceiling, the dashboard shows a warning",
+  "levels": {
+   "amber": "counted spend + open counted reservations >= 70% of the ceiling ($140)",
+   "red": ">= 100% ($200): banner on every page"
+  },
+  "show": [
+   "week-to-date spend vs ceiling",
+   "credits and plans shown separately, not summed into the ceiling",
+   "open reservations",
+   "jobs parked as 'awaiting budget reservation' with count",
+   "per-provider remaining (DeepSeek live balance, credits, expiry dates)",
+   "which providers are over their own cap"
+  ],
+  "note": "Spend outside the bus (orchestrator calls, Codex plugin, hand-run reviews) must be counted from provider data (DeepSeek balance delta, Anthropic/OpenAI console numbers entered by the operator), so the warning can fire even when the bus never reserved the money.",
+  "alert": "the over-ceiling state also posts a bus alert so a person sees it without opening the dashboard"
+ }
+}

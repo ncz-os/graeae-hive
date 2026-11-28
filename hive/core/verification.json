@@ -1,0 +1,14 @@
+{
+  "_doc": [
+    "Per-repo verification kind (operator 2026-11-02). Read by the doctor (gates) and available to the merge pass.",
+    "kind: python | rust | shell (the hive-verifier suites, hive_verifier.SUITES) or none.",
+    "none needs a justification: the doctor records the gates as not applicable with that text and never asks the verifier.",
+    "A repo listed nowhere is unknown: the verifier answers 'no suite known' and the gates stay unknown."
+  ],
+  "repos": {
+    "amd64-kernel-t2": {
+      "kind": "none",
+      "justification": "kernel patch series: verified by the kernel acceptance gates on the build hosts (build, package, KVM boot gate), not by a unit suite"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+# Repo-level review sizing override.
+#
+# The characterisation test file for hive/cp/placer.py is a single ~40 KB
+# hunk.  At the fleet default of 9 KB per hunk the chunker splits it into
+# seven parts, each of which begins or ends in the middle of a test
+# function.  The chunk-blind reviewer model (gemma-4-26B) then misreads
+# the boundary as an "incomplete test function" or "undefined import" and
+# returns request_changes with false positives.
+#
+# Raising the per-hunk cap to 45 000 bytes puts the whole file in a single
+# chunk so the model sees every function whole.  The cap is still far
+# below the 400 000-byte total-diff limit, so no other diff in this repo
+# is affected.
+
+[review]
+max_hunk_bytes = 45000

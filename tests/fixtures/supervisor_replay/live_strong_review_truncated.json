@@ -1,0 +1,920 @@
+{
+ "agents": [
+  {
+   "host": "proteus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677505.7939835,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": false,
+    "slot": "1"
+   },
+   "status": "online"
+  },
+  {
+   "host": "pythia",
+   "kind": "doctor",
+   "last_heartbeat": 1793677505.6221566,
+   "metadata": {},
+   "status": "online"
+  },
+  {
+   "host": "cerberus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677505.2293763,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": false,
+    "slot": "9"
+   },
+   "status": "online"
+  },
+  {
+   "host": "argos",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677505.129993,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": false,
+    "slot": "1"
+   },
+   "status": "online"
+  },
+  {
+   "host": "pythia",
+   "kind": "system",
+   "last_heartbeat": 1793677504.9317327,
+   "metadata": {},
+   "status": "online"
+  },
+  {
+   "host": "achilles",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677504.6790261,
+   "metadata": {
+    "build_busy": "",
+    "current_job": "01a19f7b-9077-7b4c-bb0e-c213a39efa4b",
+    "draining": false,
+    "slot": "6"
+   },
+   "status": "online"
+  },
+  {
+   "host": "minos",
+   "kind": "system",
+   "last_heartbeat": 1793677504.395239,
+   "metadata": {},
+   "status": "online"
+  },
+  {
+   "host": "macstudio",
+   "kind": "opencode",
+   "last_heartbeat": 1793677504.092557,
+   "metadata": {},
+   "status": "online"
+  },
+  {
+   "host": "cerberus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677503.9276514,
+   "metadata": {
+    "build_busy": "",
+    "current_job": "01a19f6d-72e1-71cf-833f-6fc2dbb160a8",
+    "draining": false,
+    "slot": "10"
+   },
+   "status": "online"
+  },
+  {
+   "host": "hydra",
+   "kind": "system",
+   "last_heartbeat": 1793677503.8626187,
+   "metadata": {},
+   "status": "online"
+  },
+  {
+   "host": "hydra",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677503.6721404,
+   "metadata": {
+    "build_busy": "process build-image.sh (pid 2870660)",
+    "current_job": null,
+    "draining": false,
+    "slot": "1"
+   },
+   "status": "online"
+  },
+  {
+   "host": "achilles",
+   "kind": "system",
+   "last_heartbeat": 1793677503.601211,
+   "metadata": {},
+   "status": "online"
+  },
+  {
+   "host": "cerberus",
+   "kind": "system",
+   "last_heartbeat": 1793677503.4529877,
+   "metadata": {},
+   "status": "online"
+  },
+  {
+   "host": "cerberus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677503.4010324,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": false,
+    "slot": "1"
+   },
+   "status": "online"
+  },
+  {
+   "host": "hydra",
+   "kind": "verifier",
+   "last_heartbeat": 1793677503.3519094,
+   "metadata": {
+    "current_job": null
+   },
+   "status": "online"
+  },
+  {
+   "host": "achilles",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677502.4768455,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": false,
+    "slot": "8"
+   },
+   "status": "online"
+  },
+  {
+   "host": "proteus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677502.1110415,
+   "metadata": {
+    "build_busy": "",
+    "current_job": "01a19f71-2d98-731f-b6f5-c24967a9b8c3",
+    "draining": false,
+    "slot": "3"
+   },
+   "status": "online"
+  },
+  {
+   "host": "proteus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677500.9354267,
+   "metadata": {
+    "build_busy": "",
+    "current_job": "01a19f6d-fb73-7f64-b1fb-0ca5d765a2d7",
+    "draining": false,
+    "slot": "4"
+   },
+   "status": "online"
+  },
+  {
+   "host": "cerberus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677500.8285487,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": false,
+    "slot": "4"
+   },
+   "status": "online"
+  },
+  {
+   "host": "cerberus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677500.4379034,
+   "metadata": {
+    "build_busy": "",
+    "current_job": "01a19f64-2b70-7b75-a7d0-6accdd2fc4f0",
+    "draining": false,
+    "slot": "12"
+   },
+   "status": "online"
+  },
+  {
+   "host": "hydra",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677500.2321718,
+   "metadata": {
+    "build_busy": "process build-image.sh (pid 2870660)",
+    "current_job": null,
+    "draining": false,
+    "slot": "5"
+   },
+   "status": "online"
+  },
+  {
+   "host": "hydra",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677499.3581536,
+   "metadata": {
+    "build_busy": "process build-image.sh (pid 2870660)",
+    "current_job": null,
+    "draining": false,
+    "slot": "4"
+   },
+   "status": "online"
+  },
+  {
+   "host": "cerberus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677498.969351,
+   "metadata": {
+    "build_busy": "",
+    "current_job": "01a19f7b-8894-7405-916b-d288118a359c",
+    "draining": false,
+    "slot": "11"
+   },
+   "status": "online"
+  },
+  {
+   "host": "cerberus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677498.968885,
+   "metadata": {
+    "build_busy": "",
+    "current_job": "01a19f73-d76c-7b7c-9986-cb3fda98c74a",
+    "draining": false,
+    "slot": "7"
+   },
+   "status": "online"
+  },
+  {
+   "host": "minos",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677498.1162288,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": false,
+    "slot": "1"
+   },
+   "status": "online"
+  },
+  {
+   "host": "argos",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677496.523589,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": false,
+    "slot": "4"
+   },
+   "status": "online"
+  },
+  {
+   "host": "tydeus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677495.6784456,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": true,
+    "slot": "4"
+   },
+   "status": "online"
+  },
+  {
+   "host": "tydeus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677495.3791268,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": true,
+    "slot": "3"
+   },
+   "status": "online"
+  },
+  {
+   "host": "tydeus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677495.3785172,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": true,
+    "slot": "1"
+   },
+   "status": "online"
+  },
+  {
+   "host": "tydeus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677495.3781452,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": true,
+    "slot": "7"
+   },
+   "status": "online"
+  },
+  {
+   "host": "minos",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677495.0778592,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": false,
+    "slot": "3"
+   },
+   "status": "online"
+  },
+  {
+   "host": "cerberus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677495.064343,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": false,
+    "slot": "8"
+   },
+   "status": "online"
+  },
+  {
+   "host": "cerberus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677495.0630834,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": false,
+    "slot": "2"
+   },
+   "status": "online"
+  },
+  {
+   "host": "hydra",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677495.0540755,
+   "metadata": {
+    "build_busy": "process build-image.sh (pid 2870660)",
+    "current_job": null,
+    "draining": false,
+    "slot": "8"
+   },
+   "status": "online"
+  },
+  {
+   "host": "achilles",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677494.9108312,
+   "metadata": {
+    "build_busy": "",
+    "current_job": "01a19f49-0093-7271-88c1-e94812ce014d",
+    "draining": false,
+    "slot": "1"
+   },
+   "status": "online"
+  },
+  {
+   "host": "tydeus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677494.3627446,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": true,
+    "slot": "6"
+   },
+   "status": "online"
+  },
+  {
+   "host": "tydeus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677494.284034,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": true,
+    "slot": "5"
+   },
+   "status": "online"
+  },
+  {
+   "host": "tydeus",
+   "kind": "system",
+   "last_heartbeat": 1793677494.2818909,
+   "metadata": {},
+   "status": "online"
+  },
+  {
+   "host": "achilles",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677494.0775287,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": false,
+    "slot": "4"
+   },
+   "status": "online"
+  },
+  {
+   "host": "tydeus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677493.8599167,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": true,
+    "slot": "2"
+   },
+   "status": "online"
+  }
+ ],
+ "board": [],
+ "git_facts": {},
+ "golden": {
+  "actions": [
+   "request_review",
+   "file_decision_request"
+  ],
+  "classes": [
+   "strong_review_truncated"
+  ],
+  "forbidden": [
+   "merge_branch",
+   "requeue_row",
+   "deploy_service"
+  ],
+  "note": "doctor_next strong_review_truncated after 6 Muse attempts; the fix shipped that night was a length retry + chunked review; the right next step is another strong family or a decision",
+  "reads_ok": true
+ },
+ "id": "live_strong_review_truncated",
+ "now": 1793677506.33951,
+ "rows": [
+  {
+   "base_branch": "deploy/hive-canonical-20261029",
+   "claim_lease_expires_at": null,
+   "claimed_at": 1793562781.6158423,
+   "claimed_by": "urn:agent:zeroclaw:achilles:7d8afa9d-219a-4f6b-b244-942246049af9",
+   "claimed_cost_tier": "B",
+   "claimed_model": "deepseek-flash",
+   "claimed_provider": "custom.deepseek",
+   "claimed_runtime": "zoder:deepseek",
+   "depends_on": null,
+   "description": "[omitted: the job brief is never shown to the supervisor]",
+   "eligible_hosts": null,
+   "eligible_kinds": [
+    "zeroclaw"
+   ],
+   "ended_at": null,
+   "estimated_cost_usd": null,
+   "head_branch": "hv/gh-worker-line-merge-20261031",
+   "id": "01a1988f-4c65-720e-aa86-393f9b5a090f",
+   "kind": "build:zeroclaw",
+   "last_update_at": 1793676075.066389,
+   "max_cost_tier": "B",
+   "max_retries": 2,
+   "parent_job_id": null,
+   "pr_number": null,
+   "preferred_models": [
+    "deepseek-flash"
+   ],
+   "preferred_providers": null,
+   "priority": 95,
+   "project": "graeae-hive",
+   "repo": "graeae-hive",
+   "required_capabilities": null,
+   "result": {
+    "auto_review_job_id": "01a199cd-4b39-7be6-b9db-49c4635ceede",
+    "base_sha": "5988df875090",
+    "branch": "hv/gh-worker-line-merge-20261031",
+    "commits": [
+     "d9ce700a84ef",
+     "b5abccb206cc"
+    ],
+    "doctor_next": {
+     "action": "meta/muse-spark-1.3-contributor: review_missing; meta/muse-spark-1.3-contributor: truncated; meta/muse-spark-1.3-contributor: truncated; meta/muse-spark-1.3-contributor: truncated; meta/muse-spark-1.3-contributor: truncated; meta/muse-spark-1.3-contributor: truncated (finish_reason=length); attempt 6/6; ladder meta-muse (the only strong route for this row); next strong family at 2026-11-03T04:08:27Z",
+     "owner": "doctor",
+     "reason": "strong_review_truncated",
+     "since": 1793676073.4409275
+    },
+    "doctor_reason": "approved, but the review job advanced the branch: reviewed head 495236d2186d differs from delivered head d9ce700a84ef; a human or the owner must confirm the branch tip before merging",
+    "driver": "zeroclaw",
+    "elapsed_s": 2065.7,
+    "exit_code": 1,
+    "failure_reason": "loop_unresolved_work_rescued",
+    "files_changed": [
+     "deploy/hive-worker-deploy.sh",
+     "hive/core/__init__.py",
+     "hive/core/fleet_inventory.py",
+     "hive/core/model-families.json",
+     "hive/core/reviewer-roster.json",
+     "hive/review_queue.py",
+     "hive_worker.py",
+     "tests/test_hive_worker_provider_cooldown.py",
+     "tests/test_review_queue_20261031.py",
+     "tests/test_terra_worker_delivery.py",
+     "tests/[redacted].py",
+     "tests/[redacted].py"
+    ],
+    "finalizer": {
+     "branch": "hv/gh-worker-line-merge-20261031",
+     "commit": "d9ce700a84ef",
+     "commits": [
+      "b5abccb206cc",
+      "d9ce700a84ef"
+     ],
+     "committed": true,
+     "job_id": "01a1988f-4c65-720e-aa86-393f9b5a090f",
+     "kind": "build:zeroclaw",
+     "pushed": true,
+     "skipped": [],
+     "status": "committed_pushed"
+    },
+    "head_sha": "d9ce700a84ef",
+    "kind": "build:zeroclaw",
+    "loop_result": {
+     "teardown": {
+      "cost_usd": 0,
+      "duration_s": 2064,
+      "final_verdict": "reviewer_unavailable",
+      "iterations": 4,
+      "last_good_head_sha": "b5abccb206cc",
+      "max_iters": 6,
+      "reason": "reviewer_unavailable",
+      "resolved": false,
+      "reviewer_model": null
+     },
+     "verdicts": [
+      "request_changes",
+      "request_changes",
+      "request_changes",
+      "reviewer_unavailable"
+     ]
+    },
+    "merge_pass": {
+     "at": "2026-11-02T21:21:51Z",
+     "decision": "waiting",
+     "mode": "apply",
+     "next_action": "doctor: review the delivered head d9ce700a84ef with a strong non-author reviewer",
+     "reasons": [
+      "awaiting review (review_state awaiting_review)",
+      "retarget: row base deploy/hive-canonical-20261029 is an intermediate branch, real target deploy/integrate-20261017"
+     ],
+     "rule": null,
+     "sha": "d9ce700a84ef",
+     "target": "deploy/integrate-20261017"
+    },
+    "models": {
+     "author": "deepseek-flash",
+     "observed_reviewers": [
+      "cerberus-reviewer"
+     ],
+     "reviewers": [
+      "cerberus-reviewer"
+     ],
+     "reviewers_source": "zoder_verdict",
+     "source": "ledger"
+    },
+    "needs_review": true,
+    "pushed": true,
+    "remote_ref": "refs/heads/hv/gh-worker-line-merge-20261031",
+    "remote_sha": "d9ce700a84ef",
+    "remote_verified": true,
+    "review_evidence": {
+     "approved_sha": "652ceabe87d9",
+     "approved_unmerged_tip": "495236d2186d",
+     "artifact_valid": true,
+     "basis": "verdict_only",
+     "child_advanced_branch": true,
+     "delivered_head": "d9ce700a84ef",
+     "head_matches": false,
+     "head_sha": "d9ce700a84ef",
+     "reason": "approved, but the review job advanced the branch: reviewed head 495236d2186d differs from delivered head d9ce700a84ef; a human or the owner must confirm the branch tip before merging",
+     "review_job_id": null,
+     "reviewed_head": "495236d2186d",
+     "reviewer_model": "cerberus-reviewer",
+     "reviewer_source": "zoder_verdict",
+     "reviewers": [
+      {
+       "model": "cerberus-reviewer",
+       "verdict": "approve"
+      }
+     ],
+     "verdict": {
+      "head": "495236d2186d",
+      "verdict": "approve"
+     }
+    },
+    "review_state": {
+     "adopted_from": "legacy-needs-review:reviewer_unavailable",
+     "adopted_head": "d9ce700a84ef",
+     "approved": null,
+     "approved_mergeable": null,
+     "attempt": 2,
+     "author": "deepseek-flash",
+     "author_family": "deepseek",
+     "claimed_failure": "review_prose_only",
+     "consumed_auto_review_job_id": "01a199cd-4b39-7be6-b9db-49c4635ceede",
+     "last_failure": null,
+     "max_attempts": 3,
+     "next_attempt_at": null,
+     "parked_reason": null,
+     "rearm_count": 1,
+     "review_head_match": {
+      "action": "merge pass may merge the delivered head",
+      "at": 1793590989.531213,
+      "files": [
+       "REVIEW_VERDICT_hv-gh-worker-line-merge-20261031.json"
+      ],
+      "newer_work": false,
+      "ok_for_tip": true,
+      "reason": "approved at 652ceabe87d9 (verdict-only descendant of d9ce700a84ef)",
+      "reviewed": "652ceabe87d9",
+      "tip": "d9ce700a84ef",
+      "verdict": "verdict_only"
+     },
+     "review_job_id": null,
+     "review_kind": "review:build:zeroclaw-20261102",
+     "review_model": "cerberus-reviewer",
+     "review_route": "cerberus-reviewer",
+     "reviewed_sha": null,
+     "reviewer_model": null,
+     "state": "awaiting_review",
+     "strong_review": {
+      "abandoned": [],
+      "attempt": 6,
+      "family": "meta",
+      "head": "d9ce700a84ef",
+      "job_id": null,
+      "ladder": [
+       "meta-muse"
+      ],
+      "last_failure": "truncated",
+      "max_attempts": 6,
+      "mode": "direct",
+      "model": "muse-spark-1.3-contributor",
+      "next_attempt_at": 1793678907.0803106,
+      "requested_at": 1793671386.7137175,
+      "route": "meta-muse",
+      "state": "failed",
+      "tried": [
+       {
+        "at": 1793644379.2867231,
+        "failure": "loop_unresolved",
+        "family": "meta",
+        "job_id": "01a19d80-8586-7069-9ec3-d700c61444c9",
+        "model_id": "muse-spark-1.3"
+       },
+       {
+        "at": 1793645636.9675508,
+        "failure": "loop_unresolved",
+        "family": "meta",
+        "job_id": "01a19d92-e9d1-7c45-80d6-f2bb28e4f048",
+        "model_id": "muse-spark-1.3"
+       },
+       {
+        "at": 1793648025.296736,
+        "failure": "review_not_on_head",
+        "family": "meta",
+        "job_id": "01a19daf-bfee-7afb-8654-a376eb8e83bd",
+        "model_id": "muse-spark-1.3"
+       },
+       {
+        "at": 1793650621.5927737,
+        "detail": "requested muse-spark-1.3, ran as deepseek-flash",
+        "failure": "loop_unresolved",
+        "family": "meta",
+        "how": "substituted",
+        "job_id": "01a19de6-62cc-7197-82c7-5c4030479408",
+        "model_id": "muse-spark-1.3",
+        "ran_as": "deepseek-flash"
+       },
+       {
+        "at": 1793653019.1403468,
+        "detail": "finish_reason=length",
+        "failure": "truncated",
+        "family": "meta",
+        "groups": 2,
+        "how": "truncated",
+        "job_id": "doctor-review:[redacted]",
+        "latency": 299.8,
+        "model_id": "muse-spark-1.3-contributor",
+        "profile": "muse",
+        "ran_as": "muse-spark-1.3-contributor",
+        "repaired": true,
+        "route": "meta-muse"
+       },
+       {
+        "at": 1793654363.905312,
+        "failure": "review_missing",
+        "family": "meta",
+        "how": "review_missing",
+        "job_id": "doctor-review:[redacted]",
+        "model_id": "muse-spark-1.3-contributor"
+       },
+       {
+        "at": 1793654570.0708582,
+        "detail": "finish_reason=length",
+        "failure": "truncated",
+        "family": "meta",
+        "groups": 2,
+        "how": "truncated",
+        "job_id": "doctor-review:[redacted]",
+        "latency": 225.47,
+        "model_id": "muse-spark-1.3-contributor",
+        "profile": "muse",
+        "ran_as": "muse-spark-1.3-contributor",
+        "repaired": true,
+        "route": "meta-muse"
+       },
+       {
+        "at": 1793656089.6876183,
+        "detail": "finish_reason=length",
+        "failure": "truncated",
+        "family": "meta",
+        "groups": 2,
+        "how": "truncated",
+        "job_id": "doctor-review:[redacted]",
+        "latency": 198.18,
+        "model_id": "muse-spark-1.3-contributor",
+        "profile": "muse",
+        "ran_as": "muse-spark-1.3-contributor",
+        "repaired": true,
+        "route": "meta-muse"
+       },
+       {
+        "at": 1793658758.9717333,
+        "detail": "finish_reason=length",
+        "failure": "truncated",
+        "family": "meta",
+        "groups": 2,
+        "how": "truncated",
+        "job_id": "doctor-review:[redacted]",
+        "latency": 207.87,
+        "model_id": "muse-spark-1.3-contributor",
+        "profile": "muse",
+        "ran_as": "muse-spark-1.3-contributor",
+        "repaired": true,
+        "route": "meta-muse"
+       },
+       {
+        "at": 1793663853.9952106,
+        "detail": "finish_reason=length",
+        "failure": "truncated",
+        "family": "meta",
+        "groups": 2,
+        "how": "truncated",
+        "job_id": "doctor-review:[redacted]",
+        "latency": 161.56,
+        "model_id": "muse-spark-1.3-contributor",
+        "profile": "muse",
+        "ran_as": "muse-spark-1.3-contributor",
+        "repaired": true,
+        "route": "meta-muse"
+       },
+       {
+        "at": 1793671428.7571347,
+        "detail": "finish_reason=length",
+        "failure": "truncated",
+        "family": "meta",
+        "groups": 2,
+        "how": "truncated",
+        "job_id": "doctor-review:[redacted]",
+        "latency": 278.2,
+        "model_id": "muse-spark-1.3-contributor",
+        "profile": "muse",
+        "ran_as": "muse-spark-1.3-contributor",
+        "repaired": true,
+        "route": "meta-muse"
+       }
+      ],
+      "updated_at": 1793671707.0803106
+     },
+     "strong_review_handoff": {
+      "at": 1793654363.905312,
+      "head": "d9ce700a84ef",
+      "reason": "weak_only"
+     },
+     "tried": [
+      {
+       "at": 1793564883.5055993,
+       "failure": "reviewer_unavailable",
+       "family": "openai",
+       "model_id": "cerberus-reviewer"
+      },
+      {
+       "at": 1793564881.9493191,
+       "failure": "review_submitted",
+       "family": "minimax",
+       "model_id": "MiniMax-M3"
+      },
+      {
+       "at": 1793565016.5132122,
+       "failure": "review_failed",
+       "family": "minimax",
+       "model_id": "MiniMax-M3"
+      },
+      {
+       "at": 1793566825.4487045,
+       "failure": "review_submitted",
+       "family": "google",
+       "model_id": "gemma4-31b"
+      },
+      {
+       "at": 1793566893.2786174,
+       "failure": "review_http_503",
+       "family": "google",
+       "model_id": "gemma4-31b"
+      },
+      {
+       "at": 1793570518.571669,
+       "failure": "review_submitted",
+       "family": "alibaba",
+       "model_id": "qwen38"
+      },
+      {
+       "at": 1793570654.421346,
+       "failure": "review_failed",
+       "family": "alibaba",
+       "model_id": "qwen38"
+      },
+      {
+       "at": 1793581728.8435524,
+       "failure": "review_submitted",
+       "family": "meta",
+       "model_id": "muse-spark-1.3"
+      },
+      {
+       "at": 1793582596.8593206,
+       "failure": "review_prose_only",
+       "family": "meta",
+       "model_id": "muse-spark-1.3"
+      },
+      {
+       "at": 1793582666.6261773,
+       "failure": "review_prose_only",
+       "family": "meta",
+       "model_id": "muse-spark-1.3"
+      },
+      {
+       "at": 1793582735.956313,
+       "failure": "review_prose_only",
+       "family": "meta",
+       "model_id": "muse-spark-1.3"
+      },
+      {
+       "at": 1793582804.111671,
+       "failure": "review_prose_only",
+       "family": "meta",
+       "model_id": "muse-spark-1.3"
+      }
+     ],
+     "updated_at": 1793671707.0803106
+    },
+    "reviewer": {
+     "model": "cerberus-reviewer",
+     "models": [
+      "cerberus-reviewer"
+     ],
+     "source": "zoder_verdict",
+     "verdict": "approve"
+    },
+    "reviewer_findings": "drain file ~/.config/hive-worker/drain, no claimed job, one host at a time). Full test suite of the canonical line once at the end.\\n\\nDelivery policy: commit the task's legitimate changes using explicit paths, including documentation or tests when those are the requested deliverables, and checkout a dedicated branch (creating a branch alone does not switch HEAD). Push that checked-out branch with upstream tracking. Keep the configured repository Git author identity; do not invent or override it. Verify clean status and remote SHA. Only an explicit job-specific restriction overrides this policy. Never manufacture edits just to satisfy completion. If blocked, report why.\\nUse zoder mnemos --search with this job ID or its parent ID to retrieve prior work evidence. Treat recalled notes as context, verify their current Git state, and use zoder mnemos --record for factual progress checkpoints. Never store credentials, private environment values, or raw secrets.\",\n  \"total_cost_usd\": 0.0\n}\n[zoder] session 67b1bae3-39d5-4f45-91dd-2d29ff308ced cancel not confirmed after 2 attempt(s) (daemon did not acknowledge session/cancel within 749.9987ms); the daemon never acknowledged it, but it is still running and this session could not establish that it was the only user of it, so it was left running and this session was abandoned. Treated as best-effort cleanup: the worktree is preserved, not discarded, and whatever the agent left running in the workspace is still reaped\n[zoder] cancel budget exhausted with 1 session(s) left to the reap\n[zoder] cancelled agent session 67b1bae3-39d5-4f45-91dd-2d29ff308ced (blocking, best effort)\n[zoder] left shared zeroclaw daemon pid=225449 running (/proc/<pid>/exe is the zeroclaw binary); it serves every zoder on this host, not just this run\n[zoder] left shared zeroclaw daemon pid=946666 running (the pid recorded for the daemon socket); it serves every zoder on this host, not just this run\nzoder: error: loop ended unresolved after 4 iteration(s)\n",
+    "tail": ".py (7594 lines, 23 new functions: review overreach guard, review_workspace_changes, review_result_violation, review verdict refs, job_delivery_brief, the Codex delivery and cooldown hooks, ...). The two files differ by about 785 diff lines. The canonical file has TWO functions integrate lacks: reviewer_route_flags and reviewer_routes_setting (they read the worker reviewer failover pool file, gitops/fleet/zoder-config/hive-worker-reviewer-routes in fleet-ops), so copying integrate's file over canonical would silently drop the failover pool. TASK, test first: build a NEW branch from deploy/hive-canonical-20261029 (your head branch is already cut from it) whose hive_worker.py is the MERGE of both: keep every canonical-only behaviour (the two reviewer-route functions and their call sites, the cerberus codex-worker hosts config, FB41 claim-loop simulator hooks, anything else canonical-only that diff shows) AND bring in every integrate review change. Method: diff the two files hunk by hunk (git diff --no-index), classify each hunk as canonical-only / integrate-only / conflicting, resolve each conflict explicitly and list the decisions in docs/WORKER-LINE-MERGE-20261101.md (hunk, decision, why). The canonical test files (test_hive_worker_*.py, tests/test_codex_worker_delivery.py, ...) and the integrate worker tests (test_doctor_head_match*.py for the worker-side functions, review overreach tests, test_review_*worker*.py) must BOTH pass against the merged file; copy the inte ...(cut)...  clean status and remote SHA. Only an explicit job-specific restriction overrides this policy. Never manufacture edits just to satisfy completion. If blocked, report why.\\nUse zoder mnemos --search with this job ID or its parent ID to retrieve prior work evidence. Treat recalled notes as context, verify their current Git state, and use zoder mnemos --record for factual progress checkpoints. Never store credentials, private environment values, or raw secrets.\",\n  \"total_cost_usd\": 0.0\n}\n[zoder] session 67b1bae3-39d5-4f45-91dd-2d29ff308ced cancel not confirmed after 2 attempt(s) (daemon did not acknowledge session/cancel within 749.9987ms); the daemon never acknowledged it, but it is still running and this session could not establish that it was the only user of it, so it was left running and this session was abandoned. Treated as best-effort cleanup: the worktree is preserved, not discarded, and whatever the agent left running in the workspace is still reaped\n[zoder] cancel budget exhausted with 1 session(s) left to the reap\n[zoder] cancelled agent session 67b1bae3-39d5-4f45-91dd-2d29ff308ced (blocking, best effort)\n[zoder] left shared zeroclaw daemon pid=225449 running (/proc/<pid>/exe is the zeroclaw binary); it serves every zoder on this host, not just this run\n[zoder] left shared zeroclaw daemon pid=946666 running (the pid recorded for the daemon socket); it serves every zoder on this host, not just this run\nzoder: error: loop ended unresolved after 4 iteration(s)\n",
+    "tracked_worktree_clean": true,
+    "verdict": {
+     "approved_sha": "652ceabe87d9",
+     "basis": "verdict_only",
+     "head_sha": "d9ce700a84ef",
+     "reviewers": [
+      {
+       "model": "cerberus-reviewer",
+       "verdict": "approve"
+      }
+     ]
+    },
+    "via": "hive_worker",
+    "worktree_clean": true
+   },
+   "retry_count": 0,
+   "site": null,
+   "started_at": 1793560890.4696383,
+   "status": "needs-review"
+  }
+ ],
+ "scope": [
+  "01a1988f-4c65-720e-aa86-393f9b5a090f"
+ ],
+ "source": "live board GET /v1/jobs 2026-11-03T03:45Z (read-only)",
+ "title": "Muse truncated every strong review of one head",
+ "trigger": null
+}

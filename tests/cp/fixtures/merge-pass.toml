@@ -1,0 +1,53 @@
+# Fixture copy of the merge-pass target table (the real file lives in a
+# private repo). One [repos.<lane>] section per lane. Keys:
+#
+#   project      label the bus jobs carry in `project`
+#   repo         forge path of the repository (placeholder values here)
+#   target       the single branch the lane merges into
+#   targets      allowlist instead of `target`: the first entry is the lane
+#                target and must be an exact name; later entries are exact
+#                names or trailing-* globs that the lane also accepts as a base
+#   aliases      older long-lived lines of the target (exact or trailing-*):
+#                a merge_ready row based on one of these is retargeted by rule
+#   kind         suite kind the verifier runs (kernel, image, pytest, shell ...)
+#   apply        false = the lane never merges without an operator click; true
+#                = it merges automatically, whatever its class
+#   build_hosts  hosts allowed to run the lane's suite
+#   owner        who answers questions about this lane (default: operator)
+#   class        normal | kernel | image (default derived from kind)
+
+[repos.kernel]
+project = "kernel"
+repo = "example/linux-kernel"
+targets = ["main", "release/6.12", "release/6.12-*"]
+kind = "kernel"
+apply = false
+build_hosts = ["kernel-builder"]
+owner = "kernel-owner"
+
+[repos.worker]
+project = "worker"
+repo = "example/hive-worker"
+target = "deploy/hive-canonical-20261029"
+aliases = ["deploy/integrate-*"]
+kind = "pytest"
+apply = true
+build_hosts = ["general-builder"]
+owner = "worker-owner"
+
+[repos.installer]
+project = "installer"
+repo = "example/installer"
+target = "main"
+kind = "shell"
+apply = false
+build_hosts = ["image-builder"]
+owner = "installer-owner"
+
+[repos.graeae-hive]
+project = "graeae-hive"
+repo = "example/graeae-hive"
+target = "deploy/integrate-20261017"
+kind = "pytest"
+apply = true
+build_hosts = ["general-builder", "arm-builder"]

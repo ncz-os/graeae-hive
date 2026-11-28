@@ -1,0 +1,20 @@
+[[role_slot]]
+name = "author.local-gpu"
+capabilities = ["author"]
+cost_class = "local"
+spill_rank = 10
+hard_cap_reason = "gpu_slots"
+models = ["test-coder"]
+providers = ["local"]
+pool_default = true
+pool_author_ceiling = 2
+pool_hard_ceiling = 3
+pool_reserve = 1
+pool_reserve_kinds = ["review", "verify"]
+
+[[role_slot]]
+name = "reviewer.free-api"
+capabilities = ["review"]
+cost_class = "free"
+spill_rank = 20
+models = []

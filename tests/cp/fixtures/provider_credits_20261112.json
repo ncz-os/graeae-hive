@@ -1,0 +1,179 @@
+{
+ "note": "Two real failed rows of 2026-11-12 (the arcee HTTP 402 incident): build jobs claimed on zai-org/glm-5.3 whose author turn ended 'The selected model provider rejected the request' and were labelled no_commits_author. Reduced to the fields the classifiers read; hosts, identities and home paths replaced.",
+ "jobs": [
+  {
+   "id": "01a1cdac-a180-7384-82aa-0edb706de77d",
+   "kind": "build:zeroclaw",
+   "status": "failed",
+   "repo": "mnemos",
+   "head_branch": "hv/bl-mn-33-20261107",
+   "base_branch": "hv/bl-mn-33-20261107",
+   "parent_job_id": "01a1c929-eed8-76fd-bd4d-bd3ce155c613",
+   "retry_count": 2,
+   "max_retries": 2,
+   "claimed_model": "zai-org/glm-5.3",
+   "claimed_provider": "custom.arcee",
+   "claimed_runtime": "zoder:arcee",
+   "claimed_by": "urn:agent:zeroclaw:host0:5de6140d-39b5-405f-83c4-de3001dce32e",
+   "ended_at": 1794474820.9365547,
+   "started_at": 1794452005.2484696,
+   "eligible_kinds": [
+    "zeroclaw"
+   ],
+   "description": "FIX ROUND 1/2 on branch hv/bl-mn-33-20261107 at head e57bc22880255bad376f040902075842125b09a8. Address the blocking review findings with a commit on THIS SAME branch, then push it. Do not create a new branch. Findings: (see the latest review child)",
+   "result": {
+    "via": "hive_worker",
+    "driver": "zeroclaw",
+    "kind": "build:zeroclaw",
+    "exit_code": 20,
+    "elapsed_s": 3.4,
+    "finalizer": {
+     "status": "nothing_to_commit",
+     "committed": false,
+     "pushed": false,
+     "skipped": [],
+     "job_id": "01a1cdac-a180-7384-82aa-0edb706de77d",
+     "commits": [],
+     "branch": "hv/bl-mn-33-20261107",
+     "kind": "build:zeroclaw"
+    },
+    "commits": [],
+    "worktree_clean": true,
+    "tracked_worktree_clean": true,
+    "remote_verified": true,
+    "head_sha": "9bb292f4c1aadc4567b4b84d743814719d525340",
+    "base_sha": "9bb292f4c1aadc4567b4b84d743814719d525340",
+    "remote_sha": "9bb292f4c1aadc4567b4b84d743814719d525340",
+    "pushed": true,
+    "loop_result": {
+     "teardown": {
+      "cost_usd": 0.0,
+      "deadline_reached": false,
+      "deadline_secs": 6480,
+      "duration_s": 3,
+      "final_verdict": "reviewer_unavailable",
+      "iterations": 1,
+      "last_good_head_sha": "9bb292f4c1aadc4567b4b84d743814719d525340",
+      "max_iters": 6,
+      "reason": "author_failed",
+      "resolved": false,
+      "reviewer_model": null
+     },
+     "verdicts": [
+      "reviewer_unavailable"
+     ]
+    },
+    "total_cost": 0.0,
+    "models": {
+     "author": "zai-org/glm-5.3",
+     "reviewers": [
+      "host5-reviewer"
+     ],
+     "source": "ledger",
+     "reviewers_source": "launched_route"
+    },
+    "loop_reason": "author_failed",
+    "loop_error": "The selected model provider rejected the request. Check the provider configuration and request.",
+    "author_error": "The selected model provider rejected the request. Check the provider configuration and request.",
+    "failure_reason": "no_commits_author",
+    "error": "author_error=The selected model provider rejected the request. Check the provider configuration and request.; no commits on top of base 9bb292f4c1aa; exit code 20: } | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"left shared zeroclaw daemon pid=2019 running (/proc/<pid>/exe is the zeroclaw binary); it serves every zoder on this host, not just this run\",\"target\":\"zoder::op\",\"ts\":\"2026-11-12T09:13:40.212Z\"} | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"left shared zeroclaw daemon pid=15331...",
+    "tail": "calls\": 0,\n      \"verdict\": \"reviewer_unavailable\"\n    }\n  ],\n  \"loop_timeout_secs\": 7500,\n  \"max_iters\": 6,\n  \"policy_violation\": null,\n  \"resolved\": false,\n  \"task\": \"FIX ROUND 1/2 on branch hv/bl-mn-33-20261107 at head e57bc22880255bad376f040902075842125b09a8. Address the blocking review findings with a commit on THIS SAME branch, then push it. Do not create a new branch. Findings: (see the latest review child)\\n\\nDelivery policy: commit the task's legitimate changes using explicit paths, including documentation or tests when those are the requested deliverables, and checkout a dedicated branch (creating a branch alone does not switch HEAD). Push that checked-out branch with upstream tracking. Keep the configured repository Git author identity; do not invent or override it. Verify clean status and remote SHA. Only an explicit job-specific restriction overrides this policy. Never manufacture edits just to satisfy completion. If blocked, report why.\\nUse zoder mnemos --search with this job ID or its parent ID to retrieve prior work evidence. Treat recalled notes as context, verify their current Git state, and use zoder mnemos --record for factual progress checkpoints. Never store credentials, private environment values, or raw secrets.\",\n  \"total_cost_usd\": 0.0\n}\n{\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"left shared zeroclaw daemon pid=2019 running (/proc/<pid>/exe is the zeroclaw binary); it serves every zoder on this host, not just this run\",\"target\":\"zoder::op\",\"ts\":\"2026-11-12T09:13:40.212Z\"}\n{\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"left shared zeroclaw daemon pid=1533106 running (the pid recorded for the daemon socket); it serves every zoder on this host, not just this run\",\"target\":\"zoder::op\",\"ts\":\"2026-11-12T09:13:40.212Z\"}\n{\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"error: loop ended unresolved after 1 iteration(s); last recorded reason: The selected model provider rejected the request. Check the provider configuration and request.\",\"target\":\"zoder::op\",\"ts\":\"2026-11-12T09:13:40.214Z\"}\n{\"cancel_outcome\":\"not_needed\",\"command\":\"loop\",\"deadline_hit\":false,\"duration_ms\":3367,\"error\":\"loop ended unresolved after 1 iteration(s); last recorded reason: The selected model provider rejected the request. Check the provider configuration and request.\",\"exit_code\":20,\"level\":\"INFO\",\"schema\":\"zoder.run/1\",\"sessions_cancelled\":0,\"sessions_seen\":1,\"sessions_settled\":1,\"sessions_unreachable\":0,\"target\":\"zoder::run\",\"ts\":\"2026-11-12T09:13:40.214Z\"}\n",
+    "close_reason": {
+     "reason": "no_commits_author",
+     "actor": "urn:agent:zeroclaw:host0:5de6140d-39b5-405f-83c4-de3001dce32e",
+     "at": 1794474820.9365547
+    },
+    "attribution": {
+     "status": "nothing_delivered"
+    }
+   }
+  },
+  {
+   "id": "01a1cdd3-b36d-7dbe-b525-19c19526e7aa",
+   "kind": "build:zeroclaw",
+   "status": "failed",
+   "repo": "graeae-hive",
+   "head_branch": "hv/bk-hcp-04-20261109",
+   "base_branch": "hv/bk-hcp-04-20261109",
+   "parent_job_id": "01a1c592-316b-7bb3-89cb-3f0870c9b45f",
+   "retry_count": 1,
+   "max_retries": 2,
+   "claimed_model": "zai-org/glm-5.3",
+   "claimed_provider": "custom.arcee",
+   "claimed_runtime": "zoder:arcee",
+   "claimed_by": "urn:agent:zeroclaw:host1:2075012c-51bc-42e9-8a5a-e67d72c83ad5",
+   "ended_at": 1794474271.4384449,
+   "started_at": 1794454565.741157,
+   "eligible_kinds": [
+    "zeroclaw"
+   ],
+   "description": "FIX ROUND 1/2 on branch hv/bk-hcp-04-20261109 at head 2c4afe74ca8c21913c095da01d0177e702007210. Address the blocking review findings with a commit on THIS SAME branch, then push it. Do not create a new branch. Findings: (see the latest review child)",
+   "result": {
+    "via": "hive_worker",
+    "driver": "zeroclaw",
+    "kind": "build:zeroclaw",
+    "exit_code": 20,
+    "elapsed_s": 2.3,
+    "finalizer": {
+     "status": "nothing_to_commit",
+     "committed": false,
+     "pushed": false,
+     "skipped": [],
+     "job_id": "01a1cdd3-b36d-7dbe-b525-19c19526e7aa",
+     "commits": [],
+     "branch": "hv/bk-hcp-04-20261109",
+     "kind": "build:zeroclaw"
+    },
+    "commits": [],
+    "worktree_clean": true,
+    "tracked_worktree_clean": true,
+    "remote_verified": true,
+    "head_sha": "f5d4f82ec6ad1c27a9bde17da51779210d11667f",
+    "base_sha": "f5d4f82ec6ad1c27a9bde17da51779210d11667f",
+    "remote_sha": "f5d4f82ec6ad1c27a9bde17da51779210d11667f",
+    "pushed": true,
+    "loop_result": {
+     "teardown": {
+      "cost_usd": 0.0,
+      "deadline_reached": false,
+      "deadline_secs": 6480,
+      "duration_s": 2,
+      "final_verdict": "reviewer_unavailable",
+      "iterations": 1,
+      "last_good_head_sha": "f5d4f82ec6ad1c27a9bde17da51779210d11667f",
+      "max_iters": 6,
+      "reason": "author_failed",
+      "resolved": false,
+      "reviewer_model": null
+     },
+     "verdicts": [
+      "reviewer_unavailable"
+     ]
+    },
+    "total_cost": 0.0,
+    "models": {
+     "author": "zai-org/glm-5.3",
+     "reviewers": [
+      "host5-reviewer"
+     ],
+     "source": "ledger",
+     "reviewers_source": "launched_route"
+    },
+    "loop_reason": "author_failed",
+    "loop_error": "The selected model provider rejected the request. Check the provider configuration and request.",
+    "author_error": "The selected model provider rejected the request. Check the provider configuration and request.",
+    "failure_reason": "no_commits_author",
+    "error": "author_error=The selected model provider rejected the request. Check the provider configuration and request.; no commits on top of base f5d4f82ec6ad; exit code 20: } | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"left shared zeroclaw daemon pid=1496 running (/proc/<pid>/exe is the zeroclaw binary); it serves every zoder on this host, not just this run\",\"target\":\"zoder::op\",\"ts\":\"2026-11-12T09:04:30.570Z\"} | {\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"left shared zeroclaw daemon pid=13478...",
+    "tail": "\": false,\n      \"reviewer_model\": null,\n      \"reviewer_skips\": [],\n      \"reviewer_verdicts\": [],\n      \"start_dirty\": false,\n      \"substance\": \"Empty\",\n      \"summary\": \"No reviewer returned a parseable structured JSON verdict; loop stays unresolved (reviewer_unavailable).\",\n      \"tool_calls\": 0,\n      \"verdict\": \"reviewer_unavailable\"\n    }\n  ],\n  \"loop_timeout_secs\": 7500,\n  \"max_iters\": 6,\n  \"policy_violation\": null,\n  \"resolved\": false,\n  \"task\": \"FIX ROUND 1/2 on branch hv/bk-hcp-04-20261109 at head 2c4afe74ca8c21913c095da01d0177e702007210. Address the blocking review findings with a commit on THIS SAME branch, then push it. Do not create a new branch. Findings: (see the latest review child)\\n\\nDelivery policy: commit the task's legitimate changes using explicit paths, including documentation or tests when those are the requested deliverables, and checkout a dedicated branch (creating a branch alone does not switch HEAD). Push that checked-out branch with upstream tracking. Keep the configured repository Git author identity; do not invent or override it. Verify clean status and remote SHA. Only an explicit job-specific restriction overrides this policy. Never manufacture edits just to satisfy completion. If blocked, report why.\",\n  \"total_cost_usd\": 0.0\n}\n{\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"left shared zeroclaw daemon pid=1496 running (/proc/<pid>/exe is the zeroclaw binary); it serves every zoder on this host, not just this run\",\"target\":\"zoder::op\",\"ts\":\"2026-11-12T09:04:30.570Z\"}\n{\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"left shared zeroclaw daemon pid=1347804 running (the pid recorded for the daemon socket); it serves every zoder on this host, not just this run\",\"target\":\"zoder::op\",\"ts\":\"2026-11-12T09:04:30.571Z\"}\n{\"component\":\"zoder\",\"level\":\"INFO\",\"message\":\"error: loop ended unresolved after 1 iteration(s); last recorded reason: The selected model provider rejected the request. Check the provider configuration and request.\",\"target\":\"zoder::op\",\"ts\":\"2026-11-12T09:04:30.572Z\"}\n{\"cancel_outcome\":\"not_needed\",\"command\":\"loop\",\"deadline_hit\":false,\"duration_ms\":2289,\"error\":\"loop ended unresolved after 1 iteration(s); last recorded reason: The selected model provider rejected the request. Check the provider configuration and request.\",\"exit_code\":20,\"level\":\"INFO\",\"schema\":\"zoder.run/1\",\"sessions_cancelled\":0,\"sessions_seen\":1,\"sessions_settled\":1,\"sessions_unreachable\":0,\"target\":\"zoder::run\",\"ts\":\"2026-11-12T09:04:30.572Z\"}\n",
+    "close_reason": {
+     "reason": "no_commits_author",
+     "actor": "urn:agent:zeroclaw:host1:2075012c-51bc-42e9-8a5a-e67d72c83ad5",
+     "at": 1794474271.4384449
+    },
+    "attribution": {
+     "status": "nothing_delivered"
+    }
+   }
+  }
+ ]
+}

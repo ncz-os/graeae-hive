@@ -1,0 +1,359 @@
+{
+ "jobs": [
+  {
+   "base_branch": "hv/dash-direct-20261106",
+   "claimed_at": 1793983950.5661237,
+   "claimed_by": "urn:agent:zeroclaw:achilles:ddbb9f49-037c-461e-b039-22b460defd02",
+   "claimed_model": "qwen38",
+   "description": "RULES: work only in your job workspace (~/hive-workspaces/<job_id>); never /tmp or any tmpfs; never touch existing clones; commit onto the HEAD BRANCH (already on ARGONAS) and push to ARGONAS only; no",
+   "ended_at": 1794019343.5026736,
+   "head_branch": "hv/g3-close-with-evidence-20261106",
+   "id": "01a1b1c6-ad7c-7c36-b6ec-7220ba269f47",
+   "kind": "build:zeroclaw",
+   "project": "graeae-hive",
+   "repo": "graeae-hive",
+   "result": {
+    "failure_reason": "reviewer_unavailable",
+    "head_sha": "e97c27b72040aecbab46bf361473ab2fd9a0f1fa",
+    "models": {
+     "author": "qwen38",
+     "observed_reviewers": [
+      "cerberus-reviewer",
+      "MiniMax-M3.1-Flash"
+     ],
+     "reviewers": [
+      "cerberus-reviewer"
+     ],
+     "reviewers_source": "launched_route",
+     "source": "ledger"
+    },
+    "review_state": {
+     "attempt": 0,
+     "author": "qwen38",
+     "author_family": "alibaba",
+     "last_failure": "review_busy",
+     "max_attempts": 3,
+     "next_attempt_at": null,
+     "state": "awaiting_review",
+     "tried": [
+      {
+       "at": 1793990680.0013483,
+       "failure": "review_busy",
+       "family": "openai",
+       "model_id": "cerberus-reviewer"
+      }
+     ],
+     "updated_at": 1793990680.0013483
+    }
+   },
+   "started_at": 1793983950.204666,
+   "status": "done"
+  },
+  {
+   "base_branch": "main",
+   "claimed_at": 1793943048.279767,
+   "claimed_by": "urn:agent:zeroclaw:minos:fa64d714-0209-4c79-9030-f51b79b7cf30",
+   "claimed_model": "deepseek-flash",
+   "description": "FREEBUFF DOES THE FIRST PASS ONLY: all rework of this branch is yours (you are a Hive worker); nothing is sent back to the Freebuff seat.\nRULES: work only in your job workspace (~/hive-workspaces/<job",
+   "ended_at": 1794019547.3364081,
+   "head_branch": "freebuff/FB164-20261103",
+   "id": "01a1af13-38db-76e5-9898-a7778a364a7d",
+   "kind": "build:zeroclaw",
+   "project": "fleetops",
+   "repo": "fleet-ops",
+   "result": {
+    "failure_reason": "reviewer_unavailable",
+    "head_sha": "52b27e454934d01cce99c28d2f6138a4a4255b8d",
+    "models": {
+     "author": "deepseek-flash",
+     "reviewers": [
+      "cerberus-reviewer"
+     ],
+     "reviewers_source": "launched_route",
+     "source": "ledger"
+    },
+    "review_state": {
+     "attempt": 0,
+     "author": "deepseek-flash",
+     "author_family": "deepseek",
+     "last_failure": "review_busy",
+     "max_attempts": 3,
+     "next_attempt_at": null,
+     "state": "awaiting_review",
+     "tried": [
+      {
+       "at": 1793943652.4412673,
+       "failure": "review_busy",
+       "family": "openai",
+       "model_id": "cerberus-reviewer"
+      }
+     ],
+     "updated_at": 1793943652.4412673
+    }
+   },
+   "started_at": 1793938634.9714427,
+   "status": "done"
+  },
+  {
+   "base_branch": "main",
+   "claimed_model": "deepseek-flash",
+   "description": "[refresh] REFRESH `freebuff/FB164-20261103` onto `main` (now e3c946efa05a). The branch was reviewed and approved but is no longer a fast-forward of main. Merge origin/main into the branch, resolve eve",
+   "head_branch": "freebuff/FB164-20261103",
+   "id": "01a1b3e6-da47-768c-a29f-024fc8fab2cc",
+   "kind": "build:zeroclaw",
+   "parent_job_id": "01a1af13-38db-76e5-9898-a7778a364a7d",
+   "repo": "fleet-ops",
+   "result": {
+    "failure_reason": "loop_unresolved_work_rescued",
+    "head_sha": "b893d75571c1dd9987c29f43da8be70eae992d7b",
+    "models": {
+     "author": "deepseek-flash",
+     "observed_reviewers": [
+      "cerberus-reviewer"
+     ],
+     "reviewers": [],
+     "reviewers_source": null,
+     "source": "ledger"
+    }
+   },
+   "started_at": 1794019613.255782,
+   "status": "needs-review"
+  },
+  {
+   "base_branch": "main",
+   "claimed_at": 1794068438.7487583,
+   "claimed_by": "urn:agent:zeroclaw:cerberus:7b38d688-33b3-4ed6-b8eb-76ebef32f281",
+   "claimed_model": "qwen38",
+   "description": "[verify] read-only verification of b893d75571c1. Run the repository suite on the base (main) and again on the exact delivered commit b893d75571c1dd9987c29f43da8be70eae992d7b in a detached checkout (re",
+   "ended_at": 1794068439.7600133,
+   "head_branch": "freebuff/FB164-20261103",
+   "id": "01a1b698-1ad5-7e4f-87d7-e7c10354e7ad",
+   "kind": "verify:build:zeroclaw",
+   "parent_job_id": "01a1af13-38db-76e5-9898-a7778a364a7d",
+   "repo": "fleet-ops",
+   "result": {
+    "head_sha": "b893d75571c1dd9987c29f43da8be70eae992d7b"
+   },
+   "started_at": 1794064784.0857463,
+   "status": "done"
+  },
+  {
+   "base_branch": "main",
+   "claimed_at": 1794063194.683008,
+   "claimed_by": "urn:agent:zeroclaw:cerberus:4783f6cd-a8e5-4412-9120-db856acfef31",
+   "claimed_model": "qwen38",
+   "description": "[verify] read-only verification of b893d75571c1. Run the repository suite on the base (main) and again on the exact delivered commit b893d75571c1dd9987c29f43da8be70eae992d7b in a detached checkout (re",
+   "ended_at": 1794063237.1820798,
+   "head_branch": "freebuff/FB164-20261103",
+   "id": "01a1b67c-678b-7b05-933a-55912e8c507b",
+   "kind": "verify:build:zeroclaw",
+   "parent_job_id": "01a1af13-38db-76e5-9898-a7778a364a7d",
+   "repo": "fleet-ops",
+   "result": {
+    "head_sha": "b893d75571c1dd9987c29f43da8be70eae992d7b"
+   },
+   "started_at": 1794062968.7154639,
+   "status": "done"
+  },
+  {
+   "base_branch": "main",
+   "claimed_at": 1794061892.8542435,
+   "claimed_by": "urn:agent:zeroclaw:cerberus:7e182145-ac5a-4427-9e5d-e656cc6cd7ac",
+   "claimed_model": "qwen38",
+   "description": "[verify] read-only verification of b893d75571c1. Run the repository suite on the base (main) and again on the exact delivered commit b893d75571c1dd9987c29f43da8be70eae992d7b in a detached checkout (re",
+   "ended_at": 1794061920.8387427,
+   "head_branch": "freebuff/FB164-20261103",
+   "id": "01a1b627-7f08-77b2-b4ae-72d6d269f550",
+   "kind": "verify:build:zeroclaw",
+   "parent_job_id": "01a1af13-38db-76e5-9898-a7778a364a7d",
+   "repo": "fleet-ops",
+   "result": {
+    "head_sha": "b893d75571c1dd9987c29f43da8be70eae992d7b"
+   },
+   "started_at": 1794057404.1689749,
+   "status": "done"
+  },
+  {
+   "base_branch": "deploy/integrate-20261017",
+   "claimed_at": 1793904304.0152314,
+   "claimed_by": "urn:agent:zeroclaw:ultra:97670a83-fc59-4f82-9736-6de24884f40f",
+   "claimed_model": "deepseek-flash",
+   "description": "RULES: work only in your job workspace (~/hive-workspaces/<job_id>); never /tmp or any tmpfs; never touch existing clones or build dirs; commit onto the HEAD BRANCH and push to ARGONAS only; no GitHub",
+   "ended_at": 1793904629.19784,
+   "head_branch": "hv/ty-hive-persistence-base-20261105",
+   "id": "01a1ad06-26b9-7bb5-a151-43b34efb357f",
+   "kind": "build:zeroclaw",
+   "parent_job_id": "01a1ac22-0442-7dd8-85f0-238da818690a",
+   "project": "graeaehive",
+   "repo": "graeae-hive",
+   "result": {
+    "head_sha": "71374be744150ca628991c6f888ad09696c3898c",
+    "models": {
+     "author": "deepseek-flash",
+     "reviewers": [
+      "cerberus-reviewer"
+     ],
+     "reviewers_source": "zoder_verdict",
+     "source": "ledger"
+    }
+   },
+   "started_at": 1793904223.9293804,
+   "status": "done"
+  },
+  {
+   "base_branch": "master",
+   "claimed_at": 1793812517.7412462,
+   "claimed_by": "urn:agent:zeroclaw:hydra:8a93bb15-6720-485a-94ea-60853554c239",
+   "claimed_model": "deepseek-flash",
+   "description": "FREEBUFF DOES THE FIRST PASS ONLY: all rework of this branch is yours (you are a Hive worker); nothing is sent back to the Freebuff seat.\nRULES: work only in your job workspace (~/hive-workspaces/<job",
+   "ended_at": 1793812846.2187178,
+   "head_branch": "freebuff/FB96-20261102",
+   "id": "01a1a77c-d889-78ad-9f69-db827bce0c38",
+   "kind": "build:zeroclaw",
+   "project": "zoder",
+   "repo": "zoder",
+   "result": {
+    "head_sha": "60591a2f5a910f78f30f4bf303c27b443a4bf847",
+    "models": {
+     "author": "deepseek-flash",
+     "reviewers": [
+      "cerberus-reviewer"
+     ],
+     "reviewers_source": "zoder_verdict",
+     "source": "ledger"
+    }
+   },
+   "started_at": 1793811339.4015698,
+   "status": "done"
+  },
+  {
+   "base_branch": "master",
+   "claimed_at": 1794062365.2087944,
+   "claimed_by": "urn:agent:zeroclaw:achilles:1a6ead0a-76a8-4bc8-a23f-c60c3425739c",
+   "claimed_model": "deepseek-flash",
+   "description": "READ-ONLY review. Do not modify any file, branch, or commit. Review branch freebuff/FB96-20261102 at HEAD 60591a2f5a910f78f30f4bf303c27b443a4bf847 against base master. Return structured verdict JSON w",
+   "ended_at": 1794062561.2260337,
+   "head_branch": "freebuff/FB96-20261102",
+   "id": "01a1b658-ccde-758f-91a2-c20d528dc19e",
+   "kind": "review:build:zeroclaw",
+   "parent_job_id": "01a1a77c-d889-78ad-9f69-db827bce0c38",
+   "project": "zoder",
+   "repo": "zoder",
+   "result": {
+    "head_sha": "3c58f543e27f4ab61cd40084cfc56e1768e3535a",
+    "models": {
+     "author": "deepseek-flash",
+     "reviewers": [
+      "cerberus-reviewer"
+     ],
+     "reviewers_source": "zoder_verdict",
+     "source": "ledger"
+    }
+   },
+   "started_at": 1794060635.2781794,
+   "status": "done"
+  },
+  {
+   "base_branch": "master",
+   "claimed_at": 1794060960.0180113,
+   "claimed_by": "urn:agent:zeroclaw:achilles:341664cc-c966-41fd-aae5-4c28c30a9964",
+   "claimed_model": "qwen38",
+   "description": "[verify] read-only verification of 34ef93e5c330. Run the repository suite on the base (master) and again on the exact delivered commit 34ef93e5c330990d2b37b9d46aeebbc013ec4bf9 in a detached checkout (",
+   "ended_at": 1794061386.3411586,
+   "head_branch": "freebuff/FB96-20261102",
+   "id": "01a1b620-28a0-70ce-850c-0cda330efdaa",
+   "kind": "verify:build:zeroclaw",
+   "parent_job_id": "01a1a77c-d889-78ad-9f69-db827bce0c38",
+   "repo": "zoder",
+   "result": {
+    "head_sha": "34ef93e5c330990d2b37b9d46aeebbc013ec4bf9"
+   },
+   "started_at": 1794056923.296063,
+   "status": "done"
+  },
+  {
+   "base_branch": "master",
+   "claimed_at": 1794058591.171017,
+   "claimed_by": "urn:agent:zeroclaw:argos:f6dd0d95-70ed-456f-b29b-a10089ecede2",
+   "claimed_model": "deepseek-flash",
+   "description": "READ-ONLY review. Do not modify any file, branch, or commit. Review branch freebuff/FB96-20261102 at HEAD 60591a2f5a910f78f30f4bf303c27b443a4bf847 against base master. Return structured verdict JSON w",
+   "ended_at": 1794058815.2556167,
+   "head_branch": "freebuff/FB96-20261102",
+   "id": "01a1b620-3ab4-7ae0-938c-a6d31555f3a8",
+   "kind": "review:build:zeroclaw",
+   "parent_job_id": "01a1a77c-d889-78ad-9f69-db827bce0c38",
+   "project": "zoder",
+   "repo": "zoder",
+   "result": {
+    "head_sha": "378ef87e8a31cfa8c439cc1d515e430146d926b9",
+    "models": {
+     "author": "deepseek-flash",
+     "reviewers": [
+      "nvidia/nemotron-3-ultra-550b-a55b"
+     ],
+     "reviewers_source": "zoder_verdict",
+     "source": "ledger"
+    }
+   },
+   "started_at": 1794056927.7743623,
+   "status": "done"
+  }
+ ],
+ "questions": [
+  {
+   "created_at": 1794016142.0917943,
+   "evidence": {
+    "attempts": 1,
+    "families": [],
+    "hosts": []
+   },
+   "id": "37a3ca03-a98c-4c93-b975-bbd07df5ba74",
+   "job_id": "01a1b1c6-ad7c-7c36-b6ec-7220ba269f47",
+   "owner": "disposition",
+   "question": "01a1b1c6-ad7c-7c36-b6ec-7220ba269f47: state awaiting_review for 424 min with no matching rule (unknown); evidence attached"
+  },
+  {
+   "created_at": 1794016591.4228861,
+   "evidence": {
+    "attempts": 1,
+    "families": [],
+    "hosts": []
+   },
+   "id": "0e2ca09c-f37c-41b3-a37d-432f9734a1f5",
+   "job_id": "01a1af13-38db-76e5-9898-a7778a364a7d",
+   "owner": "disposition",
+   "question": "01a1af13-38db-76e5-9898-a7778a364a7d: state awaiting_review for 1214 min with no matching rule (unknown); evidence attached"
+  },
+  {
+   "created_at": 1794035545.3992689,
+   "evidence": {},
+   "id": "0fad4eb1-69d7-41ac-8c9b-fb290137e7cc",
+   "job_id": "01a1ad06-26b9-7bb5-a151-43b34efb357f",
+   "owner": "verifier",
+   "question": "Verification for 01a1ad06-26b9-7bb5-a151-43b34efb357f at 71374be744150ca628991c6f888ad09696c3898c exhausted 3 builds. Repair the build route or abandon this head?"
+  },
+  {
+   "created_at": 1794053210.8801694,
+   "evidence": {},
+   "id": "054df993-10e9-43c7-af3e-f4bc8bdf77b3",
+   "job_id": "01a1a77c-d889-78ad-9f69-db827bce0c38",
+   "owner": "merge_train",
+   "question": "zoder freebuff/FB96-20261102: 4 refreshes in 24 h and it is still not a fast-forward of master. Rebase it by hand, or close the work item?"
+  },
+  {
+   "created_at": 1794074703.974501,
+   "evidence": {
+    "attempts": 3,
+    "families": [],
+    "head_branch": "freebuff/FB154-20261103",
+    "hosts": [],
+    "marker": "ai_attribution_trailer"
+   },
+   "id": "41dee729-4fef-41fc-a4d5-61c3275a24c4",
+   "job_id": "7621af5c-33b9-4eff-821b-67cd77937a56",
+   "owner": "disposition",
+   "question": "7621af5c-33b9-4eff-821b-67cd77937a56: commits on freebuff/FB154-20261103 carry an attribution trailer the worker could not strip; land via extraction onto a fresh branch off the target, or abandon?"
+  }
+ ],
+ "source": "PYTHIA GET /v1/cp/questions + /v1/jobs, 2026-11-07 (trimmed)"
+}

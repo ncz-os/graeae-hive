@@ -1,0 +1,14 @@
+[Unit]
+Description=Collect provider-side Hive spend snapshots
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=jasonperlow
+WorkingDirectory=/home/jasonperlow/graeae-hive
+EnvironmentFile=/etc/graeae-hive/spend-collect.env
+ExecStart=/usr/bin/python3 -m hive.tools.spend_collect
+TimeoutStartSec=180
+NoNewPrivileges=yes
+PrivateTmp=yes

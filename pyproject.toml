@@ -1,0 +1,97 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "graeae-hive-mind"
+version = "0.2.0"
+description = "GRAEAE Hive Mind — agent coordination + triage queue"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+dependencies = [
+    "fastapi",
+    "starlette",
+    "uvicorn",
+    "pydantic",
+    "httpx",
+    "sse-starlette",
+    "aiosqlite",
+    "mcp>=2,<3",
+]
+
+[project.optional-dependencies]
+# Backend-specific drivers — installed only where that backend is used.
+oracle = ["oracledb"]
+db2 = ["ibm_db_dbi"]
+dev = ["pytest>=7", "ruff", "hypothesis"]
+
+[tool.setuptools]
+# two root modules the bus imports by their top-level names (hive/bus/domain, hive/bus/routers/jobs.py)
+py-modules = ["queue_logic", "retry_policy"]
+packages = [
+    "hive",
+    "hive.cp",
+    "hive.bus",
+    "hive.bus.domain",
+    "hive.bus.routers",
+    "hive.core",
+    "hive.engine",
+    "hive.harness",
+    "hive.mcp",
+    "hive.persistence",
+    "hive.workers",
+    "hive.watchers",
+    "hive.tools",
+]
+
+[tool.setuptools.package-data]
+# the tables the core reads next to its modules (roster, families, registry, verification kinds, review
+# profiles, the supervisor playbook, the generated per-host engine configs)
+"hive.core" = [
+    "*.json",
+    "*.toml",
+    "review/*.json",
+    "review/*.txt",
+    "supervisor/*.json",
+    "supervisor/*.txt",
+    "supervisor/playbook/*.toml",
+    "generated/*/*.toml",
+]
+"hive.cp" = ["*.json"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["tests/fixtures"]
+
+[tool.ruff.lint]
+# The fleet standard is `ruff check --fix && ruff format`.
+select = ["E", "F", "W", "I", "SIM", "UP", "B"]
+ignore = [
+    "E501",   # line length handled by the formatter
+    "SIM117", # nested async-with is intentional in the persistence layer
+    "B008",   # FastAPI Depends() in defaults is the framework idiom
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Migrated legacy satellites (Phase 2). They were standalone root scripts with
+# pre-existing style (one-line statements, imports below a logger line, bare
+# excepts). Kept verbatim to preserve behaviour on live services; clean up
+# incrementally rather than mass-editing a running bridge/watcher/doctor.
+"hive/workers/watcher.py" = ["E701", "E702", "E402", "E722", "E741", "SIM115"]
+"hive/mcp/bridge.py" = ["E402", "E722"]
+"hive/workers/doctor.py" = ["E402", "E722"]
+"test_*.py" = ["B011"]  # assert False is fine in tests
+"tests/*" = ["B011"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "."]
+python_files = ["test_*.py"]
+python_classes = ["*Tests", "Test*"]
+python_functions = ["test_*"]
+# ``slow`` marks the loop tests that repeat a race hundreds of times; they run
+# by default only when asked for (``-m slow``) but must always be green.
+markers = ["slow: repeated-loop race test (run with -m slow)"]
+# Async tests use unittest.IsolatedAsyncioTestCase — no pytest-asyncio required.
+addopts = "-q"

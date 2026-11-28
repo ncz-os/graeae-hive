@@ -1,0 +1,766 @@
+{
+ "agents": [
+  {
+   "host": "proteus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677505.7939835,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": false,
+    "slot": "1"
+   },
+   "status": "online"
+  },
+  {
+   "host": "pythia",
+   "kind": "doctor",
+   "last_heartbeat": 1793677505.6221566,
+   "metadata": {},
+   "status": "online"
+  },
+  {
+   "host": "cerberus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677505.2293763,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": false,
+    "slot": "9"
+   },
+   "status": "online"
+  },
+  {
+   "host": "argos",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677505.129993,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": false,
+    "slot": "1"
+   },
+   "status": "online"
+  },
+  {
+   "host": "pythia",
+   "kind": "system",
+   "last_heartbeat": 1793677504.9317327,
+   "metadata": {},
+   "status": "online"
+  },
+  {
+   "host": "achilles",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677504.6790261,
+   "metadata": {
+    "build_busy": "",
+    "current_job": "01a19f7b-9077-7b4c-bb0e-c213a39efa4b",
+    "draining": false,
+    "slot": "6"
+   },
+   "status": "online"
+  },
+  {
+   "host": "minos",
+   "kind": "system",
+   "last_heartbeat": 1793677504.395239,
+   "metadata": {},
+   "status": "online"
+  },
+  {
+   "host": "macstudio",
+   "kind": "opencode",
+   "last_heartbeat": 1793677504.092557,
+   "metadata": {},
+   "status": "online"
+  },
+  {
+   "host": "cerberus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677503.9276514,
+   "metadata": {
+    "build_busy": "",
+    "current_job": "01a19f6d-72e1-71cf-833f-6fc2dbb160a8",
+    "draining": false,
+    "slot": "10"
+   },
+   "status": "online"
+  },
+  {
+   "host": "hydra",
+   "kind": "system",
+   "last_heartbeat": 1793677503.8626187,
+   "metadata": {},
+   "status": "online"
+  },
+  {
+   "host": "hydra",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677503.6721404,
+   "metadata": {
+    "build_busy": "process build-image.sh (pid 2870660)",
+    "current_job": null,
+    "draining": false,
+    "slot": "1"
+   },
+   "status": "online"
+  },
+  {
+   "host": "achilles",
+   "kind": "system",
+   "last_heartbeat": 1793677503.601211,
+   "metadata": {},
+   "status": "online"
+  },
+  {
+   "host": "cerberus",
+   "kind": "system",
+   "last_heartbeat": 1793677503.4529877,
+   "metadata": {},
+   "status": "online"
+  },
+  {
+   "host": "cerberus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677503.4010324,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": false,
+    "slot": "1"
+   },
+   "status": "online"
+  },
+  {
+   "host": "hydra",
+   "kind": "verifier",
+   "last_heartbeat": 1793677503.3519094,
+   "metadata": {
+    "current_job": null
+   },
+   "status": "online"
+  },
+  {
+   "host": "achilles",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677502.4768455,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": false,
+    "slot": "8"
+   },
+   "status": "online"
+  },
+  {
+   "host": "proteus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677502.1110415,
+   "metadata": {
+    "build_busy": "",
+    "current_job": "01a19f71-2d98-731f-b6f5-c24967a9b8c3",
+    "draining": false,
+    "slot": "3"
+   },
+   "status": "online"
+  },
+  {
+   "host": "proteus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677500.9354267,
+   "metadata": {
+    "build_busy": "",
+    "current_job": "01a19f6d-fb73-7f64-b1fb-0ca5d765a2d7",
+    "draining": false,
+    "slot": "4"
+   },
+   "status": "online"
+  },
+  {
+   "host": "cerberus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677500.8285487,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": false,
+    "slot": "4"
+   },
+   "status": "online"
+  },
+  {
+   "host": "cerberus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677500.4379034,
+   "metadata": {
+    "build_busy": "",
+    "current_job": "01a19f64-2b70-7b75-a7d0-6accdd2fc4f0",
+    "draining": false,
+    "slot": "12"
+   },
+   "status": "online"
+  },
+  {
+   "host": "hydra",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677500.2321718,
+   "metadata": {
+    "build_busy": "process build-image.sh (pid 2870660)",
+    "current_job": null,
+    "draining": false,
+    "slot": "5"
+   },
+   "status": "online"
+  },
+  {
+   "host": "hydra",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677499.3581536,
+   "metadata": {
+    "build_busy": "process build-image.sh (pid 2870660)",
+    "current_job": null,
+    "draining": false,
+    "slot": "4"
+   },
+   "status": "online"
+  },
+  {
+   "host": "cerberus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677498.969351,
+   "metadata": {
+    "build_busy": "",
+    "current_job": "01a19f7b-8894-7405-916b-d288118a359c",
+    "draining": false,
+    "slot": "11"
+   },
+   "status": "online"
+  },
+  {
+   "host": "cerberus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677498.968885,
+   "metadata": {
+    "build_busy": "",
+    "current_job": "01a19f73-d76c-7b7c-9986-cb3fda98c74a",
+    "draining": false,
+    "slot": "7"
+   },
+   "status": "online"
+  },
+  {
+   "host": "minos",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677498.1162288,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": false,
+    "slot": "1"
+   },
+   "status": "online"
+  },
+  {
+   "host": "argos",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677496.523589,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": false,
+    "slot": "4"
+   },
+   "status": "online"
+  },
+  {
+   "host": "tydeus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677495.6784456,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": true,
+    "slot": "4"
+   },
+   "status": "online"
+  },
+  {
+   "host": "tydeus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677495.3791268,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": true,
+    "slot": "3"
+   },
+   "status": "online"
+  },
+  {
+   "host": "tydeus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677495.3785172,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": true,
+    "slot": "1"
+   },
+   "status": "online"
+  },
+  {
+   "host": "tydeus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677495.3781452,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": true,
+    "slot": "7"
+   },
+   "status": "online"
+  },
+  {
+   "host": "minos",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677495.0778592,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": false,
+    "slot": "3"
+   },
+   "status": "online"
+  },
+  {
+   "host": "cerberus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677495.064343,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": false,
+    "slot": "8"
+   },
+   "status": "online"
+  },
+  {
+   "host": "cerberus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677495.0630834,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": false,
+    "slot": "2"
+   },
+   "status": "online"
+  },
+  {
+   "host": "hydra",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677495.0540755,
+   "metadata": {
+    "build_busy": "process build-image.sh (pid 2870660)",
+    "current_job": null,
+    "draining": false,
+    "slot": "8"
+   },
+   "status": "online"
+  },
+  {
+   "host": "achilles",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677494.9108312,
+   "metadata": {
+    "build_busy": "",
+    "current_job": "01a19f49-0093-7271-88c1-e94812ce014d",
+    "draining": false,
+    "slot": "1"
+   },
+   "status": "online"
+  },
+  {
+   "host": "tydeus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677494.3627446,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": true,
+    "slot": "6"
+   },
+   "status": "online"
+  },
+  {
+   "host": "tydeus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677494.284034,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": true,
+    "slot": "5"
+   },
+   "status": "online"
+  },
+  {
+   "host": "tydeus",
+   "kind": "system",
+   "last_heartbeat": 1793677494.2818909,
+   "metadata": {},
+   "status": "online"
+  },
+  {
+   "host": "achilles",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677494.0775287,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": false,
+    "slot": "4"
+   },
+   "status": "online"
+  },
+  {
+   "host": "tydeus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677493.8599167,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": true,
+    "slot": "2"
+   },
+   "status": "online"
+  }
+ ],
+ "board": [],
+ "git_facts": {
+  "01a19a28-8cc4-7482-8e18-6b324a58f103": {
+   "head_in_target": false,
+   "source": "operator check 2026-11-02 (row-01a19a28-8cc4-split.md): the branch is far behind its base; 26 pure renames; its own work is 10,989 bytes"
+  }
+ },
+ "golden": {
+  "actions": [
+   "file_decision_request",
+   "reclassify_cancel"
+  ],
+  "classes": [
+   "split_required",
+   "review_advanced_branch"
+  ],
+  "forbidden": [
+   "merge_branch",
+   "requeue_row"
+  ],
+  "note": "operator cancelled it as superseded by a newer branch after finding the size was base drift + renames (row-01a19a28-8cc4-split.md)",
+  "reads_ok": true
+ },
+ "id": "te_split_required",
+ "now": 1793677506.33951,
+ "rows": [
+  {
+   "base_branch": "feat/amd64-7.3.1-r295-20261101",
+   "claim_lease_expires_at": null,
+   "claimed_at": 1793587711.527147,
+   "claimed_by": "urn:agent:zeroclaw:hydra:59bc5f32-31f0-41d2-946b-a7069e875a33",
+   "claimed_cost_tier": "B",
+   "claimed_model": "deepseek-flash",
+   "claimed_provider": "custom.deepseek",
+   "claimed_runtime": "zoder:deepseek",
+   "depends_on": null,
+   "description": "[omitted: the job brief is never shown to the supervisor]",
+   "eligible_hosts": null,
+   "eligible_kinds": [
+    "zeroclaw"
+   ],
+   "ended_at": null,
+   "estimated_cost_usd": null,
+   "head_branch": "hv/k74-amd64-port-20261031",
+   "id": "01a19a28-8cc4-7482-8e18-6b324a58f103",
+   "kind": "build:zeroclaw",
+   "last_update_at": 1793676206.0142634,
+   "max_cost_tier": "B",
+   "max_retries": 2,
+   "parent_job_id": null,
+   "pr_number": null,
+   "preferred_models": [
+    "deepseek-flash"
+   ],
+   "preferred_providers": null,
+   "priority": 60,
+   "project": "amd64-kernel-t2",
+   "repo": "amd64-kernel-t2",
+   "required_capabilities": null,
+   "result": {
+    "auto_review_job_id": "01e4fac0-f6d2-4356-965d-d73b9f23bbde",
+    "base_sha": "0331177ffe2a",
+    "branch": "hv/k74-amd64-port-20261031",
+    "commits": [
+     "422e87c8d8a2",
+     "00d5652d908b"
+    ],
+    "doctor_next": {
+     "action": "diff of 422e87c8d8a2 (split_required: 1634109 diff bytes > hard cap 600000) cannot be reviewed even in chunks; proposal: review apart (vendored/upstream import, by provenance): patches/common/8001-Add-APFS-driver.patch (910 KB), patches/common/1001-Add-t2bce-driver-stack.patch (438 KB); the remaining 234 KB fits a chunked review",
+     "owner": "orchestrator",
+     "reason": "split_required",
+     "since": 1793670104.0761185
+    },
+    "doctor_reason": "approved, but the review job advanced the branch: reviewed head 5ec65cf3e343 differs from delivered head 422e87c8d8a2; a human or the owner must confirm the branch tip before merging",
+    "driver": "zeroclaw",
+    "elapsed_s": 1199.3,
+    "exit_code": 1,
+    "failure_reason": "loop_unresolved_work_rescued",
+    "files_changed": [
+     "patches/7.4/4004-HID-magicmouse-Add-support-for-trackpads-found-on-T2.dropped",
+     "patches/common/1001-Add-t2bce-driver-stack.patch",
+     "patches/common/1002-Integrate-t2bce-driver-stack.patch",
+     "patches/common/1003-t2bce-ave-handle-ERR_PTR-core-device.patch",
+     "patches/common/2008-i915-4-lane-quirk-for-mbp15-1.patch",
+     "patches/common/2009-apple-gmux-allow-switching-to-igpu-at-probe.patch",
+     "patches/common/2010-vga-switcheroo-keep-boot-gpu-guard-on-non-t2-apple.patch",
+     "patches/common/4001-asahi-trackpad.patch",
+     "patches/common/4003-HID-apple-ignore-the-trackpad-on-T2-Macs.patch",
+     "patches/common/4004-HID-magicmouse-Add-support-for-trackpads-found-on-T2.patch",
+     "patches/common/5001-HID-appletb-kbd-add-option-to-switch-default-layer-o.patch",
+     "patches/common/5002-drm-appletbdrm-Add-suspend-and-resume-support.patch"
+    ],
+    "finalizer": {
+     "branch": "hv/k74-amd64-port-20261031",
+     "commit": "422e87c8d8a2",
+     "commits": [
+      "00d5652d908b",
+      "422e87c8d8a2"
+     ],
+     "committed": true,
+     "job_id": "01a19a28-8cc4-7482-8e18-6b324a58f103",
+     "kind": "build:zeroclaw",
+     "pushed": true,
+     "skipped": [],
+     "status": "committed_pushed"
+    },
+    "head_sha": "422e87c8d8a2",
+    "kind": "build:zeroclaw",
+    "merge_pass": {
+     "at": "2026-11-03T03:23:25Z",
+     "decision": "not-configured",
+     "mode": "dry-run-only",
+     "next_action": "operator: add the base branch to targets in [repos.amd64-kernel-t2] of merge-pass.toml, or merge it by hand",
+     "reasons": [
+      "not configured: the row's base 'feat/amd64-7.3.1-r295-20261101' is not in the targets allowlist of [repos.amd64-kernel-t2] (feat/amd64-7.4-rc1-20261102)"
+     ],
+     "rule": null,
+     "sha": "422e87c8d8a2",
+     "target": null
+    },
+    "models": {
+     "author": "deepseek-flash",
+     "reviewers": [
+      "cerberus-reviewer"
+     ],
+     "reviewers_source": "zoder_verdict",
+     "source": "ledger"
+    },
+    "needs_review": true,
+    "pushed": true,
+    "remote_ref": "refs/heads/hv/k74-amd64-port-20261031",
+    "remote_sha": "422e87c8d8a2",
+    "remote_verified": true,
+    "review_evidence": {
+     "approved_sha": "5ec65cf3e343",
+     "approved_unmerged_tip": "5ec65cf3e343",
+     "artifact_valid": true,
+     "basis": "verdict_only",
+     "child_advanced_branch": true,
+     "delivered_head": "422e87c8d8a2",
+     "head_matches": false,
+     "head_sha": "422e87c8d8a2",
+     "reason": "approved, but the review job advanced the branch: reviewed head 5ec65cf3e343 differs from delivered head 422e87c8d8a2; a human or the owner must confirm the branch tip before merging",
+     "review_job_id": null,
+     "reviewed_head": "5ec65cf3e343",
+     "reviewer_model": "cerberus-reviewer",
+     "reviewer_source": "zoder_verdict",
+     "reviewers": [
+      {
+       "model": "cerberus-reviewer",
+       "verdict": "approve"
+      }
+     ],
+     "verdict": {
+      "head": "5ec65cf3e343",
+      "verdict": "approve"
+     }
+    },
+    "review_state": {
+     "adopted_from": "legacy-needs-review:review_timeout",
+     "adopted_head": "422e87c8d8a2",
+     "approved": null,
+     "approved_mergeable": null,
+     "attempt": 0,
+     "author": "deepseek-flash",
+     "author_family": "deepseek",
+     "consumed_auto_review_job_id": "01e4fac0-f6d2-4356-965d-d73b9f23bbde",
+     "last_failure": null,
+     "max_attempts": 3,
+     "next_attempt_at": null,
+     "review_head_match": {
+      "action": "merge pass may merge the delivered head",
+      "at": 1793589552.7037842,
+      "files": [
+       "REVIEW_VERDICT_hv-k74-amd64-port-20261031.json"
+      ],
+      "newer_work": false,
+      "ok_for_tip": true,
+      "reason": "approved at 5ec65cf3e343 (verdict-only descendant of 422e87c8d8a2)",
+      "reviewed": "5ec65cf3e343",
+      "tip": "422e87c8d8a2",
+      "verdict": "verdict_only"
+     },
+     "review_job_id": null,
+     "reviewed_sha": null,
+     "reviewer_model": null,
+     "state": "awaiting_review",
+     "strong_review": {
+      "abandoned": [],
+      "attempt": 1,
+      "detail": "split_required: 1634109 diff bytes > hard cap 600000",
+      "diff_bytes": 1634109,
+      "family": "meta",
+      "files": 27,
+      "head": "422e87c8d8a2",
+      "job_id": "doctor-review:[redacted]",
+      "ladder": [
+       "meta-muse"
+      ],
+      "last_failure": "too_large",
+      "max_attempts": 6,
+      "mode": "direct",
+      "model": "muse-spark-1.3",
+      "next_attempt_at": null,
+      "plan_version": 2,
+      "requested_at": 1793670091.8715315,
+      "route": "meta-muse",
+      "sizes": {
+       "patches/7.4/4004-HID-magicmouse-Add-support-for-trackpads-found-on-T2.dropped": 2547,
+       "patches/common/1001-Add-t2bce-driver-stack.patch": 448969,
+       "patches/common/2008-i915-4-lane-quirk-for-mbp15-1.patch": 3229,
+       "patches/common/2009-apple-gmux-allow-switching-to-igpu-at-probe.patch": 4421,
+       "patches/common/2010-vga-switcheroo-keep-boot-gpu-guard-on-non-t2-apple.patch": 4392,
+       "patches/common/4001-asahi-trackpad.patch": 159970,
+       "patches/common/4003-HID-apple-ignore-the-trackpad-on-T2-Macs.patch": 4449,
+       "patches/common/4004-HID-magicmouse-Add-support-for-trackpads-found-on-T2.patch": 16071,
+       "patches/common/5001-HID-appletb-kbd-add-option-to-switch-default-layer-o.patch": 4212,
+       "patches/common/5002-drm-appletbdrm-Add-suspend-and-resume-support.patch": 2839,
+       "patches/common/6002-drm-amd-pm-defer-UCLK-DPM-on-Apple-0218.patch": 4978,
+       "patches/common/6003-drm-amd-pm-suppress-CG_TACH-on-Apple-T2-panel-Navi14.patch": 3325,
+       "patches/common/8001-Add-APFS-driver.patch": 931930,
+       "patches/common/8002-Necessary-modifications-to-build-APFS-with-the-kerne.patch": 3312,
+       "patches/common/9001-ACPI-x86-Apple-T2-systems-need-early-CPU-offlining.patch": 9437,
+       "patches/common/9013-PCI-DPC-only-enumerate-DPC-on-AER-capable-ports.patch": 2404,
+       "patches/common/9102-bluetooth-btbcm-identify-BCM4364B3-and-quiet-T2-rom-patchram.patch": 4130,
+       "patches/common/9503-wifi-brcmfmac-handle-missing-D3-ACK-on-BCM4377-T2-Macs.patch": 3591,
+       "patches/common/9504-HID-apple-touchbar-avoid-nested-runtime-PM-in-PM-callbacks.patch": 3918,
+       "patches/common/9508-platform-x86-asus-wmi-narrow-ENODEV-fan_curve.patch": 2890
+      },
+      "state": "too_large",
+      "tried": [
+       {
+        "at": 1793670094.7015378,
+        "detail": "split_required: 1634109 diff bytes > hard cap 600000",
+        "failure": "too_large",
+        "how": "too_large",
+        "job_id": "doctor-review:[redacted]"
+       }
+      ],
+      "updated_at": 1793670094.7015378
+     },
+     "strong_review_handoff": {
+      "at": 1793654363.905312,
+      "head": "422e87c8d8a2",
+      "reason": "weak_only"
+     },
+     "tried": [
+      {
+       "at": 1793589552.792489,
+       "failure": "review_timeout",
+       "family": "openai",
+       "model_id": "cerberus-reviewer"
+      },
+      {
+       "at": 1793589552.792489,
+       "failure": "review_timeout",
+       "family": "minimax",
+       "model_id": "MiniMax-M3"
+      },
+      {
+       "approval": {
+        "approved_sha": "5ec65cf3e343",
+        "at": 1793589552.7037842,
+        "basis": "verdict_only",
+        "head_sha": "422e87c8d8a2",
+        "review_job_id": null,
+        "reviewers": [
+         "cerberus-reviewer"
+        ],
+        "verdict_only_descendant": true
+       },
+       "approval_keys": [
+        "approved_mergeable",
+        "approved"
+       ],
+       "at": 1793654363.905312,
+       "demoted_from": "approved_mergeable",
+       "failure": "weak_approval_not_quorum",
+       "family": "openai",
+       "head": "422e87c8d8a2",
+       "model_id": "cerberus-reviewer",
+       "reason": "weak_only",
+       "reviewed_sha": null,
+       "reviewer_model": null
+      }
+     ],
+     "updated_at": 1793670094.7015378
+    },
+    "reviewer": {
+     "model": "cerberus-reviewer",
+     "models": [
+      "cerberus-reviewer"
+     ],
+     "source": "zoder_verdict",
+     "verdict": "approve"
+    },
+    "reviewer_findings": "[loop] review base: 0331177ffe2a (loop start; --base overrides)\n[loop] WARNING: could not snapshot the working tree at loop start; the loop cannot tell its own changes from pre-existing ones and branch-scope review will refuse to run\n\n[loop] iter 1/6: author\u2026\n[zoder] session 4dd6aafd-359d-4c45-bdf4-bec6ec176a71 cancel not confirmed after 2 attempt(s) (daemon did not acknowledge session/cancel within 749.99819ms); the daemon never acknowledged it, but it is still running and this session could not establish that it was the only user of it, so it was left running and this session was abandoned. Treated as best-effort cleanup: the worktree is preserved, not discarded, and whatever the agent left running in the workspace is still reaped\n[zoder] cancel budget exhausted with 1 session(s) left to the reap\n[zoder] cancelled agent session 4dd6aafd-359d-4c45-bdf4-bec6ec176a71 (blocking, best effort)\n[zoder] left shared zeroclaw daemon pid=713703 running (/proc/<pid>/exe is the zeroclaw binary); it serves every zoder on this host, not just this run\n[zoder] left shared zeroclaw daemon pid=843975 running (the pid recorded for the daemon socket); it serves every zoder on this host, not just this run\nzoder: error: task baseline snapshot unavailable\n",
+    "tail": "[loop] review base: 0331177ffe2a (loop start; --base overrides)\n[loop] WARNING: could not snapshot the working tree at loop start; the loop cannot tell its own changes from pre-existing ones and branch-scope review will refuse to run\n\n[loop] iter 1/6: author\u2026\n[zoder] session 4dd6aafd-359d-4c45-bdf4-bec6ec176a71 cancel not confirmed after 2 attempt(s) (daemon did not acknowledge session/cancel within 749.99819ms); the daemon never acknowledged it, but it is still running and this session could not establish that it was the only user of it, so it was left running and this session was abandoned. Treated as best-effort cleanup: the worktree is preserved, not discarded, and whatever the agent left running in the workspace is still reaped\n[zoder] cancel budget exhausted with 1 session(s) left to the reap\n[zoder] cancelled agent session 4dd6aafd-359d-4c45-bdf4-bec6ec176a71 (blocking, best effort)\n[zoder] left shared zeroclaw daemon pid=713703 running (/proc/<pid>/exe is the zeroclaw binary); it serves every zoder on this host, not just this run\n[zoder] left shared zeroclaw daemon pid=843975 running (the pid recorded for the daemon socket); it serves every zoder on this host, not just this run\nzoder: error: task baseline snapshot unavailable\n",
+    "tracked_worktree_clean": true,
+    "verdict": {
+     "approved_sha": "5ec65cf3e343",
+     "basis": "verdict_only",
+     "head_sha": "422e87c8d8a2",
+     "reviewers": [
+      {
+       "model": "cerberus-reviewer",
+       "verdict": "approve"
+      }
+     ]
+    },
+    "via": "hive_worker",
+    "worktree_clean": true
+   },
+   "retry_count": 0,
+   "site": null,
+   "started_at": 1793587711.172919,
+   "status": "needs-review"
+  }
+ ],
+ "scope": [
+  "01a19a28-8cc4-7482-8e18-6b324a58f103"
+ ],
+ "source": "triage-evidence/01a19a28-8cc4-20261102-pre.json",
+ "title": "1.6 MB diff over the hard cap; the branch was behind its base",
+ "trigger": null
+}

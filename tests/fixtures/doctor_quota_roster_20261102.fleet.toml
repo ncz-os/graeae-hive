@@ -1,0 +1,207 @@
+[[providers]]
+id = "tydeus-coder"
+paid = false
+billing = "free"
+serves = ["qwen38"]
+
+[[providers]]
+id = "local"
+paid = false
+billing = "free"
+serves = ["gemma4-31b", "gpt-oss-20b"]
+
+[[providers]]
+id = "minimax"
+paid = false
+billing = "free"
+serves = ["MiniMax-M3", "MiniMax-M3.1-Flash"]
+
+[[providers]]
+id = "deepseek"
+paid = false
+billing = "free"
+serves = ["deepseek-flash"]
+
+[[providers]]
+id = "meta"
+paid = false
+billing = "free"
+serves = ["muse-spark-1.3"]
+
+[[providers]]
+id = "stepfun"
+paid = false
+billing = "free"
+serves = ["stepfun-3.5"]
+
+[[providers]]
+id = "codex"
+paid = false
+billing = "free"
+serves = ["gpt-6-luna"]
+
+[[providers]]
+id = "nvidia-eih"
+paid = false
+billing = "free"
+serves = ["nvidia/nemotron-3-ultra-550b-a55b"]
+
+[[roles]]
+id = "tydeus-qwen38"
+provider = "tydeus-coder"
+model_id = "qwen38"
+family = "alibaba"
+location = "local"
+concurrency = 4
+cost_class = "A"
+
+[[roles]]
+id = "cerberus-gemma"
+provider = "local"
+model_id = "gemma4-31b"
+family = "google"
+location = "local"
+concurrency = 2
+cost_class = "A"
+
+[[roles]]
+id = "cerberus-reviewer"
+provider = "local"
+model_id = "gpt-oss-20b"
+family = "openai"
+location = "local"
+concurrency = 8
+cost_class = "A"
+
+[[roles]]
+id = "minimax-m3"
+provider = "minimax"
+model_id = "MiniMax-M3"
+family = "minimax"
+location = "provider"
+concurrency = 2
+cost_class = "B"
+
+[[roles]]
+id = "minimax-m3-1-flash"
+provider = "minimax"
+model_id = "MiniMax-M3.1-Flash"
+family = "minimax"
+location = "provider"
+concurrency = 2
+cost_class = "B"
+
+[[roles]]
+id = "deepseek-flash"
+provider = "deepseek"
+model_id = "deepseek-flash"
+family = "deepseek"
+location = "provider"
+concurrency = 2
+cost_class = "B"
+
+[[roles]]
+id = "muse-spark-1.3"
+provider = "meta"
+model_id = "muse-spark-1.3"
+family = "meta"
+location = "provider"
+concurrency = 2
+cost_class = "B"
+
+[[roles]]
+id = "stepfun-3.5"
+provider = "stepfun"
+model_id = "stepfun-3.5"
+family = "stepfun"
+location = "provider"
+concurrency = 2
+cost_class = "B"
+
+[[roles]]
+id = "codex-worker"
+provider = "codex"
+model_id = "gpt-6-luna"
+family = "openai"
+location = "worker"
+concurrency = 1
+cost_class = "B"
+
+[[roles]]
+id = "eih-nemotron"
+provider = "nvidia-eih"
+model_id = "nvidia/nemotron-3-ultra-550b-a55b"
+family = "nvidia"
+location = "eih"
+concurrency = 1
+cost_class = "B"
+
+[[reviewer_routes]]
+id = "tydeus-qwen38"
+provider = "tydeus-coder"
+roles = ["tydeus-qwen38"]
+mode = "local"
+combo = "local"
+
+[[reviewer_routes]]
+id = "cerberus-gemma"
+provider = "local"
+roles = ["cerberus-gemma"]
+mode = "local"
+combo = "local"
+
+[[reviewer_routes]]
+id = "cerberus-reviewer"
+provider = "local"
+roles = ["cerberus-reviewer"]
+mode = "local"
+combo = "local"
+
+[[reviewer_routes]]
+id = "minimax-m3"
+provider = "minimax"
+roles = ["minimax-m3"]
+mode = "provider"
+combo = "provider"
+
+[[reviewer_routes]]
+id = "minimax-m3-1-flash"
+provider = "minimax"
+roles = ["minimax-m3-1-flash"]
+mode = "provider"
+combo = "provider"
+
+[[reviewer_routes]]
+id = "deepseek-flash"
+provider = "deepseek"
+roles = ["deepseek-flash"]
+mode = "provider"
+combo = "provider"
+
+[[reviewer_routes]]
+id = "muse-spark-1.3"
+provider = "meta"
+roles = ["muse-spark-1.3"]
+mode = "provider"
+combo = "provider"
+
+[[reviewer_routes]]
+id = "stepfun-3.5"
+provider = "stepfun"
+roles = ["stepfun-3.5"]
+mode = "provider"
+combo = "provider"
+
+[[reviewer_routes]]
+id = "codex-worker"
+provider = "codex"
+roles = ["codex-worker"]
+mode = "worker"
+combo = "worker"
+
+[[reviewer_routes]]
+id = "eih-nemotron"
+provider = "nvidia-eih"
+roles = ["eih-nemotron"]
+mode = "eih"
+combo = "eih"

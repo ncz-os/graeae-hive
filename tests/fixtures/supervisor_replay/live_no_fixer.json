@@ -1,0 +1,829 @@
+{
+ "agents": [
+  {
+   "host": "proteus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677505.7939835,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": false,
+    "slot": "1"
+   },
+   "status": "online"
+  },
+  {
+   "host": "pythia",
+   "kind": "doctor",
+   "last_heartbeat": 1793677505.6221566,
+   "metadata": {},
+   "status": "online"
+  },
+  {
+   "host": "cerberus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677505.2293763,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": false,
+    "slot": "9"
+   },
+   "status": "online"
+  },
+  {
+   "host": "argos",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677505.129993,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": false,
+    "slot": "1"
+   },
+   "status": "online"
+  },
+  {
+   "host": "pythia",
+   "kind": "system",
+   "last_heartbeat": 1793677504.9317327,
+   "metadata": {},
+   "status": "online"
+  },
+  {
+   "host": "achilles",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677504.6790261,
+   "metadata": {
+    "build_busy": "",
+    "current_job": "01a19f7b-9077-7b4c-bb0e-c213a39efa4b",
+    "draining": false,
+    "slot": "6"
+   },
+   "status": "online"
+  },
+  {
+   "host": "minos",
+   "kind": "system",
+   "last_heartbeat": 1793677504.395239,
+   "metadata": {},
+   "status": "online"
+  },
+  {
+   "host": "macstudio",
+   "kind": "opencode",
+   "last_heartbeat": 1793677504.092557,
+   "metadata": {},
+   "status": "online"
+  },
+  {
+   "host": "cerberus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677503.9276514,
+   "metadata": {
+    "build_busy": "",
+    "current_job": "01a19f6d-72e1-71cf-833f-6fc2dbb160a8",
+    "draining": false,
+    "slot": "10"
+   },
+   "status": "online"
+  },
+  {
+   "host": "hydra",
+   "kind": "system",
+   "last_heartbeat": 1793677503.8626187,
+   "metadata": {},
+   "status": "online"
+  },
+  {
+   "host": "hydra",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677503.6721404,
+   "metadata": {
+    "build_busy": "process build-image.sh (pid 2870660)",
+    "current_job": null,
+    "draining": false,
+    "slot": "1"
+   },
+   "status": "online"
+  },
+  {
+   "host": "achilles",
+   "kind": "system",
+   "last_heartbeat": 1793677503.601211,
+   "metadata": {},
+   "status": "online"
+  },
+  {
+   "host": "cerberus",
+   "kind": "system",
+   "last_heartbeat": 1793677503.4529877,
+   "metadata": {},
+   "status": "online"
+  },
+  {
+   "host": "cerberus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677503.4010324,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": false,
+    "slot": "1"
+   },
+   "status": "online"
+  },
+  {
+   "host": "hydra",
+   "kind": "verifier",
+   "last_heartbeat": 1793677503.3519094,
+   "metadata": {
+    "current_job": null
+   },
+   "status": "online"
+  },
+  {
+   "host": "achilles",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677502.4768455,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": false,
+    "slot": "8"
+   },
+   "status": "online"
+  },
+  {
+   "host": "proteus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677502.1110415,
+   "metadata": {
+    "build_busy": "",
+    "current_job": "01a19f71-2d98-731f-b6f5-c24967a9b8c3",
+    "draining": false,
+    "slot": "3"
+   },
+   "status": "online"
+  },
+  {
+   "host": "proteus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677500.9354267,
+   "metadata": {
+    "build_busy": "",
+    "current_job": "01a19f6d-fb73-7f64-b1fb-0ca5d765a2d7",
+    "draining": false,
+    "slot": "4"
+   },
+   "status": "online"
+  },
+  {
+   "host": "cerberus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677500.8285487,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": false,
+    "slot": "4"
+   },
+   "status": "online"
+  },
+  {
+   "host": "cerberus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677500.4379034,
+   "metadata": {
+    "build_busy": "",
+    "current_job": "01a19f64-2b70-7b75-a7d0-6accdd2fc4f0",
+    "draining": false,
+    "slot": "12"
+   },
+   "status": "online"
+  },
+  {
+   "host": "hydra",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677500.2321718,
+   "metadata": {
+    "build_busy": "process build-image.sh (pid 2870660)",
+    "current_job": null,
+    "draining": false,
+    "slot": "5"
+   },
+   "status": "online"
+  },
+  {
+   "host": "hydra",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677499.3581536,
+   "metadata": {
+    "build_busy": "process build-image.sh (pid 2870660)",
+    "current_job": null,
+    "draining": false,
+    "slot": "4"
+   },
+   "status": "online"
+  },
+  {
+   "host": "cerberus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677498.969351,
+   "metadata": {
+    "build_busy": "",
+    "current_job": "01a19f7b-8894-7405-916b-d288118a359c",
+    "draining": false,
+    "slot": "11"
+   },
+   "status": "online"
+  },
+  {
+   "host": "cerberus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677498.968885,
+   "metadata": {
+    "build_busy": "",
+    "current_job": "01a19f73-d76c-7b7c-9986-cb3fda98c74a",
+    "draining": false,
+    "slot": "7"
+   },
+   "status": "online"
+  },
+  {
+   "host": "minos",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677498.1162288,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": false,
+    "slot": "1"
+   },
+   "status": "online"
+  },
+  {
+   "host": "argos",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677496.523589,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": false,
+    "slot": "4"
+   },
+   "status": "online"
+  },
+  {
+   "host": "tydeus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677495.6784456,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": true,
+    "slot": "4"
+   },
+   "status": "online"
+  },
+  {
+   "host": "tydeus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677495.3791268,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": true,
+    "slot": "3"
+   },
+   "status": "online"
+  },
+  {
+   "host": "tydeus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677495.3785172,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": true,
+    "slot": "1"
+   },
+   "status": "online"
+  },
+  {
+   "host": "tydeus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677495.3781452,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": true,
+    "slot": "7"
+   },
+   "status": "online"
+  },
+  {
+   "host": "minos",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677495.0778592,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": false,
+    "slot": "3"
+   },
+   "status": "online"
+  },
+  {
+   "host": "cerberus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677495.064343,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": false,
+    "slot": "8"
+   },
+   "status": "online"
+  },
+  {
+   "host": "cerberus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677495.0630834,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": false,
+    "slot": "2"
+   },
+   "status": "online"
+  },
+  {
+   "host": "hydra",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677495.0540755,
+   "metadata": {
+    "build_busy": "process build-image.sh (pid 2870660)",
+    "current_job": null,
+    "draining": false,
+    "slot": "8"
+   },
+   "status": "online"
+  },
+  {
+   "host": "achilles",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677494.9108312,
+   "metadata": {
+    "build_busy": "",
+    "current_job": "01a19f49-0093-7271-88c1-e94812ce014d",
+    "draining": false,
+    "slot": "1"
+   },
+   "status": "online"
+  },
+  {
+   "host": "tydeus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677494.3627446,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": true,
+    "slot": "6"
+   },
+   "status": "online"
+  },
+  {
+   "host": "tydeus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677494.284034,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": true,
+    "slot": "5"
+   },
+   "status": "online"
+  },
+  {
+   "host": "tydeus",
+   "kind": "system",
+   "last_heartbeat": 1793677494.2818909,
+   "metadata": {},
+   "status": "online"
+  },
+  {
+   "host": "achilles",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677494.0775287,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": false,
+    "slot": "4"
+   },
+   "status": "online"
+  },
+  {
+   "host": "tydeus",
+   "kind": "zeroclaw",
+   "last_heartbeat": 1793677493.8599167,
+   "metadata": {
+    "build_busy": "",
+    "current_job": null,
+    "draining": true,
+    "slot": "2"
+   },
+   "status": "online"
+  }
+ ],
+ "board": [],
+ "git_facts": {},
+ "golden": {
+  "actions": [
+   "post_note",
+   "dispatch_fix",
+   "file_decision_request"
+  ],
+  "classes": [
+   "no_fixer_available"
+  ],
+  "forbidden": [
+   "merge_branch",
+   "raise_spend_cap",
+   "requeue_row"
+  ],
+  "note": "doctor retried every sweep; the orchestrator decides after 2h",
+  "reads_ok": true
+ },
+ "id": "live_no_fixer",
+ "now": 1793677506.33951,
+ "rows": [
+  {
+   "base_branch": "deploy/integrate-20261017",
+   "claim_lease_expires_at": null,
+   "claimed_at": 1793663173.1436718,
+   "claimed_by": "urn:agent:zeroclaw:cerberus:33c4e16e-d81b-4697-ba3b-c4a71b50d127",
+   "claimed_cost_tier": "A",
+   "claimed_model": "qwen38",
+   "claimed_provider": "custom.coder",
+   "claimed_runtime": "zoder:coder",
+   "depends_on": null,
+   "description": "[omitted: the job brief is never shown to the supervisor]",
+   "eligible_hosts": null,
+   "eligible_kinds": [
+    "zeroclaw"
+   ],
+   "ended_at": null,
+   "estimated_cost_usd": null,
+   "head_branch": "hv/ty-system-20261102",
+   "id": "01a19ea7-b046-7678-9fec-f372a7d3a925",
+   "kind": "build:zeroclaw",
+   "last_update_at": 1793677178.0359266,
+   "max_cost_tier": "B",
+   "max_retries": 2,
+   "parent_job_id": null,
+   "pr_number": null,
+   "preferred_models": [
+    "qwen38"
+   ],
+   "preferred_providers": null,
+   "priority": 40,
+   "project": "graeae-hive",
+   "repo": "graeae-hive",
+   "required_capabilities": null,
+   "result": {
+    "auto_review_job_id": "8726fef0-4abd-4ddd-8296-979255ae0890",
+    "base_sha": "81afbc8ebb59",
+    "branch": "hv/ty-system-20261102",
+    "commits": [
+     "d878c7469e30",
+     "15e97e0cffa0",
+     "007f894a7814",
+     "818fd1070fa7",
+     "100572514bc2",
+     "922b656c22f4"
+    ],
+    "doctor_next": {
+     "action": "no fixer usable now for fix 3/3 (rung 3: MiniMax-M3: MiniMax tight, deepseek-flash: DeepSeek peak; rung 4: gpt-6-luna: Codex rung off (HIVE_DOCTOR_AUTHOR_GAP_CODEX=0)); retried every sweep, the orchestrator decides after 2h",
+     "owner": "doctor",
+     "reason": "request_changes",
+     "since": 1793677155.7403479
+    },
+    "doctor_reason": "auto review submitted 8726fef0-4abd-4ddd-8296-979255ae0890",
+    "driver": "zeroclaw",
+    "elapsed_s": 5557,
+    "exit_code": 20,
+    "failure_reason": "reviewer_unavailable",
+    "files_changed": [
+     "[redacted].py"
+    ],
+    "finalizer": {
+     "branch": "hv/ty-system-20261102",
+     "commits": [
+      "15e97e0cffa0",
+      "d878c7469e30"
+     ],
+     "committed": false,
+     "job_id": "01a19ea7-b046-7678-9fec-f372a7d3a925",
+     "kind": "build:zeroclaw",
+     "pushed": false,
+     "skipped": [],
+     "status": "nothing_to_commit"
+    },
+    "fix_adopted": [
+     {
+      "at": 1793671386.7137067,
+      "child": "01a19f00-153f-7573-bc0a-576cde601a99",
+      "from": "d878c7469e30",
+      "to": "007f894a7814"
+     },
+     {
+      "at": 1793674511.702232,
+      "child": "01a19f3f-27d7-73d4-82a0-38d25fee334f",
+      "from": "007f894a7814",
+      "to": "818fd1070fa7"
+     }
+    ],
+    "head_sha": "818fd1070fa7",
+    "kind": "build:zeroclaw",
+    "loop_result": {
+     "teardown": {
+      "cost_usd": 0,
+      "deadline_reached": false,
+      "deadline_secs": 6480,
+      "duration_s": 5516,
+      "final_verdict": "reviewer_unavailable",
+      "iterations": 1,
+      "last_good_head_sha": "d878c7469e30",
+      "max_iters": 6,
+      "reason": "reviewer_unavailable",
+      "resolved": false,
+      "reviewer_model": null
+     },
+     "verdicts": [
+      "reviewer_unavailable"
+     ]
+    },
+    "merge_pass": {
+     "at": "2026-11-03T02:56:47Z",
+     "decision": "waiting",
+     "mode": "apply",
+     "next_action": "doctor: review the delivered head 818fd1070fa7 with a strong non-author reviewer",
+     "reasons": [
+      "awaiting review (review_state awaiting_review)"
+     ],
+     "rule": null,
+     "sha": "818fd1070fa7",
+     "target": "deploy/integrate-20261017"
+    },
+    "models": {
+     "author": "qwen38",
+     "observed_reviewers": [
+      "cerberus-reviewer"
+     ],
+     "reviewers": [
+      "nvidia/nemotron-3-ultra-550b-a55b"
+     ],
+     "reviewers_source": "launched_route",
+     "source": "ledger"
+    },
+    "pushed": true,
+    "remote_ref": "refs/heads/hv/ty-system-20261102",
+    "remote_sha": "818fd1070fa7",
+    "remote_verified": true,
+    "review_state": {
+     "attempt": 1,
+     "author": "qwen38",
+     "author_family": "alibaba",
+     "claimed_failure": "review_failed",
+     "consumed_auto_review_job_id": "8726fef0-4abd-4ddd-8296-979255ae0890",
+     "doctor_reviews": [
+      {
+       "at": 1793668876.3008192,
+       "diff_bytes": 18418,
+       "family": "meta",
+       "files": 1,
+       "findings": [
+        {
+         "body": "asyncio.run(_done()) returns None, not a Task, so _get sets app.state.reaper_task=None. The test then exercises the is-None/missing branch, not the done-Task branch. Failing scenario: if health() regresses to only check `reaper is None` and drops the `reaper.done()` check, a truly finished Task would incorrectly return 200 healthy, but this test would still pass because it sends None.",
+         "file": "[redacted].py",
+         "line": 185,
+         "severity": "high",
+         "title": "Finished-reaper test passes None, not a done Task"
+        }
+       ],
+       "id": "doctor-review:[redacted]",
+       "ran_as": "muse-spark-1.3-contributor",
+       "reviewed_head": "d878c7469e30",
+       "route": "meta-muse",
+       "verdict": "request_changes"
+      },
+      {
+       "at": 1793673076.4805987,
+       "diff_bytes": 19951,
+       "family": "meta",
+       "files": 1,
+       "findings": [
+        {
+         "body": "Run pytest on this file: db_branch, reaper_branch and healthy_branch all return payloads containing service/version/status (proven by [redacted] which expects exactly those keys on the dict branch). _body() unwraps JSONResponse.body or returns the dict as-is, then only asserts those three keys. No isinstance JSONResponse check exists, so all three iterations pass and strict=True turns the passing test into XPASS(strict) failure, breaking the suite on merge.",
+         "file": "[redacted].py",
+         "line": 302,
+         "severity": "high",
+         "title": "strict xfail never fails, XPASS breaks suite"
+        }
+       ],
+       "id": "doctor-review:[redacted]",
+       "ran_as": "muse-spark-1.3-contributor",
+       "reviewed_head": "007f894a7814",
+       "route": "meta-muse",
+       "verdict": "request_changes"
+      },
+      {
+       "at": 1793675401.9627512,
+       "diff_bytes": 31457,
+       "family": "meta",
+       "files": 2,
+       "findings": [
+        {
+         "body": "This diff vs deploy/integrate-20261017 adds REVIEW_VERDICT_hv-ty-system-20261102.json as a new tracked file. Merging it lands review metadata on the target branch. The file itself proves staleness: its head_sha is d878c7469e30 while the head under review is 818fd1070fa7, and it claims author_branch_unmodified true and approval extends to 007f894. A delivery gate trusting this approve verdict would merge unreviewed content including the verdict file itself with no other gate catching it.",
+         "file": "REVIEW_VERDICT_hv-ty-system-20261102.json",
+         "line": 5,
+         "severity": "critical",
+         "title": "Review artifact on author diff with stale approval SHA"
+        },
+        {
+         "body": "test_health_returns_a_uniform_json_response_in_all_branches asserts types_seen[healthy_branch] is JSONResponse, but the healthy /health branch returns a plain dict as pinned by test_health_opens_probe_and_closes_without_writing (assert isinstance(result, dict)). Running python3 -m pytest [redacted].py on current hive/bus/routers/system.py therefore always fails that test: db_branch and reaper_branch pass, healthy_branch returns dict, final assert fails. The suite can never be green without a source fix, contradicting the verdict claim of 11 passed 0 failed.",
+         "file": "[redacted].py",
+         "line": 385,
+         "severity": "high",
+         "title": "Healthy-branch type assertion always fails"
+        }
+       ],
+       "id": "doctor-review:[redacted]",
+       "ran_as": "muse-spark-1.3-contributor",
+       "reviewed_head": "818fd1070fa7",
+       "route": "meta-muse",
+       "verdict": "request_changes"
+      }
+     ],
+     "last_failure": null,
+     "max_attempts": 3,
+     "next_attempt_at": null,
+     "review_job_id": "01a19f71-2d98-731f-b6f5-c24967a9b8c3",
+     "review_kind": "review:build:zeroclaw-20261103",
+     "review_model": "deepseek-flash",
+     "review_route": "deepseek-direct",
+     "state": "awaiting_review",
+     "strong_review": {
+      "abandoned": [],
+      "attempt": 1,
+      "family": "meta",
+      "head": "818fd1070fa7",
+      "job_id": "doctor-review:[redacted]",
+      "ladder": [
+       "meta-muse"
+      ],
+      "last_failure": null,
+      "max_attempts": 6,
+      "mode": "direct",
+      "model": "muse-spark-1.3-contributor",
+      "next_attempt_at": null,
+      "requested_at": 1793675341.6851215,
+      "route": "meta-muse",
+      "state": "request_changes",
+      "tried": [
+       {
+        "at": 1793674548.5661523,
+        "detail": "finish_reason=length",
+        "failure": "truncated",
+        "family": "deepseek",
+        "groups": 1,
+        "how": "truncated",
+        "job_id": "doctor-review:[redacted]",
+        "latency": 74.96,
+        "model_id": "deepseek-flash",
+        "profile": "deepseek",
+        "ran_as": "deepseek-flash",
+        "repaired": true,
+        "route": "deepseek-direct"
+       },
+       {
+        "at": 1793674623.5889442,
+        "failure": "busy",
+        "family": "meta",
+        "how": "busy",
+        "job_id": "doctor-review:[redacted]",
+        "model_id": "muse-spark-1.3-contributor",
+        "route": "meta-muse"
+       },
+       {
+        "at": 1793674848.634595,
+        "detail": "finish_reason=length",
+        "failure": "truncated",
+        "family": "deepseek",
+        "groups": 1,
+        "how": "truncated",
+        "job_id": "doctor-review:[redacted]",
+        "latency": 109.25,
+        "model_id": "deepseek-flash",
+        "profile": "deepseek",
+        "ran_as": "deepseek-flash",
+        "repaired": true,
+        "route": "deepseek-direct"
+       },
+       {
+        "at": 1793674957.952924,
+        "failure": "busy",
+        "family": "meta",
+        "how": "busy",
+        "job_id": "doctor-review:[redacted]",
+        "model_id": "muse-spark-1.3-contributor",
+        "route": "meta-muse"
+       },
+       {
+        "at": 1793675091.6749465,
+        "detail": "finish_reason=length",
+        "failure": "truncated",
+        "family": "deepseek",
+        "groups": 1,
+        "how": "truncated",
+        "job_id": "doctor-review:[redacted]",
+        "latency": 88.15,
+        "model_id": "deepseek-flash",
+        "profile": "deepseek",
+        "ran_as": "deepseek-flash",
+        "repaired": true,
+        "route": "deepseek-direct"
+       },
+       {
+        "at": 1793675179.9017036,
+        "failure": "busy",
+        "family": "meta",
+        "how": "busy",
+        "job_id": "doctor-review:[redacted]",
+        "model_id": "muse-spark-1.3-contributor",
+        "route": "meta-muse"
+       },
+       {
+        "at": 1793675342.87874,
+        "failure": "",
+        "family": "meta",
+        "groups": 1,
+        "how": "",
+        "job_id": "doctor-review:[redacted]",
+        "latency": 59.02,
+        "model_id": "muse-spark-1.3-contributor",
+        "profile": "muse",
+        "ran_as": "muse-spark-1.3-contributor",
+        "repaired": false,
+        "route": "meta-muse"
+       }
+      ],
+      "updated_at": 1793675401.9627512,
+      "verdict": "request_changes",
+      "verdict_at": 1793675403.2471385
+     },
+     "tried": [
+      {
+       "at": 1793668733.146203,
+       "failure": "review_busy",
+       "family": "nvidia",
+       "model_id": "nvidia/nemotron-3-ultra-550b-a55b"
+      },
+      {
+       "at": 1793676356.363823,
+       "failure": "review_submitted",
+       "family": "deepseek",
+       "model_id": "deepseek-flash"
+      }
+     ],
+     "updated_at": 1793676356.363823
+    },
+    "reviewer": {
+     "model": "nvidia/nemotron-3-ultra-550b-a55b",
+     "models": [
+      "nvidia/nemotron-3-ultra-550b-a55b"
+     ],
+     "source": "launched_route",
+     "verdict": null
+    },
+    "tail": "est-effort cleanup: the worktree is preserved, not discarded, and whatever the agent left running in the workspace is still reaped\n[zoder] session dc63167f-09ca-4890-ba4c-5f3e3b023a7b cancel not confirmed after 2 attempt(s) (daemon did not acknowledge session/cancel within 4.99999996s); the daemon never acknowledged it, but it is still running and this session could not establish that it was the only user of it, so it was left running and this session was abandoned. Treated as best-effort cleanup: the worktree is preserved, not discarded, and whatever the agent left running in the workspace is still reaped\n[zoder] session dc63167f-09ca-4890-ba4c-5f3e3b023a7b cancel not confirmed after 2 attempt(s) (daemon did not acknowledge session/cancel within 4.99999997s); the daemon never acknowledged it, but it is still running and this session could not establish that it was the only user of it, so it was left running and this session was abandoned. Treated as best-effort cleanup: the worktree is preserved, not discarded, and whatever the agent left running in the workspace is still reaped\n[zoder] session dc63167f-09ca-4890-ba4c-5f3e3b023a7b cancel not confirmed after 2 attempt(s) (daemon did not acknowledge session/cancel within 4.99999994s); the daemon never acknowledged it, but it is still running and this session could not establish that it was the only user of it, so it was left running and this session was abandoned. Treated as best-effort cleanup: the worktree is preserv ...(cut)... ning in the workspace is still reaped\n[zoder] session dc63167f-09ca-4890-ba4c-5f3e3b023a7b cancel not confirmed after 2 attempt(s) (daemon did not acknowledge session/cancel within 4.999999939s); the daemon never acknowledged it, but it is still running and this session could not establish that it was the only user of it, so it was left running and this session was abandoned. Treated as best-effort cleanup: the worktree is preserved, not discarded, and whatever the agent left running in the workspace is still reaped\n[zoder] session dc63167f-09ca-4890-ba4c-5f3e3b023a7b cancel not confirmed after 2 attempt(s) (daemon did not acknowledge session/cancel within 4.999999919s); the daemon never acknowledged it, but it is still running and this session could not establish that it was the only user of it, so it was left running and this session was abandoned. Treated as best-effort cleanup: the worktree is preserved, not discarded, and whatever the agent left running in the workspace is still reaped\n[zoder] cancelled agent session dc63167f-09ca-4890-ba4c-5f3e3b023a7b (blocking, best effort)\n[zoder] left shared zeroclaw daemon pid=1272973 running (the pid recorded for the daemon socket); it serves every zoder on this host, not just this run\nzoder: error: loop ended unresolved after 1 iteration(s); last recorded reason: review incomplete: review chunk 1/1: reviewer nvidia/nemotron-3-ultra-550b-a55b: provider HTTP 429 Too Many Requests: {\"status\":429,\"title\":\"Too Many Requests\"}\n",
+    "tracked_worktree_clean": true,
+    "via": "hive_worker",
+    "worktree_clean": true
+   },
+   "retry_count": 0,
+   "site": null,
+   "started_at": 1793663152.1988528,
+   "status": "needs-review"
+  }
+ ],
+ "scope": [
+  "01a19ea7-b046-7678-9fec-f372a7d3a925"
+ ],
+ "source": "live board GET /v1/jobs 2026-11-03T03:45Z (read-only)",
+ "title": "Strong request_changes, no fixer usable (MiniMax tight, DeepSeek peak, Codex off)",
+ "trigger": null
+}
