@@ -10647,6 +10647,8 @@ def _verify_count_from(output: str, rc: int) -> dict | None:
             counts[key] = counts.get(key, 0) + int(number)
     if not counts and "no tests ran" in final_line:
         return {"passed": 0, "failed": 0}
+    if not counts and rc == 0:
+        return None
     if not counts:
         # The summary line named no measured tests at all (a bare "1 error"
         # from an interrupted session).

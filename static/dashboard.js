@@ -3162,7 +3162,6 @@ const FEED_TABS=[
   [/^\/v1\/stats\/providers$/,['fleet']],
   [/^\/v1\/stats\/provider-facts$/,['fleet']],
   [/^\/v1\/stats\/spend$/,['fleet']],
-  [/^\/v1\/agents\?status=online&view=tools$/,['fleet']],
   [/^\/v1\/cp\/gpu-pool$/,['fleet']],
   [/^\/v1\/slots$/,['fleet']],
   [/^\/v1\/schedules/,['jobs']],
@@ -3175,7 +3174,103 @@ const FEED_TABS=[
   [/^\/v1\/mnemos\/servers/,['fleet']],
   [/^\/v1\/work-items\?completed=true/,['attention','jobs']],
   [/^\/v1\/cp\/upstream/,['delivery']],
+  // The triage board is a panel of the Attention tab, not a status-strip feed: it is
+  // fetched only while a tab that reads it is open (operator 2026-11-28). The
+  // Delivery tab reads its rows too (the merge lanes and the review-and-merge
+  // flow fall back to them when /v1/cp/lanes and /v1/cp/overview are absent).
+  [/^\/v1\/hive\/triage/,['attention','delivery']],
 ];
+// ── per-feed cadence (operator 2026-11-28) ─────────────────────────────
+// The board used to move 20 MB every 15 s: one refresh fetched the whole triage
+// board (4.2 MB), the whole done-jobs list (11.7 MB) and the needs-review and
+// failed lists, twice over. A feed may now carry its own poll interval: the
+// heavy, slowly-changing feeds are read once a minute instead of every cycle,
+// and a feed that is not due keeps its last answer (snapMerge), so nothing on
+// screen changes.
+const FEED_INTERVAL=[
+  // The triage board: 10 s to build, 4.2 MB. The Attention tab only.
+  [/^\/v1\/hive\/triage/,60000],
+  // The failure lists: they only change when a worker fails a job.
+  [/^\/v1\/jobs\?status=needs-review/,60000],
+  [/^\/v1\/jobs\?status=failed/,60000],
+  // The done-jobs list: the Recent Completions board shows the newest rows.
+  [/^\/v1\/jobs\?status=done/,60000],
+];
+// The tabs that own a slow feed: opening one of them asks for the feed at
+// once, so a reader who opens the panel waits for a fresh answer instead of
+// for the poll interval to run out. A feed that is not owned by the opened tab
+// keeps its last answer.
+const FEED_OWNER_TABS=[
+  [/^\/v1\/hive\/triage/,['attention','delivery']],
+  [/^\/v1\/jobs\?status=needs-review/,['attention']],
+  [/^\/v1\/jobs\?status=failed/,['attention']],
+  [/^\/v1\/jobs\?status=done/,['jobs']],
+];
+// The interval a feed is polled at; feeds not listed keep the board's own cycle.
+function feedIntervalMs(path){
+  for(const [re,ms] of FEED_INTERVAL)if(re.test(path))return ms;
+  return 0;
+}
+// The tabs that own a slow feed (empty: no tab opens it, it is a strip feed).
+function feedOwnerTabs(path){
+  for(const [re,tabs] of FEED_OWNER_TABS)if(re.test(path))return tabs;
+  return null;
+}
+// When each slow feed was last asked for, whether a request for it is still in
+// flight, and whether a tab asked for it to be refreshed.
+//
+// The in-flight flag closes the window between asking for a feed and its answer
+// arriving: a second cycle that starts while the first one is still waiting
+// (the triage board alone takes 10.1 s to build) must not open a second
+// request for the same feed. The timestamp is stamped when the request goes
+// out, so the interval is measured from the ask, not from the answer.
+//
+// Only the SLOW feeds are tracked, so these tables hold a handful of entries
+// and never grow with the number of cycles.
+const _feedAt=Object.create(null);
+const _feedBusy=Object.create(null);
+const _feedForce=Object.create(null);
+// The slow feeds the board knows about. The tables above hold one entry per
+// feed, never one per cycle, so they cannot grow with the number of cycles.
+const _feedSlow=Object.create(null);
+function feedDue(path,now){
+  const ms=feedIntervalMs(path);
+  if(!ms)return true;               // the fast feeds keep the board's own cycle
+  if(_feedBusy[path])return false;   // one request per slow feed at a time
+  if(_feedForce[path])return true;  // a tab asked for it: ask again now
+  const at=_feedAt[path];
+  return !(typeof at==='number')||(now-at)>=ms;
+}
+function feedMarked(path,now){
+  const ms=feedIntervalMs(path);
+  if(!ms)return;                    // the fast feeds are not tracked at all
+  _feedAt[path]=now;
+  _feedBusy[path]=true;
+  _feedSlow[path]=true;
+  delete _feedForce[path];
+}
+function feedSettled(path){
+  delete _feedBusy[path];
+}
+// A slow feed that failed was not answered: it is due again on the next cycle and the panel keeps the
+// last good answer (SNAP_SKIP). The fast feeds keep their old behaviour (a failure is null).
+function feedFailed(path){
+  if(!feedIntervalMs(path))return null;
+  delete _feedAt[path];
+  return SNAP_SKIP;
+}
+// A tab that was just opened asks for the slow feeds it owns at once. The next
+// cycle fetches them (feedDue sees the flag); a feed with a request in flight
+// is left alone, because that request is the fresh answer the reader waits for.
+function feedForceTab(tab){
+  if(typeof tab!=='string')return;
+  for(const path in _feedSlow){
+    const tabs=feedOwnerTabs(path);
+    if(!tabs||tabs.indexOf(tab)<0)continue;
+    if(_feedBusy[path])continue;
+    _feedForce[path]=true;
+  }
+}
 function feedWanted(path,tab){
   if(typeof tab!=='string')return true; // no tab bar: fetch everything, as before
   for(const [re,tabs] of FEED_TABS)if(re.test(path))return tabs.indexOf(tab)>=0;
@@ -3183,18 +3278,61 @@ function feedWanted(path,tab){
 }
 const SNAP_SKIP=Object.freeze({skipped:true});
 let _snapRaw=[];
+// The last agents answer (the tool agents: the Codex and Claude Code sessions).
+// Kept beside the raw snapshot so a cycle that did not ask for the feed still
+// carries the list it read last: the fleet model and the tool-agent boxes then
+// read the same list on every tab, whatever the cycle fetched.
+let _agentsLast=null;
 // A skipped feed answers with its last value; a failure (null) is never cached, so it is counted once.
 function snapMerge(raw){
   return raw.map((x,i)=>{if(x===SNAP_SKIP)return _snapRaw[i];_snapRaw[i]=x===null?undefined:x;return x;});
 }
 function loadSnapshot(){
   const tab=typeof _activeTab==='string'?_activeTab:null;
-  const get=p=>feedWanted(p,tab)?api('GET',p).catch(()=>null):Promise.resolve(SNAP_SKIP);
-  const opt=p=>feedWanted(p,tab)?optGet(p):Promise.resolve(SNAP_SKIP);
+  const now=Date.now();
+  // A feed that is not due yet keeps its last answer (snapMerge) and is not asked again.
+  // The busy flag is released when the answer arrives (or fails), so the next
+  // cycle may ask again once the interval has run out.
+  const get=p=>{
+    if(!feedWanted(p,tab))return Promise.resolve(SNAP_SKIP);
+    if(!feedDue(p,now))return Promise.resolve(SNAP_SKIP);
+    feedMarked(p,now);
+    // The busy flag is released in finally(), so a failed request never leaves
+    // the feed marked as in flight (it would never be asked for again).
+    return api('GET',p).catch(()=>feedFailed(p)).then(v=>v).finally(()=>{feedSettled(p);});
+  };
+  const opt=p=>{
+    if(!feedWanted(p,tab))return Promise.resolve(SNAP_SKIP);
+    if(!feedDue(p,now))return Promise.resolve(SNAP_SKIP);
+    feedMarked(p,now);
+    // An optional feed that fails must not take the whole snapshot down with
+    // it: the panel that reads it derives what it can from the rest.
+    return optGet(p).catch(()=>feedFailed(p)).then(v=>v).finally(()=>{feedSettled(p);});
+  };
   const jobsOf=(d,st)=>((d&&d.jobs)||[]).map(j=>{if(j&&!j.status)j.status=st;return j;});
   // /v1/hosts carries the agent pools (DSH-11); /v1/agents is asked only of a bus whose hosts feed does not.
   const hostsP=get('/v1/hosts?include_stale=true');
-  const agentsP=hostsP.then(h=>(h&&Array.isArray(h.agent_pools))?false:get('/v1/agents?status=online'));
+  // ONE agents request per cycle (operator 2026-11-28). The board used to ask for
+  // /v1/agents?status=online AND /v1/agents?status=online&view=tools: the bus has
+  // no `view` parameter (hive/bus/routers/agents.py takes status, kind, host,
+  // runtime, pid, cost_tier and include_offline), so both answers were the same
+  // 294 KB document. ONE answer now serves both readers: the fleet model and
+  // the tool-agent boxes (the Codex / Claude Code sessions).
+  //
+  // It is asked for at most once per cycle, and only when a reader needs it:
+  // the Fleet tab shows the tool-agent boxes and always asks; a tab whose hosts
+  // feed carries the agent pools reads the pools (the strip's worker tile) and
+  // needs no answer of its own. The last answer is kept (_agentsLast), so the
+  // list the snapshot carries is the same on every tab, and the merge below
+  // never depends on which tab the cycle ran for.
+  const agentsP=hostsP.then(h=>{
+    const pools=(typeof fleetAgentsFromHosts==='function')?fleetAgentsFromHosts(h):null;
+    if(Array.isArray(pools)&&tab!=='fleet')return SNAP_SKIP;
+    return get('/v1/agents?status=online').then(a=>{
+      if(a&&Array.isArray(a.agents))_agentsLast=a.agents;
+      return a;
+    });
+  });
   return Promise.all([
     agentsP,
     hostsP,
@@ -3231,22 +3369,38 @@ function loadSnapshot(){
     opt('/v1/stats/providers'),
     opt('/v1/stats/provider-facts'),
     opt('/v1/stats/spend'),
-    // The hosts feed carries worker pools only; Codex and Claude Code tool
-    // agents/sessions come from /v1/agents (provider cards, 2026-11-22).
-    get('/v1/agents?status=online&view=tools'),
     // The threshold warning is visible on every tab. This small feed has no per-job details.
     opt('/v1/stats/spend/weekly'),
   ]).then(snapMerge).then(r=>({
     failures:r.filter(x=>x===null).length,
     agents:(()=>{
-      const base=r[0]&&Array.isArray(r[0].agents)?r[0].agents:(typeof fleetAgentsFromHosts==='function'?fleetAgentsFromHosts(r[1]):null);
-      const tool=r[31]&&Array.isArray(r[31].agents)?r[31].agents:[];
-      if(!tool.length)return base;
-      const out=Array.isArray(base)?base.slice():[];
-      const seen=new Set(out.map(a=>a&&a.urn));
-      for(const a of tool){
-        const k=String((a&&a.kind)||'').toLowerCase();
-        if(a&&(k==='codex'||k==='claude-code')&&!seen.has(a.urn)){out.push(a);seen.add(a.urn);}
+      // ONE agents answer serves both readers (operator 2026-11-28): the fleet
+      // model (the pools the hosts feed carries) and the tool-agent boxes (the
+      // Codex / Claude Code sessions). The two sources are MERGED, never one
+      // substituted for the other:
+      //
+      //   base = the pools the hosts feed carries (DSH-11: the worker pools per
+      //          host, with their verify-only capabilities). Null on an older
+      //          bus that does not serve them.
+      //   live = the tool agents from the ONE agents answer (_agentsLast: the
+      //          answer of this cycle, or the last one when this cycle did not
+      //          ask). Their urn is what the virtual host boxes show.
+      //
+      // The pools come first (they describe the workers) and the tool agents
+      // that the pools do not already describe are added, deduplicated by urn.
+      // The merged list does not depend on which tab the cycle ran for.
+      const live=Array.isArray(r[0]&&r[0].agents)?r[0].agents:(Array.isArray(_agentsLast)?_agentsLast:null);
+      const pools=(typeof fleetAgentsFromHosts==='function')?fleetAgentsFromHosts(r[1]):null;
+      const base=Array.isArray(pools)?pools:null;
+      if(!base)return live;                     // no pools: the answer is the list
+      if(!live||!live.length)return base;       // no answer (yet): the pools are the list
+      const out=base.slice(),seen=new Set(out.map(a=>a&&a.urn));
+      for(const a of live){
+        if(!a)continue;
+        const k=String(a.kind||'').toLowerCase();
+        if(k!=='codex'&&k!=='claude-code')continue;
+        if(seen.has(a.urn))continue;
+        out.push(a);seen.add(a.urn);
       }
       return out;
     })(),
@@ -3260,7 +3414,7 @@ function loadSnapshot(){
     status:r[14],cpLifecycle:r[15]||null,cpQuestions:r[16]||null,cpLoops:r[17]||null,cpLanes:r[18]||null,
     cpDecisions:r[19]||null,mnemosServers:r[20]||null,workItems:r[21]||null,workItemsActive:r[22]||null,
     cpOverview:r[23]||null,cpUpstream:r[24]||null,gpuPool:r[26]||null,providerSlots:r[27]||null,
-    providerSummary:r[28]||null,providerFacts:r[29]||null,spendStats:r[30]||null,weeklyBudget:r[32]||null,
+    providerSummary:r[28]||null,providerFacts:r[29]||null,spendStats:r[30]||null,weeklyBudget:r[31]||null,
     cpPanel:String(window.HIVE_DASHBOARD_CP_PANEL??'1').trim()!=='0',
   }));
 }
@@ -3575,6 +3729,9 @@ function showTab(tab,opts){
   if(changed&&opts.refresh!==false){
     // render at once from the last snapshot, then fetch this tab's feeds
     if(_lastSnap&&!_refreshing)refreshAll(_lastSnap);
+    // Opening a tab asks for that tab's feeds even when their own poll interval has
+    // not elapsed yet: the reader opened the panel to see it now (operator 2026-11-28).
+    feedForceTab(tab);
     scheduleRefresh(0);
     if(tab==='fleet')refreshApiUsage();
   }
@@ -3978,6 +4135,39 @@ function initTabs(){
 // ── end tabs ───────────────────────────────────────────────────────────
 
 // ── init ──────────────────────────────────────────────────────────────
+// The board polls only while the tab is in front of the reader: a hidden tab
+// (another window, a locked screen) costs nothing, and the board refreshes once
+// when it comes back (operator 2026-11-28). document.hidden is the signal; the
+// interval is stopped and started rather than skipped, so a hidden board never
+// fetches at all.
+function pageHidden(){
+  return typeof document!=='undefined'&&document.hidden===true;
+}
+// The pausable timers: each one keeps its own period and is started and stopped
+// with the page's visibility.
+const _timers=[];
+function pausedInterval(fn,ms){
+  const h={fn,ms,timer:null};
+  const start=()=>{if(h.timer||pageHidden())return;h.timer=setInterval(fn,ms);};
+  const stop=()=>{if(h.timer){clearInterval(h.timer);h.timer=null;}};
+  h.start=start;h.stop=stop;
+  _timers.push(h);
+  start();
+  return h;
+}
+function pausePolling(){
+  for(const t of _timers)t.stop();
+}
+function resumePolling(){
+  for(const t of _timers)t.start();
+}
+// The page became visible again: ask for a fresh cycle once, so the board shows
+// the current state rather than whatever was on screen when it went away.
+function onVisibilityChange(){
+  if(pageHidden()){pausePolling();return;}
+  resumePolling();
+  scheduleRefresh(0);
+}
 async function init(){
   try{await establishSession();}catch(e){
     document.getElementById('meta-time').textContent='authentication required: '+e.message;
@@ -3987,9 +4177,10 @@ async function init(){
   await registerAgent();
   await refreshAll();
   // SSE drives live refreshes; this is a slow safety net for a dropped stream.
-  setInterval(refreshAll, 15000);
+  pausedInterval(refreshAll, 15000);
   refreshApiUsage();
-  setInterval(refreshApiUsage, 30000);
+  pausedInterval(refreshApiUsage, 30000);
   initSSE();
+  if(typeof document!=='undefined'&&document.addEventListener)document.addEventListener('visibilitychange',onVisibilityChange);
 }
 init();

@@ -302,15 +302,24 @@ let _activeTab='attention';
 %LOAD%
 (async()=>{
   const out={};
-  for(const t of %TABS%){_activeTab=t;calls.length=0;await loadSnapshot();out[t]=calls.slice();}
+  for(const t of %TABS%){
+    _activeTab=t;calls.length=0;
+    // each tab is measured on a fresh board: the slow feeds (triage, the
+    // failure lists, the done-jobs list) carry their own poll interval
+    for(const k in _feedAt)delete _feedAt[k];
+    await loadSnapshot();out[t]=calls.slice();
+  }
   // a feed fetched on the fleet tab keeps its answer on the jobs tab, unfetched
-  _activeTab='fleet';await loadSnapshot();
+  _activeTab='fleet';calls.length=0;await loadSnapshot();
   _activeTab='jobs';calls.length=0;const s=await loadSnapshot();
   out.kept={costs:s.costs&&s.costs.path,fetched:calls.includes('/v1/stats/costs?group_by=provider&since_hours=24'),failures:s.failures};
   process.stdout.write(JSON.stringify(out));
 })().catch(e=>{process.stderr.write(String(e&&e.stack||e));process.exit(1);});
 """
 
+# The feeds the status strip reads on every tab (2026-11-28: the triage board and
+# the failure lists kept their own poll interval, but they still answer the
+# strip, so they are still fetched on a cycle).
 STRIP_FEEDS = {
     "/v1/stats/spend/weekly",
     "/v1/hosts?include_stale=true",
@@ -336,13 +345,16 @@ TAB_FEEDS = {
         "/v1/stats/providers",
         "/v1/stats/provider-facts",
         "/v1/stats/spend",
-        "/v1/agents?status=online&view=tools",
+        "/v1/agents?status=online",
         "/v1/cp/gpu-pool",
         "/v1/slots",
         "/v1/mnemos/servers",
     },
     "jobs": {"/v1/jobs?status=done&limit=20", "/v1/schedules", "/v1/work-items?completed=true&limit=15"},
 }
+# The triage board is not a status-strip feed any more (2026-11-28): it is a
+# panel of the Attention tab, and the Delivery tab reads its rows too.
+TRIAGE_TABS = {"attention", "delivery"}
 
 
 class HiddenTabsDoNotPollTest(unittest.TestCase):
@@ -361,10 +373,14 @@ class HiddenTabsDoNotPollTest(unittest.TestCase):
         for tab in TABS:
             got = set(out[tab])
             self.assertEqual(len(out[tab]), len(got), f"{tab}: a feed fetched twice")
-            self.assertEqual(got, STRIP_FEEDS | TAB_FEEDS[tab], tab)
+            # The triage board is fetched only on the tabs that read it.
+            want = (STRIP_FEEDS | TAB_FEEDS[tab]) - {"/v1/hive/triage?limit=100"}
+            if tab in TRIAGE_TABS:
+                want = want | {"/v1/hive/triage?limit=100"}
+            self.assertEqual(got, want, tab)
         # every feed is read by some tab or the strip
         everything = set().union(STRIP_FEEDS, *TAB_FEEDS.values())
-        # The weekly funding warning is shared by every tab.
+        # Provider card feeds are fleet-only (three), the one agents feed (2026-11-28) and the shared weekly funding warning.
         self.assertEqual(len(everything), 32)
         # a skipped feed answers with its last value, and is not counted as a failure
         self.assertEqual(out["kept"]["costs"], "/v1/stats/costs?group_by=provider&since_hours=24")
@@ -422,11 +438,16 @@ class HiddenTabsDoNotPollTest(unittest.TestCase):
     def test_api_usage_and_tab_switch(self):
         api = _func_source("refreshApiUsage")
         self.assertIn("_activeTab!=='fleet')return", api)
-        self.assertIn("setInterval(refreshApiUsage, 30000)", JS)
-        self.assertIn("setInterval(refreshAll, 15000)", JS)
+        # The board's own timers are pausable (2026-11-28): a hidden page polls
+        # nothing and refreshes once when it comes back.
+        self.assertIn("pausedInterval(refreshApiUsage, 30000)", JS)
+        self.assertIn("pausedInterval(refreshAll, 15000)", JS)
+        self.assertNotIn("setInterval(refreshApiUsage, 30000)", JS)
+        self.assertNotIn("setInterval(refreshAll, 15000)", JS)
         show = _func_source("showTab")
         self.assertIn("refreshAll(_lastSnap)", show)
         self.assertIn("scheduleRefresh(0)", show)
+        self.assertIn("feedForceTab(tab)", show)
         self.assertIn("if(tab==='fleet')refreshApiUsage()", show)
 
 

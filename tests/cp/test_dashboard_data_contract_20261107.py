@@ -324,7 +324,9 @@ class WiringTest(unittest.TestCase):
         snap = _func("loadSnapshot")
         self.assertIn("opt('/v1/cp/overview')", snap)
         self.assertIn("cpOverview:r[23]||null", snap)
-        self.assertIn("Array.isArray(h.agent_pools))?false:get('/v1/agents?status=online')", snap)
+        # One agents request per cycle; skipped when the hosts feed carries the pools and the tab is not Fleet.
+        self.assertIn("if(Array.isArray(pools)&&tab!=='fleet')return SNAP_SKIP;", snap)
+        self.assertIn("get('/v1/agents?status=online')", snap)
         self.assertIn("fleetAgentsFromHosts(r[1])", snap)
 
     def test_overview_block_issues_no_requests_and_escapes_nothing_raw(self):

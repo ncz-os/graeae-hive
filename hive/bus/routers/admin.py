@@ -40,6 +40,7 @@ from hive.bus.domain.eligibility import (
     pool_light_only,
 )
 from hive.bus.domain.jobs import is_dedup_violation, json_list
+from hive.bus.domain.review_intent import NO_GATE
 from hive.bus.domain.review_dispatch import (
     DEAD_REVIEW_STATUSES,
     MAX_DEAD_REVIEW_RETRIES,

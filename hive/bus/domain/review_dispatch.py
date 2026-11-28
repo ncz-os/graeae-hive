@@ -861,12 +861,10 @@ async def dispatch_needs_review(
         row = await cursor.fetchone()
     if not row or row[0] not in statuses:
         return _blocked(block_reason, "status_not_reviewable")
-    # ``base_branch`` is the row's own base branch -- what the child is submitted
-    # against, and the default gate target. The ``base`` parameter is an explicit
-    # gate override: ``None`` (the ordinary dispatch) gates against ``base_branch``;
-    # an explicit value (admin submit/reroute passes review_intent.NO_GATE) is used
-    # verbatim -- the bus-only store lacks the control-plane lifecycle facts the
-    # gate needs, so that path bypasses it.
+    # ``base`` is an optional override for the reserve gate. Ordinary dispatches
+    # gate against the row's base branch; callers such as admin submit/reroute
+    # pass review_intent.NO_GATE explicitly when the bus-only store lacks the
+    # control-plane lifecycle facts required by the gate.
     status, kind, raw, repo, branch, base_branch, project, priority, submitter = row
     # Triage rows are remediation reports, not branches to review.
     if str(kind or "").startswith("triage:"):
